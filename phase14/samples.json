@@ -1,0 +1,57 @@
+[
+  {
+    "id": "team-01",
+    "code": "1fPnAdcbGTBJk28C",
+    "fight": 11,
+    "pulls": {
+      "2139": "raw",
+      "2142": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2142-auto",
+      "2140": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2140-auto",
+      "2143": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2143-auto"
+    }
+  },
+  {
+    "id": "team-02",
+    "code": "kbFvg7yYjaTh3zAr",
+    "fight": 8,
+    "pulls": {
+      "2139": "results/phase12/cache/kbFvg7yYjaTh3zAr-8-2139-auto",
+      "2142": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2142-auto",
+      "2140": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2140-auto",
+      "2143": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2143-auto"
+    }
+  },
+  {
+    "id": "team-03",
+    "code": "jm7nPhK9VCx1y2tk",
+    "fight": 52,
+    "pulls": {
+      "2139": "results/phase12/cache/jm7nPhK9VCx1y2tk-52-2139-auto",
+      "2142": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2142-auto",
+      "2140": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2140-auto",
+      "2143": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2143-auto"
+    }
+  },
+  {
+    "id": "team-04",
+    "code": "ZjgCNa2kAH7GLvrw",
+    "fight": 1,
+    "pulls": {
+      "2139": "results/phase12/cache/ZjgCNa2kAH7GLvrw-1-2139-auto",
+      "2142": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2142-auto",
+      "2140": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2140-auto",
+      "2143": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2143-auto"
+    }
+  },
+  {
+    "id": "team-05",
+    "code": "AF7PD3HBZJvGLxRY",
+    "fight": 6,
+    "pulls": {
+      "2139": "results/phase12/cache/AF7PD3HBZJvGLxRY-6-2139-auto",
+      "2142": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2142-auto",
+      "2140": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2140-auto",
+      "2143": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2143-auto"
+    }
+  }
+]
