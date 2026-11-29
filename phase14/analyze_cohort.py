@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 
-from battle_analysis import damage_done, mechanics, skills, validator
+from battle_analysis import damage_done, mechanics, skills, survival, validator
 from battle_analysis.collector import read_sample
 from battle_analysis.pipeline import write_json
 from phase13 import run as p13
@@ -270,6 +270,10 @@ def run(output, *, effect_cache=None):
             validator.verify_references(issues, streams)
             write_json(folder / 'anomalies.json', issues)
 
+            survival_data = survival.analyze_survival(loaded, results)
+            validator.verify_references(survival_data, streams)
+            write_json(folder / 'survival.json', survival_data)
+
             mech_summary, cd_intervals = summarize_boss_round_data(loaded, results, alloc_data)
             team_rec['bosses'][key] = {
                 'pull': pull['id'],
@@ -280,6 +284,8 @@ def run(output, *, effect_cache=None):
                 'nearOrOverlapping': len(alloc_data['nearOrOverlapping']),
                 'sharedCasts': len(alloc_data['sharedCasts']),
                 'nominalReuseRisks': len(alloc_data['nominalReuseRisks']),
+                'survivalSummary': survival_data['summary'],
+                'survivalEvents': [survival.summarize_event(ev) for ev in survival_data['events']],
                 'overlapsDetail': [
                     {
                         'left': o['left']['mechanic'],
