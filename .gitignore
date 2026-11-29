@@ -35,3 +35,7 @@ evidence.json
 phase9/comparison.json
 healing-by-round.json
 team-defense-by-round.json
+
+# Unified analysis cache and default output
+.wcl-cache/
+/results/

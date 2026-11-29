@@ -1,0 +1,92 @@
+"""Reviewed player spell rules and evidence policies."""
+# An aura interval is timing evidence. Only a matching absorbed event measures its absorption.
+AURAS = {
+    48792: ('冰封之韧','个人减伤'), 48707: ('反魔法护罩','个人护盾'),
+    55233: ('吸血鬼之血','生命上限／受疗增益'), 1264407: ('Dance of Midnight','天赋减伤'),
+    145629: ('反魔法领域','团队减伤'), 23920: ('法术反射','个人减伤'),
+    118038: ('剑在人在','个人减伤'), 97463: ('集结呐喊','团队生命上限'),
+    498: ('圣佑术','个人减伤'), 642: ('圣盾术','免疫'),
+    108271: ('星界转移','个人减伤'), 381755: ('Primordial Bond','生命上限增益'),
+    1966: ('佯攻','个人减伤'), 31224: ('暗影斗篷','抗法术'), 5277: ('闪避','仅时间重叠'),
+    386237: ('Fade to Nothing','天赋减伤'), 31884: ('复仇之怒','治疗爆发'),
+    31821: ('光环掌握','团队技能，仅见施法者 Buff'), 6940: ('牺牲祝福','外部转伤'),
+    432496: ('神圣壁垒','护盾 Buff'), 1307578: ('Soulcoil Barrier','护盾 Buff'),
+    1295132: ('Liquid Luster','全能药剂'), 49039: ('巫妖之躯','仅时间重叠'),
+}
+
+# If cause cannot be assigned to a unique application, leave cast attribution empty.
+CAST_TO_AURA = {
+    48792:48792, 48707:48707, 55233:55233, 51052:145629, 23920:23920,
+    118038:118038, 97462:97463, 498:498, 642:642, 108271:108271,
+    198103:381755, 1966:1966, 31224:31224, 5277:5277, 31884:31884,
+    31821:31821, 6940:6940, 432459:432496, 1291894:1307578, 1295132:1295132,
+    49039:49039,
+}
+CAST_TO_HEAL = {49998:45470, 1295247:1295247, 19750:19750, 82326:82326,
+                85673:85673, 20473:25914}
+RECOVERY = {45470:'灵界打击', 1295247:'治疗药水', 31616:'自然守护者', 202147:'复苏之风'}
+# Existing supporting records retained for coverage without guessing their exact trigger.
+SUPPORT = {195181,77535,207203,391519,391527,434034,379017,1295147,1287955,
+           432607,1245369,157128,1241866,1239002,1277443,414019,1267220,385391,
+           206967,81256,11327,53563,53652,432502,441590,433722,1305921}
+# Additions made only after first running sample 2 against the original mapping.
+REVIEWED_AURAS = {386208:('防御姿态','个人减伤'), 1255200:('Unstable Felheart Crystal','外部护盾')}
+REVIEWED_CAST_TO_AURA = {386208:386208, 1254339:1255200}
+REVIEWED_CAST_TO_HEAL = {48743:48743, 202168:202166, 633:633}
+REVIEWED_RECOVERY = {48743:'死亡契约', 202166:'乘胜追击', 633:'圣疗术'}
+
+# Role and display policy previously embedded in the report generator.
+ROLE_ORDER = {'Blood':0, 'Protection':0, 'Arms':1, 'Elemental':2, 'Subtlety':3,
+              'Arcane':3, 'Holy':4, 'Restoration':4}
+HEALER_SPECS = {'Holy', 'Restoration'}
+HEAL_CASTS_REQUIRE_TARGET = {19750, 82326, 85673, 20473, 633, 8936, 18562}
+HEAL_CASTS_EXCLUDE_TICKS = {8936}
+DETAIL_ONLY_AURAS = {432496,1307578,1255200,1295132,49039}
+HEALER_SPOTLIGHT_CASTS = {6940,432459,1291894,1254339,633,391528,740}
+# Emit these callouts for non-healers only when the cross-spec rules are enabled.
+SUPPORT_CASTS = {6940,432459}
+SPOTLIGHT_ABSORBS = {48707,432607,1307578,1255200,386208,235450,1309497,209388,229976,740}
+ABSORB_LABELS = {1309497:'延后结算'}
+DEFERRED_DAMAGE_EFFECTS = {1309786:1309497}
+
+CROSS_SPEC_AURAS = {
+    31850: ('炽热防御者','个人减伤'), 389539: ('Sentinel','个人减伤／生命上限'),
+    235450: ('棱光屏障','个人护盾'), 55342: ('镜像在场','仅时间重叠'),
+    342246: ('操控时间','时间重叠／可回溯生命'), 414658: ('寒冰之寒','个人减伤'),
+    22812: ('树皮术','个人减伤'), 5487: ('熊形态','形态增益'),
+    391528: ('万灵之召','治疗施法窗口'), 740: ('宁静','引导／自身护盾'),
+    449336: ('Merely a Setback','屏障附加效果持续'),
+}
+CROSS_SPEC_CAST_TO_AURA = {
+    31850:31850, 389539:389539, 235450:235450, 55342:55342,
+    342245:342246, 414658:414658, 22812:22812, 5487:5487,
+    391528:391528, 740:740, 774:774, 155777:155777, 8936:8936,
+    33763:33763, 48438:48438,
+}
+CROSS_SPEC_CAST_TO_HEAL = {8936:8936, 18562:18562, 342247:1219545}
+CROSS_SPEC_RECOVERY = {1219545:'操控时间回溯'}
+CROSS_SPEC_SUPPORT = {132403,188370,1309793,209388,229976,1309497,
+                      774,155777,8936,33763,48438}
+# Tick-to-aura correlation supplies time evidence, never a direct cast attribution.
+PERIODIC_HEAL_AURAS = {774:774, 155777:155777, 8936:8936, 33763:33763, 48438:48438}
+STACK_AURAS = {389539}
+# Some healing IDs are observable without a unique originating cast.
+CROSS_SPEC_EFFECTS = {157982:'宁静治疗记录（可有多个来源）', 33778:'生命绽放绽放',
+                      469704:'Tempered in Battle 生命转移'}
+
+ADDITIONAL_AURAS = {
+    86659: ('远古列王守卫', '个人减伤'),
+    102342: ('铁木树皮', '外部减伤'),
+}
+ADDITIONAL_SUPPORT_CASTS = {102342}
+
+ROGUE_DEFENSES = {1966: '佯攻', 31224: '暗影斗篷', 5277: '闪避'}
+HEALER_AURAS = {31884: '翼', 31821: '光'}
+ITEM_ABSORBS = {1307578: 'Soulcoil Barrier', 1255200: 'Unstable Felheart Crystal'}
+ITEM_CASTS = {1291894, 1254339}
+
+AURAS |= CROSS_SPEC_AURAS | ADDITIONAL_AURAS | REVIEWED_AURAS
+CAST_TO_AURA |= CROSS_SPEC_CAST_TO_AURA | {aid: aid for aid in ADDITIONAL_AURAS} | REVIEWED_CAST_TO_AURA
+CAST_TO_HEAL |= CROSS_SPEC_CAST_TO_HEAL | REVIEWED_CAST_TO_HEAL
+RECOVERY |= CROSS_SPEC_RECOVERY | REVIEWED_RECOVERY
+SUPPORT |= CROSS_SPEC_SUPPORT

@@ -1,0 +1,13 @@
+{
+  "428488": {
+    "status": "observed_only",
+    "note": "队 3 记录了此 ID 的实际吸收。技能归类与触发条件待确认。",
+    "sources": [
+      {
+        "code": "GJgWMpTVHcwqkYtA",
+        "fight": 1,
+        "ref": "healing-01.json#/data/reportData/report/events/data/788"
+      }
+    ]
+  }
+}
