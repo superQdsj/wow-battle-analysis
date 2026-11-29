@@ -34,7 +34,7 @@
   ],
   "2143": [
     {"key":"blade","name":"Blade Combo","base":"Blade Combo","priority":"tank","dps":"保留个人资源处理全队伤害。","healer":"坦克主动减伤与外部轮换，检查 Savage Maul 易伤。"},
-    {"key":"gilded","name":"Gilded Destruction","npc":[136160],"cast":[1303267],"damage":[1303267],"window":[-50,16200],"priority":"team","dps":"按持续跳伤安排个人减伤，与团队保护错峰。","healer":"把长治疗爆发留给连段，穿插瞬发补长尾。"},
+    {"key":"gilded","name":"Gilded Destruction","npc":[136160],"cast":[1303267],"damage":[1303267],"window":[-50,16200],"pulseToleranceMs":250,"expectedDamageOffsetsMs":[0,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000,11000,12000,13000,14000,15000],"priority":"team","dps":"按持续跳伤安排个人减伤，与团队保护错峰。","healer":"把长治疗爆发留给连段，穿插瞬发补长尾。"},
     {"key":"searing","name":"Searing Gold","npc":[136160],"damage":[1303374],"mode":"hits","priority":"avoid","dps":"避开 Boss 正面。","healer":"优先救坦克和误吃正面的队员。"},
     {"key":"aerial","name":"Aerial Smash","npc":[136160],"cast":[1303105],"damage":[1303115],"window":[-50,2300],"priority":"target","dps":"标记分散并离开落点。","healer":"按实际受击者补血，注意紧随的连击。","note":"主施法与多次落地分开计数。"},
     {"key":"quake","name":"Quaking Leap","npc":[136976],"cast":[1303324],"damage":[1303327],"window":[-50,5500],"priority":"target","dps":"点名分开、保留位移，个人技能刚交时按分工换短保命。","healer":"使用移动治疗和点名补血。","note":"主施法与多次落地分开计数。"},

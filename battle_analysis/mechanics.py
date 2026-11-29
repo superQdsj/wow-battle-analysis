@@ -28,6 +28,12 @@ def select_mechanic(entry, name=None):
     lo,hi = rule['matchWindowMs']
     if lo>hi or min(rule['pulseToleranceMs'], rule['absorbMatchMs'])<0 or rule['targetPolicy'] not in {'group','single'}:
         raise ValueError(f'Invalid association settings for {rule["name"]}')
+    if 'expectedDamageOffsetsMs' in rule:
+        offsets = rule['expectedDamageOffsetsMs']
+        if (not isinstance(offsets, list) or hi < 0
+                or any(type(i) is not int or not 0 <= i <= hi for i in offsets)
+                or offsets != sorted(set(offsets))):
+            raise ValueError(f'Invalid expectedDamageOffsetsMs for {rule["name"]}')
     if 'responseAnalysis' in rule:
         response = rule['responseAnalysis']
         cast_ids = response['castSpellIds']

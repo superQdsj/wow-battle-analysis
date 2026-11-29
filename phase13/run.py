@@ -56,7 +56,9 @@ def engine_rule(spec, encounter):
         return mechanics.select_mechanic(encounter, spec['base'])
     rule = {'name':spec['name'], 'sourceNpcGameIds':spec['npc'], 'castSpellIds':spec['cast'],
             'damageSpellIds':spec['damage'], 'type':'observed', 'targetPolicy':spec.get('target','group'),
-            'matchWindowMs':spec['window'], 'pulseToleranceMs':80, 'absorbMatchMs':80}
+            'matchWindowMs':spec['window'], 'pulseToleranceMs':spec.get('pulseToleranceMs', 80), 'absorbMatchMs':80}
+    if 'expectedDamageOffsetsMs' in spec:
+        rule['expectedDamageOffsetsMs'] = spec['expectedDamageOffsetsMs']
     if 'responseAnalysis' in spec:
         rule['responseAnalysis'] = spec['responseAnalysis']
     return mechanics.select_mechanic({'mechanics':[rule]}, rule['name'])

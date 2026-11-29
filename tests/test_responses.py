@@ -230,6 +230,8 @@ class CachedResponseTests(unittest.TestCase):
 
                     loaded = read_sample(ROOT / sample['pulls']['2142'], sample, 2142)
                     disabled = {key: value for key, value in rule.items() if key != 'responseAnalysis'}
+                    if 'expectedDamageOffsetsMs' in rule.get('responseAnalysis', {}):
+                        disabled['expectedDamageOffsetsMs'] = rule['responseAnalysis']['expectedDamageOffsetsMs']
                     current = analyzer.analyze(loaded, encounter, rule)
                     current['mechanic'] = disabled
                     for wave in current['rounds']:

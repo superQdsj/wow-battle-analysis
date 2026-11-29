@@ -106,6 +106,46 @@ def link_periodic_aura(heal, intervals_by_key):
             'start':interval['start'],'end':interval['end']}
 
 
+def round_lifecycle(wave, pulses, hits, start, end, pull, rule):
+    cast_ts = wave['cast']['timestamp']
+    _, hi = rule['matchWindowMs']
+    last = hits[-1]['timestamp'] if hits else None
+    boss_end_is_kill = bool(pull.get('kill', False))
+    truncated_ms = max(0, cast_ts + hi - end)
+    offsets = rule.get('expectedDamageOffsetsMs') or rule.get('responseAnalysis', {}).get('expectedDamageOffsetsMs')
+    if offsets:
+        expected_pulses = len(offsets)
+        before_end = sum(1 for o in offsets if cast_ts + o <= end)
+        after_end = sum(1 for o in offsets if cast_ts + o > end)
+        after_offsets = [o for o in offsets if cast_ts + o > end]
+        if after_end > 0:
+            completeness = 'truncated_by_boss_kill' if boss_end_is_kill else 'truncated_by_fight_end'
+        else:
+            completeness = 'complete'
+    else:
+        expected_pulses = rule.get('expectedPulses')
+        before_end = None
+        after_end = None
+        after_offsets = []
+        if truncated_ms > 0 and (expected_pulses is None or len(pulses) < expected_pulses):
+            completeness = 'truncated_by_boss_kill' if boss_end_is_kill else 'truncated_by_fight_end'
+        else:
+            completeness = 'complete'
+    return {
+        'bossEndMs': end - start,
+        'bossEndIsKill': boss_end_is_kill,
+        'msCastToBossEnd': end - cast_ts,
+        'msLastHitToBossEnd': (end - last) if hits else None,
+        'truncatedByBossEndMs': truncated_ms,
+        'observedPulses': len(pulses),
+        'expectedPulses': expected_pulses,
+        'expectedPulsesBeforeBossEnd': before_end,
+        'expectedPulsesAfterBossEnd': after_end,
+        'expectedOffsetsAfterBossEndMs': after_offsets,
+        'completeness': completeness,
+    }
+
+
 def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cache=None):
     meta, fight, pull, master, streams = loaded
     fight_id = fight['id']
@@ -168,6 +208,7 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
         if not encounter_config.get('legacyOutput'):
             result['damageSpanMs'] = last-first if hits else None
             result['castToFirstDamageMs'] = first-wave['cast']['timestamp'] if hits else None
+            result['lifecycle'] = round_lifecycle(wave, pulses, hits, start, end, pull, rule)
         if targeted:
             result['targeting'] = targets_for(wave['cast'], hits, party)
         for player in party:
@@ -211,11 +252,25 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
                     if owner in party:
                         row['petOwnerID'] = owner
                     categories[phase].append(row)
-            result['players'][str(player)] = {'incoming':coverage,'uncertainAuras':uncertain_auras,
+            missing = sorted(set(range(1,len(pulses)+1))-{i for i,_ in player_hits}) if expected else []
+            player_data = {'incoming':coverage,'uncertainAuras':uncertain_auras,
                    'firstHitMs':offset(player_first),
-                   'missingPulses':sorted(set(range(1,len(pulses)+1))-{i for i,_ in player_hits}) if expected else [],
+                   'missingPulses':missing,
                    'absorbs':[row for row in wave['absorbs'] if row['event']['targetID']==player],
                    'heals':categories}
+            if not encounter_config.get('legacyOutput'):
+                player_data['hitSummary'] = {
+                    'totalHits': len(player_hits),
+                    'positiveHits': sum(1 for _, e in player_hits if e.get('amount', 0) > 0),
+                    'absorbedOnlyHits': sum(1 for _, e in player_hits if e.get('amount', 0) == 0 and e.get('absorbed', 0) > 0),
+                    'zeroUnabsorbedHits': [
+                        {'pulse': i, 'hitType': e.get('hitType'), 'ref': e['ref']}
+                        for i, e in player_hits if e.get('amount', 0) == 0 and e.get('absorbed', 0) == 0
+                    ],
+                    'observedHitPulses': [i for i, _ in player_hits],
+                    'missingObservedPulses': list(missing),
+                }
+            result['players'][str(player)] = player_data
         result['nearbyProtectionCasts'] = [cast for cast in casts if cast['abilityGameID'] in cast_to_aura.keys() | cast_to_heal.keys()
                                            and first-10000<=cast['timestamp']<=min(end,last+5000)]
         if number in response_rounds:

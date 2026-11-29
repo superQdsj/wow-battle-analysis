@@ -129,6 +129,14 @@ def summarize_boss_round_data(loaded, results, alloc_data):
                             'rawDamage': sum(hit_damage(h) for h in r_hits),
                             'incoming': used,
                         }
+                        if 'hitSummary' in p:
+                            hs = p['hitSummary']
+                            rogue_entry.update({
+                                'positiveHits': hs['positiveHits'],
+                                'absorbedOnlyHits': hs['absorbedOnlyHits'],
+                                'zeroUnabsorbedHits': hs['zeroUnabsorbedHits'],
+                                'missingObservedPulses': hs['missingObservedPulses'],
+                            })
 
                 # Holy Paladin & Team details for this round
                 w_casts = casts_by_window.get((mkey, rnum), [])
@@ -160,6 +168,8 @@ def summarize_boss_round_data(loaded, results, alloc_data):
                     'casts': w_casts,
                     'holyExternals': holy_externals,
                 }
+                if 'lifecycle' in wave:
+                    round_info['lifecycle'] = wave['lifecycle']
                 if 'responseAnalysis' in wave:
                     round_info['responseAnalysis'] = wave['responseAnalysis']
                 rounds_info.append(round_info)

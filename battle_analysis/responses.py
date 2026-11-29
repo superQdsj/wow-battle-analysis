@@ -101,7 +101,7 @@ def analyze(waves, casts, streams, party, actors, abilities, pull, fight, rule):
     early_ms, tail_ms = rule['matchWindowMs']
     boss_end = pull['endTime']
     boss_killed = pull.get('kill', False)
-    offsets = settings.get('expectedDamageOffsetsMs', [])
+    offsets = settings.get('expectedDamageOffsetsMs') or rule.get('expectedDamageOffsetsMs', [])
     lookback = settings.get('preCastLookbackMs', 0)
     begins = cast_begins(waves, streams['casts-enemies'])
     response_casts = [cast for cast in casts if cast['abilityGameID'] in cast_ids]
