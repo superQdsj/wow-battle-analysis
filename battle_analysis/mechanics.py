@@ -28,6 +28,27 @@ def select_mechanic(entry, name=None):
     lo,hi = rule['matchWindowMs']
     if lo>hi or min(rule['pulseToleranceMs'], rule['absorbMatchMs'])<0 or rule['targetPolicy'] not in {'group','single'}:
         raise ValueError(f'Invalid association settings for {rule["name"]}')
+    if 'responseAnalysis' in rule:
+        response = rule['responseAnalysis']
+        cast_ids = response['castSpellIds']
+        offsets = response.get('expectedDamageOffsetsMs', [])
+        lookback = response.get('preCastLookbackMs', 0)
+        if (hi < 0 or not cast_ids or any(type(i) is not int or i <= 0 for i in cast_ids)
+                or type(lookback) is not int or lookback < 0
+                or any(type(i) is not int or not 0 <= i <= hi for i in offsets)
+                or offsets != sorted(set(offsets))):
+            raise ValueError(f'Invalid response settings for {rule["name"]}')
+        if 'damageDone' in response:
+            effect = response['damageDone']
+            ids = effect['damageSpellIds']
+            query = effect['queryWindowMs']
+            match = effect['matchWindowMs']
+            if (not ids or any(type(i) is not int or i <= 0 for i in ids)
+                    or len(query) != 2 or len(match) != 2
+                    or any(type(i) is not int for i in [*query, *match])
+                    or not query[0] <= match[0] <= match[1] <= query[1]
+                    or effect['target'] not in {'mechanicCaster', 'any'}):
+                raise ValueError(f'Invalid DamageDone settings for {rule["name"]}')
     return rule
 
 

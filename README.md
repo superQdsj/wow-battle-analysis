@@ -34,6 +34,17 @@ python3 main.py --encounter 2139 --mechanic 1311987 \
 
 技能审核从机制附近的施法、伤害窗口内的 Buff 事件及机制实吸提取候选。首次出现时为 `pending`。使用 `--skill-reviews` 提供审核 JSON，按技能 ID 记录 `status`、`note` 和带 `code`、`fight`、`ref` 的 `sources`。状态支持 `observed_only`、`reviewed_non_defensive` 和 `reviewed_defensive`。队列会保留观察原文，复现包含该审核来源的样本时会验证它。若确认了技能的归因规则，再更新 `battle_analysis/skills.py` 并重跑。队 3 的 428488 已有实吸证据，目前为 `observed_only`。
 
+## Arc Lightning 返伤证据
+
+Phase 13/14 的结构化输出在 Arc Lightning 候选下提供 `damageDoneEvidence`。按报告、战斗、日志修订、施法者和时间窗口缓存。独立补采实验保存的完整请求与响应可导入同一个缓存根目录。
+
+```sh
+python3 -m battle_analysis.damage_done --cache .wcl-cache \
+  path/to/damage-done-request.json path/to/damage-done-response.json
+```
+
+`python3 -m phase13.run --no-guide` 和 `python3 -m phase14.analyze_cohort` 默认只读取补采缓存。可用 `--damage-done-cache` 指定其他缓存根目录。提供 WCL 凭据后，显式加 `--collect-damage-done` 才会查询缺失窗口。同一事件匹配多个候选时，记录在 `ambiguousEvents` 中。没有唯一返伤证据时，技能结果仍待确认。返伤记录里的技能是返伤技能，触发法术的关联来自同一施法者和结算时序。
+
 ## 回归
 
 ```sh

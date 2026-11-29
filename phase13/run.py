@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from battle_analysis import analyzer, mechanics, skills, validator
+from battle_analysis import analyzer, damage_done, mechanics, skills, validator
 from battle_analysis.collector import EVIDENCE_ROOT, load_events, read_report, read_sample
 from battle_analysis.guide_input import table
 from battle_analysis.pipeline import write_json
@@ -57,6 +57,8 @@ def engine_rule(spec, encounter):
     rule = {'name':spec['name'], 'sourceNpcGameIds':spec['npc'], 'castSpellIds':spec['cast'],
             'damageSpellIds':spec['damage'], 'type':'observed', 'targetPolicy':spec.get('target','group'),
             'matchWindowMs':spec['window'], 'pulseToleranceMs':80, 'absorbMatchMs':80}
+    if 'responseAnalysis' in spec:
+        rule['responseAnalysis'] = spec['responseAnalysis']
     return mechanics.select_mechanic({'mechanics':[rule]}, rule['name'])
 
 
@@ -88,7 +90,7 @@ def window(spec, number, anchor, hits, start):
             'targets':sorted({hit['targetID'] for hit in hits}), 'hitRefs':[hit['ref'] for hit in hits]}
 
 
-def analyze_mechanic(spec, loaded, encounter, folder, covered):
+def analyze_mechanic(spec, loaded, encounter, folder, covered, *, effect_cache=None):
     _, fight, pull, master, streams = loaded
     party = set(fight['friendlyPlayers'])
     rule = engine_rule(spec, encounter) if spec.get('mode','engine') == 'engine' else None
@@ -112,7 +114,7 @@ def analyze_mechanic(spec, loaded, encounter, folder, covered):
     batches = hit_batches(hits)
     engine = None
     if rule and casts:
-        engine = analyzer.analyze(loaded, encounter, rule)
+        engine = analyzer.analyze(loaded, encounter, rule, effect_cache=effect_cache)
         validator.verify_accounting(engine, streams, rule)
         validator.verify_references(engine, streams)
         names = {row['gameID']:row['name'] for row in master['abilities']}
@@ -140,6 +142,10 @@ def analyze_mechanic(spec, loaded, encounter, folder, covered):
         'unmatchedDamageRefs':[hit['ref'] for hit in engine['unmatchedDamage']] if engine else [],
         'unmatchedAbsorbRefs':[event['ref'] for event in engine['unmatchedAbsorbs']] if engine else [],
     }
+    if engine and 'responseAnalysis' in rule:
+        result['responseRounds'] = [
+            {'round':wave['round'], **wave['responseAnalysis']} for wave in engine['rounds']
+        ]
     validator.verify_references(result, streams)
     write_json(folder/'observations.json', result)
     return result, engine
@@ -433,7 +439,7 @@ def render(data):
     return '\n'.join(lines)
 
 
-def run(output):
+def run(output, *, write_guide=True, effect_cache=None):
     catalog = {int(key):rows for key,rows in read_json(HERE/'mechanics.json').items()}
     settings = read_json(HERE/'skills.json')
     cooldowns = {int(key):value for key,value in settings['cooldowns'].items()}
@@ -470,7 +476,7 @@ def run(output):
             for spec in specs:
                 target = folder/spec['key']
                 target.mkdir(parents=True)
-                results.append(analyze_mechanic(spec, loaded, encounter, target, covered))
+                results.append(analyze_mechanic(spec, loaded, encounter, target, covered, effect_cache=effect_cache))
 
             allocation_data = allocation(loaded, results, cooldowns)
             alloc_file = folder/'allocation.json'
@@ -517,12 +523,15 @@ def run(output):
             'journal':JOURNAL,'cooldowns':cooldowns,
             'skillAuditCounts':dict(Counter(row['status'] for row in reviews))}
     write_json(output/'dungeon-input.json', data)
-    (output/'guide-input.md').write_text(render(data),encoding='utf-8')
+    if write_guide:
+        (output/'guide-input.md').write_text(render(data),encoding='utf-8')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT/'results/phase13/analysis')
+    parser.add_argument('--no-guide', action='store_true', help='write structured analysis only')
+    damage_done.add_options(parser)
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists():
@@ -531,5 +540,5 @@ if __name__ == '__main__':
     with TemporaryDirectory(dir=output.parent) as staging:
         destination = Path(staging)/'analysis'
         destination.mkdir()
-        run(destination)
+        run(destination, write_guide=not args.no_guide, effect_cache=damage_done.from_options(args))
         destination.rename(output)

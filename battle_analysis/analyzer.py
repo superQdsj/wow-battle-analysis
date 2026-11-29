@@ -1,6 +1,6 @@
 """Produce an evidence-linked boss mechanic matrix from saved WCL raw pages."""
 from collections import Counter, defaultdict
-from . import skills
+from . import damage_done, responses, skills
 from .mechanics import source_actors, targets_for
 
 def waves_from_events(casts, damage, window, tolerance):
@@ -106,7 +106,7 @@ def link_periodic_aura(heal, intervals_by_key):
             'start':interval['start'],'end':interval['end']}
 
 
-def analyze(loaded, encounter_config, rule, *, baseline_streams=None):
+def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cache=None):
     meta, fight, pull, master, streams = loaded
     fight_id = fight['id']
     bosses = source_actors(pull, rule)
@@ -134,6 +134,9 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None):
     waves, unmatched_damage = waves_from_events(boss_casts, damage, rule['matchWindowMs'], tolerance)
     if not waves:
         raise ValueError(f"No {rule['name']} casts by selected actors {sorted(bosses)}")
+    response_rounds = {}
+    if 'responseAnalysis' in rule:
+        response_rounds = responses.analyze(waves, casts, streams, party, actors, names, pull, fight, rule)
     mechanic_absorbs = [event for event in streams['healing'] if event['type']=='absorbed'
                         and event.get('attackerID') in bosses and event.get('extraAbilityGameID') in damage_ids
                         and event['targetID'] in party]
@@ -215,7 +218,12 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None):
                    'heals':categories}
         result['nearbyProtectionCasts'] = [cast for cast in casts if cast['abilityGameID'] in cast_to_aura.keys() | cast_to_heal.keys()
                                            and first-10000<=cast['timestamp']<=min(end,last+5000)]
+        if number in response_rounds:
+            result['responseAnalysis'] = response_rounds[number]
         results.append(result)
+    effect = rule.get('responseAnalysis', {}).get('damageDone')
+    if effect is not None:
+        damage_done.enrich(results, meta, fight, pull, effect, effect_cache)
     unknown = audit_unknown(streams, party, names, baseline_streams, auras, cast_to_aura, cast_to_heal, support, mechanic_absorbs)
     data = {'reportCode':meta['code'],'fightID':fight_id,'pull':pull,
             'bossActorID':next(iter(bosses)) if len(bosses)==1 else sorted(bosses),'party':party,

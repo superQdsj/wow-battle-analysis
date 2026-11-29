@@ -9,7 +9,7 @@
   ],
   "2142": [
     {"key":"slam","name":"Awakening Slam","base":"Awakening Slam","priority":"team","dps":"撞地前用适用群伤减伤，之后接木乃伊打断。","healer":"团队保护覆盖撞地，漏断疾病时切换备援。"},
-    {"key":"drain","name":"Drain Fluids / Explosive Acids / Desiccation","npc":[134993],"cast":[267618],"damage":[267618,1312143],"window":[-50,6900],"priority":"target","dps":"点名者自保并避开酸液落点。","healer":"先稳住点名，再按手册抬过 Desiccation 治疗阈值。"},
+    {"key":"drain","name":"Drain Fluids","npc":[134993],"cast":[267618],"damage":[267618],"window":[-50,6900],"responseAnalysis":{"castSpellIds":[31224,1856,58984,642],"expectedDamageOffsetsMs":[0,2000,4000,6000]},"priority":"target","dps":"点名者自保并避开酸液落点。","healer":"先稳住点名，再按手册抬过 Desiccation 治疗阈值。"},
     {"key":"burn","name":"Burn Corruption","npc":[134993],"cast":[267639],"damage":[267639],"window":[-50,250],"priority":"avoid","dps":"火圈放离棺材通道并及时离开。","healer":"按实际受击补血。"},
     {"key":"ground","name":"Burning Ground","npc":[134993],"cast":[267874],"damage":[267874],"mode":"hits","priority":"avoid","dps":"离开余火并保留救人路线。","healer":"按实际误踩补救。"},
     {"key":"command","name":"Command Constructs / Embalm","npc":[134993],"cast":[1312848],"damage":[1312848],"window":[-50,250],"priority":"team","dps":"开场有构造体时预判群伤。","healer":"抬开场群血并评估首个 Drain Fluids 的外部资源。","note":"Embalm 是构造体后续控制，按 Command 计轮。"},
@@ -22,7 +22,7 @@
     {"key":"barrel","name":"Barrel Through","npc":[269808],"cast":[267494],"damage":[1310761,266951],"window":[-50,7000],"priority":"team","dps":"按预告集合分摊并用适用的物理或范围减伤。","healer":"安排分摊团队保护，随后接坦克单体。","note":"267494 是预告，266951 是后续冲锋。预告仅计一次，部分预告无命中。"},
     {"key":"sever","name":"Severing Axe","npc":[269811],"cast":[266231],"damage":[266231],"window":[-50,10000],"target":"single","priority":"target","dps":"中斧者按血量自保，避开旋斧。","healer":"跟进出血，再决定是否用单体外部。"},
     {"key":"whirl","name":"Whirling Axes","npc":[269811],"cast":[266206],"damage":[266206,266191],"mode":"casts","priority":"avoid","dps":"避开近身旋斩和移动斧刃。","healer":"误中时补单体。","note":"斧刃可延后命中，伤害独立列出，不强配最近施法。"},
-    {"key":"arc","name":"Arc Lightning","npc":[269810],"cast":[1305810],"damage":[1305810],"window":[-50,250],"priority":"team","dps":"注意连锁波及，分摊后留短自保。","healer":"平时常规群疗，优先处理分摊重叠。"},
+    {"key":"arc","name":"Arc Lightning","npc":[269810],"cast":[1305810],"damage":[1305810],"window":[-50,250],"responseAnalysis":{"castSpellIds":[23920],"preCastLookbackMs":2000,"damageDone":{"damageSpellIds":[23920],"queryWindowMs":[-100,300],"matchWindowMs":[0,100],"target":"mechanicCaster"}},"priority":"team","dps":"注意连锁波及，分摊后留短自保。","healer":"平时常规群疗，优先处理分摊重叠。"},
     {"key":"poison","name":"Poison Nova","npc":[269810],"cast":[267273],"damage":[267273],"mode":"attempts","priority":"interrupt","dps":"优先打断。","healer":"漏断时使用驱散及团队备援。"},
     {"key":"totems","name":"Call of the Elements","npc":[269810],"cast":[267060],"mode":"casts","priority":"control","dps":"先击杀爆炸图腾，再处理其他图腾。","healer":"预留被打断或击退后的补位。"},
     {"key":"explode","name":"Explosive Totem · Explode","npc":[135764],"cast":[267077],"damage":[267077],"mode":"attempts","priority":"interrupt","dps":"在爆炸读条完成前击杀图腾。","healer":"仅在即将爆炸时调用团队保护。"},

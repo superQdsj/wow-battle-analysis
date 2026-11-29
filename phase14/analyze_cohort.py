@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 
-from battle_analysis import mechanics, skills, validator
+from battle_analysis import damage_done, mechanics, skills, validator
 from battle_analysis.collector import read_sample
 from battle_analysis.pipeline import write_json
 from phase13 import run as p13
@@ -147,7 +147,7 @@ def summarize_boss_round_data(loaded, results, alloc_data):
                                 'coveredHits': cov,
                                 'totalHits': t_hits,
                             })
-                rounds_info.append({
+                round_info = {
                     'round': rnum,
                     'firstMs': first_ms,
                     'lastMs': last_ms,
@@ -159,7 +159,10 @@ def summarize_boss_round_data(loaded, results, alloc_data):
                     'rogue': rogue_entry,
                     'casts': w_casts,
                     'holyExternals': holy_externals,
-                })
+                }
+                if 'responseAnalysis' in wave:
+                    round_info['responseAnalysis'] = wave['responseAnalysis']
+                rounds_info.append(round_info)
         mech_summary[mkey] = {
             'count': result['count'],
             'mode': result['mode'],
@@ -185,7 +188,7 @@ def summarize_boss_round_data(loaded, results, alloc_data):
     return mech_summary, dict(cd_intervals)
 
 
-def run(output):
+def run(output, *, effect_cache=None):
     catalog = {int(k): v for k, v in p13.read_json(ROOT / 'phase13/mechanics.json').items()}
     settings = p13.read_json(ROOT / 'phase13/skills.json')
     cooldowns = {int(k): v for k, v in settings['cooldowns'].items()}
@@ -234,7 +237,7 @@ def run(output):
             for spec in specs:
                 target = folder / spec['key']
                 target.mkdir(parents=True)
-                results.append(p13.analyze_mechanic(spec, loaded, encounter, target, covered))
+                results.append(p13.analyze_mechanic(spec, loaded, encounter, target, covered, effect_cache=effect_cache))
 
             alloc_data = p13.allocation(loaded, results, cooldowns)
             write_json(folder / 'allocation.json', alloc_data)
@@ -313,6 +316,7 @@ def run(output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'results/phase14/analysis')
+    damage_done.add_options(parser)
     args = parser.parse_args()
     out = args.output.resolve()
     if out.exists():
@@ -321,5 +325,5 @@ if __name__ == '__main__':
     with TemporaryDirectory(dir=out.parent) as staging:
         dest = Path(staging) / 'analysis'
         dest.mkdir()
-        run(dest)
+        run(dest, effect_cache=damage_done.from_options(args))
         dest.rename(out)

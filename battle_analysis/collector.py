@@ -42,6 +42,13 @@ def read_report(path):
     return json.loads(path.read_bytes())['data']['reportData']['report']
 
 
+def next_event_cursor(page, cursor, stop):
+    following = page['nextPageTimestamp']
+    if following is not None and not cursor < following <= stop:
+        raise ValueError('Invalid pagination cursor')
+    return following
+
+
 def load_events(raw, *metadata_revisions):
     streams = {}
     revisions = set(metadata_revisions)
@@ -141,11 +148,9 @@ class WCL:
                 record = report(EVENTS, {'code':code,'fight':fight_id,'start':cursor,'end':stop,
                                          'type':kind,'side':side,'resources':resources}, filename)
                 revisions.add(record['revision'])
-                next_cursor = record['events']['nextPageTimestamp']
+                next_cursor = next_event_cursor(record['events'], cursor, stop)
                 if next_cursor is None:
                     break
-                if not cursor < next_cursor <= stop:
-                    raise ValueError(f'Invalid pagination cursor for {filename}: {next_cursor}')
                 cursor, page = next_cursor, page+1
         if len(revisions) != 1:
             raise ValueError(f'Report changed during collection: {revisions}')
