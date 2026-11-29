@@ -1,0 +1,15 @@
+<section id="golden-serpent-coverage-audit" aria-labelledby="golden-serpent-coverage-title">
+  <h2 id="golden-serpent-coverage-title">第三场 · 技能规则扩充前后</h2>
+  <div class="audit-row audit-header"><span>核对项</span><span>冻结版</span><span>扩充版</span></div>
+  <div class="audit-row"><span>已匹配机制伤害</span><span class="audit-value" style="--v:100%"><i></i><span>210</span></span><span class="audit-value" style="--v:100%"><i></i><span>210</span></span></div>
+  <div class="audit-row"><span>未分类机制吸收</span><span class="audit-value" style="--v:40%"><i></i><span>84</span></span><span class="audit-value" style="--v:0%"><i></i><span>0</span></span></div>
+  <div class="audit-row"><span>未分类的新施法 ID</span><span class="audit-value" style="--v:20%"><i></i><span>42</span></span><span class="audit-value" style="--v:11.905%"><i></i><span>25</span></span></div>
+</section>
+<style>
+  #golden-serpent-coverage-audit { color: var(--foreground); display: grid; gap: 0.45rem; }
+  #golden-serpent-coverage-audit .audit-row { display: grid; grid-template-columns: minmax(6rem, 1fr) repeat(2,minmax(0,1fr)); align-items: center; gap: 0.5rem; }
+  #golden-serpent-coverage-audit .audit-header { color: var(--muted-foreground); }
+  #golden-serpent-coverage-audit .audit-value { display: grid; grid-template-columns: minmax(0,1fr) 2em; gap: 0.3rem; align-items: center; font-variant-numeric: tabular-nums; }
+  #golden-serpent-coverage-audit .audit-value i { width: var(--v); height: 0.55rem; border-radius: 0.12rem; background: var(--viz-series-1, var(--blue, currentColor)); }
+  #golden-serpent-coverage-audit .audit-value:last-child i { background: var(--viz-series-2, var(--green, currentColor)); }
+</style>

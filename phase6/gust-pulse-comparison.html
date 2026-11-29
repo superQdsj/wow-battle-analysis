@@ -1,0 +1,22 @@
+<section id="gust-pulse-comparison" aria-labelledby="gust-pulse-title">
+  <h2 id="gust-pulse-title">两场的 Serpentine Gust 伤害段数</h2>
+  <div class="gust-pulse-row gust-pulse-labels"><span>轮次</span><span>第一场</span><span>第二场</span></div>
+  <div class="gust-pulse-row"><span>第 1 轮</span><span class="gust-pulse-value gust-pulse-first" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span><span class="gust-pulse-value gust-pulse-second" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span></div>
+  <div class="gust-pulse-row"><span>第 2 轮</span><span class="gust-pulse-value gust-pulse-first" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span><span class="gust-pulse-value gust-pulse-second" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span></div>
+  <div class="gust-pulse-row"><span>第 3 轮</span><span class="gust-pulse-value gust-pulse-first" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span><span class="gust-pulse-value gust-pulse-second" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span></div>
+  <div class="gust-pulse-row"><span>第 4 轮</span><span class="gust-pulse-value gust-pulse-first" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span><span class="gust-pulse-value gust-pulse-second" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span></div>
+  <div class="gust-pulse-row"><span>第 5 轮</span><span class="gust-pulse-value gust-pulse-first" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span><span class="gust-pulse-value gust-pulse-second" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span></div>
+  <div class="gust-pulse-row"><span>第 6 轮</span><span class="gust-pulse-value gust-pulse-first" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span><span class="gust-pulse-value gust-pulse-second" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span></div>
+  <div class="gust-pulse-row"><span>第 7 轮</span><span class="gust-pulse-value gust-pulse-first" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span><span class="gust-pulse-value gust-pulse-second" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span></div>
+  <div class="gust-pulse-row"><span>第 8 轮</span><span class="gust-pulse-value gust-pulse-first" style="--width:66.667%"><i aria-hidden="true"></i><span>4 段</span></span><span class="gust-pulse-value gust-pulse-second" style="--width:100.000%"><i aria-hidden="true"></i><span>6 段</span></span></div>
+  <p class="text-small">两场第 8 轮末笔伤害距击杀分别为 0.474 秒和 12.343 秒。</p>
+</section>
+<style>
+  #gust-pulse-comparison { display: grid; gap: 0.35rem; color: var(--foreground); }
+  #gust-pulse-comparison .gust-pulse-row { display: grid; grid-template-columns: 4.6em repeat(2,minmax(0,1fr)); gap: 0.65rem; align-items: center; }
+  #gust-pulse-comparison .gust-pulse-labels { color: var(--muted-foreground); }
+  #gust-pulse-comparison .gust-pulse-value { display: grid; grid-template-columns: 1fr 2.3em; align-items: center; gap: 0.4rem; font-variant-numeric: tabular-nums; }
+  #gust-pulse-comparison .gust-pulse-value i { display: block; height: 0.65rem; width: var(--width); border-radius: 0.14rem; }
+  #gust-pulse-comparison .gust-pulse-first i { background: var(--viz-series-1, var(--blue, currentColor)); }
+  #gust-pulse-comparison .gust-pulse-second i { background: var(--viz-series-2, var(--green, currentColor)); }
+</style>
