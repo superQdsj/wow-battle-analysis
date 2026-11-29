@@ -1,0 +1,275 @@
+{
+  "review": {
+    "1022": [
+      "defensive",
+      "保护祝福。物理免疫外部，按目标归因。"
+    ],
+    "185311": [
+      "recovery",
+      "猩红之瓶。可主动安排的盗贼周期自疗。"
+    ],
+    "65116": [
+      "observed",
+      "Stoneform Buff；原队列缺施法证据，不推断使用次数或覆盖效果。"
+    ],
+    "48265": [
+      "utility",
+      "Death’s Advance 用于位移和抗强制移动，另行分配。"
+    ],
+    "58875": [
+      "utility",
+      "Spirit Walk 用于位移和解定身，不计作直接减伤。"
+    ],
+    "79206": [
+      "utility",
+      "Spiritwalker’s Grace 用于移动施法，不计作直接减伤。"
+    ],
+    "2645": [
+      "utility",
+      "Ghost Wolf 提供移动功能；当前日志未验证减伤天赋。"
+    ],
+    "190784": [
+      "utility",
+      "Divine Steed 主动位移。"
+    ],
+    "192063": [
+      "utility",
+      "Gust of Wind 主动位移。"
+    ],
+    "212653": [
+      "utility",
+      "Shimmer 主动位移。"
+    ],
+    "221883": [
+      "utility",
+      "Divine Steed Buff 记录。"
+    ],
+    "276111": [
+      "utility",
+      "Divine Steed Buff 记录。"
+    ],
+    "54149": [
+      "healing_modifier",
+      "Infusion of Light 是治疗法术修正 Buff，保留触发证据。"
+    ],
+    "414273": [
+      "healing_modifier",
+      "Hand of Divinity 改变后续 Holy Light 的施法条件，按治疗准备资源处理。"
+    ],
+    "414193": [
+      "healing_modifier",
+      "Awakening 是天赋触发记录，不能从层数推出主动复仇之怒。"
+    ],
+    "1244893": [
+      "observed",
+      "Beacon of the Savior 增益。保留治疗标记，不用 Buff 反推有效治疗。"
+    ],
+    "273947": [
+      "healing_modifier",
+      "Hemostasis 为 Death Strike 相关增益，独立治疗仍以 heal 计。"
+    ],
+    "274009": [
+      "observed",
+      "Voracious 增益保留，未用它量化受疗或归因具体施法。"
+    ],
+    "326808": [
+      "recovery",
+      "Rune of Sanguination 同 ID 有实际治疗事件，按被动观察，不排主动冷却。"
+    ],
+    "458245": [
+      "recovery",
+      "Second Wind 同 ID 有实际治疗事件，按被动观察，不排主动冷却。"
+    ],
+    "387804": [
+      "observed",
+      "Echoing Protection 有 Buff，原五场无该 ID 的实吸证据。"
+    ],
+    "441640": [
+      "observed",
+      "Smokescreen 为 Trickster 相关 Buff，不计作额外佯攻施法。"
+    ],
+    "1264568": [
+      "observed",
+      "与已知 1264407 同名 Dance of Midnight，保留为独立 ID。"
+    ],
+    "1271383": [
+      "healing_modifier",
+      "游戏数据确认为小壁垒触发增益，原五场无该 ID 实吸。"
+    ],
+    "432472": [
+      "observed",
+      "Sacred Weapon 是武装施法信号，不并入 Holy Bulwark。"
+    ],
+    "415091": [
+      "observed",
+      "样本记录 Shield of the Righteous 施法；按专精核对效果后才可当坦克减伤。"
+    ],
+    "400745": [
+      "observed",
+      "Afterimage 治疗相关 Buff；未证明触发的有效治疗量。"
+    ],
+    "460822": [
+      "observed",
+      "Divine Guidance 增益，保留为治疗关联候选。"
+    ],
+    "454871": [
+      "observed",
+      "Blood Draw Buff 未关联同 ID 治疗。"
+    ],
+    "32216": [
+      "observed",
+      "Victorious Buff 与胜利技能有关，不能代替实际治疗。"
+    ],
+    "1305846": [
+      "healing_modifier",
+      "饰品同名效果为伤害触发治疗，当前按 Buff 观察，不用来量化治疗。"
+    ],
+    "1297761": [
+      "observed",
+      "Voracious Heart of Ula’tek 有施法和 Buff，未见同 ID 治疗或实吸。"
+    ],
+    "1310372": [
+      "observed",
+      "Blood Debt 叠层保留，未验证对具体伤害的影响。"
+    ],
+    "1241715": [
+      "observed",
+      "Might of the Void Buff 保留，未确认其生存作用。"
+    ],
+    "443454": [
+      "utility",
+      "Ancestral Swiftness 施法准备，治疗效果需要独立 heal 记录。"
+    ],
+    "447244": [
+      "observed",
+      "Call of the Ancestors 为召唤相关 Buff，不能把召唤者视为每笔治疗的直接来源。"
+    ]
+  },
+  "knownOffensive": [
+    53,
+    845,
+    1464,
+    5143,
+    7384,
+    12294,
+    30451,
+    43265,
+    44425,
+    50842,
+    51505,
+    114014,
+    117014,
+    121471,
+    167105,
+    185313,
+    185422,
+    185438,
+    188196,
+    188443,
+    195182,
+    195292,
+    196819,
+    197835,
+    206930,
+    212743,
+    260708,
+    275773,
+    280719,
+    281000,
+    282449,
+    319175,
+    321507,
+    365362,
+    426591,
+    433895,
+    434144,
+    441776,
+    446035,
+    470057,
+    1241413,
+    1269383
+  ],
+  "cooldowns": {
+    "1966": {
+      "name": "佯攻",
+      "nominalMs": 15000,
+      "durationMs": 6000,
+      "use": "personal",
+      "source": "https://www.wowhead.com/ptr-2/spell=1966/feint?spellModifier=79008",
+      "limits": "充能和天赋影响可用性。",
+      "mechanics": [
+        "gust",
+        "slam",
+        "command",
+        "barrel",
+        "arc",
+        "gilded",
+        "aerial",
+        "quake"
+      ]
+    },
+    "31821": {
+      "name": "光环掌握",
+      "nominalMs": 180000,
+      "durationMs": 8000,
+      "use": "healer",
+      "source": "https://www.wowhead.com/spell=31821/aura-mastery",
+      "limits": "效果取决于当前光环及天赋。"
+    },
+    "31884": {
+      "name": "复仇之怒",
+      "nominalMs": 120000,
+      "durationMs": 20000,
+      "use": "healer",
+      "source": "https://www.wowhead.com/spell=31884/avenging-wrath",
+      "limits": "天赋、触发和实际持续时间影响排班。"
+    },
+    "102342": {
+      "name": "铁木树皮",
+      "nominalMs": 90000,
+      "durationMs": 12000,
+      "use": "external",
+      "source": "https://www.wowhead.com/spell=102342/ironbark",
+      "limits": "目标与天赋影响实际覆盖。"
+    },
+    "31224": {
+      "name": "暗影斗篷",
+      "nominalMs": 120000,
+      "durationMs": 5000,
+      "use": "personal",
+      "source": "https://www.wowhead.com/spell=31224/cloak-of-shadows",
+      "limits": "只对经验证适用的魔法机制安排，覆盖需要受击记录与 Buff。",
+      "mechanics": [
+        "gust",
+        "spit",
+        "drain",
+        "arc",
+        "gilded"
+      ]
+    },
+    "108271": {
+      "name": "星界转移",
+      "nominalMs": 120000,
+      "durationMs": 12000,
+      "use": "personal",
+      "source": "https://www.wowhead.com/spell=108271/astral-shift",
+      "limits": "按天赋确认实际冷却。"
+    },
+    "6940": {
+      "name": "牺牲祝福",
+      "nominalMs": 120000,
+      "durationMs": 12000,
+      "use": "external",
+      "source": "https://www.wowhead.com/spell=6940/blessing-of-sacrifice",
+      "limits": "受益人不同也共用同一施法者的外部资源，留意转伤。"
+    }
+  },
+  "reviewSources": {
+    "1022": "https://www.wowhead.com/spell=1022/blessing-of-protection",
+    "185311": "https://www.wowhead.com/spell=185311/crimson-vial",
+    "414273": "https://www.wowhead.com/guide/classes/paladin/holy/abilities-talents-pve-healer",
+    "441640": "https://worldofwarcraft.blizzard.com/en-us/news/24276957/hotfixes-june-12-2026",
+    "1271383": "https://www.wowhead.com/spell=1271383/masterwork-bulwark",
+    "1305846": "https://www.wowhead.com/item=270171/preternatural-antivenom"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "2139": [
+    {"key":"gust","name":"Serpentine Gust","base":"Serpentine Gust","priority":"team","dps":"首笔前安排范围或通用个人减伤。Spit Gold 点名者提前报技能。","healer":"轮换团队保护与爆发，普通轮用常规群疗。"},
+    {"key":"spit","name":"Spit Gold","npc":[135322],"cast":[265773],"damage":[1312104,265773],"window":[-50,6500],"priority":"target","dps":"点名分开，把金池带到预定区域，必要时自保。","healer":"跟进持续伤害，与 Gust 相邻时提前抬点名。","note":"1306736 是同轮预告，265773 是完成施法。同轮可有多个受击者。"},
+    {"key":"tail","name":"Tail Thrash","npc":[135322],"cast":[265910],"damage":[265910],"window":[-50,250],"target":"single","priority":"tank","dps":"把团队减伤留给 Gust。","healer":"与坦克轮换主动防御和单体外部。"},
+    {"key":"molten","name":"Molten Gold","npc":[0],"damage":[265914],"mode":"hits","priority":"avoid","dps":"绕开金池。","healer":"按误踩情况补救。"},
+    {"key":"lucre","name":"Lucre’s Call / Animated Gold / Luster","npc":[135322],"cast":[265923],"mode":"casts","priority":"control","dps":"减速、控制并击杀金怪，阻止接触 Boss。","healer":"金怪接触 Boss 时留意增伤与护盾，按下一轮 Gust 备援。","note":"计数为召唤轮次，不以此推断金怪个数或 Luster 层数。"},
+    {"key":"guardian","name":"同拉卫兵 · Heavy Slams / Suppression Slam","npc":[133935],"cast":[270003],"damage":[1310755],"mode":"hits","priority":"context","dps":"同拉时按额外群伤安排开场减伤和打断。","healer":"核对卫兵群伤与首轮 Gust 的重叠。"}
+  ],
+  "2142": [
+    {"key":"slam","name":"Awakening Slam","base":"Awakening Slam","priority":"team","dps":"撞地前用适用群伤减伤，之后接木乃伊打断。","healer":"团队保护覆盖撞地，漏断疾病时切换备援。"},
+    {"key":"drain","name":"Drain Fluids / Explosive Acids / Desiccation","npc":[134993],"cast":[267618],"damage":[267618,1312143],"window":[-50,6900],"priority":"target","dps":"点名者自保并避开酸液落点。","healer":"先稳住点名，再按手册抬过 Desiccation 治疗阈值。"},
+    {"key":"burn","name":"Burn Corruption","npc":[134993],"cast":[267639],"damage":[267639],"window":[-50,250],"priority":"avoid","dps":"火圈放离棺材通道并及时离开。","healer":"按实际受击补血。"},
+    {"key":"ground","name":"Burning Ground","npc":[134993],"cast":[267874],"damage":[267874],"mode":"hits","priority":"avoid","dps":"离开余火并保留救人路线。","healer":"按实际误踩补救。"},
+    {"key":"command","name":"Command Constructs / Embalm","npc":[134993],"cast":[1312848],"damage":[1312848],"window":[-50,250],"priority":"team","dps":"开场有构造体时预判群伤。","healer":"抬开场群血并评估首个 Drain Fluids 的外部资源。","note":"Embalm 是构造体后续控制，按 Command 计轮。"},
+    {"key":"coffin","name":"Entomb / Open Coffin / Struggle","npc":[134993],"cast":[267702],"mode":"casts","priority":"control","dps":"目标用 Struggle 报位置，队友尽快打开正确棺材。","healer":"治疗被封时由队友接自保、外部和打断。","note":"按 Entomb 计轮，开棺次数未推断。"},
+    {"key":"discharge","name":"Wretched Discharge","npc":[273050],"cast":[267763],"damage":[267763],"mode":"attempts","priority":"interrupt","dps":"按木乃伊实例分配打断。","healer":"漏断时启动疾病驱散与团队治疗备援。"},
+    {"key":"fluid","name":"同拉 Embalming Fluid · Putrid Seekers","npc":[137989],"damage":[1298104],"mode":"hits","priority":"context","dps":"同拉时处理小怪并避开附带伤害。","healer":"把小怪伤害计入开场治疗。"}
+  ],
+  "2140": [
+    {"key":"backhand","name":"Debilitating Backhand / Shattered Defenses","base":"Debilitating Backhand","priority":"tank","dps":"团队资源留给分摊；给坦克击退后拉开留空间。","healer":"单体外部与团队分摊保护分开排。"},
+    {"key":"barrel","name":"Barrel Through","npc":[269808],"cast":[267494],"damage":[1310761,266951],"window":[-50,7000],"priority":"team","dps":"按预告集合分摊并用适用的物理或范围减伤。","healer":"安排分摊团队保护，随后接坦克单体。","note":"267494 是预告，266951 是后续冲锋。预告仅计一次，部分预告无命中。"},
+    {"key":"sever","name":"Severing Axe","npc":[269811],"cast":[266231],"damage":[266231],"window":[-50,10000],"target":"single","priority":"target","dps":"中斧者按血量自保，避开旋斧。","healer":"跟进出血，再决定是否用单体外部。"},
+    {"key":"whirl","name":"Whirling Axes","npc":[269811],"cast":[266206],"damage":[266206,266191],"mode":"casts","priority":"avoid","dps":"避开近身旋斩和移动斧刃。","healer":"误中时补单体。","note":"斧刃可延后命中，伤害独立列出，不强配最近施法。"},
+    {"key":"arc","name":"Arc Lightning","npc":[269810],"cast":[1305810],"damage":[1305810],"window":[-50,250],"priority":"team","dps":"注意连锁波及，分摊后留短自保。","healer":"平时常规群疗，优先处理分摊重叠。"},
+    {"key":"poison","name":"Poison Nova","npc":[269810],"cast":[267273],"damage":[267273],"mode":"attempts","priority":"interrupt","dps":"优先打断。","healer":"漏断时使用驱散及团队备援。"},
+    {"key":"totems","name":"Call of the Elements","npc":[269810],"cast":[267060],"mode":"casts","priority":"control","dps":"先击杀爆炸图腾，再处理其他图腾。","healer":"预留被打断或击退后的补位。"},
+    {"key":"explode","name":"Explosive Totem · Explode","npc":[135764],"cast":[267077],"damage":[267077],"mode":"attempts","priority":"interrupt","dps":"在爆炸读条完成前击杀图腾。","healer":"仅在即将爆炸时调用团队保护。"},
+    {"key":"torrent","name":"Torrent Totem · Torrent","npc":[135765],"cast":[267105],"damage":[267105],"mode":"hits","priority":"avoid","dps":"离开图腾附近。","healer":"按实际受击补血。"},
+    {"key":"disruption","name":"Thundering Totem · Disruption","npc":[135761],"cast":[267257],"mode":"casts","priority":"control","dps":"按情况转火图腾。","healer":"读条前完成关键治疗或预留瞬发。"},
+    {"key":"berserker","name":"同拉 Royal Berserker · Bloodthirsty Axe","npc":[135167],"cast":[1301851],"damage":[1301851],"mode":"casts","priority":"context","dps":"同拉时出血目标优先自保。","healer":"把小怪出血纳入开场外部资源。","note":"持续伤害独立列出。"},
+    {"key":"raptor","name":"同拉 Honored Raptor · Hunting Leap","npc":[135192],"cast":[270500],"damage":[270503],"mode":"casts","priority":"context","dps":"同拉时分散避跳击。","healer":"按实际受击补血。"},
+    {"key":"other-adds","name":"同拉小怪 · Violent Lunge / Soul Crush / Frost Shock / Seismic Upheaval","npc":[135167,135231,135239],"damage":[270482,270485,1302028,270499,270514],"mode":"hits","priority":"context","dps":"控制小怪并躲跃击。","healer":"留意额外单体伤害。"}
+  ],
+  "2143": [
+    {"key":"blade","name":"Blade Combo","base":"Blade Combo","priority":"tank","dps":"保留个人资源处理全队伤害。","healer":"坦克主动减伤与外部轮换，检查 Savage Maul 易伤。"},
+    {"key":"gilded","name":"Gilded Destruction","npc":[136160],"cast":[1303267],"damage":[1303267],"window":[-50,16200],"priority":"team","dps":"按持续跳伤安排个人减伤，与团队保护错峰。","healer":"把长治疗爆发留给连段，穿插瞬发补长尾。"},
+    {"key":"searing","name":"Searing Gold","npc":[136160],"damage":[1303374],"mode":"hits","priority":"avoid","dps":"避开 Boss 正面。","healer":"优先救坦克和误吃正面的队员。"},
+    {"key":"aerial","name":"Aerial Smash","npc":[136160],"cast":[1303105],"damage":[1303115],"window":[-50,2300],"priority":"target","dps":"标记分散并离开落点。","healer":"按实际受击者补血，注意紧随的连击。","note":"主施法与多次落地分开计数。"},
+    {"key":"quake","name":"Quaking Leap","npc":[136976],"cast":[1303324],"damage":[1303327],"window":[-50,5500],"priority":"target","dps":"点名分开、保留位移，个人技能刚交时按分工换短保命。","healer":"使用移动治疗和点名补血。","note":"主施法与多次落地分开计数。"},
+    {"key":"maul","name":"Savage Maul","npc":[136976],"cast":[1303488],"damage":[1303488,1303490],"window":[-50,10500],"target":"single","priority":"tank","dps":"按队伍安排处理流血。","healer":"物理易伤紧接 Blade Combo 时，坦克主动减伤与外部覆盖连击。"},
+    {"key":"hunting","name":"Reban · Hunting Leap","npc":[136984],"cast":[269231],"damage":[1303039,269230],"window":[-50,5600],"priority":"target","dps":"离开 Reban 正面，点名者准备短自保。","healer":"补点名受击者。"},
+    {"key":"roar","name":"Reban · Deathly Roar","npc":[136984],"cast":[269369],"damage":[269369],"mode":"attempts","priority":"interrupt","dps":"预留打断。","healer":"漏断时按团队保护备援。"},
+    {"key":"spear","name":"Impaling Spear","npc":[136160,0],"damage":[1302945,268796],"mode":"hits","priority":"avoid","dps":"优先躲矛，受击后再按伤情自保。","healer":"按中矛与持续流血补救。","note":"以观测命中批次计，包含跳伤，无法反推落矛次数。"}
+  ]
+}
