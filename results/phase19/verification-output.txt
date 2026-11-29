@@ -1,0 +1,9 @@
+experiment.json: reproduced byte for byte
+guide-input.json: reproduced byte for byte
+{"arcCompletions": 73, "unpairedArcBegins": 1, "casts": 24, "castsWithUniqueSelfAura": 24, "adjacentCastGaps": 19, "arcRoundsWithoutCastCandidate": 52, "arcRoundsWithWarriorDeclaredTarget": 0, "reflectionStatuses": {"evidence_found": 17, "no_evidence": 4}, "conflictingGapsMs": {"unmodified": [22927, 22490, 24268, 23179], "honed_reflexes_if_active": [22490]}}
+spell-reflection-verification.json: reproduced byte for byte
+25/25 Phase 17 timings, lifecycle, rogue hit summaries and cloak-link counts matched
+25/25 raw rogue first-hit event references resolved
+Dazar actual first-hit state: 25 unknown; 8 round-linked successful uses
+fixedScenarioAtBossBeginCast {'possibly_ready_under_assumptions': 3, 'cooldown_not_elapsed_under_assumptions': 13, 'unknown': 9}
+fixedScenarioAtFirstRaidDamage {'cooldown_not_elapsed_under_assumptions': 20, 'unknown': 5}

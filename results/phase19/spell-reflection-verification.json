@@ -1,0 +1,1901 @@
+{
+  "encounterId": 2140,
+  "mechanic": "Arc Lightning",
+  "spellId": 23920,
+  "spec": "Arms",
+  "patch": "12.1.5",
+  "referenceBuild": "12.1.5.70961",
+  "configuration": {
+    "name": "Spell Reflection",
+    "spec": "Arms",
+    "fixedIntervalMs": 25000,
+    "baseRecoveryMs": 1000,
+    "chargeCategory": 1692,
+    "chargeRecoveryMs": 25000,
+    "maxCharges": 1,
+    "effectiveActorModifiers": "unknown",
+    "sources": [
+      {
+        "table": "SpellCooldowns",
+        "rowId": 1444,
+        "url": "https://wago.tools/db2/SpellCooldowns/csv?build=12.1.5.70961"
+      },
+      {
+        "table": "SpellCategories",
+        "rowId": 4053,
+        "url": "https://wago.tools/db2/SpellCategories/csv?build=12.1.5.70961"
+      },
+      {
+        "table": "SpellCategory",
+        "rowId": 1692,
+        "url": "https://wago.tools/db2/SpellCategory/csv?build=12.1.5.70961"
+      }
+    ],
+    "knownPotentialModifiers": [
+      {
+        "name": "Honed Reflexes",
+        "spellId": 391271,
+        "effectRowId": 1170200,
+        "chargeCategory": 1692,
+        "changePercent": -10,
+        "fixedIntervalMsIfActive": 22500,
+        "actorActivation": "unknown",
+        "sources": [
+          "https://wago.tools/db2/SpellName/csv?build=12.1.5.70961",
+          "https://wago.tools/db2/SpellEffect/csv?build=12.1.5.70961"
+        ]
+      }
+    ]
+  },
+  "wclRequests": 0,
+  "limitations": [
+    "Actual availability at nonobserved checkpoints is unknown. The cast can be observed while the reflection effect remains unconfirmed.",
+    "The two fixed-interval checks are hypothetical. A shorter observed pair disables its scenario for that pull; compatibility cannot establish a loadout.",
+    "Actor-linked observations check the five cached Council streams only. A master catalog entry and the absence of sampled talent events cannot confirm the active loadout.",
+    "The build number, full talents and gear, charge recovery changes and reset provenance are unavailable for these players."
+  ],
+  "totals": {
+    "arcCompletions": 73,
+    "unpairedArcBegins": 1,
+    "casts": 24,
+    "castsWithUniqueSelfAura": 24,
+    "adjacentCastGaps": 19,
+    "arcRoundsWithoutCastCandidate": 52,
+    "arcRoundsWithWarriorDeclaredTarget": 0,
+    "reflectionStatuses": {
+      "evidence_found": 17,
+      "no_evidence": 4
+    },
+    "conflictingGapsMs": {
+      "unmodified": [
+        22927,
+        22490,
+        24268,
+        23179
+      ],
+      "honed_reflexes_if_active": [
+        22490
+      ]
+    }
+  },
+  "teams": [
+    {
+      "team": "team-01",
+      "reportCode": "1fPnAdcbGTBJk28C",
+      "revision": 1,
+      "fightId": 11,
+      "rawDirectory": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2140-auto",
+      "actorId": 2,
+      "pullStartReportMs": 6191054,
+      "actualStateAtPullStart": "unknown",
+      "casts": [
+        {
+          "castMs": 118016,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/752",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/5439"
+          ]
+        },
+        {
+          "castMs": 167553,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1006",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/7286"
+          ]
+        },
+        {
+          "castMs": 213005,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1270",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/9021"
+          ]
+        },
+        {
+          "castMs": 249373,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1489",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-02.json#/data/reportData/report/events/data/641"
+          ]
+        },
+        {
+          "castMs": 272300,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1610",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-02.json#/data/reportData/report/events/data/1550"
+          ]
+        }
+      ],
+      "adjacentCastGapsMs": [
+        49537,
+        45452,
+        36368,
+        22927
+      ],
+      "unpairedArcBeginRefs": [],
+      "honedReflexes": {
+        "masterCatalogSpellIds": [
+          1271964
+        ],
+        "actorLinkedEventOrSnapshotRefs": []
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "mechanicCompletionMs": 167885,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/110",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/109",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/351",
+            "damage-taken-01.json#/data/reportData/report/events/data/352"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1006",
+              "castMs": 167553,
+              "msFromMechanicCompletion": -332,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/d2495c113c0cb4c0c37079cab1d27f69a39424f783133e9a5352f632ca2db203.json",
+                  "jsonPointer": "/data/reportData/report/early/data/0",
+                  "msFromMechanicCompletion": 1,
+                  "amount": 1037553
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "mechanicCompletionMs": 175169,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/113",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/112",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/355",
+            "damage-taken-01.json#/data/reportData/report/events/data/356",
+            "damage-taken-01.json#/data/reportData/report/events/data/357"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 3,
+          "mechanicCompletionMs": 182435,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/117",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/116",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/367",
+            "damage-taken-01.json#/data/reportData/report/events/data/368",
+            "damage-taken-01.json#/data/reportData/report/events/data/369"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 4,
+          "mechanicCompletionMs": 189739,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/123",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/122",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/375",
+            "damage-taken-01.json#/data/reportData/report/events/data/376",
+            "damage-taken-01.json#/data/reportData/report/events/data/377"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 5,
+          "mechanicCompletionMs": 197029,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/130",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/128",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/387",
+            "damage-taken-01.json#/data/reportData/report/events/data/388",
+            "damage-taken-01.json#/data/reportData/report/events/data/389"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 6,
+          "mechanicCompletionMs": 204296,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/134",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/132",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/395",
+            "damage-taken-01.json#/data/reportData/report/events/data/396",
+            "damage-taken-01.json#/data/reportData/report/events/data/397"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 7,
+          "mechanicCompletionMs": 211585,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/140",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/137",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/400",
+            "damage-taken-01.json#/data/reportData/report/events/data/401",
+            "damage-taken-01.json#/data/reportData/report/events/data/402"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 8,
+          "mechanicCompletionMs": 218857,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/146",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/145",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/408",
+            "damage-taken-01.json#/data/reportData/report/events/data/409",
+            "damage-taken-01.json#/data/reportData/report/events/data/410"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 9,
+          "mechanicCompletionMs": 226125,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/149",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/148",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/421",
+            "damage-taken-01.json#/data/reportData/report/events/data/422",
+            "damage-taken-01.json#/data/reportData/report/events/data/423"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 10,
+          "mechanicCompletionMs": 233422,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/153",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/152",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/432",
+            "damage-taken-01.json#/data/reportData/report/events/data/433",
+            "damage-taken-01.json#/data/reportData/report/events/data/434"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 11,
+          "mechanicCompletionMs": 249257,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/163",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/161",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/440",
+            "damage-taken-01.json#/data/reportData/report/events/data/441",
+            "damage-taken-01.json#/data/reportData/report/events/data/442"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1489",
+              "castMs": 249373,
+              "msFromMechanicCompletion": 116,
+              "targetEvidence": "none",
+              "reflectionStatus": "no_evidence",
+              "reflectionEvents": []
+            }
+          ]
+        },
+        {
+          "round": 12,
+          "mechanicCompletionMs": 256538,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/169",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/168",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/452",
+            "damage-taken-01.json#/data/reportData/report/events/data/453",
+            "damage-taken-01.json#/data/reportData/report/events/data/454"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 13,
+          "mechanicCompletionMs": 263814,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/173",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/172",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/460",
+            "damage-taken-01.json#/data/reportData/report/events/data/461",
+            "damage-taken-01.json#/data/reportData/report/events/data/462"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 14,
+          "mechanicCompletionMs": 272313,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/180",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/178",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/465",
+            "damage-taken-01.json#/data/reportData/report/events/data/466"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1610",
+              "castMs": 272300,
+              "msFromMechanicCompletion": -13,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/60a8559b863b0b4e7211a3a11d8c79b48fe0b77e2114c9bd7cae313585d7997e.json",
+                  "jsonPointer": "/data/reportData/report/r14/data/0",
+                  "msFromMechanicCompletion": 1,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 15,
+          "mechanicCompletionMs": 279644,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/185",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/184",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/469",
+            "damage-taken-01.json#/data/reportData/report/events/data/470",
+            "damage-taken-01.json#/data/reportData/report/events/data/471"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        }
+      ],
+      "scenarios": {
+        "unmodified": {
+          "fixedIntervalMs": 25000,
+          "conflicts": [
+            {
+              "earlierCast": {
+                "castMs": 249373,
+                "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1489",
+                "selfAuraApplyRefsWithin50Ms": [
+                  "buffs-02.json#/data/reportData/report/events/data/641"
+                ]
+              },
+              "laterCast": {
+                "castMs": 272300,
+                "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1610",
+                "selfAuraApplyRefsWithin50Ms": [
+                  "buffs-02.json#/data/reportData/report/events/data/1550"
+                ]
+              },
+              "observedGapMs": 22927
+            }
+          ],
+          "noCandidateCheckCounts": {
+            "unknown": 12
+          },
+          "noCandidateUnknownReasons": {
+            "observed_cast_conflicts_with_fixed_interval": 12
+          }
+        },
+        "honed_reflexes_if_active": {
+          "fixedIntervalMs": 22500,
+          "conflicts": [],
+          "noCandidateCheckCounts": {
+            "cooldown_not_elapsed_under_assumptions": 9,
+            "possibly_ready_under_assumptions": 3
+          },
+          "noCandidateUnknownReasons": {}
+        }
+      }
+    },
+    {
+      "team": "team-02",
+      "reportCode": "kbFvg7yYjaTh3zAr",
+      "revision": 16,
+      "fightId": 8,
+      "rawDirectory": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2140-auto",
+      "actorId": 48,
+      "pullStartReportMs": 5631647,
+      "actualStateAtPullStart": "unknown",
+      "casts": [
+        {
+          "castMs": 166343,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1054",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/7338"
+          ]
+        },
+        {
+          "castMs": 201788,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1266",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/8786"
+          ]
+        },
+        {
+          "castMs": 239714,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1480",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-02.json#/data/reportData/report/events/data/224"
+          ]
+        },
+        {
+          "castMs": 270988,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1659",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-02.json#/data/reportData/report/events/data/1460"
+          ]
+        }
+      ],
+      "adjacentCastGapsMs": [
+        35445,
+        37926,
+        31274
+      ],
+      "unpairedArcBeginRefs": [],
+      "honedReflexes": {
+        "masterCatalogSpellIds": [
+          1271964
+        ],
+        "actorLinkedEventOrSnapshotRefs": []
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "mechanicCompletionMs": 159469,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/73",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/72",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/215",
+            "damage-taken-01.json#/data/reportData/report/events/data/216",
+            "damage-taken-01.json#/data/reportData/report/events/data/217"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 2,
+          "mechanicCompletionMs": 166755,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/75",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/74",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/220",
+            "damage-taken-01.json#/data/reportData/report/events/data/221"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1054",
+              "castMs": 166343,
+              "msFromMechanicCompletion": -412,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/37ab7b12329d22737ae5912fedacfd36d6990640ad0a2e43399c44fa23d91e3a.json",
+                  "jsonPointer": "/data/reportData/report/r2/data/0",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "mechanicCompletionMs": 174016,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/78",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/77",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/226",
+            "damage-taken-01.json#/data/reportData/report/events/data/227",
+            "damage-taken-01.json#/data/reportData/report/events/data/228"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 4,
+          "mechanicCompletionMs": 181313,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/84",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/83",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/238",
+            "damage-taken-01.json#/data/reportData/report/events/data/239",
+            "damage-taken-01.json#/data/reportData/report/events/data/240"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 5,
+          "mechanicCompletionMs": 188594,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/90",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/88",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/246",
+            "damage-taken-01.json#/data/reportData/report/events/data/247",
+            "damage-taken-01.json#/data/reportData/report/events/data/248"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 6,
+          "mechanicCompletionMs": 195906,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/94",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/93",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/252",
+            "damage-taken-01.json#/data/reportData/report/events/data/253",
+            "damage-taken-01.json#/data/reportData/report/events/data/254"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 7,
+          "mechanicCompletionMs": 203180,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/99",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/97",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/257",
+            "damage-taken-01.json#/data/reportData/report/events/data/258"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1266",
+              "castMs": 201788,
+              "msFromMechanicCompletion": -1392,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/37ab7b12329d22737ae5912fedacfd36d6990640ad0a2e43399c44fa23d91e3a.json",
+                  "jsonPointer": "/data/reportData/report/r7/data/2",
+                  "msFromMechanicCompletion": 1,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 8,
+          "mechanicCompletionMs": 210460,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/102",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/101",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/261",
+            "damage-taken-01.json#/data/reportData/report/events/data/262",
+            "damage-taken-01.json#/data/reportData/report/events/data/263"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 9,
+          "mechanicCompletionMs": 217739,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/105",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/104",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/269",
+            "damage-taken-01.json#/data/reportData/report/events/data/270",
+            "damage-taken-01.json#/data/reportData/report/events/data/271"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 10,
+          "mechanicCompletionMs": 225022,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/109",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/108",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/282",
+            "damage-taken-01.json#/data/reportData/report/events/data/283",
+            "damage-taken-01.json#/data/reportData/report/events/data/284"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 11,
+          "mechanicCompletionMs": 239593,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/118",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/117",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/291",
+            "damage-taken-01.json#/data/reportData/report/events/data/292",
+            "damage-taken-01.json#/data/reportData/report/events/data/293"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1480",
+              "castMs": 239714,
+              "msFromMechanicCompletion": 121,
+              "targetEvidence": "damage_event",
+              "reflectionStatus": "no_evidence",
+              "reflectionEvents": []
+            }
+          ]
+        },
+        {
+          "round": 12,
+          "mechanicCompletionMs": 246873,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/124",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/123",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/300",
+            "damage-taken-01.json#/data/reportData/report/events/data/301",
+            "damage-taken-01.json#/data/reportData/report/events/data/302"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 13,
+          "mechanicCompletionMs": 254167,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/128",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/127",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/307",
+            "damage-taken-01.json#/data/reportData/report/events/data/308",
+            "damage-taken-01.json#/data/reportData/report/events/data/309"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 14,
+          "mechanicCompletionMs": 265115,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/133",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/132",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/313",
+            "damage-taken-01.json#/data/reportData/report/events/data/314",
+            "damage-taken-01.json#/data/reportData/report/events/data/315"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 15,
+          "mechanicCompletionMs": 272379,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/135",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/134",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/318",
+            "damage-taken-01.json#/data/reportData/report/events/data/319"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1659",
+              "castMs": 270988,
+              "msFromMechanicCompletion": -1391,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/37ab7b12329d22737ae5912fedacfd36d6990640ad0a2e43399c44fa23d91e3a.json",
+                  "jsonPointer": "/data/reportData/report/r15/data/1",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 16,
+          "mechanicCompletionMs": 279704,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/137",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/136",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/322",
+            "damage-taken-01.json#/data/reportData/report/events/data/323",
+            "damage-taken-01.json#/data/reportData/report/events/data/324"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        }
+      ],
+      "scenarios": {
+        "unmodified": {
+          "fixedIntervalMs": 25000,
+          "conflicts": [],
+          "noCandidateCheckCounts": {
+            "unknown": 1,
+            "cooldown_not_elapsed_under_assumptions": 9,
+            "possibly_ready_under_assumptions": 2
+          },
+          "noCandidateUnknownReasons": {
+            "no_prior_cast_in_continuous_history": 1
+          }
+        },
+        "honed_reflexes_if_active": {
+          "fixedIntervalMs": 22500,
+          "conflicts": [],
+          "noCandidateCheckCounts": {
+            "unknown": 1,
+            "cooldown_not_elapsed_under_assumptions": 8,
+            "possibly_ready_under_assumptions": 3
+          },
+          "noCandidateUnknownReasons": {
+            "no_prior_cast_in_continuous_history": 1
+          }
+        }
+      }
+    },
+    {
+      "team": "team-03",
+      "reportCode": "jm7nPhK9VCx1y2tk",
+      "revision": 39,
+      "fightId": 52,
+      "rawDirectory": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2140-auto",
+      "actorId": 2,
+      "pullStartReportMs": 50879690,
+      "actualStateAtPullStart": "unknown",
+      "casts": [
+        {
+          "castMs": 172874,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1023",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/6597"
+          ]
+        },
+        {
+          "castMs": 195364,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1154",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/7334"
+          ]
+        },
+        {
+          "castMs": 222600,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1311",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/8341"
+          ]
+        },
+        {
+          "castMs": 255364,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1505",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/9531"
+          ]
+        },
+        {
+          "castMs": 284445,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1670",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-02.json#/data/reportData/report/events/data/520"
+          ]
+        }
+      ],
+      "adjacentCastGapsMs": [
+        22490,
+        27236,
+        32764,
+        29081
+      ],
+      "unpairedArcBeginRefs": [],
+      "honedReflexes": {
+        "masterCatalogSpellIds": [
+          1271964
+        ],
+        "actorLinkedEventOrSnapshotRefs": []
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "mechanicCompletionMs": 173749,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/89",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/88",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/303",
+            "damage-taken-01.json#/data/reportData/report/events/data/304"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1023",
+              "castMs": 172874,
+              "msFromMechanicCompletion": -875,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/386478ae333f2e9675d1960f8c39cd04ad008f38d1444ffdfc5785dc50a9b230.json",
+                  "jsonPointer": "/data/reportData/report/r1/data/2",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "mechanicCompletionMs": 181010,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/91",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/90",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/314",
+            "damage-taken-01.json#/data/reportData/report/events/data/315",
+            "damage-taken-01.json#/data/reportData/report/events/data/316"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 3,
+          "mechanicCompletionMs": 188299,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/94",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/93",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/322",
+            "damage-taken-01.json#/data/reportData/report/events/data/323",
+            "damage-taken-01.json#/data/reportData/report/events/data/324"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 4,
+          "mechanicCompletionMs": 195604,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/100",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/99",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/327",
+            "damage-taken-01.json#/data/reportData/report/events/data/328"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1154",
+              "castMs": 195364,
+              "msFromMechanicCompletion": -240,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/386478ae333f2e9675d1960f8c39cd04ad008f38d1444ffdfc5785dc50a9b230.json",
+                  "jsonPointer": "/data/reportData/report/r4/data/0",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037553
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "mechanicCompletionMs": 208959,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/108",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/107",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/335",
+            "damage-taken-01.json#/data/reportData/report/events/data/336",
+            "damage-taken-01.json#/data/reportData/report/events/data/337"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 6,
+          "mechanicCompletionMs": 216232,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/112",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/111",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/347",
+            "damage-taken-01.json#/data/reportData/report/events/data/348",
+            "damage-taken-01.json#/data/reportData/report/events/data/349"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 7,
+          "mechanicCompletionMs": 223502,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/116",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/115",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/355",
+            "damage-taken-01.json#/data/reportData/report/events/data/356",
+            "damage-taken-01.json#/data/reportData/report/events/data/357"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1311",
+              "castMs": 222600,
+              "msFromMechanicCompletion": -902,
+              "targetEvidence": "none",
+              "reflectionStatus": "no_evidence",
+              "reflectionEvents": []
+            }
+          ]
+        },
+        {
+          "round": 8,
+          "mechanicCompletionMs": 230803,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/119",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/118",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/360",
+            "damage-taken-01.json#/data/reportData/report/events/data/361",
+            "damage-taken-01.json#/data/reportData/report/events/data/362"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 9,
+          "mechanicCompletionMs": 238072,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/123",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/120",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/365",
+            "damage-taken-01.json#/data/reportData/report/events/data/366",
+            "damage-taken-01.json#/data/reportData/report/events/data/367"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 10,
+          "mechanicCompletionMs": 256261,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/138",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/136",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/379",
+            "damage-taken-01.json#/data/reportData/report/events/data/380"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1505",
+              "castMs": 255364,
+              "msFromMechanicCompletion": -897,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/386478ae333f2e9675d1960f8c39cd04ad008f38d1444ffdfc5785dc50a9b230.json",
+                  "jsonPointer": "/data/reportData/report/r10/data/1",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 11,
+          "mechanicCompletionMs": 263553,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/143",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/141",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/390",
+            "damage-taken-01.json#/data/reportData/report/events/data/391",
+            "damage-taken-01.json#/data/reportData/report/events/data/392"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 12,
+          "mechanicCompletionMs": 270820,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/146",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/145",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/403",
+            "damage-taken-01.json#/data/reportData/report/events/data/404",
+            "damage-taken-01.json#/data/reportData/report/events/data/405"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 13,
+          "mechanicCompletionMs": 278104,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/153",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/150",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/413",
+            "damage-taken-01.json#/data/reportData/report/events/data/414",
+            "damage-taken-01.json#/data/reportData/report/events/data/415"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 14,
+          "mechanicCompletionMs": 285398,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/156",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/155",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/419",
+            "damage-taken-01.json#/data/reportData/report/events/data/420"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1670",
+              "castMs": 284445,
+              "msFromMechanicCompletion": -953,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/386478ae333f2e9675d1960f8c39cd04ad008f38d1444ffdfc5785dc50a9b230.json",
+                  "jsonPointer": "/data/reportData/report/r14/data/0",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037553
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scenarios": {
+        "unmodified": {
+          "fixedIntervalMs": 25000,
+          "conflicts": [
+            {
+              "earlierCast": {
+                "castMs": 172874,
+                "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1023",
+                "selfAuraApplyRefsWithin50Ms": [
+                  "buffs-01.json#/data/reportData/report/events/data/6597"
+                ]
+              },
+              "laterCast": {
+                "castMs": 195364,
+                "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1154",
+                "selfAuraApplyRefsWithin50Ms": [
+                  "buffs-01.json#/data/reportData/report/events/data/7334"
+                ]
+              },
+              "observedGapMs": 22490
+            }
+          ],
+          "noCandidateCheckCounts": {
+            "unknown": 9
+          },
+          "noCandidateUnknownReasons": {
+            "observed_cast_conflicts_with_fixed_interval": 9
+          }
+        },
+        "honed_reflexes_if_active": {
+          "fixedIntervalMs": 22500,
+          "conflicts": [
+            {
+              "earlierCast": {
+                "castMs": 172874,
+                "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1023",
+                "selfAuraApplyRefsWithin50Ms": [
+                  "buffs-01.json#/data/reportData/report/events/data/6597"
+                ]
+              },
+              "laterCast": {
+                "castMs": 195364,
+                "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1154",
+                "selfAuraApplyRefsWithin50Ms": [
+                  "buffs-01.json#/data/reportData/report/events/data/7334"
+                ]
+              },
+              "observedGapMs": 22490
+            }
+          ],
+          "noCandidateCheckCounts": {
+            "unknown": 9
+          },
+          "noCandidateUnknownReasons": {
+            "observed_cast_conflicts_with_fixed_interval": 9
+          }
+        }
+      }
+    },
+    {
+      "team": "team-04",
+      "reportCode": "ZjgCNa2kAH7GLvrw",
+      "revision": 1,
+      "fightId": 1,
+      "rawDirectory": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2140-auto",
+      "actorId": 5,
+      "pullStartReportMs": 2100473,
+      "actualStateAtPullStart": "unknown",
+      "casts": [
+        {
+          "castMs": 175465,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1061",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/7078"
+          ]
+        },
+        {
+          "castMs": 206566,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1236",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/8134"
+          ]
+        },
+        {
+          "castMs": 234999,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1408",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/9316"
+          ]
+        },
+        {
+          "castMs": 259267,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1534",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-02.json#/data/reportData/report/events/data/150"
+          ]
+        },
+        {
+          "castMs": 286560,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1684",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-02.json#/data/reportData/report/events/data/1178"
+          ]
+        }
+      ],
+      "adjacentCastGapsMs": [
+        31101,
+        28433,
+        24268,
+        27293
+      ],
+      "unpairedArcBeginRefs": [
+        "casts-enemies-01.json#/data/reportData/report/events/data/160"
+      ],
+      "honedReflexes": {
+        "masterCatalogSpellIds": [
+          1271964
+        ],
+        "actorLinkedEventOrSnapshotRefs": []
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "mechanicCompletionMs": 177183,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/96",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/95",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/324",
+            "damage-taken-01.json#/data/reportData/report/events/data/325"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1061",
+              "castMs": 175465,
+              "msFromMechanicCompletion": -1718,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/7a3bcfc1e0d60d4768f7149bcd33c111b7dc487b811fa3d7884159516bea5bea.json",
+                  "jsonPointer": "/data/reportData/report/r1/data/0",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "mechanicCompletionMs": 184489,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/98",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/97",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/332",
+            "damage-taken-01.json#/data/reportData/report/events/data/333",
+            "damage-taken-01.json#/data/reportData/report/events/data/334"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 3,
+          "mechanicCompletionMs": 191759,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/101",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/100",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/337",
+            "damage-taken-01.json#/data/reportData/report/events/data/338",
+            "damage-taken-01.json#/data/reportData/report/events/data/339"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 4,
+          "mechanicCompletionMs": 199845,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/107",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/106",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/350",
+            "damage-taken-01.json#/data/reportData/report/events/data/351",
+            "damage-taken-01.json#/data/reportData/report/events/data/352"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 5,
+          "mechanicCompletionMs": 213233,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/115",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/114",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/374",
+            "damage-taken-01.json#/data/reportData/report/events/data/375",
+            "damage-taken-01.json#/data/reportData/report/events/data/376"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 6,
+          "mechanicCompletionMs": 220520,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/119",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/118",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/379",
+            "damage-taken-01.json#/data/reportData/report/events/data/380",
+            "damage-taken-01.json#/data/reportData/report/events/data/381"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 7,
+          "mechanicCompletionMs": 227820,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/123",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/122",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/384",
+            "damage-taken-01.json#/data/reportData/report/events/data/385",
+            "damage-taken-01.json#/data/reportData/report/events/data/386"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 8,
+          "mechanicCompletionMs": 235103,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/126",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/125",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/389",
+            "damage-taken-01.json#/data/reportData/report/events/data/390"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1408",
+              "castMs": 234999,
+              "msFromMechanicCompletion": -104,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/7a3bcfc1e0d60d4768f7149bcd33c111b7dc487b811fa3d7884159516bea5bea.json",
+                  "jsonPointer": "/data/reportData/report/r8/data/0",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 9,
+          "mechanicCompletionMs": 242360,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/130",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/129",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/398",
+            "damage-taken-01.json#/data/reportData/report/events/data/399",
+            "damage-taken-01.json#/data/reportData/report/events/data/400"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 10,
+          "mechanicCompletionMs": 259375,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/140",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/138",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/424",
+            "damage-taken-01.json#/data/reportData/report/events/data/425"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1534",
+              "castMs": 259267,
+              "msFromMechanicCompletion": -108,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/7a3bcfc1e0d60d4768f7149bcd33c111b7dc487b811fa3d7884159516bea5bea.json",
+                  "jsonPointer": "/data/reportData/report/r10/data/0",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 11,
+          "mechanicCompletionMs": 266661,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/144",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/143",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/428",
+            "damage-taken-01.json#/data/reportData/report/events/data/429",
+            "damage-taken-01.json#/data/reportData/report/events/data/430"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 12,
+          "mechanicCompletionMs": 280030,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/149",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/148",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/435",
+            "damage-taken-01.json#/data/reportData/report/events/data/436",
+            "damage-taken-01.json#/data/reportData/report/events/data/437"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 13,
+          "mechanicCompletionMs": 287324,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/159",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/158",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/452",
+            "damage-taken-01.json#/data/reportData/report/events/data/453"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1684",
+              "castMs": 286560,
+              "msFromMechanicCompletion": -764,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/7a3bcfc1e0d60d4768f7149bcd33c111b7dc487b811fa3d7884159516bea5bea.json",
+                  "jsonPointer": "/data/reportData/report/r13/data/0",
+                  "msFromMechanicCompletion": 30,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scenarios": {
+        "unmodified": {
+          "fixedIntervalMs": 25000,
+          "conflicts": [
+            {
+              "earlierCast": {
+                "castMs": 234999,
+                "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1408",
+                "selfAuraApplyRefsWithin50Ms": [
+                  "buffs-01.json#/data/reportData/report/events/data/9316"
+                ]
+              },
+              "laterCast": {
+                "castMs": 259267,
+                "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1534",
+                "selfAuraApplyRefsWithin50Ms": [
+                  "buffs-02.json#/data/reportData/report/events/data/150"
+                ]
+              },
+              "observedGapMs": 24268
+            }
+          ],
+          "noCandidateCheckCounts": {
+            "unknown": 9
+          },
+          "noCandidateUnknownReasons": {
+            "observed_cast_conflicts_with_fixed_interval": 9
+          }
+        },
+        "honed_reflexes_if_active": {
+          "fixedIntervalMs": 22500,
+          "conflicts": [],
+          "noCandidateCheckCounts": {
+            "cooldown_not_elapsed_under_assumptions": 8,
+            "possibly_ready_under_assumptions": 1
+          },
+          "noCandidateUnknownReasons": {}
+        }
+      }
+    },
+    {
+      "team": "team-05",
+      "reportCode": "AF7PD3HBZJvGLxRY",
+      "revision": 1,
+      "fightId": 6,
+      "rawDirectory": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2140-auto",
+      "actorId": 6,
+      "pullStartReportMs": 2364341,
+      "actualStateAtPullStart": "unknown",
+      "casts": [
+        {
+          "castMs": 171088,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1024",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/6928"
+          ]
+        },
+        {
+          "castMs": 208925,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1241",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/8291"
+          ]
+        },
+        {
+          "castMs": 237906,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1409",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-01.json#/data/reportData/report/events/data/9397"
+          ]
+        },
+        {
+          "castMs": 267100,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1573",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-02.json#/data/reportData/report/events/data/408"
+          ]
+        },
+        {
+          "castMs": 290279,
+          "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1702",
+          "selfAuraApplyRefsWithin50Ms": [
+            "buffs-02.json#/data/reportData/report/events/data/1287"
+          ]
+        }
+      ],
+      "adjacentCastGapsMs": [
+        37837,
+        28981,
+        29194,
+        23179
+      ],
+      "unpairedArcBeginRefs": [],
+      "honedReflexes": {
+        "masterCatalogSpellIds": [
+          1271964
+        ],
+        "actorLinkedEventOrSnapshotRefs": []
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "mechanicCompletionMs": 172496,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/85",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/84",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/349",
+            "damage-taken-01.json#/data/reportData/report/events/data/350"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1024",
+              "castMs": 171088,
+              "msFromMechanicCompletion": -1408,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/9a9b08f32f867a8febb11182b46418dbd9939a3cb70f32b027146373c2530a95.json",
+                  "jsonPointer": "/data/reportData/report/r1/data/2",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "mechanicCompletionMs": 180200,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/87",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/86",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/354",
+            "damage-taken-01.json#/data/reportData/report/events/data/355",
+            "damage-taken-01.json#/data/reportData/report/events/data/356"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 3,
+          "mechanicCompletionMs": 187494,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/90",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/89",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/366",
+            "damage-taken-01.json#/data/reportData/report/events/data/367",
+            "damage-taken-01.json#/data/reportData/report/events/data/368"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 4,
+          "mechanicCompletionMs": 195601,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/96",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/95",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/374",
+            "damage-taken-01.json#/data/reportData/report/events/data/375",
+            "damage-taken-01.json#/data/reportData/report/events/data/376"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 5,
+          "mechanicCompletionMs": 208962,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/104",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/103",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/392",
+            "damage-taken-01.json#/data/reportData/report/events/data/393"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1241",
+              "castMs": 208925,
+              "msFromMechanicCompletion": -37,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/9a9b08f32f867a8febb11182b46418dbd9939a3cb70f32b027146373c2530a95.json",
+                  "jsonPointer": "/data/reportData/report/r5/data/3",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037552
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 6,
+          "mechanicCompletionMs": 216246,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/109",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/107",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/403",
+            "damage-taken-01.json#/data/reportData/report/events/data/404",
+            "damage-taken-01.json#/data/reportData/report/events/data/405"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 7,
+          "mechanicCompletionMs": 223542,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/112",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/111",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/413",
+            "damage-taken-01.json#/data/reportData/report/events/data/414",
+            "damage-taken-01.json#/data/reportData/report/events/data/415"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 8,
+          "mechanicCompletionMs": 230835,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/115",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/114",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/425",
+            "damage-taken-01.json#/data/reportData/report/events/data/426",
+            "damage-taken-01.json#/data/reportData/report/events/data/427"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 9,
+          "mechanicCompletionMs": 238119,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/119",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/118",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/433",
+            "damage-taken-01.json#/data/reportData/report/events/data/434"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1409",
+              "castMs": 237906,
+              "msFromMechanicCompletion": -213,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/9a9b08f32f867a8febb11182b46418dbd9939a3cb70f32b027146373c2530a95.json",
+                  "jsonPointer": "/data/reportData/report/r9/data/0",
+                  "msFromMechanicCompletion": 0,
+                  "amount": 1037553
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "round": 10,
+          "mechanicCompletionMs": 252715,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/127",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/126",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/440",
+            "damage-taken-01.json#/data/reportData/report/events/data/441",
+            "damage-taken-01.json#/data/reportData/report/events/data/442"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 11,
+          "mechanicCompletionMs": 259995,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/133",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/132",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/445",
+            "damage-taken-01.json#/data/reportData/report/events/data/446",
+            "damage-taken-01.json#/data/reportData/report/events/data/447"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 12,
+          "mechanicCompletionMs": 267286,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/135",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/134",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/450",
+            "damage-taken-01.json#/data/reportData/report/events/data/451",
+            "damage-taken-01.json#/data/reportData/report/events/data/452"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1573",
+              "castMs": 267100,
+              "msFromMechanicCompletion": -186,
+              "targetEvidence": "none",
+              "reflectionStatus": "no_evidence",
+              "reflectionEvents": []
+            }
+          ]
+        },
+        {
+          "round": 13,
+          "mechanicCompletionMs": 275834,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/138",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/137",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/463",
+            "damage-taken-01.json#/data/reportData/report/events/data/464",
+            "damage-taken-01.json#/data/reportData/report/events/data/465"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 14,
+          "mechanicCompletionMs": 283088,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/148",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/146",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/476",
+            "damage-taken-01.json#/data/reportData/report/events/data/477",
+            "damage-taken-01.json#/data/reportData/report/events/data/478"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "unknown",
+          "candidates": []
+        },
+        {
+          "round": 15,
+          "mechanicCompletionMs": 290350,
+          "mechanicCastRef": "casts-enemies-01.json#/data/reportData/report/events/data/152",
+          "mechanicBeginRef": "casts-enemies-01.json#/data/reportData/report/events/data/151",
+          "incomingDamageRefs": [
+            "damage-taken-01.json#/data/reportData/report/events/data/488",
+            "damage-taken-01.json#/data/reportData/report/events/data/489"
+          ],
+          "warriorDeclaredTarget": false,
+          "actual": "observed_cast_in_response_window",
+          "candidates": [
+            {
+              "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1702",
+              "castMs": 290279,
+              "msFromMechanicCompletion": -71,
+              "targetEvidence": "none",
+              "reflectionStatus": "evidence_found",
+              "reflectionEvents": [
+                {
+                  "rawFile": "results/phase16/damage-done/cache/damage-done/raw/9a9b08f32f867a8febb11182b46418dbd9939a3cb70f32b027146373c2530a95.json",
+                  "jsonPointer": "/data/reportData/report/r15/data/1",
+                  "msFromMechanicCompletion": 1,
+                  "amount": 1037553
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scenarios": {
+        "unmodified": {
+          "fixedIntervalMs": 25000,
+          "conflicts": [
+            {
+              "earlierCast": {
+                "castMs": 267100,
+                "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1573",
+                "selfAuraApplyRefsWithin50Ms": [
+                  "buffs-02.json#/data/reportData/report/events/data/408"
+                ]
+              },
+              "laterCast": {
+                "castMs": 290279,
+                "castRef": "casts-friendlies-01.json#/data/reportData/report/events/data/1702",
+                "selfAuraApplyRefsWithin50Ms": [
+                  "buffs-02.json#/data/reportData/report/events/data/1287"
+                ]
+              },
+              "observedGapMs": 23179
+            }
+          ],
+          "noCandidateCheckCounts": {
+            "unknown": 10
+          },
+          "noCandidateUnknownReasons": {
+            "observed_cast_conflicts_with_fixed_interval": 10
+          }
+        },
+        "honed_reflexes_if_active": {
+          "fixedIntervalMs": 22500,
+          "conflicts": [],
+          "noCandidateCheckCounts": {
+            "cooldown_not_elapsed_under_assumptions": 9,
+            "possibly_ready_under_assumptions": 1
+          },
+          "noCandidateUnknownReasons": {}
+        }
+      }
+    }
+  ]
+}
