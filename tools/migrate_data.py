@@ -2,9 +2,11 @@
 
 The plan comes from knowledge/data-layout.json. Each entry moves one directory
 by rename, so no file content is rewritten. Content hashes are compared before
-and after, and the completed moves are logged to <data root>/MIGRATION.json so
-``--revert`` can restore the legacy layout (for example before checking out a
-pre-Phase 21 commit in the same working tree).
+and after. <data root>/MIGRATION.json is a journal written before and after
+every rename, so an interrupted --apply or --revert can simply be rerun: the
+pending entry is settled from what is on disk, and ``--revert`` can restore
+the legacy layout (for example before checking out a pre-Phase 21 commit in
+the same working tree).
 
     python3 tools/migrate_data.py            # dry run
     python3 tools/migrate_data.py --apply
@@ -13,6 +15,7 @@ pre-Phase 21 commit in the same working tree).
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -77,12 +80,74 @@ def plan():
     return rows
 
 
+def log_path():
+    return paths.data_path('MIGRATION.json')
+
+
+def read_log():
+    path = log_path()
+    log = json.loads(path.read_bytes()) if path.is_file() else {'moves': []}
+    for move in log['moves']:
+        move.setdefault('state', 'moved')  # logs written before journaling recorded completed moves only
+    return log
+
+
+def write_log(log):
+    """Persist the journal atomically so an interruption never leaves a partial file."""
+    path = log_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pending = path.with_name(path.name + '.tmp')
+    pending.write_text(json.dumps(log, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    os.replace(pending, path)
+
+
+def matches(directory, move):
+    return directory.is_dir() and tree_hash(directory) == {'files': move['files'], 'sha256': move['sha256']}
+
+
+def recover(log):
+    """Settle journal entries left by an interrupted --apply or --revert.
+
+    The journal records each move before the rename ('moving' / 'reverting')
+    and updates it afterwards, so the on-disk state decides how a pending
+    entry ended.
+    """
+    settled = []
+    for move in log['moves']:
+        legacy = paths.REPO_ROOT/move['from']
+        current = paths.resolve(move['to'])
+        state = move['state']
+        if state in {'moving', 'reverting'}:
+            at_target, at_legacy = matches(current, move), matches(legacy, move)
+            if at_target and not legacy.exists():
+                move['state'] = 'moved'
+            elif at_legacy and not current.exists():
+                print(f"recovered: {move['legacy']} is at its legacy location")
+                continue
+            else:
+                raise SystemExit(f"Cannot settle interrupted move of {move['legacy']}: "
+                                 f"inspect {legacy} and {current}, then edit {log_path()}")
+            print(f"recovered: {move['legacy']} is at {move['to']}")
+        settled.append(move)
+    log['moves'] = settled
+    write_log(log) if settled else log_path().unlink(missing_ok=True)
+    return log
+
+
 def apply(rows):
     conflicts = [row for row in rows if row['status'] == 'conflict']
     if conflicts:
         raise SystemExit('Refusing to overwrite: ' + ', '.join(str(row['target']) for row in conflicts))
-    log_path = paths.data_path('MIGRATION.json')
-    log = json.loads(log_path.read_bytes()) if log_path.is_file() else {'moves': []}
+    log = recover(read_log())
+    logged = {move['legacy'] for move in log['moves']}
+    # Moves completed by an earlier run whose journal was lost: record them so --revert covers them.
+    for row in rows:
+        if row['status'] == 'done' and row['legacy'] not in logged and not row.get('duplicate'):
+            log['moves'].append({'legacy': row['legacy'], 'from': row['legacy'],
+                                 'to': paths.display(row['canonicalPath']), 'state': 'moved',
+                                 **tree_hash(row['canonicalPath'])})
+            write_log(log)
+            print(f"adopted {row['legacy']} -> {paths.display(row['canonicalPath'])}")
     # Duplicates are checked against their canonical copy, so move them last.
     for row in sorted(rows, key=lambda row: row['status'] == 'move_duplicate'):
         if row['status'] not in {'move', 'move_duplicate'}:
@@ -92,34 +157,42 @@ def apply(rows):
             canonical = tree_hash(row['canonicalPath'])
             if canonical != before:
                 raise SystemExit(f"Duplicate differs from {row['canonicalPath']}: {row['source']}")
+        move = {'legacy': row['legacy'], 'from': row['source'].relative_to(paths.REPO_ROOT).as_posix(),
+                'to': paths.display(row['target']), 'state': 'moving', **before}
+        log['moves'].append(move)
+        write_log(log)
         row['target'].parent.mkdir(parents=True, exist_ok=True)
         row['source'].rename(row['target'])
-        after = tree_hash(row['target'])
-        if after != before:
+        if tree_hash(row['target']) != before:
             raise SystemExit(f"Content changed while moving {row['source']}")
+        move['state'] = 'moved'
+        write_log(log)
         prune_empty_parents(row['source'].parent)
-        log['moves'].append({'legacy': row['legacy'], 'from': str(row['source'].relative_to(paths.REPO_ROOT)),
-                             'to': paths.display(row['target']), **after})
-        print(f"moved {row['legacy']} -> {paths.display(row['target'])} ({after['files']} files)")
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-    log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(f"moved {row['legacy']} -> {move['to']} ({before['files']} files)")
 
 
 def revert():
-    log_path = paths.data_path('MIGRATION.json')
-    log = json.loads(log_path.read_bytes())
-    for move in reversed(log['moves']):
+    if not log_path().is_file():
+        raise SystemExit(f'No migration journal at {log_path()}')
+    log = recover(read_log())
+    while log['moves']:
+        move = log['moves'][-1]
         source = paths.resolve(move['to'])
         destination = paths.REPO_ROOT/move['legacy']
         if destination.exists():
             raise SystemExit(f'Refusing to overwrite {destination}')
-        if tree_hash(source) != {'files': move['files'], 'sha256': move['sha256']}:
+        if not matches(source, move):
             raise SystemExit(f'Content changed since migration: {source}')
+        # Restore to the original location; 'from' may name the archive copy a git mv produced.
+        move['from'] = move['legacy']
+        move['state'] = 'reverting'
+        write_log(log)
         destination.parent.mkdir(parents=True, exist_ok=True)
         source.rename(destination)
+        log['moves'].pop()
+        write_log(log) if log['moves'] else log_path().unlink()
         prune_empty_parents(source.parent)
         print(f"restored {move['to']} -> {move['legacy']}")
-    log_path.unlink()
 
 
 def main():

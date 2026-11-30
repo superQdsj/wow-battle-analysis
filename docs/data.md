@@ -16,7 +16,7 @@ data/                                   (git 忽略；WOW_DATA_ROOT 可覆盖)
 │   └── damage-done/                    按需补采的 DamageDone 窗口（--damage-done-cache 默认值）
 ├── experiments/                        独立补采的请求/响应对与实验对照产物（测试会读取）
 │   ├── arc-lightning-*/                Phase 16 Arc Lightning 返伤请求与核对
-│   └── drain-fluids/candidates.json    Phase 16 Drain Fluids 独立实验结果（tests/test_responses 对照）
+│   └── drain-fluids/candidates.json    Phase 16 Drain Fluids 冻结对照（tests/test_responses 读取；重跑默认写 results/phase16/）
 ├── derived/                            早期运行的输出，被后续流水线当作输入
 │   ├── phase12-cold/                   Phase 12 冷启动生产输出；dungeon 技能审核队列的输入
 │   ├── phase14-replay/                 Phase 14 集成前的冻结重放；Phase 16 Drain Fluids 实验的对照
@@ -47,7 +47,7 @@ python3 tools/migrate_data.py --apply    # 逐目录重命名，前后比对内�
 python3 tools/cache_integrity.py         # 应输出 jsonFiles 410、sha256 1621cb46…（与 Phase 19 记录一致）
 ```
 
-迁移只做目录重命名，不改写文件内容；目标已存在时拒绝覆盖。需要回到 Phase 20 或更早的提交时，先执行 `python3 tools/migrate_data.py --revert` 恢复旧位置，再 `git checkout`。
+迁移只做目录重命名，不改写文件内容；目标已存在时拒绝覆盖。`data/MIGRATION.json` 是逐步落盘的日志：每次重命名前后各写一次，`--apply` 或 `--revert` 中断后直接重跑即可，未完成的那一项按磁盘实际状态归位；状态无法判断时脚本停止并提示人工检查。需要回到 Phase 20 或更早的提交时，先执行 `python3 tools/migrate_data.py --revert` 恢复旧位置，再 `git checkout`。
 
 ## 新数据
 

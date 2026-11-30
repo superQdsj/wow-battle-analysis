@@ -7,11 +7,11 @@
 | [phase12](phase12) | 快照 | 生产验证报告、冷热缓存测量、请求日志 |
 | [phase13](phase13) | 已集成 | 四 Boss 流水线说明 → `python3 -m battle_analysis.dungeon` |
 | [phase15](phase15) | 快照 | 审计任务书与四 Boss、全局审计报告；脚本含硬编码绝对路径，不再运行。`computed-stats.json`（1–2 MB）未收录，原件在本地 `results/phase15/audit/` |
-| [phase16](phase16) | 可复现 | `python3 -m research.phase16.drain_fluids.run`（输出 `data/experiments/drain-fluids/candidates.json`）；`arc_lightning_reflection/verify.py` 为当时脚本快照；攻略盲测记录 |
+| [phase16](phase16) | 可复现 | `python3 -m research.phase16.drain_fluids.run`（默认输出 `results/phase16/drain-fluids/candidates.json`，与冻结对照 `data/experiments/drain-fluids/candidates.json` 比对）；`arc_lightning_reflection/verify.py` 为当时脚本快照；攻略盲测记录 |
 | [phase17](phase17) | 快照，可重跑 | `python3 research/phase17/experiment_dazar_gilded.py`；重跑结果多出 7b896e3 之后的配置字段，入库 JSON 保留原始版本 |
 | [phase18](phase18) | 可复现 | `python3 research/phase18/experiment_{council,dazar}_deaths.py`，输出与入库文件逐字节一致 |
 | [phase19](phase19) | 可复现 | `python3 -m research.phase19.experiment`、`verify_spell_reflection`、`build_guide_input`；见下方说明 |
-| [phase20](phase20) | 可复现 | `python3 -m research.phase20.run_analysis`；`python3 -m unittest research/phase20/test_phase20.py` |
+| [phase20](phase20) | 可复现 | `python3 -m research.phase20.run_analysis [--output FILE]`（默认覆盖本目录 `evidence.json`）；`python3 -m unittest research/phase20/test_phase20.py` |
 
 可复现阶段由 `make regress` 持续核对（Phase 16、19、20）。Phase 18 需手动重跑核对。
 

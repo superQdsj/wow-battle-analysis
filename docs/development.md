@@ -3,9 +3,12 @@
 ## 测试与回归
 
 ```sh
-make test      # python3 -m unittest discover -s tests + research/phase20/test_phase20.py
-make regress   # python3 tools/regress.py
+make test      # tools/run_tests.py：tests/ 与 research/phase20 测试，汇报跳过
+make regress   # tools/regress.py：全量离线回归，汇报跳过
+make accept    # 两者的 --strict：任何跳过都算失败，合并前必须通过
 ```
+
+开发模式下缺缓存的测试和检查会跳过，退出码仍为 0，输出 `WARNING: incomplete ...`。`regress.py` 按每项检查实际读取的清单、缓存目录、派生输入和对照文件判断是否缺失，并列出缺失项。
 
 `tools/regress.py` 依次执行：
 
@@ -13,9 +16,9 @@ make regress   # python3 tools/regress.py
 | --- | --- |
 | `cache` | 旧路径下 410 个 JSON 的 Phase 19 指纹 `1621cb46…`，确认原始缓存未被改动 |
 | `main`、`dungeon`、`dungeon_cohort` | 三条流水线完整输出，逐文件 SHA-256 与 `tests/golden/pipelines.json` 比对（绝对路径替换为 `<REPO>`、`<DATA>`） |
-| `phase16_drain_fluids`、`phase19_experiment`、`phase19_guide_input`、`phase20_evidence` | 研究脚本重跑结果与入库文件逐字节比对 |
+| `phase16_drain_fluids`、`phase19_experiment`、`phase19_guide_input`、`phase20_evidence` | 研究脚本以 `--output` 写入临时目录，与入库或冻结对照文件逐字节比对；对照文件只读，检查后再核对其哈希 |
 
-- 纯重构必须 `make regress` 全部 `ok`。
+- 纯重构必须 `make accept` 通过。
 - 有意改变分析结果时，先说明原因并逐项检查差异，再执行 `python3 tools/regress.py --update-golden` 并把 `tests/golden/pipelines.json` 的变化和原因一起提交。
 - `knowledge/phase9-baseline.json` 是 Phase 9 冻结指纹，不随新口径更新；改变 80 ms 控制组结果属于回归错误。
 

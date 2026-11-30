@@ -1,13 +1,18 @@
 PYTHON ?= python3
 
-.PHONY: test regress migrate-preview cache-check clean
+.PHONY: test regress accept migrate-preview cache-check clean
 
+# Development: missing caches skip tests and checks, and are reported.
 test:
-	$(PYTHON) -m unittest discover -s tests
-	$(PYTHON) -m unittest research/phase20/test_phase20.py
+	$(PYTHON) tools/run_tests.py
 
 regress:
 	$(PYTHON) tools/regress.py
+
+# Acceptance (before merging): nothing may be skipped.
+accept:
+	$(PYTHON) tools/run_tests.py --strict
+	$(PYTHON) tools/regress.py --strict
 
 migrate-preview:
 	$(PYTHON) tools/migrate_data.py

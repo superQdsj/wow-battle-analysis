@@ -1,15 +1,23 @@
 """Offline experiment for the five Phase 14 Mchimba pulls.
 
-Run from the repository root: python3 -m research.phase16.drain_fluids.run
+Run from the repository root: python3 -m research.phase16.drain_fluids.run [--output FILE]
+
+The frozen result that tests compare against is
+data/experiments/drain-fluids/candidates.json. The default output is under
+results/, so a rerun never replaces it; pass that path to --output only to
+refresh the reference deliberately.
 """
 
+import argparse
 from collections import Counter
 import json
+from pathlib import Path
 
 from battle_analysis import analyzer, mechanics, paths, validator
 from battle_analysis.collector import read_sample
 
-OUTPUT = paths.experiments_data() / 'drain-fluids/candidates.json'
+REFERENCE = paths.experiments_data() / 'drain-fluids/candidates.json'
+OUTPUT = paths.RESULTS / 'phase16/drain-fluids/candidates.json'
 ENCOUNTER = 2142
 BOSS = 134993
 DRAIN = 267618
@@ -220,6 +228,9 @@ def run_team(sample, encounter):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--output', type=Path, default=OUTPUT)
+    output = parser.parse_args().output
     samples = read_json(paths.KINGS_REST_COHORT)
     if len(samples) != 5 or len({(row['code'], row['fight']) for row in samples}) != 5:
         raise ValueError('Expected five distinct +24 samples')
@@ -251,10 +262,10 @@ def main():
         },
         'teams': teams,
     }
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result['summary'], ensure_ascii=False))
-    print(OUTPUT)
+    print(output)
 
 
 if __name__ == '__main__':

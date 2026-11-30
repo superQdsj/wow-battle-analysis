@@ -7,11 +7,12 @@
 ## 快速开始
 
 ```sh
-make test       # 单元测试（含 Phase 20 研究测试）
-make regress    # 全量离线回归：缓存指纹 + 三条生产流水线 + 研究复现
+make test       # 单元测试（含 Phase 20 研究测试），汇报跳过数
+make regress    # 全量离线回归：缓存指纹 + 三条生产流水线 + 研究复现，汇报跳过数
+make accept     # 验收：上面两项的严格模式，任何跳过都算失败
 ```
 
-两者都需要本地原始缓存（`data/`，不入库，见 [docs/data.md](docs/data.md)）。缺缓存时依赖数据的测试会跳过。从 Phase 20 或更早的工作区升级时，先执行 `python3 tools/migrate_data.py --apply`。
+依赖数据的测试和检查需要本地原始缓存（`data/`，不入库，见 [docs/data.md](docs/data.md)）。缺缓存时开发模式会跳过并汇报，退出码仍为 0，**这不算通过全量回归**；合并前用 `make accept`。从 Phase 20 或更早的工作区升级时，先执行 `python3 tools/migrate_data.py --apply`。
 
 ## 三条生产流水线
 
@@ -30,7 +31,7 @@ make regress    # 全量离线回归：缓存指纹 + 三条生产流水线 + �
 | [`battle_analysis/`](battle_analysis) | 生产代码：采集、分析、聚合、校验、流水线 | 正式维护，改动须过回归 |
 | [`knowledge/`](knowledge) | 机制配置、技能审核、冻结基线、数据布局表 | 正式维护，变更即改变分析结论 |
 | [`cohorts/`](cohorts) | 样本清单（报告、战斗、缓存位置） | 冻结；新增队列另建文件 |
-| [`guides/`](guides) | 已发布的攻略与审核 | 产品产物 |
+| [`guides/`](guides) | 攻略产物，每篇标注状态（Experimental / Audited / Published / Deprecated） | 目前没有 Published；见 [guides/README.md](guides/README.md#状态) |
 | [`research/`](research) | 各阶段研究：任务、实验脚本、证据、报告、盲测 | Phase 16、19、20 可复现；其余为快照 |
 | [`archive/`](archive) | Phase 1–9 早期脚本与可视化 | 冻结，不再运行 |
 | [`tools/`](tools) | 数据迁移、缓存指纹、全量回归 | 正式维护 |

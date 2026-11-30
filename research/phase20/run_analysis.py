@@ -2,7 +2,7 @@
 High-end Subtlety Rogue micro-operations & advanced technique mining (Kings' Rest +24, WoW Midnight 12.0).
 
 Usage:
-    python3 -m research.phase20.run_analysis
+    python3 -m research.phase20.run_analysis [--output FILE]
 """
 from __future__ import annotations
 
@@ -727,10 +727,14 @@ def run_all() -> dict[str, Any]:
 
 
 def main() -> None:
+    import argparse
+    parser = argparse.ArgumentParser(description="Phase 20 structured evidence")
+    parser.add_argument("--output", type=Path, default=EVIDENCE_PATH)
+    output = parser.parse_args().output
     res = run_all()
-    with open(EVIDENCE_PATH, "w", encoding="utf-8") as fh:
+    with open(output, "w", encoding="utf-8") as fh:
         json.dump(res, fh, ensure_ascii=False, indent=2)
-    print(f"Wrote structured evidence to {EVIDENCE_PATH}")
+    print(f"Wrote structured evidence to {output}")
     print(f"Dataset: {res['dataset']['total_unique_pulls']} pulls "
           f"(2139 exp={res['dataset']['exploration_2139_pulls']}, "
           f"holdout={res['dataset']['holdout_2139_pulls']}, other={res['dataset']['other_3boss_pulls']})")

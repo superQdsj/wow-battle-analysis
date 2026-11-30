@@ -14,10 +14,11 @@
 
 1. **只读原始数据。** 不修改、移动或删除 `data/` 下的文件（迁移只能用 `tools/migrate_data.py`）。研究输出写到 `research/phaseNN/` 或 `results/`。
 2. **默认零 WCL 请求。** 用 `--offline` 和现有缓存。需要补采时先征得同意并记录请求与响应。
-3. **改动前后跑回归。** `make test` 与 `make regress`。纯重构必须全部 `ok`；有意改变结果时说明原因、逐项核对差异后才 `--update-golden`。
-4. **不动冻结基线。** `knowledge/phase9-baseline.json`、`cohorts/` 已有条目、`research/` 历史证据文件不随新口径改写。
-5. **证据先于结论。** 每条结论能追溯到 `文件#JSON Pointer`。区分现场观察、条件推算与未知；没有施放记录不等于技能不可用。
-6. **不自动合并。** 阶段分支完成后交给人审阅，不推送、不合并 `main`，除非明确要求。
+3. **改动前后跑回归。** 开发中用 `make test`、`make regress`；交付或合并前必须 `make accept`（严格模式，任何跳过即失败）。开发模式退出码为 0 但有 `skipped` 时，不得汇报为“回归通过”。纯重构必须全部 `ok`；有意改变结果时说明原因、逐项核对差异后才 `--update-golden`。
+4. **不动冻结基线。** `knowledge/phase9-baseline.json`、`cohorts/` 已有条目、`research/` 历史证据文件、`data/experiments/` 对照产物不随新口径改写。复现时用 `--output` 写到 `results/` 或临时目录（`make regress` 覆盖的 Phase 16、19、20 脚本都支持；Phase 17、18 脚本会写回本目录，重跑后用 `git diff` 核对）。
+5. **攻略不等于知识。** 只有 `guides/` 中状态为 Published 的攻略可直接引用；Audited、Experimental 的结论须回到结构化证据核对（[guides/README.md](guides/README.md#状态)）。
+6. **证据先于结论。** 每条结论能追溯到 `文件#JSON Pointer`。区分现场观察、条件推算与未知；没有施放记录不等于技能不可用。
+7. **不自动合并。** 阶段分支完成后交给人审阅，不推送、不合并 `main`，除非明确要求。
 
 ## 常见任务
 
@@ -32,8 +33,9 @@
 ## 命令速查
 
 ```sh
-make test                                   # 单元测试（约 10 秒）
-make regress                                # 全量离线回归（约 15 秒）
+make test                                   # 单元测试（约 10 秒），汇报跳过
+make regress                                # 全量离线回归（约 15 秒），汇报跳过
+make accept                                 # 验收：严格模式，跳过即失败
 python3 tools/regress.py --only main        # 单项回归
 python3 main.py --offline --output results/run
 python3 -m battle_analysis.dungeon --output results/p13
