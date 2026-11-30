@@ -165,7 +165,8 @@ def allocation(loaded, results, cooldown_models, settings, config=skills.BASE):
                 for ref in row['hitRefs']:
                     hit = damage_index[ref]
                     for interval in intervals_by_target.get(hit['targetID'], ()):
-                        if covers(interval, hit) in NOT_CONFIRMED:
+                        if (covers(interval, hit) in NOT_CONFIRMED
+                                or config.school_mismatch(interval['abilityID'], hit['abilityGameID'], view.schools)):
                             continue
                         cast = analyzer.link_cast_to_interval(interval, by_actor, config.cast_to_aura)
                         if cast and cast['abilityGameID'] in watched:

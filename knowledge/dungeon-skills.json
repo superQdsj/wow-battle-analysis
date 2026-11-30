@@ -292,7 +292,14 @@
       "185311": "猩红之瓶",
       "326808": "Rune of Sanguination",
       "458245": "Second Wind"
-    }
+    },
+    "schoolLimits": {
+      "1022": 1
+    },
+    "inheritedSchoolAbilities": [
+      6940
+    ],
+    "schoolNote": "schoolLimits：光环只对所列 WCL 伤害学派位掩码（1 物理）构成覆盖，学派不符的命中记入 schoolMismatch、不计覆盖（Phase 22，ISS-005）。依据：+24 队列 13 个保护祝福区间内，物理命中（Heavy Slams、Barrel Through、Seriously Sharp Seashell、Impaling Spear、Quaking Leap）amount 全为 0，魔法命中（Spit Gold、Serpentine Gust、Gilded Destruction、Arc Lightning）均有实际伤害，见 research/phase22/report.md。inheritedSchoolAbilities：牺牲祝福转移伤害在主数据中记为神圣学派，实际学派随原伤害，不按学派判断。"
   },
   "allocation": {
     "note": "replay.allocation 的专精规则，原硬编码于 phase13/run.py 与 dungeon.allocation（Phase 22 移入）。extraWatchedCasts：除施法到光环映射与名义冷却外额外纳入时间轴的施法（猩红之瓶、圣疗术）；healerTimingOnlyAuras：只见施法者自身 Buff 的团队技能，仅作时间关联（光环掌握、复仇之怒、万灵之召、宁静）；healerSpecs：名义冷却 use=healer 适用的专精。",

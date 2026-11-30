@@ -110,25 +110,46 @@ class SkillConfig:
     recovery: MappingProxyType
     support: frozenset
     stack_auras: frozenset = field(default_factory=frozenset)
+    # Aura ID → WCL school bitmask it protects against (1 physical, 2 holy, 4 fire,
+    # 8 nature, 16 frost, 32 shadow, 64 arcane). Unlisted auras are not school-limited.
+    school_limits: MappingProxyType = field(default_factory=dict)
+    # Damage abilities whose logged school is not the school of the damage they carry
+    # (e.g. Blessing of Sacrifice transfers): never judged by school.
+    inherited_school_abilities: frozenset = field(default_factory=frozenset)
 
     def __post_init__(self):
-        for name in ('auras', 'cast_to_aura', 'cast_to_heal', 'recovery'):
+        for name in ('auras', 'cast_to_aura', 'cast_to_heal', 'recovery', 'school_limits'):
             object.__setattr__(self, name, _frozen(getattr(self, name)))
-        object.__setattr__(self, 'support', frozenset(self.support))
-        object.__setattr__(self, 'stack_auras', frozenset(self.stack_auras))
+        for name in ('support', 'stack_auras', 'inherited_school_abilities'):
+            object.__setattr__(self, name, frozenset(getattr(self, name)))
 
     @property
     def watched_auras(self):
         """Aura IDs whose intervals count as coverage evidence."""
         return self.auras.keys() | self.support
 
-    def extend(self, *, auras=None, cast_to_aura=None, cast_to_heal=None, recovery=None, support=()):
+    def school_mismatch(self, aura, ability, schools):
+        """True when ``aura`` protects only other schools than the damage ``ability``'s.
+
+        ``schools`` maps ability IDs to WCL school bitmasks (``events.Pull.schools``).
+        Unknown schools and inherited-school abilities are never a mismatch.
+        """
+        limit = self.school_limits.get(aura)
+        if limit is None or ability in self.inherited_school_abilities:
+            return False
+        school = schools.get(ability)
+        return bool(school) and not school & limit
+
+    def extend(self, *, auras=None, cast_to_aura=None, cast_to_heal=None, recovery=None, support=(),
+               school_limits=None, inherited_school_abilities=()):
         """Return a new configuration with reviewed additions; this one is unchanged."""
         return SkillConfig(auras={**self.auras, **(auras or {})},
                            cast_to_aura={**self.cast_to_aura, **(cast_to_aura or {})},
                            cast_to_heal={**self.cast_to_heal, **(cast_to_heal or {})},
                            recovery={**self.recovery, **(recovery or {})},
-                           support=self.support | set(support), stack_auras=self.stack_auras)
+                           support=self.support | set(support), stack_auras=self.stack_auras,
+                           school_limits={**self.school_limits, **(school_limits or {})},
+                           inherited_school_abilities=self.inherited_school_abilities | set(inherited_school_abilities))
 
     @classmethod
     def from_json(cls, base, additions):
@@ -138,7 +159,9 @@ class SkillConfig:
                            cast_to_aura=ints(additions.get('castToAura')),
                            cast_to_heal=ints(additions.get('castToHeal')),
                            recovery=ints(additions.get('recovery')),
-                           support=additions.get('support', ()))
+                           support=additions.get('support', ()),
+                           school_limits=ints(additions.get('schoolLimits')),
+                           inherited_school_abilities=additions.get('inheritedSchoolAbilities', ()))
 
 
 BASE = SkillConfig(

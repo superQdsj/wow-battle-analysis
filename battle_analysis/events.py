@@ -18,6 +18,7 @@ class Pull:
         self.names = {ability['gameID']: ability['name'] for ability in self.master['abilities']}
         self.actors = {actor['id']: actor for actor in self.master['actors']}
         self.party = party(self.fight, self.actors)
+        self.schools = schools(self.master)
 
     @property
     def duration(self):
@@ -48,6 +49,17 @@ def party(fight, actors):
     """Friendly players with their spec, in fight order. ``actors`` is keyed by actor ID."""
     return {actor_id: {**actors[actor_id], 'spec': spec}
             for actor_id, spec in zip(fight['friendlyPlayers'], fight['friendlySpecs'], strict=True)}
+
+
+def schools(master):
+    """Ability ID → WCL school bitmask from master data (``type``); unparsable types are left out."""
+    found = {}
+    for ability in master['abilities']:
+        try:
+            found[ability['gameID']] = int(ability.get('type'))
+        except (TypeError, ValueError):
+            continue
+    return found
 
 
 def select(stream, kind, sources, abilities, targets=None):

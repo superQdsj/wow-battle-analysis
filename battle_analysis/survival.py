@@ -101,7 +101,7 @@ def _is_cheat_death_trigger(event, matching_absorbs):
     return any(ab['abilityGameID'] in CHEAT_DEATH_ABSORB_SPELLS for ab in matching_absorbs)
 
 
-def _active_defensives_for_hit(hit, intervals_by_target, casts_by_source, party, actors, names, skill_config):
+def _active_defensives_for_hit(hit, intervals_by_target, casts_by_source, party, actors, names, skill_config, schools):
     pid = hit['targetID']
     watched = skill_config.watched_auras
     results = []
@@ -112,7 +112,7 @@ def _active_defensives_for_hit(hit, intervals_by_target, casts_by_source, party,
         cov = buffs.covers(interval, hit)
         if cov == buffs.OUTSIDE and buffs.snapshot_after_removal(interval, hit, DEATH_STRIP_BOUNDARY_MS):
             cov = 'snapshot_and_death_strip_boundary'
-        if cov in buffs.NOT_CONFIRMED:
+        if cov in buffs.NOT_CONFIRMED or skill_config.school_mismatch(aid, hit['abilityGameID'], schools):
             continue
         cast = analyzer.link_cast_to_interval(interval, casts_by_source, skill_config.cast_to_aura)
         is_def = aid in skill_config.auras
@@ -363,7 +363,7 @@ def analyze_survival(
                 for ab in matched_abs
             ]
             active_defensives = _active_defensives_for_hit(
-                anchor, intervals_by_target, casts_by_source, party, actors, names, skill_config
+                anchor, intervals_by_target, casts_by_source, party, actors, names, skill_config, view.schools
             )
         else:
             trigger_hit = None

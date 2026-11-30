@@ -61,6 +61,48 @@ class SkillConfigTests(unittest.TestCase):
                          {int(aid) for aid in additions['recovery']})
 
 
+class SchoolLimitTests(unittest.TestCase):
+    PHYSICAL, FIRE, TRANSFER = 1, 4, 990010
+
+    def config(self):
+        return skills.BASE.extend(auras={AURA: ('测试', '物理免疫')}, school_limits={AURA: self.PHYSICAL},
+                                  inherited_school_abilities={self.TRANSFER})
+
+    def test_mismatch_rules(self):
+        config = self.config()
+        schools = {SPELL: self.FIRE, OTHER: self.PHYSICAL | self.FIRE, self.TRANSFER: 2}
+        self.assertTrue(config.school_mismatch(AURA, SPELL, schools))
+        self.assertFalse(config.school_mismatch(AURA, OTHER, schools))          # shares the physical bit
+        self.assertFalse(config.school_mismatch(AURA, self.TRANSFER, schools))  # school inherited from the source
+        self.assertFalse(config.school_mismatch(AURA, 990099, schools))         # school unknown
+        self.assertFalse(config.school_mismatch(OTHER, SPELL, schools))         # aura not school-limited
+        self.assertFalse(skills.BASE.school_mismatch(AURA, SPELL, schools))
+
+    def test_blessing_of_protection_on_magic_hits_is_not_coverage(self):
+        """team-02 Golden Serpent: BoP at 6.42 s covers physical Heavy Slams, not Gust or Spit Gold (ISS-005)."""
+        sample, loaded = cohort_pull('team-02', 2139)
+        from battle_analysis import analyzer, mechanics
+        _, encounter = mechanics.encounter(mechanics.read_config(), 2139)
+        config = replay.skill_config(replay.load_settings())
+        view = Pull(loaded)
+        for key in ('gust', 'spit'):
+            spec = next(spec for spec in replay.load_catalog()[2139] if spec['key'] == key)
+            evidence = analyzer.analyze(loaded, encounter, replay.engine_rule(spec, encounter), skill_config=config)
+            first = evidence['rounds'][0]['players']
+            target = next(pid for pid, player in first.items()
+                          if any(row['abilityID'] == 1022 for row in player.get('schoolMismatch', [])))
+            self.assertFalse(any(row['abilityID'] == 1022 for row in first[target]['incoming']))
+            mismatch = next(row for row in first[target]['schoolMismatch'] if row['abilityID'] == 1022)
+            self.assertTrue(all(not hit['hitSchool'] & 1 for hit in mismatch['hits']))
+            validator.verify_references(mismatch, view.streams)
+        with TemporaryDirectory() as name:
+            guardian = [spec for spec in replay.load_catalog()[2139] if spec['key'] == 'guardian']
+            _, allocation, _ = replay.replay_boss(loaded, encounter, guardian, Path(name),
+                                                  settings=replay.load_settings(), config=config)
+        bop = next(row for row in allocation['casts'] if row['skillID'] == 1022)
+        self.assertEqual({link['mechanic'] for link in bop['links']}, {'guardian'})
+
+
 class BuffIntervalTests(unittest.TestCase):
     def test_boundaries_are_explicit(self):
         events = [ev(100, 'removebuff'),                       # active before observation, removal seen

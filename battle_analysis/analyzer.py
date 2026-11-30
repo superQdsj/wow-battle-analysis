@@ -6,7 +6,7 @@ are re-exported here for existing callers.
 """
 from collections import defaultdict
 from . import damage_done, responses, skills
-from .buffs import buff_intervals, covers  # noqa: F401  (re-exported)
+from .buffs import NOT_CONFIRMED, buff_intervals, covers  # noqa: F401  (re-exported)
 from .events import Pull
 from .mechanics import source_actors, targets_for
 
@@ -181,11 +181,24 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
             player_hits = [(i,e) for i,p in enumerate(pulses,1) for e in p if e['targetID']==player]
             player_first = player_hits[0][1]['timestamp'] if player_hits else None
             expected = not targeted or result['targeting']['primaryTargetID']==player
-            coverage, uncertain_auras = [], []
+            coverage, uncertain_auras, school_mismatch = [], [], []
             for interval in active:
                 if interval['targetID']!=player or interval['abilityID'] not in auras.keys() | support:
                     continue
-                states = [{'pulse':i,'evidence':covers(interval,e),'hitRef':e['ref']} for i,e in player_hits]
+                states, mismatched = [], []
+                for i, e in player_hits:
+                    evidence = covers(interval, e)
+                    if (evidence not in NOT_CONFIRMED
+                            and skill_config.school_mismatch(interval['abilityID'], e['abilityGameID'], view.schools)):
+                        mismatched.append({'pulse':i, 'evidence':evidence, 'hitRef':e['ref'],
+                                           'hitSchool':view.schools[e['abilityGameID']]})
+                        continue
+                    states.append({'pulse':i,'evidence':evidence,'hitRef':e['ref']})
+                if mismatched:
+                    school_mismatch.append({'abilityID':interval['abilityID'], 'sourceID':interval['sourceID'],
+                                            'protectedSchools':skill_config.school_limits[interval['abilityID']],
+                                            'buffRefs':[event['ref'] for event in interval['events']],
+                                            'hits':mismatched})
                 confirmed = [row for row in states if row['evidence'] not in {'outside','unknown'}]
                 uncertain = [row for row in states if row['evidence']=='unknown']
                 if not confirmed:
@@ -224,6 +237,9 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
                    'missingPulses':missing,
                    'absorbs':[row for row in wave['absorbs'] if row['event']['targetID']==player],
                    'heals':categories}
+            if school_mismatch:
+                # Overlap in time only: the aura protects other schools than these hits.
+                player_data['schoolMismatch'] = school_mismatch
             if not encounter_config.get('legacyOutput'):
                 player_data['hitSummary'] = {
                     'totalHits': len(player_hits),
