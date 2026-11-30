@@ -90,6 +90,14 @@ ADDITIONAL_AURAS = {
 }
 ADDITIONAL_SUPPORT_CASTS = {102342}
 
+# Cast-to-aura linking: an aura application may follow its cast by up to
+# DEFAULT_CAST_LINK_MS (50 ms before is tolerated); some take longer.
+DEFAULT_CAST_LINK_MS = 500
+CAST_LINK_MS = {1307578: 2200}
+# Auras whose applications can carry the environment (-1) as source, e.g. Anti-Magic Zone:
+# any party cast may be the origin.
+ANY_SOURCE_AURAS = {145629}
+
 ROGUE_DEFENSES = {1966: '佯攻', 31224: '暗影斗篷', 5277: '闪避'}
 HEALER_AURAS = {31884: '翼', 31821: '光'}
 ITEM_ABSORBS = {1307578: 'Soulcoil Barrier', 1255200: 'Unstable Felheart Crystal'}
@@ -116,11 +124,13 @@ class SkillConfig:
     # Damage abilities whose logged school is not the school of the damage they carry
     # (e.g. Blessing of Sacrifice transfers): never judged by school.
     inherited_school_abilities: frozenset = field(default_factory=frozenset)
+    cast_link_ms: MappingProxyType = field(default_factory=dict)
+    any_source_auras: frozenset = field(default_factory=frozenset)
 
     def __post_init__(self):
-        for name in ('auras', 'cast_to_aura', 'cast_to_heal', 'recovery', 'school_limits'):
+        for name in ('auras', 'cast_to_aura', 'cast_to_heal', 'recovery', 'school_limits', 'cast_link_ms'):
             object.__setattr__(self, name, _frozen(getattr(self, name)))
-        for name in ('support', 'stack_auras', 'inherited_school_abilities'):
+        for name in ('support', 'stack_auras', 'inherited_school_abilities', 'any_source_auras'):
             object.__setattr__(self, name, frozenset(getattr(self, name)))
 
     @property
@@ -149,7 +159,8 @@ class SkillConfig:
                            recovery={**self.recovery, **(recovery or {})},
                            support=self.support | set(support), stack_auras=self.stack_auras,
                            school_limits={**self.school_limits, **(school_limits or {})},
-                           inherited_school_abilities=self.inherited_school_abilities | set(inherited_school_abilities))
+                           inherited_school_abilities=self.inherited_school_abilities | set(inherited_school_abilities),
+                           cast_link_ms=self.cast_link_ms, any_source_auras=self.any_source_auras)
 
     @classmethod
     def from_json(cls, base, additions):
@@ -171,6 +182,8 @@ BASE = SkillConfig(
     recovery=RECOVERY | CROSS_SPEC_RECOVERY | REVIEWED_RECOVERY,
     support=SUPPORT | CROSS_SPEC_SUPPORT,
     stack_auras=STACK_AURAS,
+    cast_link_ms=CAST_LINK_MS,
+    any_source_auras=ANY_SOURCE_AURAS,
 )
 # Read-only views of BASE under the historical names (aggregator, skill_review, Phase 18 scripts).
 AURAS, CAST_TO_AURA, CAST_TO_HEAL, RECOVERY = BASE.auras, BASE.cast_to_aura, BASE.cast_to_heal, BASE.recovery

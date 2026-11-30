@@ -168,7 +168,7 @@ def allocation(loaded, results, cooldown_models, settings, config=skills.BASE):
                         if (covers(interval, hit) in NOT_CONFIRMED
                                 or config.school_mismatch(interval['abilityID'], hit['abilityGameID'], view.schools)):
                             continue
-                        cast = analyzer.link_cast_to_interval(interval, by_actor, config.cast_to_aura)
+                        cast = analyzer.link_cast_to_interval(interval, by_actor, config.cast_to_aura, policy=config)
                         if cast and cast['abilityGameID'] in watched:
                             entry = usage.setdefault(cast['ref'], {'cast':cast, 'links':[]})
                             entry['links'].append({'mechanic':result['key'],'occurrence':row['occurrence'],
@@ -189,7 +189,7 @@ def allocation(loaded, results, cooldown_models, settings, config=skills.BASE):
     for interval in intervals:
         if interval['abilityID'] not in timing_auras:
             continue
-        cast = analyzer.link_cast_to_interval(interval, by_actor, config.cast_to_aura)
+        cast = analyzer.link_cast_to_interval(interval, by_actor, config.cast_to_aura, policy=config)
         if not cast or interval['start'] is None:
             continue
         for row in important:

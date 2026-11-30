@@ -36,18 +36,24 @@ def closest_absorb(absorb, waves, tolerance):
     return hits[0] if len(hits)==1 else None
 
 
-def link_cast_to_interval(interval, casts_by_source, cast_to_aura):
+def link_cast_to_interval(interval, casts_by_source, cast_to_aura, *, policy=skills.BASE):
+    """The unique cast that applied an interval, or ``None``.
+
+    ``policy`` supplies the link windows and the auras that may carry the
+    environment as source (``SkillConfig.cast_link_ms``, ``any_source_auras``).
+    """
     ability = interval['abilityID']
     if interval['start'] is None:
         return None
-    # AMZ applications may have environment as source, and external auras may apply to multiple players.
+    # Such applications may have the environment as source; external auras may apply to multiple players.
     source = interval['sourceID']
-    if ability == 145629 and source == -1:
+    if ability in policy.any_source_auras and source == -1:
         candidates = [cast for events in casts_by_source.values() for cast in events]
     else:
         candidates = casts_by_source[source]
+    limit = policy.cast_link_ms.get(ability, skills.DEFAULT_CAST_LINK_MS)
     matching = [cast for cast in candidates if cast_to_aura.get(cast['abilityGameID'])==ability
-                and -50 <= interval['start'] - cast['timestamp'] <= (2200 if ability == 1307578 else 500)]
+                and -50 <= interval['start'] - cast['timestamp'] <= limit]
     return matching[0] if len(matching)==1 else None
 
 
@@ -210,7 +216,7 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
                             entry['boundary'] = boundaries(interval)
                         uncertain_auras.append(entry)
                     continue
-                cast = link_cast_to_interval(interval, casts_by_source, cast_to_aura)
+                cast = link_cast_to_interval(interval, casts_by_source, cast_to_aura, policy=skill_config)
                 entry = {**interval,'cast':cast,'hitCoverage':confirmed,
                          'uncertainPulses':[row['pulse'] for row in uncertain],
                          'startMs':offset(interval['start']), 'endMs':offset(interval['end']),

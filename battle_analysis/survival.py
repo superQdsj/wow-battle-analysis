@@ -114,7 +114,7 @@ def _active_defensives_for_hit(hit, intervals_by_target, casts_by_source, party,
             cov = 'snapshot_and_death_strip_boundary'
         if cov in buffs.NOT_CONFIRMED or skill_config.school_mismatch(aid, hit['abilityGameID'], schools):
             continue
-        cast = analyzer.link_cast_to_interval(interval, casts_by_source, skill_config.cast_to_aura)
+        cast = analyzer.link_cast_to_interval(interval, casts_by_source, skill_config.cast_to_aura, policy=skill_config)
         is_def = aid in skill_config.auras
         src_id = interval['sourceID']
         results.append({
