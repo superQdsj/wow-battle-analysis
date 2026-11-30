@@ -17,7 +17,8 @@
 | 18 | 生存分析：致死、免死、战复 | `battle_analysis/survival.py`、`research/phase18/` | 5b6cbe9 |
 | 19 | 冷却可用性：暗影斗篷、法术反射 | `battle_analysis/cooldown.py`、`research/phase19/` | 061c9f7、d927a03 |
 | 20 | 敏锐盗贼高端微操与留出集验证 | `research/phase20/`、`guides/phase20/` | 98baae7、23f2315 |
-| 21 | 工程化重构：目录分层、数据根目录、回归工具、文档 | 本文档、`tools/`、`docs/` | 分支 `phase21-refactor` |
+| 21 | 工程化重构：目录分层、数据根目录、回归工具、文档 | 本文档、`tools/`、`docs/` | e77e8b4 |
+| 22 | 分析引擎能力统一与沉淀：不可变 `SkillConfig`、`events`/`buffs`/`replay`/`mitigation` 公共模块、语义修正与 Phase 15 问题结构化证据 | `battle_analysis/{events,buffs,replay,mitigation}.py`、`research/phase22/` | 分支 `phase22-engine` |
 
 ## Phase 21 路径对照
 

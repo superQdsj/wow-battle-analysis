@@ -16,7 +16,7 @@ make accept    # 两者的 --strict：任何跳过都算失败，合并前必须
 | --- | --- |
 | `cache` | 旧路径下 410 个 JSON 的 Phase 19 指纹 `1621cb46…`，确认原始缓存未被改动 |
 | `main`、`dungeon`、`dungeon_cohort` | 三条流水线完整输出，逐文件 SHA-256 与 `tests/golden/pipelines.json` 比对（绝对路径替换为 `<REPO>`、`<DATA>`） |
-| `phase16_drain_fluids`、`phase19_experiment`、`phase19_guide_input`、`phase20_evidence` | 研究脚本以 `--output` 写入临时目录，与入库或冻结对照文件逐字节比对；对照文件只读，检查后再核对其哈希 |
+| `phase16_drain_fluids`、`phase19_experiment`、`phase19_guide_input`、`phase20_evidence`、`phase22_mitigation_probe`、`phase22_issue_evidence` | 研究脚本以 `--output` 写入临时目录，与入库或冻结对照文件逐字节比对；对照文件只读，检查后再核对其哈希 |
 
 - 纯重构必须 `make accept` 通过。
 - 有意改变分析结果时，先说明原因并逐项检查差异，再执行 `python3 tools/regress.py --update-golden` 并把 `tests/golden/pipelines.json` 的变化和原因一起提交。
@@ -28,8 +28,8 @@ make accept    # 两者的 --strict：任何跳过都算失败，合并前必须
 | --- | --- | --- |
 | 新增或修正单 Boss 机制（NPC、施法、伤害 ID、容差） | `knowledge/encounters.json` | `make regress`，检查 `regression.json` |
 | 诸王之眠四 Boss 机制目录、攻略提示 | `knowledge/dungeon-mechanics.json` | `make regress` |
-| 技能审核结论、名义冷却 | `knowledge/dungeon-skills.json` | `make regress` |
-| 技能归因规则（光环、施法映射、恢复类） | `battle_analysis/skills.py` | 补单元测试，`make regress` |
+| 技能审核结论、名义冷却、副本补充归因与派系/施法关联策略 | `knowledge/dungeon-skills.json` | `make regress` |
+| 基础技能归因规则（`SkillConfig` / `BASE`） | `battle_analysis/skills.py` | 补单元测试，`make regress` |
 | 技能审核原文（main.py） | `knowledge/skill-reviews.json` | 复现含该来源的样本会被校验 |
 
 配置写入有证据的结论。证据不足的技能保留观察标签，不推断使用次数或效果。
