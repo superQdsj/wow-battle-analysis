@@ -34,13 +34,29 @@ NOT_CONFIRMED = frozenset({OUTSIDE, UNKNOWN})
 def buff_intervals(events, stack_auras=frozenset(), *, key=DEFAULT_KEY):
     """Group aura events into intervals, one open interval per ``key``.
 
-    Stack changes count only for ``stack_auras``. ``key`` defaults to
-    (source, target, aura); pass ``('targetID', 'abilityGameID')`` to merge
-    sources. Output order is creation order, i.e. chronological.
+    Contract and limits:
+    - ``events`` must be in non-decreasing ``timestamp`` order (equal timestamps
+      preserve input order, e.g. ``removebuff`` before ``applybuff`` at the same
+      millisecond). Out-of-order timestamps raise ``ValueError``.
+    - Stack changes count only for ``stack_auras``.
+    - ``key`` defaults to ``('sourceID', 'targetID', 'abilityGameID')``, tracking
+      overlapping instances from different sources independently so one source's
+      ``removebuff`` does not close another source's active Buff.
+    - Passing ``key=('targetID', 'abilityGameID')`` merges sources into a single
+      open slot: if two sources overlap, the first ``removebuff`` closes the
+      merged interval and the second becomes a removal-only left-censored
+      interval (which ``active_spans`` drops). Prefer ``DEFAULT_KEY`` unless
+      apply/remove events for the same Buff carry inconsistent ``sourceID``s.
+    - Output order is creation order, i.e. chronological.
     """
     current = {}
     intervals = []
+    last_ts = None
     for event in events:
+        ts = event['timestamp']
+        if last_ts is not None and ts < last_ts:
+            raise ValueError(f'buff_intervals requires chronologically ordered events ({ts} < {last_ts})')
+        last_ts = ts
         ident = tuple(event[name] for name in key)
         kind = event['type']
         ability = event['abilityGameID']
@@ -51,13 +67,13 @@ def buff_intervals(events, stack_auras=frozenset(), *, key=DEFAULT_KEY):
         if interval is None:
             # With a key that merges sources, sourceID is the first observed source (may be absent).
             interval = {'sourceID': event.get('sourceID'), 'targetID': event['targetID'], 'abilityID': ability,
-                        'start': event['timestamp'] if kind == 'applybuff' else None,
+                        'start': ts if kind == 'applybuff' else None,
                         'end': None, 'events': []}
             intervals.append(interval)
             current[ident] = interval
         interval['events'].append(event)
         if kind == 'removebuff':
-            interval['end'] = event['timestamp']
+            interval['end'] = ts
             del current[ident]
     return intervals
 

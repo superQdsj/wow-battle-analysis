@@ -179,6 +179,33 @@ class BuffIntervalTests(unittest.TestCase):
         self.assertTrue(buffs.is_active(spans, 260, pad_ms=10))
         self.assertFalse(buffs.is_active(spans, 260))
 
+    def test_ordering_contract_and_overlapping_sources_removal(self):
+        # Out-of-order timestamps are rejected explicitly.
+        with self.assertRaises(ValueError):
+            buffs.buff_intervals([ev(300, 'applybuff'), ev(200, 'removebuff')])
+
+        # Equal-timestamp events preserve input order (remove then re-apply opens a second interval).
+        same_ts = [ev(100, 'applybuff'), ev(200, 'removebuff'), ev(200, 'applybuff'), ev(300, 'removebuff')]
+        first, second = buffs.buff_intervals(same_ts)
+        self.assertEqual((first['start'], first['end']), (100, 200))
+        self.assertEqual((second['start'], second['end']), (200, 300))
+
+        # Two sources overlap on the same target/aura and both emit removebuff:
+        # DEFAULT_KEY keeps both spans intact; merging by (target, ability) closes on the first removal
+        # and turns the second removal into a removal-only left-censored interval dropped by active_spans.
+        overlap = [ev(100, 'applybuff', source=HEALER), ev(150, 'applybuff', source=PLAYER),
+                   ev(200, 'removebuff', source=HEALER), ev(300, 'removebuff', source=PLAYER)]
+        per_source = buffs.buff_intervals(overlap)
+        self.assertEqual([(iv['sourceID'], iv['start'], iv['end']) for iv in per_source],
+                         [(HEALER, 100, 200), (PLAYER, 150, 300)])
+        self.assertEqual(buffs.active_spans(per_source, window_end=500), [(100, 200), (150, 300)])
+        self.assertTrue(buffs.is_active(buffs.active_spans(per_source, window_end=500), 250))
+
+        merged = buffs.buff_intervals(overlap, key=('targetID', 'abilityGameID'))
+        self.assertEqual([(iv['start'], iv['end']) for iv in merged], [(100, 200), (None, 300)])
+        self.assertEqual(buffs.active_spans(merged, window_end=500), [(100, 200)])
+        self.assertFalse(buffs.is_active(buffs.active_spans(merged, window_end=500), 250))
+
     def test_real_pull_intervals_resolve_and_partition_events(self):
         _, loaded = cohort_pull('team-01', 2143)
         view = Pull(loaded)
