@@ -15,6 +15,7 @@ it assumes the unlabelled modifiers are the same in both groups. Callers choose
 the hits (target, mechanic, hit type) and the labelled spans; this module has no
 class, spec, boss or spell knowledge.
 """
+from math import isfinite
 from statistics import median
 
 from .buffs import is_active
@@ -24,11 +25,14 @@ NORMAL_HIT = 1
 
 
 def observed_mitigation(hit):
-    """Mitigated fraction of one hit, or ``None`` without a positive unmitigated amount."""
+    """Mitigated fraction of one hit, or ``None`` without a finite positive unmitigated amount."""
     unmitigated = hit.get('unmitigatedAmount')
-    if not unmitigated or unmitigated <= 0:
+    if unmitigated is None or not isfinite(unmitigated) or unmitigated <= 0:
         return None
-    return 1.0 - hit_amount(hit) / unmitigated
+    taken = hit_amount(hit)
+    if not isfinite(taken):
+        return None
+    return 1.0 - taken / unmitigated
 
 
 def signature(spans_by_label, when):
@@ -54,14 +58,26 @@ def group_by_signature(hits, spans_by_label, *, hit_types=(NORMAL_HIT,)):
 
 
 def implied_reduction(with_focal, without_focal):
-    return 1.0 - (1.0 - with_focal) / (1.0 - without_focal)
+    """Multiplicative reduction explaining ``with_focal`` relative to ``without_focal``.
+
+    Returns ``None`` when ``without_focal >= 1.0`` (baseline already 100% mitigated,
+    leaving zero residual damage so an additional multiplicative reduction is
+    unidentifiable) or when either input is non-finite.
+    """
+    if not (isfinite(with_focal) and isfinite(without_focal)):
+        return None
+    residual = 1.0 - without_focal
+    if residual <= 0.0:
+        return None
+    return 1.0 - (1.0 - with_focal) / residual
 
 
 def paired_estimates(groups, focal):
     """Pair every signature containing ``focal`` with the same signature without it.
 
-    Returns one row per pair, in sorted signature order, with the hit rows of both
-    sides so callers can cite the raw events.
+    Returns one row per estimable pair, in sorted signature order, with the hit rows
+    of both sides so callers can cite the raw events. Pairs whose baseline median is
+    already >= 1.0 (unestimable / zero residual damage) are omitted.
     """
     rows = []
     for sig, focal_rows in sorted(groups.items()):
@@ -72,16 +88,19 @@ def paired_estimates(groups, focal):
             continue
         base_median = median(row['mitigation'] for row in groups[base])
         focal_median = median(row['mitigation'] for row in focal_rows)
+        implied = implied_reduction(focal_median, base_median)
+        if implied is None:
+            continue
         rows.append({'signature': sig, 'baseline': base,
                      'baselineRows': groups[base], 'focalRows': focal_rows,
                      'baselineMedian': base_median, 'focalMedian': focal_median,
-                     'impliedReduction': implied_reduction(focal_median, base_median)})
+                     'impliedReduction': implied})
     return rows
 
 
 def summarize(estimates):
     """Median, range and sign count of implied reductions; ``None`` fields when empty."""
-    values = [row['impliedReduction'] for row in estimates]
+    values = [row['impliedReduction'] for row in estimates if row.get('impliedReduction') is not None]
     return {'pairs': len(values), 'positive': sum(value > 0 for value in values),
             'median': median(values) if values else None,
             'min': min(values) if values else None, 'max': max(values) if values else None}

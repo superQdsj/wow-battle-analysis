@@ -151,7 +151,7 @@ class SkillConfig:
         return bool(school) and not school & limit
 
     def extend(self, *, auras=None, cast_to_aura=None, cast_to_heal=None, recovery=None, support=(),
-               school_limits=None, inherited_school_abilities=()):
+               school_limits=None, inherited_school_abilities=(), cast_link_ms=None, any_source_auras=()):
         """Return a new configuration with reviewed additions; this one is unchanged."""
         return SkillConfig(auras={**self.auras, **(auras or {})},
                            cast_to_aura={**self.cast_to_aura, **(cast_to_aura or {})},
@@ -160,11 +160,12 @@ class SkillConfig:
                            support=self.support | set(support), stack_auras=self.stack_auras,
                            school_limits={**self.school_limits, **(school_limits or {})},
                            inherited_school_abilities=self.inherited_school_abilities | set(inherited_school_abilities),
-                           cast_link_ms=self.cast_link_ms, any_source_auras=self.any_source_auras)
+                           cast_link_ms={**self.cast_link_ms, **(cast_link_ms or {})},
+                           any_source_auras=self.any_source_auras | set(any_source_auras))
 
     @classmethod
     def from_json(cls, base, additions):
-        """Extend ``base`` with a JSON object of ``auras``/``castToAura``/``castToHeal``/``recovery``/``support``."""
+        """Extend ``base`` with a JSON object of attribution additions and cast-link policies."""
         ints = lambda mapping: {int(key): value for key, value in (mapping or {}).items()}
         return base.extend(auras={key: tuple(value) for key, value in ints(additions.get('auras')).items()},
                            cast_to_aura=ints(additions.get('castToAura')),
@@ -172,7 +173,9 @@ class SkillConfig:
                            recovery=ints(additions.get('recovery')),
                            support=additions.get('support', ()),
                            school_limits=ints(additions.get('schoolLimits')),
-                           inherited_school_abilities=additions.get('inheritedSchoolAbilities', ()))
+                           inherited_school_abilities=additions.get('inheritedSchoolAbilities', ()),
+                           cast_link_ms=ints(additions.get('castLinkMs')),
+                           any_source_auras=additions.get('anySourceAuras', ()))
 
 
 BASE = SkillConfig(

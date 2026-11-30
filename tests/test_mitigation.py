@@ -38,6 +38,28 @@ class SyntheticTests(unittest.TestCase):
         self.assertEqual(mitigation.group_by_signature(hits, {}), {})
         self.assertEqual(len(mitigation.group_by_signature(hits, {}, hit_types=None)[()]), 1)
 
+    def test_unestimable_and_zero_residual_baselines_do_not_divide_by_zero(self):
+        # Baseline fully mitigated (100%, residual damage = 0) cannot identify additional reduction.
+        self.assertIsNone(mitigation.implied_reduction(1.0, 1.0))
+        self.assertIsNone(mitigation.implied_reduction(0.5, 1.0))
+        self.assertIsNone(mitigation.implied_reduction(0.5, 1.2))
+        self.assertIsNone(mitigation.implied_reduction(float('nan'), 0.4))
+        self.assertIsNone(mitigation.implied_reduction(0.4, float('inf')))
+        self.assertIsNone(mitigation.observed_mitigation(hit(10, float('nan'), 100)))
+        self.assertIsNone(mitigation.observed_mitigation(hit(10, -50, 10)))
+
+        spans = {'focal': [(100, 200)], 'immune': [(0, 250)]}
+        hits = [hit(50, 1000, 0),    # baseline ('immune',) -> 100% mitigated, unestimable
+                hit(150, 1000, 0),   # ('focal', 'immune') -> 100% mitigated
+                hit(300, 1000, 600), # baseline () -> 40% mitigated
+                hit(350, 1000, 450)] # only if focal were active; here no focal pair for ()
+        groups = mitigation.group_by_signature(hits, spans)
+        self.assertEqual(mitigation.paired_estimates(groups, 'focal'), [])
+        # summarize ignores None impliedReduction entries if passed manually
+        summary = mitigation.summarize([{'impliedReduction': None}, {'impliedReduction': 0.2}])
+        self.assertEqual(summary['pairs'], 1)
+        self.assertAlmostEqual(summary['median'], 0.2)
+
 
 MAGIC_AOE = {2139: 1311988, 2143: 1303267}   # Serpentine Gust, Gilded Destruction
 CASTER_ONLY = {31821}                         # Aura Mastery is logged on the paladin only

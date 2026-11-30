@@ -60,6 +60,36 @@ class SkillConfigTests(unittest.TestCase):
         self.assertEqual(config.recovery.keys() - skills.BASE.recovery.keys(),
                          {int(aid) for aid in additions['recovery']})
 
+    def test_cast_link_policy_extend_from_json_and_linking(self):
+        from battle_analysis import analyzer
+        from collections import defaultdict
+
+        extended = skills.BASE.extend(cast_to_aura={SPELL: AURA, OTHER: OTHER},
+                                      cast_link_ms={AURA: 1500}, any_source_auras={OTHER})
+        self.assertEqual(extended.cast_link_ms[AURA], 1500)
+        self.assertIn(OTHER, extended.any_source_auras)
+        self.assertNotIn(AURA, skills.BASE.cast_link_ms)
+        self.assertNotIn(OTHER, skills.BASE.any_source_auras)
+
+        from_json = skills.SkillConfig.from_json(
+            skills.BASE, {'castToAura': {str(SPELL): AURA, str(OTHER): OTHER},
+                          'castLinkMs': {str(AURA): 1500}, 'anySourceAuras': [OTHER]})
+        self.assertEqual(from_json.cast_link_ms[AURA], 1500)
+        self.assertIn(OTHER, from_json.any_source_auras)
+
+        cast_slow = {'timestamp': 1000, 'sourceID': HEALER, 'abilityGameID': SPELL, 'ref': 'c1'}
+        cast_env = {'timestamp': 2000, 'sourceID': HEALER, 'abilityGameID': OTHER, 'ref': 'c2'}
+        by_source = defaultdict(list, {HEALER: [cast_slow, cast_env]})
+        interval_slow = {'abilityID': AURA, 'sourceID': HEALER, 'start': 2200}  # 1200 ms after cast (> default 500)
+        interval_env = {'abilityID': OTHER, 'sourceID': -1, 'start': 2100}      # environment source (-1)
+
+        self.assertIsNone(analyzer.link_cast_to_interval(interval_slow, by_source, from_json.cast_to_aura))
+        self.assertEqual(analyzer.link_cast_to_interval(interval_slow, by_source, from_json.cast_to_aura,
+                                                        policy=from_json), cast_slow)
+        self.assertIsNone(analyzer.link_cast_to_interval(interval_env, by_source, from_json.cast_to_aura))
+        self.assertEqual(analyzer.link_cast_to_interval(interval_env, by_source, from_json.cast_to_aura,
+                                                        policy=from_json), cast_env)
+
 
 class SchoolLimitTests(unittest.TestCase):
     PHYSICAL, FIRE, TRANSFER = 1, 4, 990010
