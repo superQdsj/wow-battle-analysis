@@ -84,8 +84,8 @@
 | 3. 通用模块经测试证明不依赖特定职业或 Boss 的硬编码 | **已完成** | 通用模块均以任意构造 ID 验证 |
 | 4. 第 5 节选定问题均有结构化证据回答或说明原因 | **已完成** | 4 个问题均产出结构化证据并明确各自解决边界 |
 | 5. 更新 `docs/architecture.md`、能力清单、`docs/development.md`，并在 `docs/history.md` 与 `research/README.md` 登记本阶段 | **已完成** | 全部同步更新 |
-| 6. 在全新 worktree 中执行 `make accept`（零跳过、零未解释差异，缓存与历史冻结证据未改动） | **待执行** | 文档提交后立即执行 |
-| 7. 推送至 `phase22-engine`（不合并 `main`）并按 task.md 第 7 节简洁汇报 | **待执行** | 验收通过后执行 |
+| 6. 在全新 worktree 中执行 `make accept`（零跳过、零未解释差异，缓存与历史冻结证据未改动） | **已完成** | 全新 worktree（`a7bba05` + `WOW_DATA_ROOT`）执行 `make accept`：98 run, 0 failed, 0 errors, 0 skipped；`regress --strict` 10/10 ok（含 `cache` 指纹校验）；历史冻结证据零改动 |
+| 7. 推送至 `phase22-engine`（不合并 `main`）并按 task.md 第 7 节简洁汇报 | **已完成** | 已推送 `origin/phase22-engine`，暂不合并 `main` |
 
 ---
 
