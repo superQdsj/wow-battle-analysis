@@ -49,6 +49,8 @@ RESEARCH = {
                          'research/phase20/evidence.json'),
     'phase22_mitigation_probe': ([sys.executable, '-m', 'research.phase22.mitigation_probe', '--output', '{out}/result.json'],
                                  'research/phase22/mitigation-probe.json'),
+    'phase22_issue_evidence': ([sys.executable, '-m', 'research.phase22.issue_evidence', '--output', '{out}/result.json'],
+                               'research/phase22/issue-evidence.json'),
 }
 
 
@@ -83,6 +85,7 @@ def requirements(name):
         'phase20_evidence': [*golden, *cohort, *legacy_dirs('results/phase12/cache/')],
         'phase22_mitigation_probe': [*golden, *cohort, *pull_dirs(paths.KINGS_REST_PILOT),
                                      *legacy_dirs('results/phase12/cache/')],
+        'phase22_issue_evidence': [*cohort, *pull_dirs(paths.KINGS_REST_PILOT)],
     }[name]
     if name in RESEARCH:
         needs = [*needs, paths.resolve(RESEARCH[name][1])]
