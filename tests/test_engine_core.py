@@ -168,6 +168,39 @@ class BuffIntervalTests(unittest.TestCase):
                 self.assertLessEqual(interval['start'], interval['end'])
 
 
+class BoundaryOutputTests(unittest.TestCase):
+    def test_engine_coverage_states_its_boundaries(self):
+        sample, loaded = cohort_pull('team-01', 2143)
+        from battle_analysis import analyzer, mechanics
+        _, encounter = mechanics.encounter(mechanics.read_config(), 2143)
+        spec = next(spec for spec in replay.load_catalog()[2143] if spec['key'] == 'gilded')
+        evidence = analyzer.analyze(loaded, encounter, replay.engine_rule(spec, encounter))
+        seen = set()
+        for round_data in evidence['rounds']:
+            for player in round_data['players'].values():
+                for entry in player['incoming'] + player['uncertainAuras']:
+                    boundary = entry['boundary']
+                    seen.add((boundary['start'], boundary['end']))
+                    if 'start' in entry:
+                        self.assertEqual(entry['start'] is None, boundary['start'] == buffs.ACTIVE_BEFORE_OBSERVATION)
+                        self.assertEqual(entry['end'] is None, boundary['end'] == buffs.NO_REMOVAL_OBSERVED)
+        self.assertIn((buffs.APPLIED, buffs.REMOVED), seen)
+        self.assertGreater(len(seen), 1)
+
+    def test_legacy_output_has_no_boundary(self):
+        sample = json.loads(paths.GOLDEN_SERPENT_COHORT.read_bytes())[0]
+        directory = paths.resolve(sample['raw'])
+        if not (directory / 'fights.json').is_file():
+            self.skipTest('Requires the Phase 9 cohort cache')
+        from battle_analysis import analyzer, mechanics
+        _, encounter = mechanics.encounter(mechanics.read_config(), 2139)
+        evidence = analyzer.analyze(read_sample(directory, sample, 2139), encounter,
+                                    mechanics.select_mechanic(encounter, 'Serpentine Gust'))
+        entries = [entry for r in evidence['rounds'] for p in r['players'].values() for entry in p['incoming']]
+        self.assertTrue(entries)
+        self.assertTrue(all('boundary' not in entry for entry in entries))
+
+
 class PullViewTests(unittest.TestCase):
     def test_party_window_and_selection(self):
         sample, loaded = cohort_pull('team-02', 2139)

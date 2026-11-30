@@ -6,7 +6,7 @@ are re-exported here for existing callers.
 """
 from collections import defaultdict
 from . import damage_done, responses, skills
-from .buffs import NOT_CONFIRMED, buff_intervals, covers  # noqa: F401  (re-exported)
+from .buffs import NOT_CONFIRMED, boundaries, buff_intervals, covers  # noqa: F401  (re-exported)
 from .events import Pull
 from .mechanics import source_actors, targets_for
 
@@ -121,6 +121,7 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
     view = Pull(loaded)
     meta, fight, pull, master, streams = loaded
     fight_id = fight['id']
+    legacy = bool(encounter_config.get('legacyOutput'))
     bosses = source_actors(pull, rule)
     cast_ids = set(rule['castSpellIds'])
     damage_ids = set(rule['damageSpellIds'])
@@ -203,14 +204,22 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
                 uncertain = [row for row in states if row['evidence']=='unknown']
                 if not confirmed:
                     if uncertain:
-                        uncertain_auras.append({'abilityID':interval['abilityID'], 'events':interval['events'],
-                                                'uncertainHits':uncertain})
+                        entry = {'abilityID':interval['abilityID'], 'events':interval['events'],
+                                 'uncertainHits':uncertain}
+                        if not legacy:
+                            entry['boundary'] = boundaries(interval)
+                        uncertain_auras.append(entry)
                     continue
                 cast = link_cast_to_interval(interval, casts_by_source, cast_to_aura)
-                coverage.append({**interval,'cast':cast,'hitCoverage':confirmed,
-                                 'uncertainPulses':[row['pulse'] for row in uncertain],
-                                 'startMs':offset(interval['start']), 'endMs':offset(interval['end']),
-                                 'name':names.get(interval['abilityID'])})
+                entry = {**interval,'cast':cast,'hitCoverage':confirmed,
+                         'uncertainPulses':[row['pulse'] for row in uncertain],
+                         'startMs':offset(interval['start']), 'endMs':offset(interval['end']),
+                         'name':names.get(interval['abilityID'])}
+                if not legacy:
+                    # start: applied | active_before_observation; end: removed | no_removal_observed
+                    # (no removal before the pull ended: the aura outlived the boss window).
+                    entry['boundary'] = boundaries(interval)
+                coverage.append(entry)
             categories = {'before':[], 'during':[], 'after':[]}
             if hits:
                 heal_first,heal_last = (positive[0],positive[-1]) if positive else (first,last)
