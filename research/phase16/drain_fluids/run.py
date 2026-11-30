@@ -5,12 +5,10 @@ Run from the repository root: python3 -m research.phase16.drain_fluids.run
 
 from collections import Counter
 import json
-from pathlib import Path
 
 from battle_analysis import analyzer, mechanics, paths, validator
 from battle_analysis.collector import read_sample
 
-ROOT = paths.REPO_ROOT
 OUTPUT = paths.experiments_data() / 'drain-fluids/candidates.json'
 ENCOUNTER = 2142
 BOSS = 134993
@@ -177,11 +175,13 @@ def run_team(sample, encounter):
     matched_hits = {hit['ref'] for window in windows for hit in window['damageEvents']}
     matched_casts = {cast['ref'] for casts in selected for cast in casts}
 
-    baseline_path = Path('results/phase14/replay') / sample['id'] / str(ENCOUNTER)
-    saved = read_json(ROOT / baseline_path / 'drain/evidence.json')
+    # Recorded by its Phase 14 location; resolves to data/derived/phase14-replay.
+    baseline_ref = f"results/phase14/replay/{sample['id']}/{ENCOUNTER}"
+    baseline_path = paths.resolve(baseline_ref)
+    saved = read_json(baseline_path / 'drain/evidence.json')
     # Keep the pre-integration comparison rule fixed to the archived replay.
     rule = saved['mechanic']
-    allocation = read_json(ROOT / baseline_path / 'allocation.json')
+    allocation = read_json(baseline_path / 'allocation.json')
     allocations = {row['cast']['ref']: row for row in allocation['casts']}
     current = analyzer.analyze(loaded, encounter, rule)
     validator.verify_accounting(current, streams, rule)
@@ -207,7 +207,7 @@ def run_team(sample, encounter):
         'reportCode': sample['code'],
         'fightID': fight['id'],
         'rawDirectory': sample['pulls'][str(ENCOUNTER)],
-        'baselineDirectory': str(baseline_path),
+        'baselineDirectory': baseline_ref,
         'pull': pull,
         'engineMatchedDamageBySpell': dict(by_spell),
         'engineUnmatchedDamageBySpell': dict(Counter(hit['abilityGameID'] for hit in current['unmatchedDamage'])),

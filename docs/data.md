@@ -19,6 +19,7 @@ data/                                   (git 忽略；WOW_DATA_ROOT 可覆盖)
 │   └── drain-fluids/candidates.json    Phase 16 Drain Fluids 独立实验结果（tests/test_responses 对照）
 ├── derived/                            早期运行的输出，被后续流水线当作输入
 │   ├── phase12-cold/                   Phase 12 冷启动生产输出；dungeon 技能审核队列的输入
+│   ├── phase14-replay/                 Phase 14 集成前的冻结重放；Phase 16 Drain Fluids 实验的对照
 │   └── phase16-damage-done/            Phase 16 导入的 DamageDone 缓存（Phase 19 返伤核对使用）
 ├── attic/                              迁移时发现的逐字节重复目录，保留备查
 └── MIGRATION.json                      迁移日志（tools/migrate_data.py --revert 使用）

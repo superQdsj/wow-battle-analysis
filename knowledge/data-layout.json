@@ -278,6 +278,11 @@
       "legacy": "results/phase16/damage-done/cache",
       "canonical": "data/derived/phase16-damage-done",
       "note": "Phase 16 导入的 DamageDone 补采缓存"
+    },
+    {
+      "legacy": "results/phase14/replay",
+      "canonical": "data/derived/phase14-replay",
+      "note": "Phase 14 集成前的冻结重放；Phase 16 Drain Fluids 实验的对照输入"
     }
   ]
 }

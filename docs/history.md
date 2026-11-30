@@ -39,5 +39,6 @@
 | `raw/`、`phase*/**/raw/`、`results/phase1{2,3,4}/cache/` | `data/wcl/`（Boss 间与补充页在 `data/wcl/supplementary/`） |
 | `results/experiments/` | `data/experiments/` |
 | `results/phase12/cold/` | `data/derived/phase12-cold/` |
+| `results/phase14/replay/` | `data/derived/phase14-replay/` |
 | `results/phase16/damage-done/cache/` | `data/derived/phase16-damage-done/` |
 | `.wcl-cache`（默认缓存） | `data/wcl` |

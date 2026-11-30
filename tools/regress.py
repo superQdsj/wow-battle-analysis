@@ -122,12 +122,15 @@ def main():
     golden = json.loads(GOLDEN.read_bytes()) if GOLDEN.is_file() else {}
     failed = False
     for name in options.only or checks:
-        if name == 'cache':
-            status, details = check_cache()
-        elif name in PIPELINES:
-            status, details = check_pipeline(name, golden, options.update_golden)
-        else:
-            status, details = check_research(name)
+        try:
+            if name == 'cache':
+                status, details = check_cache()
+            elif name in PIPELINES:
+                status, details = check_pipeline(name, golden, options.update_golden)
+            else:
+                status, details = check_research(name)
+        except subprocess.CalledProcessError as error:
+            status, details = 'FAIL', (error.stderr or '').strip().splitlines()[-3:]
         failed |= status == 'FAIL'
         print(f'{status:8} {name}', flush=True)
         for line in details[:20]:
