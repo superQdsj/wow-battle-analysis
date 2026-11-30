@@ -1,0 +1,283 @@
+{
+  "description": "原始缓存与派生输入的规范位置。legacy 为 Phase 20 及以前的仓库相对路径，canonical 为 Phase 21 起的位置（data/ 前缀相对 WOW_DATA_ROOT 解析）。由 battle_analysis.paths 解析旧路径，由 tools/migrate_data.py 迁移。",
+  "entries": [
+    {
+      "legacy": "raw",
+      "canonical": "data/wcl/1fPnAdcbGTBJk28C-11-2139-auto",
+      "note": "Phase 6 首份黄金巨蛇样本"
+    },
+    {
+      "legacy": "phase6/sample-2/raw",
+      "canonical": "data/wcl/1b9v7Z4FqkCwxpdX-7-2139-auto"
+    },
+    {
+      "legacy": "phase7/sample-3/raw",
+      "canonical": "data/wcl/m4xcJpVKkYvfwbrZ-27-2139-auto",
+      "note": "与 results/phase13/cache 同名目录逐字节相同",
+      "duplicate": true
+    },
+    {
+      "legacy": "phase8/council/raw",
+      "canonical": "data/wcl/m4xcJpVKkYvfwbrZ-27-2140-auto"
+    },
+    {
+      "legacy": "phase8/dazar/raw",
+      "canonical": "data/wcl/m4xcJpVKkYvfwbrZ-27-2143-auto"
+    },
+    {
+      "legacy": "phase8/mchimba/raw",
+      "canonical": "data/wcl/m4xcJpVKkYvfwbrZ-27-2142-auto"
+    },
+    {
+      "legacy": "phase9/samples/team-03/raw",
+      "canonical": "data/wcl/GJgWMpTVHcwqkYtA-1-2139-auto"
+    },
+    {
+      "legacy": "phase9/samples/team-04/raw",
+      "canonical": "data/wcl/6Fvn7bLgTdaGpyD1-14-2139-auto"
+    },
+    {
+      "legacy": "phase9/samples/team-05/raw",
+      "canonical": "data/wcl/tBqcKNg7W96nFGHr-22-2139-auto"
+    },
+    {
+      "legacy": "phase9/samples/team-06/raw",
+      "canonical": "data/wcl/qPA7pCNtzcwF29YM-9-2139-auto"
+    },
+    {
+      "legacy": "phase9/samples/team-07/raw",
+      "canonical": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto"
+    },
+    {
+      "legacy": "phase9/samples/team-08/raw",
+      "canonical": "data/wcl/Wvkyb1AVZpm26tHa-8-2139-auto"
+    },
+    {
+      "legacy": "phase9/samples/team-09/raw",
+      "canonical": "data/wcl/cXbdMFxawr7qDRtT-6-2139-auto"
+    },
+    {
+      "legacy": "phase9/samples/team-10/raw",
+      "canonical": "data/wcl/vNHF8mLjBPwn16ah-12-2139-auto"
+    },
+    {
+      "legacy": "results/phase12/cache/3RqCaFm7fhDWQjcK-6-2139-auto",
+      "canonical": "data/wcl/3RqCaFm7fhDWQjcK-6-2139-auto"
+    },
+    {
+      "legacy": "results/phase12/cache/AF7PD3HBZJvGLxRY-6-2139-auto",
+      "canonical": "data/wcl/AF7PD3HBZJvGLxRY-6-2139-auto"
+    },
+    {
+      "legacy": "results/phase12/cache/CjrmV1Ht8MBLNAQZ-6-2139-auto",
+      "canonical": "data/wcl/CjrmV1Ht8MBLNAQZ-6-2139-auto"
+    },
+    {
+      "legacy": "results/phase12/cache/DTNp3wMR7jdCnKWr-18-2139-auto",
+      "canonical": "data/wcl/DTNp3wMR7jdCnKWr-18-2139-auto"
+    },
+    {
+      "legacy": "results/phase12/cache/N4Zq8TgJhBajdDAy-7-2139-auto",
+      "canonical": "data/wcl/N4Zq8TgJhBajdDAy-7-2139-auto"
+    },
+    {
+      "legacy": "results/phase12/cache/ZjgCNa2kAH7GLvrw-1-2139-auto",
+      "canonical": "data/wcl/ZjgCNa2kAH7GLvrw-1-2139-auto"
+    },
+    {
+      "legacy": "results/phase12/cache/hLDXVWNBCwaR3j6r-39-2139-auto",
+      "canonical": "data/wcl/hLDXVWNBCwaR3j6r-39-2139-auto"
+    },
+    {
+      "legacy": "results/phase12/cache/jm7nPhK9VCx1y2tk-52-2139-auto",
+      "canonical": "data/wcl/jm7nPhK9VCx1y2tk-52-2139-auto"
+    },
+    {
+      "legacy": "results/phase12/cache/kbFvg7yYjaTh3zAr-8-2139-auto",
+      "canonical": "data/wcl/kbFvg7yYjaTh3zAr-8-2139-auto"
+    },
+    {
+      "legacy": "results/phase12/cache/rankings-61762",
+      "canonical": "data/wcl/rankings-61762"
+    },
+    {
+      "legacy": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2140-auto",
+      "canonical": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto"
+    },
+    {
+      "legacy": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2142-auto",
+      "canonical": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto"
+    },
+    {
+      "legacy": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2143-auto",
+      "canonical": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto"
+    },
+    {
+      "legacy": "results/phase13/cache/m4xcJpVKkYvfwbrZ-27-2139-auto",
+      "canonical": "data/wcl/m4xcJpVKkYvfwbrZ-27-2139-auto"
+    },
+    {
+      "legacy": "results/phase13/cache/plus22-2139-debuffs",
+      "canonical": "data/wcl/supplementary/plus22-2139-debuffs",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus22-2140-debuffs",
+      "canonical": "data/wcl/supplementary/plus22-2140-debuffs",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus22-2140-interrupts",
+      "canonical": "data/wcl/supplementary/plus22-2140-interrupts",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus22-2142-debuffs",
+      "canonical": "data/wcl/supplementary/plus22-2142-debuffs",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus22-2142-interrupts",
+      "canonical": "data/wcl/supplementary/plus22-2142-interrupts",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus22-2143-debuffs",
+      "canonical": "data/wcl/supplementary/plus22-2143-debuffs",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus22-2143-interrupts",
+      "canonical": "data/wcl/supplementary/plus22-2143-interrupts",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus22-between-2139-2142",
+      "canonical": "data/wcl/supplementary/plus22-between-2139-2142",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus22-between-2140-2143",
+      "canonical": "data/wcl/supplementary/plus22-between-2140-2143",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus22-between-2142-2140",
+      "canonical": "data/wcl/supplementary/plus22-between-2142-2140",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus24-2139-debuffs",
+      "canonical": "data/wcl/supplementary/plus24-2139-debuffs",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus24-2140-debuffs",
+      "canonical": "data/wcl/supplementary/plus24-2140-debuffs",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus24-2140-interrupts",
+      "canonical": "data/wcl/supplementary/plus24-2140-interrupts",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus24-2142-debuffs",
+      "canonical": "data/wcl/supplementary/plus24-2142-debuffs",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus24-2142-interrupts",
+      "canonical": "data/wcl/supplementary/plus24-2142-interrupts",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus24-2143-debuffs",
+      "canonical": "data/wcl/supplementary/plus24-2143-debuffs",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus24-2143-interrupts",
+      "canonical": "data/wcl/supplementary/plus24-2143-interrupts",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus24-between-2139-2142",
+      "canonical": "data/wcl/supplementary/plus24-between-2139-2142",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus24-between-2140-2143",
+      "canonical": "data/wcl/supplementary/plus24-between-2140-2143",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase13/cache/plus24-between-2142-2140",
+      "canonical": "data/wcl/supplementary/plus24-between-2142-2140",
+      "note": "Phase 13 Boss 间施法与补充事件流"
+    },
+    {
+      "legacy": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2140-auto",
+      "canonical": "data/wcl/AF7PD3HBZJvGLxRY-6-2140-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2142-auto",
+      "canonical": "data/wcl/AF7PD3HBZJvGLxRY-6-2142-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2143-auto",
+      "canonical": "data/wcl/AF7PD3HBZJvGLxRY-6-2143-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2140-auto",
+      "canonical": "data/wcl/ZjgCNa2kAH7GLvrw-1-2140-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2142-auto",
+      "canonical": "data/wcl/ZjgCNa2kAH7GLvrw-1-2142-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2143-auto",
+      "canonical": "data/wcl/ZjgCNa2kAH7GLvrw-1-2143-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2140-auto",
+      "canonical": "data/wcl/jm7nPhK9VCx1y2tk-52-2140-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2142-auto",
+      "canonical": "data/wcl/jm7nPhK9VCx1y2tk-52-2142-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2143-auto",
+      "canonical": "data/wcl/jm7nPhK9VCx1y2tk-52-2143-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2140-auto",
+      "canonical": "data/wcl/kbFvg7yYjaTh3zAr-8-2140-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2142-auto",
+      "canonical": "data/wcl/kbFvg7yYjaTh3zAr-8-2142-auto"
+    },
+    {
+      "legacy": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2143-auto",
+      "canonical": "data/wcl/kbFvg7yYjaTh3zAr-8-2143-auto"
+    },
+    {
+      "legacy": "results/experiments",
+      "canonical": "data/experiments",
+      "note": "独立补采的 WCL 请求/响应与实验对照产物"
+    },
+    {
+      "legacy": "results/phase12/cold",
+      "canonical": "data/derived/phase12-cold",
+      "note": "Phase 12 冷启动生产输出，Phase 13 技能审核队列的输入"
+    },
+    {
+      "legacy": "results/phase16/damage-done/cache",
+      "canonical": "data/derived/phase16-damage-done",
+      "note": "Phase 16 导入的 DamageDone 补采缓存"
+    }
+  ]
+}

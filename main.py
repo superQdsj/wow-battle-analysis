@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from battle_analysis import paths
 from battle_analysis.cohort import HEALER_SPECS
 from battle_analysis.pipeline import process
 from battle_analysis.skill_review import DEFAULT_REVIEWS
@@ -31,7 +32,7 @@ def main():
     selection.add_argument('--discover', action='store_true', help='discover rosters from WCL rankings')
     parser.add_argument('--ranking-pages', type=positive, default=10, help='maximum WCL ranking pages to scan')
     parser.add_argument('--offline', action='store_true', help='read existing raw pages without contacting WCL')
-    parser.add_argument('--cache', type=Path, default=Path('.wcl-cache'))
+    parser.add_argument('--cache', type=Path, default=paths.wcl_cache())
     parser.add_argument('--skill-reviews', type=Path, default=DEFAULT_REVIEWS)
     parser.add_argument('--output', type=Path, default=Path('results'), help='new or empty output directory')
     options = parser.parse_args()

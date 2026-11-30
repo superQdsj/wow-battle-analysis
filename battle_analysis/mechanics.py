@@ -2,7 +2,9 @@
 import json
 from pathlib import Path
 
-CONFIG = Path(__file__).with_name('mechanics.json')
+from .paths import ENCOUNTERS
+
+CONFIG = ENCOUNTERS
 
 
 def read_config(path=CONFIG):

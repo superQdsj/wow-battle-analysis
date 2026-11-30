@@ -2,9 +2,8 @@ import unittest
 
 from battle_analysis import analyzer, mechanics, validator
 from battle_analysis.collector import read_sample
-from phase13 import run as p13
+from battle_analysis import dungeon as p13, paths
 
-ROOT = p13.ROOT
 
 
 def event(ref, timestamp, kind, source, target, ability, **fields):
@@ -245,9 +244,9 @@ class LifecycleAndHitSummaryTests(unittest.TestCase):
 class DazarGildedOfflineRegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.samples = {s['id']: s for s in p13.read_json(ROOT / 'phase14/samples.json')}
+        cls.samples = {s['id']: s for s in p13.read_json(paths.KINGS_REST_COHORT)}
         cls.spec = next(
-            spec for spec in p13.read_json(ROOT / 'phase13/mechanics.json')['2143']
+            spec for spec in p13.read_json(p13.MECHANICS_PATH)['2143']
             if spec['key'] == 'gilded'
         )
         config = mechanics.read_config()
@@ -256,7 +255,7 @@ class DazarGildedOfflineRegressionTests(unittest.TestCase):
 
     def analyze_team(self, team_id):
         sample = self.samples[team_id]
-        path = ROOT / sample['pulls']['2143']
+        path = paths.resolve(sample['pulls']['2143'])
         if not (path / 'fights.json').is_file():
             self.skipTest(f'Cached raw pull missing: {path}')
         loaded = read_sample(path, sample, 2143)

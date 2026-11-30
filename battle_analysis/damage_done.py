@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
+from . import paths
 from .collector import EVIDENCE_ROOT, WCL, next_event_cursor, read_report
 
 
@@ -227,7 +228,7 @@ def enrich(rounds, meta, fight, pull, effect, cache):
 
 
 def add_options(parser):
-    parser.add_argument('--damage-done-cache', type=Path, default=Path('.wcl-cache'),
+    parser.add_argument('--damage-done-cache', type=Path, default=paths.wcl_cache(),
                         help='cache root for targeted DamageDone data')
     parser.add_argument('--collect-damage-done', action='store_true',
                         help='fetch missing DamageDone windows online')
@@ -239,7 +240,7 @@ def from_options(options):
 
 def main():
     parser = argparse.ArgumentParser(description='Import a complete targeted DamageDone response')
-    parser.add_argument('--cache', type=Path, default=Path('.wcl-cache'))
+    parser.add_argument('--cache', type=Path, default=paths.wcl_cache())
     parser.add_argument('request', type=Path)
     parser.add_argument('response', type=Path)
     args = parser.parse_args()

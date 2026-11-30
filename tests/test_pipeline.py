@@ -9,6 +9,7 @@ from battle_analysis.aggregator import classify_casts
 from battle_analysis.analyzer import closest_absorb, waves_from_events
 from battle_analysis.cohort import ranked_candidates
 from battle_analysis.collector import STREAMS, WCL, cached_sample, choose_pull
+from battle_analysis import paths
 from battle_analysis.pipeline import FROZEN, ROOT
 
 
@@ -106,7 +107,7 @@ class CollectorTests(unittest.TestCase):
 class FrozenCohortTests(unittest.TestCase):
     def test_replay_matches_phase_nine_and_repairs_team_seven(self):
         samples = json.loads(FROZEN.read_bytes())
-        if not all((ROOT/sample['raw']/'fights.json').is_file() for sample in samples):
+        if not all((paths.resolve(sample['raw'])/'fights.json').is_file() for sample in samples):
             self.skipTest('The frozen cohort raw pages are not checked in')
         with TemporaryDirectory() as directory:
             output = Path(directory)/'results'

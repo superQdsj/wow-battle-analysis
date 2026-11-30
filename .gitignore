@@ -21,21 +21,25 @@ __pycache__/
 .venv/
 venv/
 env/
+*.egg-info/
 
 # Environment & credentials
 .env
 .env.*
 
-# Raw Warcraft Logs API dumps (root raw/ and phase*/**/raw/)
-raw/
-phase9/rankings/
+# Data root: raw WCL caches, imported responses and derived inputs (docs/data.md)
+/data/
 
-# Large generated analysis JSON outputs
-evidence.json
-phase9/comparison.json
-healing-by-round.json
-team-defense-by-round.json
-
-# Unified analysis cache and default output
-.wcl-cache/
+# Generated analysis outputs
 /results/
+
+# Legacy cache locations from before Phase 21 (tools/migrate_data.py moves them into data/)
+/raw/
+.wcl-cache/
+
+# Generated outputs kept next to archived phase code
+archive/**/evidence.json
+archive/**/raw/
+archive/phase09/comparison.json
+archive/phase09/rankings/
+archive/early/*.json

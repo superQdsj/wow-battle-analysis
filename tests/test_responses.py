@@ -6,28 +6,27 @@ from unittest.mock import patch
 
 from battle_analysis import analyzer, mechanics, skills, validator
 from battle_analysis.collector import read_sample
-from phase13 import run as p13
-from phase14 import analyze_cohort as p14
+from battle_analysis import dungeon as p13, paths
+from battle_analysis import dungeon_cohort as p14
 
-ROOT = p13.ROOT
-EXPERIMENT = ROOT / 'results/experiments/drain-fluids/candidates.json'
+EXPERIMENT = paths.experiments_data() / 'drain-fluids/candidates.json'
 
 
 def drain_config():
-    return next(spec for spec in p13.read_json(ROOT / 'phase13/mechanics.json')['2142']
+    return next(spec for spec in p13.read_json(p13.MECHANICS_PATH)['2142']
                 if spec['key'] == 'drain')
 
 
 def replay_five_pulls(output):
     """Run both production serializers against just the Phase 16 cohort."""
     read_json = p13.read_json
-    samples = read_json(ROOT / 'phase14/samples.json')
+    samples = read_json(paths.KINGS_REST_COHORT)
     spec = drain_config()
 
     def scoped_json(path):
-        if path == ROOT / 'phase13/mechanics.json':
+        if path == p13.MECHANICS_PATH:
             return {'2142': [spec]}
-        if path == ROOT / 'phase13/samples.json':
+        if path == p13.SAMPLES_PATH:
             return samples
         return read_json(path)
 
@@ -198,9 +197,9 @@ class ResponseTests(unittest.TestCase):
 
 class CachedResponseTests(unittest.TestCase):
     def test_experiment_parity_and_final_outputs(self):
-        samples = p13.read_json(ROOT / 'phase14/samples.json')
+        samples = p13.read_json(paths.KINGS_REST_COHORT)
         if not EXPERIMENT.is_file() or not all(
-            (ROOT / sample['pulls']['2142'] / 'fights.json').is_file() for sample in samples
+            (paths.resolve(sample['pulls']['2142']) / 'fights.json').is_file() for sample in samples
         ):
             self.skipTest('Requires the five offline caches and the independent experiment artifact')
         original = p13.read_json(EXPERIMENT)
@@ -228,7 +227,7 @@ class CachedResponseTests(unittest.TestCase):
                     self.assertEqual(p13_mech['damageByID'], {'267618': p14_mech['hitCount']})
                     damage_count += p14_mech['hitCount']
 
-                    loaded = read_sample(ROOT / sample['pulls']['2142'], sample, 2142)
+                    loaded = read_sample(paths.resolve(sample['pulls']['2142']), sample, 2142)
                     disabled = {key: value for key, value in rule.items() if key != 'responseAnalysis'}
                     if 'expectedDamageOffsetsMs' in rule.get('responseAnalysis', {}):
                         disabled['expectedDamageOffsetsMs'] = rule['responseAnalysis']['expectedDamageOffsetsMs']

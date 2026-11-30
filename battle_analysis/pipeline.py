@@ -2,12 +2,12 @@
 import json
 from pathlib import Path
 
-from . import aggregator, analyzer, cohort, mechanics, skill_review, validator
+from . import aggregator, analyzer, cohort, mechanics, paths, skill_review, validator
 from .collector import PullSelectionError, WCL, cached_sample
 from .guide_input import guide_input
 
-ROOT = Path(__file__).resolve().parent.parent
-FROZEN = ROOT/'phase9/cohort.json'
+ROOT = paths.REPO_ROOT
+FROZEN = paths.GOLDEN_SERPENT_COHORT
 
 
 def write_json(path, value):

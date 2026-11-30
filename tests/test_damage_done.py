@@ -6,14 +6,13 @@ import unittest
 from unittest.mock import patch
 
 from battle_analysis import damage_done, skills
-from phase13 import run as p13
-from phase14 import analyze_cohort as p14
+from battle_analysis import dungeon as p13, paths
+from battle_analysis import dungeon_cohort as p14
 
-ROOT = p13.ROOT
 SCOPE = ('test', 11, 1)
 EFFECT = {'damageSpellIds': [321], 'queryWindowMs': [-100, 300],
           'matchWindowMs': [0, 100], 'target': 'mechanicCaster'}
-EXPERIMENTS = ROOT / 'results/experiments'
+EXPERIMENTS = paths.experiments_data()
 
 
 def event(timestamp, **fields):
@@ -133,13 +132,13 @@ def import_cohort(cache):
 
 def replay_cohort(output, cache):
     read_json = p13.read_json
-    samples = read_json(ROOT / 'phase14/samples.json')
-    spec = next(spec for spec in read_json(ROOT / 'phase13/mechanics.json')['2140'] if spec['key'] == 'arc')
+    samples = read_json(paths.KINGS_REST_COHORT)
+    spec = next(spec for spec in read_json(p13.MECHANICS_PATH)['2140'] if spec['key'] == 'arc')
 
     def scoped_json(path):
-        if path == ROOT / 'phase13/mechanics.json':
+        if path == p13.MECHANICS_PATH:
             return {'2140': [spec]}
-        if path == ROOT / 'phase13/samples.json':
+        if path == p13.SAMPLES_PATH:
             return samples
         return read_json(path)
 
@@ -156,8 +155,8 @@ def replay_cohort(output, cache):
 
 class DamageDoneReplayTests(unittest.TestCase):
     def test_five_cached_reports_reach_both_structured_outputs(self):
-        samples = p13.read_json(ROOT / 'phase14/samples.json')
-        if not all((ROOT / sample['pulls']['2140'] / 'fights.json').is_file() for sample in samples):
+        samples = p13.read_json(paths.KINGS_REST_COHORT)
+        if not all((paths.resolve(sample['pulls']['2140']) / 'fights.json').is_file() for sample in samples):
             self.skipTest('Requires the five offline Arc Lightning reports')
         with TemporaryDirectory() as directory:
             output = Path(directory)

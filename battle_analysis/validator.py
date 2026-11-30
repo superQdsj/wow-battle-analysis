@@ -2,10 +2,8 @@
 from collections import Counter
 from hashlib import sha256
 import json
-from pathlib import Path
 
-
-PHASE9_BASELINE = Path(__file__).with_name('phase9_baseline.json')
+from .paths import PHASE9_BASELINE
 
 
 def canonical(data):

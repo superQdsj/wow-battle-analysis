@@ -1,12 +1,13 @@
 """Build a review queue from mechanic-adjacent WCL events."""
 from collections import defaultdict
 import json
-from pathlib import Path
+
+from .paths import SKILL_REVIEWS
 
 from .skills import (AURAS, CAST_TO_AURA, CAST_TO_HEAL, CROSS_SPEC_EFFECTS,
                      PERIODIC_HEAL_AURAS, RECOVERY, SUPPORT)
 
-DEFAULT_REVIEWS = Path(__file__).with_name('skill_reviews.json')
+DEFAULT_REVIEWS = SKILL_REVIEWS
 STATUSES = {'observed_only', 'reviewed_non_defensive', 'reviewed_defensive'}
 KNOWN = AURAS.keys() | CAST_TO_AURA.keys() | CAST_TO_HEAL.keys() | set(CAST_TO_HEAL.values()) | (
     SUPPORT | RECOVERY.keys() | PERIODIC_HEAL_AURAS.keys() | CROSS_SPEC_EFFECTS.keys()

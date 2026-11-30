@@ -8,6 +8,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from . import paths
+
 
 HOST = 'https://www.warcraftlogs.com'
 FIGHTS = '''query($code:String!,$fight:Int!){reportData{report(code:$code){
@@ -207,7 +209,7 @@ def read_sample(raw, sample, encounter_id):
 
 
 def cached_sample(client, sample, encounter_id, cache, root, offline):
-    legacy = root/sample['raw'] if sample.get('raw') else None
+    legacy = paths.resolve(sample['raw'], root) if sample.get('raw') else None
     if legacy is not None and legacy.exists():
         return legacy, read_sample(legacy, sample, encounter_id)
     code, fight, pull = sample['code'], sample['fight'], sample.get('pull')
