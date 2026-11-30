@@ -19,7 +19,7 @@
   ],
   "2140": [
     {"key":"backhand","name":"Debilitating Backhand / Shattered Defenses","base":"Debilitating Backhand","priority":"tank","dps":"团队资源留给分摊；给坦克击退后拉开留空间。","healer":"单体外部与团队分摊保护分开排。"},
-    {"key":"barrel","name":"Barrel Through","npc":[269808],"cast":[267494],"damage":[1310761,266951],"window":[-50,7000],"priority":"team","dps":"按预告集合分摊并用适用的物理或范围减伤。","healer":"安排分摊团队保护，随后接坦克单体。","note":"267494 是预告，266951 是后续冲锋。预告仅计一次，部分预告无命中。"},
+    {"key":"barrel","name":"Barrel Through","npc":[269808],"cast":[267494],"damage":[1310761,266951],"window":[-50,7000],"responseAnalysis":{"castSpellIds":[31224,1856,58984,642]},"priority":"team","dps":"按预告集合分摊并用适用的物理或范围减伤。","healer":"安排分摊团队保护，随后接坦克单体。","note":"267494 是预告，266951 是后续冲锋。预告仅计一次，部分预告无命中。"},
     {"key":"sever","name":"Severing Axe","npc":[269811],"cast":[266231],"damage":[266231],"window":[-50,10000],"target":"single","priority":"target","dps":"中斧者按血量自保，避开旋斧。","healer":"跟进出血，再决定是否用单体外部。"},
     {"key":"whirl","name":"Whirling Axes","npc":[269811],"cast":[266206],"damage":[266206,266191],"mode":"casts","priority":"avoid","dps":"避开近身旋斩和移动斧刃。","healer":"误中时补单体。","note":"斧刃可延后命中，伤害独立列出，不强配最近施法。"},
     {"key":"arc","name":"Arc Lightning","npc":[269810],"cast":[1305810],"damage":[1305810],"window":[-50,250],"responseAnalysis":{"castSpellIds":[23920],"preCastLookbackMs":2000,"damageDone":{"damageSpellIds":[23920],"queryWindowMs":[-100,300],"matchWindowMs":[0,100],"target":"mechanicCaster"}},"priority":"team","dps":"注意连锁波及，分摊后留短自保。","healer":"平时常规群疗，优先处理分摊重叠。"},

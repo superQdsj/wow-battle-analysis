@@ -201,6 +201,26 @@ class BoundaryOutputTests(unittest.TestCase):
         self.assertTrue(all('boundary' not in entry for entry in entries))
 
 
+class BarrelResponseTests(unittest.TestCase):
+    def test_zero_hit_barrel_rounds_keep_drop_threat_casts(self):
+        """ISS-003: the response module records Vanish/Shadowmeld in zero-hit Barrel Through windows."""
+        from battle_analysis import analyzer, mechanics
+        _, encounter = mechanics.encounter(mechanics.read_config(), 2140)
+        spec = next(spec for spec in replay.load_catalog()[2140] if spec['key'] == 'barrel')
+        rule = replay.engine_rule(spec, encounter)
+        expected = {('team-01', 7): 58984, ('team-02', 8): 1856}
+        for team in ('team-01', 'team-02'):
+            _, loaded = cohort_pull(team, 2140)
+            evidence = analyzer.analyze(loaded, encounter, rule)
+            for round_data in evidence['rounds']:
+                spells = {row['playerCast']['abilityGameID'] for row in round_data['responseAnalysis']['candidates']}
+                if (team, round_data['round']) in expected:
+                    self.assertEqual(round_data['pulseCount'], 0)
+                    self.assertIn(expected[team, round_data['round']], spells)
+                elif round_data['pulseCount']:
+                    self.assertFalse(spells & {1856, 58984})
+
+
 class PullViewTests(unittest.TestCase):
     def test_party_window_and_selection(self):
         sample, loaded = cohort_pull('team-02', 2139)
