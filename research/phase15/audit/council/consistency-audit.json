@@ -1,0 +1,120 @@
+[
+  {
+    "conflictId": "CT-CON-001",
+    "encounterId": 2140,
+    "claimIds": ["CT-027", "CT-045", "CT-052"],
+    "guidesAndLines": [
+      "phase14/elemental-shaman.md:17,66",
+      "phase14/holy-paladin.md:71-73",
+      "phase14/five-player-team.md:66"
+    ],
+    "conflictDescription": "elemental-shaman.md (L17, L66) claims there were 4 Blessing of Protection (BoP) casts on Council P3 Barrel Through and ALL 4 went to Elemental Shaman, whereas holy-paladin.md (L71–73) lists 5 BoP casts (4 to Elemental Shaman AND 1 to Subtlety Rogue in team-05 R6), and five-player-team.md (L66) says BoP goes to Elemental Shaman or Subtlety Rogue.",
+    "rawDataEvidence": "5 BoP (1022) casts across the 5 Council fights: team-01 R6 (213.3s -> Elemental), team-02 R6 (185.1s -> Elemental), team-03 R8 (279.7s -> Elemental), team-04 R7 (244.0s -> Elemental), AND team-05 R6 (199.6s -> Subtlety Rogue, 266951 hitType=10 IMMUNE). Verified in computed-stats.json#cohort.barrelThrough.bopCastsAllTeams.",
+    "correctExplanation": "Holy Paladin cast BoP 5 times (once per fight) on whichever non-tank DPS was targeted by P3 Barrel Through: 4/5 times Elemental Shaman, 1/5 times Subtlety Rogue (team-05 R6). elemental-shaman.md only checked Elemental Shaman's own incoming buffs (4) and erroneously wrote '4 次 BoP 全给元素萨'.",
+    "impactScope": "Elemental Shaman, Subtlety Rogue, Holy Paladin, Five-Player Team guides.",
+    "severity": "P1",
+    "unifiedStandard": "统一表述：5 场部落议会 P3 共施放 5 次保护祝福（每场 1 次：4 次给元素萨、1 次在 team-05 R6 给敏锐贼），原则为“谁被点名且可吃保护就给谁出人群单吃”，5/5 次均触发 hitType=10 物理免疫（0 伤害）。"
+  },
+  {
+    "conflictId": "CT-CON-002",
+    "encounterId": 2140,
+    "claimIds": ["CT-009", "CT-016", "CT-021", "CT-031", "CT-040", "CT-045", "CT-047", "CT-053"],
+    "guidesAndLines": [
+      "phase14/arms-warrior.md:20,71,74",
+      "phase14/holy-paladin.md:73,81",
+      "phase14/blood-death-knight.md:68",
+      "phase14/elemental-shaman.md:75",
+      "phase14/subtlety-rogue.md:63",
+      "phase14/five-player-team.md:68"
+    ],
+    "conflictDescription": "Direct contradiction on team-05's Rallying Cry (97462) and P3 R8 hard-soak combo: arms-warrior.md (L20, L71, L74) and holy-paladin.md (L81) correctly state team-05 cast Rallying Cry in P2 Barrel R2 (100.1s) and ONLY team-03 R7 & team-04 R8 had Rallying Cry in P3; meanwhile blood-death-knight.md (L68), elemental-shaman.md (L75), subtlety-rogue.md (L63), five-player-team.md (L68), and holy-paladin.md (L73 — self-contradicting its own L81!) falsely claim team-05 ALSO synced Rallying Cry with AMZ in P3 R8 (and five-player-team.md L68 even misassigns team-03's R7 hard soak to R8!).",
+    "rawDataEvidence": "Exactly 3 Rallying Cry (97462) casts across all 5 Council fights: team-03 at 242.38s (P3 R7), team-04 at 283.69s (P3 R8), team-05 at 100.09s (P2 R2). Exactly 3 AMZ (51052) casts: team-03 at 241.29s (P3 R7), team-04 at 284.78s (P3 R8), team-05 at 279.78s (P3 R8). In team-05 R8, Holy Paladin cast Soulcoil Barrier (277.35s) instead of Rallying Cry; in team-04 R8, Soulcoil was NOT used. Verified in computed-stats.json#cohort.rallyingCry5Fights and amz5Fights.",
+    "correctExplanation": "Only 2/3 P3 hard-soak rounds synced AMZ + Rallying Cry (team-03 R7, team-04 R8); team-05 used Rallying Cry in P2 R2 and substituted Holy Paladin Soulcoil Barrier alongside AMZ in P3 R8.",
+    "impactScope": "All 6 guides (subtlety-rogue, arms-warrior, elemental-shaman, blood-death-knight, holy-paladin, five-player-team).",
+    "severity": "P1",
+    "unifiedStandard": "统一三轮 P3 硬分摊实测组合：team-03 R7 = AMZ + 集结呐喊 + 斗篷 + 星界；team-04 R8 = AMZ + 集结呐喊 + 斗篷 + 星界 + 剑在人在；team-05 R8 = AMZ + Soulcoil Barrier + 斗篷 + 星界 + 土元素 + 剑在人在（team-05 集结呐喊交于 P2 R2 100.1s）。"
+  },
+  {
+    "conflictId": "CT-CON-003",
+    "encounterId": 2140,
+    "claimIds": ["CT-036", "CT-047", "CT-049"],
+    "guidesAndLines": [
+      "phase14/blood-death-knight.md:62,114",
+      "phase14/holy-paladin.md:80-83"
+    ],
+    "conflictDescription": "blood-death-knight.md (L62, L114) claims Holy Paladin cast/applied 14 Holy Bulwarks on Blood DK in P1 to stabilize co-pulled Royal Berserker bleeds, whereas holy-paladin.md mentions Holy Bulwark primarily for DPS (Subtlety/Elemental/Arms) and P2 Backhand rather than 14 P1 casts on tank.",
+    "rawDataEvidence": "Holy Paladin cast Holy Bulwark (432459) 28 times across 5 Council fights: 11 -> Elemental, 9 -> Arms, 6 -> Subtlety, 2 -> Holy, and ZERO (0/28!) directly on Blood DK! Blood DK received only 5 passive/Lightsmith-bounce Holy Bulwark buff (432496) intervals in P1 across all 5 fights (0, 2, 1, 1, 1). '14' was the number of multi-tick Bloodthirsty Axe hit-coverage links in allocation.json.",
+    "correctExplanation": "Holy Paladins NEVER directly targeted Blood DK with Holy Bulwark (432459) on Council; BDK only received incidental bounce buffs (5 in P1 across 5 fights) that happened to cover 14 individual bleed ticks.",
+    "impactScope": "Blood Death Knight and Holy Paladin guides.",
+    "severity": "P1",
+    "unifiedStandard": "统一口径：5 场议会中奶骑对血 DK 直接施放神圣壁垒为 0/28 次（全部直接施放给脆皮 DPS 或自保），血 DK 在 P1 仅通过天赋联动获得 5 次壁垒 Buff 覆盖。"
+  },
+  {
+    "conflictId": "CT-CON-004",
+    "encounterId": 2140,
+    "claimIds": ["CT-007", "CT-029", "CT-043", "CT-045", "CT-052"],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:60-61",
+      "phase14/arms-warrior.md:70,74",
+      "phase14/elemental-shaman.md:72",
+      "phase14/holy-paladin.md:66-67,71",
+      "phase14/five-player-team.md:64,66"
+    ],
+    "conflictDescription": "Barrel Through round numbering jumps mysteriously from P2 'R1–R4' to P3 'R6–R8' across subtlety-rogue.md, arms-warrior.md, holy-paladin.md, and five-player-team.md (completely omitting R5!), while elemental-shaman.md L72 says '4–5 轮' without explaining R5, and five-player-team.md L66 claims 5/5 teams used BoP+DS on R6/R7 when team-01 had only 7 casts (Shadowmelded R7) and team-03 hard-soaked R7.",
+    "rawDataEvidence": "Across 5 fights (39 Barrel 267494 casts): R1–R4 occurred in P2 in 5/5 teams (20 group soaks); R5 occurred at late P2 (~143–161s) in 5/5 teams — in team-02 (143.1s, 6.08M, Purgatory trigger!) & team-04 (154.3s, 4.70M) R5 completed as a 5th P2 group soak, while in team-01/03/05 Aka'ali died during the 6s R5 cast (0 hits)! P3 ghost Barrels were R6–R7 in team-01 (2 casts: R6 Ele BoP, R7 Arms Shadowmeld cancel) and R6–R8 in teams 02–05 (3 casts each, including team-02 R8 Rogue Vanish cancel).",
+    "correctExplanation": "R5 is the late-P2 Barrel Through cast: 2/5 teams ate R5 as a full 5th P2 soak (team-02/04), while 3/5 teams killed Aka'ali before R5 finished casting (0 hits), which is why P3 ghost Barrels start at index R6.",
+    "impactScope": "All 6 guides.",
+    "severity": "P1",
+    "unifiedStandard": "统一轮次说明：P2 固定出 4–5 轮分摊（R1–R4 必吃；R5 在 3/5 队因击杀 Aka'ali 中断为 0 命中，在 team-02/04 实测落地成第 5 轮分摊）；P3 鬼魂冲锋从 R6 起算（共 2–3 轮：R6–R7 或 R6–R8）。"
+  },
+  {
+    "conflictId": "CT-CON-005",
+    "encounterId": 2140,
+    "claimIds": ["CT-002", "CT-017", "CT-029", "CT-035", "CT-038"],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:56",
+      "phase14/holy-paladin.md:67",
+      "phase14/five-player-team.md:60",
+      "phase14/arms-warrior.md:63",
+      "phase14/elemental-shaman.md:65",
+      "phase14/blood-death-knight.md:64"
+    ],
+    "conflictDescription": "Unlabeled unit mixing across guides (Known Issue #14): subtlety-rogue.md, holy-paladin.md, and five-player-team.md report PER-FIGHT team totals (e.g., Arc Lightning '总伤 26.8–34.9M', Barrel '总伤 17.3–25.8M'), whereas arms-warrior.md, elemental-shaman.md, and blood-death-knight.md use the EXACT SAME label '总伤' for 5-FIGHT CUMULATIVE single-player totals (e.g., Blood DK Arc '总伤 52.60M', Arms Arc '总伤 38.89M', Ele Barrel '总伤 25.40M') — making a single player's '总伤' look LARGER than the whole 5-man party's '总伤'!",
+    "rawDataEvidence": "Per-fight 5-player Arc Lightning raw total = 26.84M–34.94M (5-fight 5-player total = 156.70M). Single-player 5-fight cumulative Arc Lightning raw total: Blood DK = 52.60M (~10.52M/fight), Arms = 38.89M (~7.78M/fight), Subtlety = 34.37M, Holy = 26.05M, Elemental = 4.79M.",
+    "correctExplanation": "The two groups of guides used incompatible denominators ('单场全队总伤' vs '5 场单人累计承伤') under the identical label '总伤'.",
+    "impactScope": "All 6 guides.",
+    "severity": "P2",
+    "unifiedStandard": "强制所有伤害数字显式标注口径与单位：全队视角统一写“单场全队总伤（范围）”，单职业视角统一写“5 场个人累计承伤（场均 X.XXM）”。"
+  },
+  {
+    "conflictId": "CT-CON-006",
+    "encounterId": 2140,
+    "claimIds": ["CT-013", "CT-053", "CT-057"],
+    "guidesAndLines": [
+      "phase14/five-player-team.md:68",
+      "phase14/subtlety-rogue.md:68,104",
+      "phase14/holy-paladin.md:83"
+    ],
+    "conflictDescription": "Inconsistent and factually false fast/slow fight-duration cutoffs for P3 R8 Barrel Through: five-player-team.md L68 sets the cutoff at '>285 秒', whereas subtlety-rogue.md L104 & holy-paladin.md L83 set it at '290s+' (and subtlety-rogue.md L68 says '295–300 秒'). In reality, team-02 finished in 284.69s (under ALL cutoffs!) and STILL spawned R8 Barrel at 263.3s AND 16 Arc Lightnings!",
+    "rawDataEvidence": "Durations vs Barrel/Arc counts: team-02 = 284.69s (8 Barrels, 16 Arcs — fastest kill, most P3 mechanics!), team-01 = 285.18s (7 Barrels, 15 Arcs), team-05 = 290.97s (8 Barrels, 15 Arcs), team-04 = 294.53s (8 Barrels, 13 Arcs), team-03 = 297.38s (8 Barrels, 14 Arcs).",
+    "correctExplanation": "Because Council is a 3-phase sequential fight, P3 mechanic count depends on P3 phase duration (Zanazal kill time), NOT total encounter duration.",
+    "impactScope": "Five-player team, Subtlety Rogue, and Holy Paladin guides.",
+    "severity": "P2",
+    "unifiedStandard": "全攻略统一取消总时长 285s/290s 分界线，统一改用【P3 单阶段耗时（Zanazal 激活后约 105s+ 出第 3 轮鬼魂冲锋）】作为快慢队判定标准。"
+  },
+  {
+    "conflictId": "CT-CON-007",
+    "encounterId": 2140,
+    "claimIds": ["CT-022", "CT-058"],
+    "guidesAndLines": [
+      "phase14/arms-warrior.md:17,75,117",
+      "phase14/five-player-team.md:13"
+    ],
+    "conflictDescription": "arms-warrior.md L17 & five-player-team.md L13 establish the core rule '武器战魔法伤害首选法术反射', yet arms-warrior.md L117 explicitly contradicts this by stating '部落议会 | 法术反射（魔法）：常规不用' — even though Arc Lightning is Nature magic and all 5 Warriors cast Spell Reflection 23 times in P3 (17 reflections!).",
+    "rawDataEvidence": "24 Spell Reflection (23920) casts on Council (23 in P3 across all 5 teams), 17 early-consumed at exact Arc Lightning cast timestamps (0–91ms delta, 0 damage to Warrior); team-02 Warrior without Spell Reflection was one-shot from 100% HP by Arc Lightning R1 (+159.47s).",
+    "correctExplanation": "Engine blind spot missed reflected hits (0 damage-taken events), causing arms-warrior.md to erroneously exclude Spell Reflection on Council.",
+    "impactScope": "Arms Warrior and Five-Player Team guides.",
+    "severity": "P0",
+    "unifiedStandard": "统一确认武器战在部落议会 P3 必须高频使用法术反射（23920）反射 Arc Lightning，与其他 Boss 的魔法减伤总则完全一致。"
+  }
+]

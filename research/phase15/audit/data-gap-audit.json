@@ -1,0 +1,1425 @@
+{
+  "summary": {
+    "totalGaps": 52,
+    "byCategoryMultiLabel": {
+      "EXISTING_RAW_DATA": 35,
+      "KNOWLEDGE_REQUIRED": 17,
+      "ADDITIONAL_API_REQUIRED": 16,
+      "NOT_RELIABLY_OBSERVABLE": 7
+    },
+    "bySeverity": {
+      "P1": 20,
+      "P2": 16,
+      "P0": 10,
+      "P3": 6
+    },
+    "engineChangeNeededCount": 47,
+    "additionalApiNeededCount": 16,
+    "affectsReleaseCount": 28
+  },
+  "tankDataSpecialAudit": {
+    "scope": "Section 10.3 Blood Death Knight Structural Data Audit across all 20 Boss fights",
+    "meleeDamageShareVerified": {
+      "meleeHits": 2900,
+      "meleeRawM": 573.48,
+      "meleeActualM": 209.0,
+      "meleeAbsorbedM": 364.48,
+      "meleeParried": 1510,
+      "nonMeleeRawM": 472.65,
+      "totalRawM": 1046.13,
+      "meleePctOfRaw": 54.82,
+      "verdict": "CONFIRMED (54.82% vs claimed 54.8%; Mchimba reaches 85.29%, Council 58.08%, Golden Serpent 53.5%, Dazar 40.05%)."
+    },
+    "omittedSurvivalWindowsFromExcludingMelee": "CONFIRMED CRITICAL: In team-02 Council (2140), Blood DK survived unparried Backhand R4 + Barrel Through R5 (2.57M) only to be dropped to 1 HP and proc Purgatory (114556/116888, 542k save) 0.511s later by a 2.09M Akaali MELEE auto-attack. Across all 84 tank-buster rounds, 83/84 (98.8%) had melee hits within ±3s (278 hits, 53.95M raw damage).",
+    "bloodShieldDrainedByMelee": {
+      "meleeAbsorbsCount": 935,
+      "meleeAbsorbsM": 231.15,
+      "nonMeleeAbsorbsCount": 353,
+      "nonMeleeAbsorbsM": 91.94,
+      "meleeSharePct": 71.54,
+      "within3sOfTankBusterM": 20.08,
+      "verdict": "71.54% of Blood Shield absorption (231.15M) is consumed by melee auto-attacks, including 20.08M within ±3s of tank-busters."
+    },
+    "drwAndDeathPactCooldownMonitoring": "CONFIRMED OMITTED from allocation.json (DRW 53 casts only in SUPPORT buff 81256; Death Pact 8 casts only in heal + healing-absorb removedebuff 48743).",
+    "existingRawResourceReconstruction": {
+      "runicPower": "EXISTING_RAW_DATA: classResources(type=6) present on 2,068/4,184 BDK damage-taken events and 9,026/9,026 (100%) BDK healing events.",
+      "boneShieldStacks": "EXISTING_RAW_DATA: 195181 has 785 removebuffstack + 690 applybuffstack + 1,670 refreshbuff events with exact stack counts.",
+      "hpAndShieldSnapshots": "EXISTING_RAW_DATA: hitPoints, maxHitPoints, absorb present on damage-taken and healing streams."
+    },
+    "deathStrikeTimingReinterpretation": "Current before/during/after effective healing rates suffer massive double-counting across overlapping windows (86/114 = 75.4% duplicated between Blade & Maul on Dazar; 95 duplicated between Tail & Gust on Golden Serpent) and ignore melee intake, Runic Power bank, and pre-hit Blood Shield generation.",
+    "engineSufficiencyConclusion": "INSUFFICIENT FOR COMPLETE TANK SURVIVAL GUIDE: Current engine only supports discrete boss-mechanic mitigation snapshots and cannot support a complete tank survival guide without integrating melee (abilityGameID=1), Blood Shield melee drain, existing Runic Power / Bone Shield stack streams, Purgatory/Death Pact debuffs, and deduplicated Death Strike accounting."
+  },
+  "gaps": [
+    {
+      "gapId": "GL-GAP-001",
+      "encounterId": 0,
+      "missingCapability": "坦克近战平砍（abilityGameID=1）与平砍消耗鲜血护盾分析（占血 DK 54.82% 总承伤、71.5% 鲜血护盾消耗、83/84 次重击 ±3s 内伴随 278 次平砍/53.95M）",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "2,900 次平砍与 935 次鲜血护盾平砍吸收已完整存在于原始 damage-taken 与 healing 缓存，但 phase13/run.py 与 analyze_cohort.py 主动过滤 abilityGameID!=1。",
+      "requiredDataOrKnowledge": "将近战平砍与平砍期鲜血护盾消耗纳入坦克时间轴与连续承压窗口统计。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "Blood",
+        "phase14/blood-death-knight.md",
+        "phase14/role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "为坦克增加平砍压力窗口统计模块（保留 abilityGameID=1，拆分平砍 vs 技能承伤与血盾消耗），不需新增 API 采集。",
+      "sourceAgent": "Master (Global)"
+    },
+    {
+      "gapId": "GL-GAP-002",
+      "encounterId": 0,
+      "missingCapability": "血 DK 符能、血量/护盾快照与白骨之盾层数重建",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "damage-taken（2,068 笔）与 healing（9,026 笔）已有 classResources(type=6 符能)、hitPoints/maxHitPoints/absorb；buffs 已有 195181 的 1,475 次叠层变动事件。",
+      "requiredDataOrKnowledge": "在 analyzer.py 将 195181 加入 STACK_AURAS，并从 damage-taken/healing 提取重击前后符能与血量快照。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "Blood",
+        "phase14/blood-death-knight.md",
+        "phase14/role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "扩展 skills.STACK_AURAS 与事件快照读取逻辑。",
+      "sourceAgent": "Master (Global)"
+    },
+    {
+      "gapId": "GL-GAP-003",
+      "encounterId": 0,
+      "missingCapability": "百分比减伤伪装为 SPELL_ABSORBED 的语义区分（防御姿态 386208 恒定 15%、大墓地的意志 206967 低血量 35%）",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "原始 healing 流含 88 笔 386208 与 124 笔 206967 absorbed 事件，引擎将其与真实护盾池混标为'实吸'并计入 rawDamage。",
+      "requiredDataOrKnowledge": "明确区分百分比减伤日志项与消耗型护盾池，避免攻略误导玩家。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "Arms",
+        "Blood",
+        "phase14/arms-warrior.md",
+        "phase14/blood-death-knight.md",
+        "phase14/role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "在 skills.py 新增 PERCENT_MITIGATION_ABSORBS 集合，将 386208、206967 标注为百分比减伤而非护盾吸收。",
+      "sourceAgent": "Master (Global)"
+    },
+    {
+      "gapId": "GL-GAP-004",
+      "encounterId": 0,
+      "missingCapability": "80 ms 与 100 ms 伤害分段容差未在非基线机制统一（导致 4 个机制轮次分段分裂，包括 team-04 达萨 Gilded R4 16 跳误拆成 17 段）",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "phase13/run.py L59 硬编码 pulseToleranceMs=80；battle_analysis/mechanics.json 中 2142/2140/2143 仍为 80ms，仅 2139 Gust 改为了 100ms。",
+      "requiredDataOrKnowledge": "将所有多段/群伤机制脉冲聚类容差统一评估并校准至 100ms（或基于 tick 间距动态判定）。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "All",
+        "phase14/five-player-team.md",
+        "phase14/blood-death-knight.md",
+        "phase14/arms-warrior.md",
+        "phase14/elemental-shaman.md",
+        "phase14/subtlety-rogue.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "将 phase13/run.py L59 及 mechanics.json 的 pulseToleranceMs/absorbMatchMs 统一校准。",
+      "sourceAgent": "Master (Global)"
+    },
+    {
+      "gapId": "GL-GAP-005",
+      "encounterId": 0,
+      "missingCapability": "玩家真实死亡事件、炼狱/假死触发与战复上下文提取",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "damage-taken 中已有 hitPoints=0 与 overkill 字段可检出 2 次真实死亡（team-01 达萨敏锐贼、team-02 议会武器战），healing 中有 1 次 Shroud of Purgatory removedebuff，但缺少完整 WCL Deaths 事件流。",
+      "requiredDataOrKnowledge": "提取所有死亡与濒死事件作为实战高危反例，并可选补采 Deaths 事件流。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "endpoint": "WCL v2 reportData.report.events",
+        "eventType": "Deaths",
+        "fields": [
+          "timestamp",
+          "targetID",
+          "killerID",
+          "killingAbilityGameID",
+          "overkill"
+        ],
+        "scope": "All 5 reports / 20 boss pulls",
+        "problemsSolved": "完整捕捉所有玩家死亡与致命伤害归因，防止攻略遗漏被满血秒杀的高危机制",
+        "mustCollectBeforeRelease": false
+      },
+      "affectedSpecsAndGuides": [
+        "All",
+        "phase14/arms-warrior.md",
+        "phase14/subtlety-rogue.md",
+        "phase14/blood-death-knight.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P0",
+      "minimalFixPlan": "立即可从现有 damage-taken 的 hitPoints==0 / overkill 提取死亡反例写入攻略；长期补采 Deaths 流。",
+      "sourceAgent": "Master (Global)"
+    },
+    {
+      "gapId": "GL-GAP-006",
+      "encounterId": 0,
+      "missingCapability": "真实打断成功、驱散成功、Debuff 施加/移除与玩家天赋树配置（CombatantInfo / Interrupts / Dispels / Debuffs）",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "现有 5 个流仅含 Casts/DamageTaken/Buffs/Healing，不含 Interrupts、Dispels、Debuffs（仅有 9 条伴随 healing 的 removedebuff）及 CombatantInfo（天赋/装备/饰品列表）。",
+      "requiredDataOrKnowledge": "验证打断链归属、Gilded Destruction/Shattered Defenses/Desiccation/Entomb Debuff 精确起止、各队是否点出 90s 翅膀/90s 星界/幽魂之狼减伤等天赋。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "endpoint": "WCL v2 reportData.report.events & reportData.report.table(dataType: Summary)",
+        "eventType": "Interrupts, Dispels, Debuffs, CombatantInfo",
+        "fields": [
+          "sourceID",
+          "targetID",
+          "abilityGameID",
+          "extraAbilityGameID",
+          "timestamp",
+          "talents",
+          "gear"
+        ],
+        "scope": "All 5 reports / 20 boss pulls",
+        "problemsSolved": "彻底解决打断成功归属（#20/#37/#38）、Gilded DoT 施加免疫验证（#1/#2）、天赋依赖冷却验证（#7/#8）及幽魂之狼减伤天赋验证",
+        "mustCollectBeforeRelease": true
+      },
+      "affectedSpecsAndGuides": [
+        "All",
+        "all 6 guides",
+        "phase14/role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "对 5 份报告的 20 个 Boss pull 增采 Debuffs、Interrupts、Dispels 及开场 CombatantInfo（请求量极小，仅 20 次 pull 切片）。",
+      "sourceAgent": "Master (Global)"
+    },
+    {
+      "gapId": "GL-GAP-007",
+      "encounterId": 0,
+      "missingCapability": "team-02 至 team-05 的 Boss 间小怪转场施法缓存缺失",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "仅 team-01（plus24）在 phase13 采集了 Boss 间友方施法页；team-02..05 仅有各 Boss pull 内部切片，但 fights.json 已有全部转场时长。",
+      "requiredDataOrKnowledge": "补采 team-02..05 三个 Boss 间隙的 Casts(Friendlies) 页以验证 5 队真实转场冷却消耗。",
+      "engineChangeNeeded": false,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "endpoint": "WCL v2 reportData.report.events",
+        "eventType": "Casts (Friendlies)",
+        "fields": [
+          "timestamp",
+          "sourceID",
+          "abilityGameID",
+          "type"
+        ],
+        "scope": "team-02..05 x 3 inter-boss gaps (12 windows)",
+        "problemsSolved": "替代目前混用 +22 恢复德与单队 team-01 的转场冷却结论",
+        "mustCollectBeforeRelease": false
+      },
+      "affectedSpecsAndGuides": [
+        "All",
+        "phase14/five-player-team.md",
+        "phase14/role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "在发布前至少修正文案注明仅来自 team-01 单队实测，后续补采其余 4 队 12 个转场窗口。",
+      "sourceAgent": "Master (Global)"
+    },
+    {
+      "gapId": "GL-GAP-008",
+      "encounterId": 0,
+      "missingCapability": "武器战、血 DK 核心防御冷却未纳入 phase13/skills.json 冷却冲突监控；光环掌握缺少队友受覆 Buff；玩家完整施法坐标缺失",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "NOT_RELIABLY_OBSERVABLE"
+      ],
+      "existingRawDataStatus": "武器战/血 DK 施法均在 casts-friendlies（EXISTING_RAW_DATA）；光环掌握在 WCL buffs 流天然仅记施法者（NOT_RELIABLY_OBSERVABLE via buffs, 仅能结合距离/时间推断）；伤害/治疗事件已有 (x,y) 坐标（EXISTING_RAW_DATA）。",
+      "requiredDataOrKnowledge": "将武器战（法反/剑在人在/集结）与血 DK（符文刃舞/冰封/AMS/巫妖/死亡契约/AMZ）加入 cooldowns 监控；光环掌握标注为时间+距离推断而非队友 Buff 实证。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "Arms",
+        "Blood",
+        "Holy",
+        "phase14/arms-warrior.md",
+        "phase14/blood-death-knight.md",
+        "phase14/holy-paladin.md",
+        "phase14/role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "补齐 phase13/skills.json 冷却配置，在引擎和攻略中显式区分光环掌握的施法者 Buff 证据边界。",
+      "sourceAgent": "Master (Global)"
+    },
+    {
+      "gapId": "GS-GAP-001",
+      "encounterId": 2139,
+      "missingCapability": "利用 damage-taken 中已有的 unmitigatedAmount 与 mitigated 字段自动校验 Buff 真实减伤效果（防误判闪避 5277、法反 23920、光环掌握 31821）",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "100% 存在于现有 damage-taken-*.json（每笔非免疫命中均有 unmitigatedAmount、mitigated、amount、absorbed、buffs 快照）。独立脚本已据此证实：闪避在 Gust 提供 ~30% 减伤、法反提供 ~20% 减伤、光环掌握使无个人减伤队友承伤比下降 ~15%。",
+      "requiredDataOrKnowledge": "无需新增 API；需结合当前版本天赋知识（Elusiveness 修改 Evasion、Devotion Aura Mastery）解释检出的减伤比例。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "无需新增 API。",
+      "affectedSpecsAndGuides": [
+        "Subtlety (subtlety-rogue.md)",
+        "Arms (arms-warrior.md)",
+        "Holy (holy-paladin.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "在 analyzer.py 中增加同玩家有/无目标 Buff 时的 (amount+absorbed)/unmitigatedAmount 对比器；将 skills.py 中 5277 从“仅时间重叠”修正为需按版本/天赋核验的实际减伤候选。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-002",
+      "encounterId": 2139,
+      "missingCapability": "提取坦克近战平砍（abilityGameID=1）承伤、招架率与鲜血护盾被平砍消耗量",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "100% 存在于现有 damage-taken-*.json 与 healing-*.json！2139 5 场含 394 笔血 DK 平砍（110.81M 原始伤，占比 46.75%）、203 次招架（刃舞期 70.0% vs 无刃舞 26.3%）及 50.93M 鲜血护盾被平砍吸收（占比 73.6%，R1/R2 Tail 前 5s 消耗 307k–1,142k）。",
+      "requiredDataOrKnowledge": "无需新增 API，仅因 phase14/analyze_cohort.py L247 硬编码 `abilityGameID != 1` 排除了全部平砍。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "无需新增 API。",
+      "affectedSpecsAndGuides": [
+        "Blood (blood-death-knight.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "新增坦克平砍基线汇总模块（按 Boss 统计平砍占比、刃舞/非刃舞招架率及坦克重击前 5s 平砍消耗护盾量），纳入血 DK 攻略生成输入。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-003",
+      "encounterId": 2139,
+      "missingCapability": "从现有原始事件重建坦克连续资源状态（白骨之盾层数 + 受击/治疗瞬间符能存量）",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "100% 存在于现有原始缓存！buffs-*.json 每场含 91–143 条 195181(白骨之盾) applybuffstack/removebuffstack 事件；damage-taken 与 healing 事件均自带 classResources(type=6 Runic Power)。role-comparison.md L17/L57 声称“完全不可见”系误判！",
+      "requiredDataOrKnowledge": "仅需识别 classResources 中 type=6 为符能（数值除以 10 得实际符能），并将 195181 加入 skills.STACK_AURAS。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "无需新增 API（仅非受击/非治疗空档期缺少逐秒连续采样，但所有重击与灵打节点均精确可见）。",
+      "affectedSpecsAndGuides": [
+        "Blood (blood-death-knight.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P1",
+      "minimalFixPlan": "将 195181 加入 STACK_AURAS，并在 analyzer.py 对每次坦克重击与灵界打击输出骨盾层数与 classResources 符能快照。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-004",
+      "encounterId": 2139,
+      "missingCapability": "统计武器战防御姿态（386208）全战覆盖时长与覆盖率，并正确区分百分比减伤类 absorbed 事件（386208、206967）与有限护盾（77535、1307578）",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "100% 存在于现有 buffs-*.json 与 healing-*.json！独立脚本已直接算出 5 场黄金巨蛇防御姿态全战覆盖率为 0.0%–1.85%，并核实 386208 absorbed/raw 恒等于 0.1500（15% 减伤）。role-comparison.md L15/L58 声称“无法评估全程总时长”系误判！",
+      "requiredDataOrKnowledge": "需将 386208（防御姿态 15% DR）与 206967（大墓地的意志低血量 DR）标注为“百分比减伤型 absorbed 记账”，避免与护盾混淆；仅“精确 DPS 损失数值”才需要额外 damage-done API。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "全程覆盖率无需新增 API；若需量化 DPS 代价，另需新增 WCL `dataType: DamageDone` 查询（见 GS-GAP-011）。",
+      "affectedSpecsAndGuides": [
+        "Arms (arms-warrior.md)",
+        "Blood (blood-death-knight.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "在 skills.py 增加 PERCENT_DR_ABSORBS = {386208, 206967} 分类标签，并从 buffs 流输出防御姿态全程覆盖率。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-005",
+      "encounterId": 2139,
+      "missingCapability": "修复 80ms vs 100ms 脉冲聚类与吸收匹配容差不一致漏洞（导致 Spit R7 错拆 6 段、Tail 鲜血护盾漏算 0.18M）",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "全部事件均在现有缓存中：team-04 Spit R7 3 笔初始命中跨度 98ms（80ms 拆成 6 段，100ms 归为 5 段）；team-04 Tail R7 鲜血护盾吸收与命中时间差 82ms（80ms 容差直接丢弃 183,959 吸收！）。",
+      "requiredDataOrKnowledge": "phase13/run.py L59 对所有非 base 机制硬编码 pulseToleranceMs=80、absorbMatchMs=80，与 mechanics.json 中 Gust 的 100ms 不一致。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "无需新增 API。",
+      "affectedSpecsAndGuides": [
+        "Blood (blood-death-knight.md)",
+        "five-player-team.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "将 phase13/run.py L59 默认 pulseToleranceMs 与 absorbMatchMs 统一调整为 100ms（或按机制配置），并报警 unmatchedAbsorbs > 0。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-006",
+      "encounterId": 2139,
+      "missingCapability": "解决跨机制 [-10s, +5s] 治疗窗口重叠重复归窗问题（血 DK 95 笔灵打同时计入 Tail 与 Gust；元素萨 4 次 Spit 自然守护者被误归 Gust）",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "现有 healing-*.json 具有精确毫秒时间戳，完全支持按最近主因/非重叠区间或全局去重归窗。",
+      "requiredDataOrKnowledge": "analyzer.py L198 对每个机制独立拉取 [first-10s, last+5s] 全部治疗事件且不跨机制去重，导致相隔仅 3–6.5s 的 Spit / Tail / Gust 严重串窗。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "无需新增 API。",
+      "affectedSpecsAndGuides": [
+        "Blood (blood-death-knight.md)",
+        "Elemental (elemental-shaman.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "对治疗事件输出“全局唯一归属（按触发时刻所在激活机制优先）”与“重叠标记”，禁止在汇总文本把串窗治疗直接记为另一机制的实测次数。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-007",
+      "encounterId": 2139,
+      "missingCapability": "修正 mode='hits' 机制在 allocation.json 中按单笔命中生成链接以及保护技能未校验物理/魔法伤害类型与施法目标的缺陷",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "casts-friendlies-*.json 已包含准确施法目标 targetID，damage-taken-*.json 已包含 hitType=10 免疫标记与法术 ID。",
+      "requiredDataOrKnowledge": "1）phase13/run.py L180–192 对 mode='hits'（如 guardian）逐笔生成 link，使 1 次神圣壁垒被数成 11 次；2）analyzer/allocation 仅凭 Buff 时间重叠就把物理保护祝福(1022)归因给魔法 Spit/Gust；3）未区分直接施法与圣光锻造师被动共享 Buff。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "无需新增 API。",
+      "affectedSpecsAndGuides": [
+        "Blood (blood-death-knight.md)",
+        "Arms (arms-warrior.md)",
+        "Holy (holy-paladin.md)"
+      ],
+      "affectsRelease": true,
+      "severity": "P0",
+      "minimalFixPlan": "1）allocation.json 计数按唯一 cast ref 去重而非按 hitRefs 行数计数；2）为防御技能增加 damageSchool 约束（如 1022 仅匹配 Physical 机制，遇 Magic 机制显式标记 ineffective_school）。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-008",
+      "encounterId": 2139,
+      "missingCapability": "校验 Boss 是否叠加 Luster 护盾/增伤与卫兵 Released Inhibitors 触发时机（敌方 Buff 缺失）",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "缺失！核查全部 5 场 buffs-*.json 证实：0 条敌方 NPC Buff 事件（仅含友方玩家与友方召唤物），无法从现有缓存验证 5 队是否实现 0 层 Luster 或卫兵何时进入 <50% 血 Released Inhibitors。",
+      "requiredDataOrKnowledge": "需补采敌方 Buff 事件流。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": "WCL V2 GraphQL `reportData.report.events(dataType: Buffs, hostilityType: Enemies, fightIDs: [fight], startTime: pullStart, endTime: pullEnd)`；字段：timestamp, type, sourceID, targetID, abilityGameID, stack；范围：5 场 2139 Pull；可彻底验证 Animated Gold 是否撞 Boss 叠 Luster 及卫兵 Released Inhibitors 时刻；对当前攻略属非阻断（可先标 UNKNOWN，发布后补采），但若声称“0 叠层”则必须补采。",
+      "affectedSpecsAndGuides": [
+        "全部 6 份攻略（Lucre's Call / Animated Gold / Guardian 机制校验）"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "发布前在攻略中如实标注 Luster 叠层未通过日志直接验证（仅外查机制+控场施法）；下阶段补采 `Buffs (hostilityType: Enemies)`。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-009",
+      "encounterId": 2139,
+      "missingCapability": "验证玩家天赋配置（复仇之怒减 CD、星界转移 Planes Traveler、盗贼 Elusiveness/双充能佯攻、幽魂之狼减伤、圣光锻造师联动）与精确装备/属性",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "缺失！现有缓存无 `combatantinfo` 事件流，只能通过 Buff 持续时间(18s 翅膀)、施法间隔(91s 星界)和 unmitigatedAmount 减伤比(30% 闪避)间接反推天赋，无法 100% 直接读取 5 队天赋树。",
+      "requiredDataOrKnowledge": "需补采 CombatantInfo 事件以锁定具体天赋 ID 与英雄天赋树，并结合版本技能库解释 CD/效果差异。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": "WCL V2 GraphQL `reportData.report.events(dataType: CombatantInfo, fightIDs: [fight], startTime: pullStart, endTime: pullEnd)`；字段：sourceID, talents, gear, specID；范围：5 场 2139 Pull（每场仅 5 条记录，体积极小！）；可直接确认 Call of the Righteous、Planes Traveler、Elusiveness、Trickster/Deathstalker、Lightsmith 等关键天赋，决定 2/5/8 翅膀轴、R1→R4 星界轴、闪避 30% 减伤的适用前提；强烈建议作为下阶段最高性价比补采项。",
+      "affectedSpecsAndGuides": [
+        "Holy (holy-paladin.md)",
+        "Elemental (elemental-shaman.md)",
+        "Subtlety (subtlety-rogue.md)",
+        "Blood (blood-death-knight.md)",
+        "five-player-team.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "短期：在攻略中依据外部机制资料明确写出各排班的天赋前提；中期：每场仅补采 5 条 CombatantInfo 事件即可彻底消除天赋猜测。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-010",
+      "encounterId": 2139,
+      "missingCapability": "验证 Spit Gold Debuff 施加/移除（暗影斗篷预开免疫是否阻止落金池）及控场技能对 Animated Gold 小怪的实际晕眩/减速效果",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "缺失！现有缓存无友方/敌方 `Debuffs` 事件流，无法直接看到 Spit Gold(265773) Debuff 施加与消失时刻，也无法看到震荡波/电能图腾/陷地图腾/致盲冰雨对 Animated Gold(135406) 的实际控制命中与持续时长。",
+      "requiredDataOrKnowledge": "需补采友方与敌方 Debuffs 流。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": "WCL V2 GraphQL `events(dataType: Debuffs, hostilityType: Friendlies)` 与 `events(dataType: Debuffs, hostilityType: Enemies)`；范围：5 场 2139 Pull；用于验证 Spit Gold 点名 Debuff（区分真实点名者与 1312104 溅射受害者！）及金怪群控链实际生效。",
+      "affectedSpecsAndGuides": [
+        "全部 6 份攻略（Spit Gold 精准点名 vs 溅射区分；金怪控场验证）"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "现有日志可用“是否受到 265773 DoT 跳伤”近似区分真实点名者与纯 1312104 溅射者；下阶段补采 Debuffs 流彻底精确化。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-011",
+      "encounterId": 2139,
+      "missingCapability": "验证 Animated Gold 转火伤害分配、开场卫兵压血节奏及防御姿态真实 DPS 代价",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "缺失！现有缓存未采集 `DamageDone` 与 `Deaths`（敌方）流，因此无法量化谁在转火金怪、金怪存活多少秒、以及武器战切防御姿态损失了多少 DPS。",
+      "requiredDataOrKnowledge": "需补采 DamageDone / Enemy Deaths 流。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": "WCL V2 GraphQL `events(dataType: DamageDone, fightIDs: [fight], startTime: pullStart, endTime: pullEnd)`；范围：5 场 2139 Pull；属增强项，非当前防御攻略发布阻断。",
+      "affectedSpecsAndGuides": [
+        "Arms (arms-warrior.md)",
+        "five-player-team.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P3",
+      "minimalFixPlan": "当前攻略聚焦生存与防御，如实声明未采集 DamageDone、不编造 DPS 损失或转火占比。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-012",
+      "encounterId": 2139,
+      "missingCapability": "验证 0 命中机制（Suppression Slam 270003、Molten Gold 265914）在 +24 高层的实际致死伤害及失误补救效果",
+      "categories": [
+        "NOT_RELIABLY_OBSERVABLE",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "5 场均为高水平限时通关日志：Suppression Slam 0/6 次命中，Molten Gold 仅 2 笔 0 伤事件；成功击杀日志本身天然不包含灭团/中正面/漏撞叠多层 Luster 的失败样本。",
+      "requiredDataOrKnowledge": "需结合地下城手册、外部高层攻略知识补充应对操作与失误补救，并明确标注为【机制资料/战术推断】而非本 5 场日志实测。",
+      "engineChangeNeeded": false,
+      "additionalApiNeeded": false,
+      "apiDetails": "即使扩采同一批通关日志也无法观测到未发生的失误（除非专门采样灭团日志）。",
+      "affectedSpecsAndGuides": [
+        "全部 6 份攻略"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "建立独立于伤害日志的“Boss 完整机制清单（外部手册 + 敌方施法 + 伤害）”，强制在攻略中覆盖 0 命中高危机制（Suppression Slam、Molten Gold、Animated Gold/Luster）并标注证据类型。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "GS-GAP-013",
+      "encounterId": 2139,
+      "missingCapability": "利用现有玩家空间坐标 (x, y, facing) 验证 Gust 击退位移、Spit 1312104 分散距离与放池站位",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "部分已存在！damage-taken-*.json 与 healing-*.json 事件均带玩家实时 x, y, facing 坐标（仅缺敌方单位坐标）。role-comparison.md L60 笼统称“缺少空间坐标”不准确。",
+      "requiredDataOrKnowledge": "可利用受击瞬间的玩家两两距离直接验证 team-04 227s 双吃 1312104 是否因站位过近，以及 Gust 期间各职业击退位移幅度。",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "无需新增 API（仅敌方位置不可得）。",
+      "affectedSpecsAndGuides": [
+        "全部 6 份攻略",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P3",
+      "minimalFixPlan": "下阶段增加玩家受击坐标距离/位移分析辅助模块，验证分散距离与击退控制效果。",
+      "sourceAgent": "Agent A (Golden Serpent)"
+    },
+    {
+      "gapId": "MC-GAP-001",
+      "encounterId": 2142,
+      "missingCapability": "Detection of post-tick-1 channel/debuff cancellations (Vanish, Cloak of Shadows, Shadowmeld, Divine Shield) when 0 subsequent damage hits occur",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "100% present in raw casts-friendlies-01.json, buffs-*.json, damage-taken-01.json (hitPoints/maxHitPoints), and healing-01.json. Our independent script verified all 12 active Drain cancellations (5 Vanish, 3 Cloak, 3 Shadowmeld, 1 Divine Shield) directly from cached files.",
+      "requiredDataOrKnowledge": "Engine logic to inspect defensive/target-drop casts occurring within [0, +2500ms] after tick 1 of truncated multi-tick mechanics (e.g., 1-tick Drain Fluids instead of 4-tick), cross-checked against player HP% (<90% proves non-heal cancellation) and fight end time (truncation).",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "subtlety-rogue.md",
+        "arms-warrior.md",
+        "holy-paladin.md",
+        "five-player-team.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P0",
+      "minimalFixPlan": "In analyzer.py, add a post-hit defensive/evade check for any multi-tick mechanic round that ends early (actual ticks < expected ticks) without fight-end truncation, flagging casts of Cloak/Vanish/Shadowmeld/Divine Shield/BoP within [firstHitMs, firstHitMs + tickInterval].",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-002",
+      "encounterId": 2142,
+      "missingCapability": "Separation of bundled multi-spell mechanics (Drain Fluids 267618 vs Explosive Acids 1312143) and wider match windows for delayed hazards",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "100% present in raw damage-taken-01.json and healing-01.json (distinct abilityGameID 267618 vs 1312143; team-02 unmatched hit idx 242 at +9,020ms and AMS absorb idx 2099).",
+      "requiredDataOrKnowledge": "Split 1312143 (Explosive Acids) out of phase13/mechanics.json key 'drain' into its own mechanic entry (mode='hits' or wider window) with accurate dungeon-journal semantics (avoidable/soakable acid burst).",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "blood-death-knight.md",
+        "subtlety-rogue.md",
+        "five-player-team.md",
+        "all 6 guides"
+      ],
+      "affectsRelease": true,
+      "severity": "P0",
+      "minimalFixPlan": "Split 1312143 (Explosive Acids) into its own mechanic in mechanics config instead of merging it with 267618 (Drain Fluids), and report per-spell max/target stats separately.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-003",
+      "encounterId": 2142,
+      "missingCapability": "Distinguishing percentage-based DR logged as WCL 'absorbed' events (Warrior Defensive Stance 386208) from finite absorb shields, and separating absorbed DR from rawDamage",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "100% present in raw healing-01.json (absorbed events for 386208) and damage-taken-01.json (amount, absorbed, mitigated, unmitigatedAmount). Every 386208 absorbed event equals exactly 15.00% of amount+absorbed.",
+      "requiredDataOrKnowledge": "Skill knowledge flag marking 386208 as 'percentage_dr_logged_as_absorb' (similar to existing ABSORB_LABELS={1309497:'延后结算'} for Stagger/deferred damage) so it is not labeled '实吸' (absorb shield).",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "arms-warrior.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "Add 386208 to ABSORB_LABELS as '百分比减伤（WCL 记为吸收）' in skills.py and separate it from finite shield totals.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-004",
+      "encounterId": 2142,
+      "missingCapability": "Linking Holy Bulwark shield absorb (432607) with its aura (432496) so buff-round count and absorb-round count match",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "100% present in raw buffs-*.json and healing-01.json. In team-03 Slam R3 and team-05 Slam R2, 432496 expired before Slam while shield 432607 persisted and absorbed 313,770 each, causing the 5/18 vs 1.81M (7/18) discrepancy.",
+      "requiredDataOrKnowledge": "Track 432607 (shield aura & absorb) alongside 432496 when counting Holy Bulwark covered rounds.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "elemental-shaman.md",
+        "holy-paladin.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "Count Holy Bulwark round coverage as union of 432496 aura hits and 432607 absorb hits (or promote 432607 into AURAS with clear label).",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-005",
+      "encounterId": 2142,
+      "missingCapability": "Preventing cross-mechanic heal/passive-proc misattribution in [-10s, +5s] windows (Elemental Nature's Guardian from Burn Corruption -> Slam; BDK Death Strike overlapping Slam & Drain/Explosive Acids)",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "100% present in raw damage-taken-01.json and healing-01.json timestamps. Two Nature's Guardian triggers (-8.7s before Slam) were actually +10–30ms after Burn Corruption; 7 BDK Death Strikes on team-02 overlapped Slam and Drain/Explosive Acids windows.",
+      "requiredDataOrKnowledge": "Assign reactive/low-HP passive heals (Nature's Guardian 31616) to the immediately preceding damage event (within ~500ms) rather than any mechanic within [-10s, +5s]; deduplicate or flag heals appearing in multiple mechanic windows.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "elemental-shaman.md",
+        "blood-death-knight.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "For reactive procs (31616), match to the nearest damage hit within [0, +500ms] after the hit; for Death Strike, report symmetric windows (e.g., [-5s, 0) vs (0, +5s]) and flag cross-mechanic overlaps.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-006",
+      "encounterId": 2142,
+      "missingCapability": "Quantitative teammate verification of Aura Mastery (31821) and Spell Reflection (23920) magic DR using existing raw mitigated/unmitigatedAmount fields",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "100% present in raw damage-taken-01.json ('mitigated' and 'unmitigatedAmount' on every damage event). Verified independently: Aura Mastery increased Elemental avg Slam mitigation from 27.15% to 38.05% (+10.9pp); Spell Reflection raised Arms avg Slam mitigation to 40.75% and Drain ticks from 17.2% to 27–37%.",
+      "requiredDataOrKnowledge": "Extract mitigated / unmitigatedAmount per hit in analyzer.py instead of relying solely on buff-presence snapshots.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "holy-paladin.md",
+        "arms-warrior.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "Add mitigated and unmitigatedAmount ratio comparison (with vs without Aura Mastery / Spell Reflection) to analyzer.py summary output.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-007",
+      "encounterId": 2142,
+      "missingCapability": "Tank melee pressure (85.29% on Mchimba), Blood Shield melee consumption (67.10M), Bone Shield stacks (364 events), Runic Power (classResources), and HP% telemetry",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "ALL ALREADY PRESENT in raw caches! damage-taken-01.json contains abilityGameID=1 melee hits (911 hits, 166.50M, hitType=8 parries), hitPoints, maxHitPoints, classResources (Runic Power); healing-01.json contains Blood Shield 77535 melee absorbs (67.10M); buffs-*.json contains 364 Bone Shield (195181) stack events (applybuffstack/removebuffstack with 'stack'). role-comparison.md erroneously claimed Bone Shield stacks and Runic Power were 'completely invisible'.",
+      "requiredDataOrKnowledge": "Extract tank-specific continuous timeline (melee DPS/max hit, Blood Shield melee vs mechanic split, Bone Shield stack min/avg, Runic Power before/after Slam) without discarding abilityGameID=1.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "blood-death-knight.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "Add a dedicated tank summary module reading abilityGameID=1, 195181 stack events, 77535 absorbs, and classResources/hitPoints snapshots around mechanic windows; also add DRW (49028) and Death Pact (48743) to cooldown monitoring.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-008",
+      "encounterId": 2142,
+      "missingCapability": "Full-fight Defensive Stance (386208) uptime and player spatial coordinates (x, y) extraction",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "NOT_RELIABLY_OBSERVABLE"
+      ],
+      "existingRawDataStatus": "Defensive Stance full-fight uptime IS in raw buffs-*.json (verified: 0.0% / 14.16% / 9.53% / 4.19% / 1.42% on Mchimba); player (x, y) coordinates ARE in raw damage-taken & healing events. However, exact DPS loss from Defensive Stance and enemy positions during non-damage movement are not directly observable from defensive-only streams.",
+      "requiredDataOrKnowledge": "Extract full-fight buff uptime from buffs-*.json; for exact DPS cost of Defensive Stance, would require damage-done stream (ADDITIONAL_API_REQUIRED) or sim modeling.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "Optional: WCL dataType=DamageDone if exact Warrior DPS loss during Defensive Stance intervals is desired.",
+      "affectedSpecsAndGuides": [
+        "arms-warrior.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P3",
+      "minimalFixPlan": "Report Defensive Stance full-fight uptime directly from existing buffs-*.json and correct role-comparison.md's false claim that uptime and coordinates are absent.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-009",
+      "encounterId": 2142,
+      "missingCapability": "Confirmed interrupt-success attribution for Wretched Discharge (95 friendly interrupt casts vs 81 enemy begincasts)",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "casts-friendlies-01.json records interrupt cast attempts (Mind Freeze 35, Wind Shear 34, Pummel 16, Kick 10) and casts-enemies-01.json records 81 begincasts / 0 casts, but WCL 'interrupt' event type is absent from all 5 cached streams.",
+      "requiredDataOrKnowledge": "WCL V2 GraphQL events query with dataType: Interrupts.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "endpoint": "reportData.report.events(dataType: Interrupts)",
+        "requiredFields": [
+          "timestamp",
+          "type",
+          "sourceID",
+          "targetID",
+          "targetInstance",
+          "abilityGameID",
+          "extraAbilityGameID"
+        ],
+        "scope": "All 5 reports, Encounter 2142 pull 7 (5 pulls total)",
+        "problemsSolved": "Proves exact successful interrupter per Wretched Discharge cast, separates successful kicks from overlapping/wasted kicks (>=14 casts) and CC/death stops.",
+        "mustCollectBeforeRelease": false
+      },
+      "affectedSpecsAndGuides": [
+        "blood-death-knight.md",
+        "elemental-shaman.md",
+        "arms-warrior.md",
+        "subtlety-rogue.md",
+        "five-player-team.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "Short-term: explicitly label interrupt numbers as 'cast attempts' with Trap #8/#9 caveats; long-term: fetch dataType: Interrupts.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-010",
+      "encounterId": 2142,
+      "missingCapability": "Debuff tracking for Desiccation (267626), Entomb duration (267702), and Disease/Putrid Seekers dispels",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "No debuffs-*.json or dispels-*.json streams exist in the 5 caches. Desiccation >90% heal-off timing, exact seconds a player spent inside Entomb, and whether team-01's Cleanse (16.2s) dispelled Putrid Seekers cannot be directly proved.",
+      "requiredDataOrKnowledge": "WCL V2 GraphQL events queries with dataType: Debuffs and dataType: Dispels.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "endpoint": "reportData.report.events(dataType: Debuffs) & events(dataType: Dispels)",
+        "requiredFields": [
+          "timestamp",
+          "type",
+          "sourceID",
+          "targetID",
+          "abilityGameID",
+          "extraAbilityGameID"
+        ],
+        "scope": "All 5 reports, Encounter 2142 pull 7",
+        "problemsSolved": "Directly verifies Desiccation application/removal at 90% HP, exact Entomb imprison duration, and Cleanse dispel targets.",
+        "mustCollectBeforeRelease": false
+      },
+      "affectedSpecsAndGuides": [
+        "holy-paladin.md",
+        "five-player-team.md",
+        "blood-death-knight.md",
+        "elemental-shaman.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "Label Desiccation >90% HP as external game-journal knowledge until Debuffs stream is added; fetch Debuffs & Dispels in next collection phase.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-011",
+      "encounterId": 2142,
+      "missingCapability": "Player talent builds, hero talents, and equipped trinkets (e.g., why Avenging Wrath CD is ~95s, Astral Shift ~91s, Ghost Wolf DR talent, whether team-02 equipped Soulcoil Barrier)",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "fights.json and master-data.json do NOT include CombatantInfo (talents/gear). Observed cast intervals can only estimate CDR, not prove talent prerequisites.",
+      "requiredDataOrKnowledge": "WCL V2 GraphQL events query with dataType: CombatantInfo (or table dataType: Summary) for talent trees & trinkets.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "endpoint": "reportData.report.events(dataType: CombatantInfo) or table(dataType: Summary)",
+        "requiredFields": [
+          "sourceID",
+          "talents",
+          "gear",
+          "stats"
+        ],
+        "scope": "All 5 reports, Fight level (5 queries total)",
+        "problemsSolved": "Verifies Avenging Wrath / Astral Shift / Vampiric Blood CDR talents, Ghost Wolf DR talent, Lightsmith Hero Talents, and Soulcoil Barrier trinket ownership (team-02).",
+        "mustCollectBeforeRelease": false
+      },
+      "affectedSpecsAndGuides": [
+        "holy-paladin.md",
+        "elemental-shaman.md",
+        "blood-death-knight.md",
+        "subtlety-rogue.md",
+        "arms-warrior.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "Add CombatantInfo fetch (only 1 event per player per fight!) and state talent/trinket prerequisites explicitly in schedule recommendations.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-012",
+      "encounterId": 2142,
+      "missingCapability": "Boss HP% timeline (to validate '225s >8% HP' / '220s execute' heuristics) and full inter-boss trash slices for teams 02–05",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED",
+        "NOT_RELIABLY_OBSERVABLE"
+      ],
+      "existingRawDataStatus": "Boss hitPoints/maxHitPoints are absent from all 5 player-centric streams; inter-boss trash slices exist only for team-01 (Phase 13), not teams 02–05.",
+      "requiredDataOrKnowledge": "WCL DamageDone (hostilityType: Friendlies) for enemy HP% snapshots, plus inter-boss pull slices for teams 02–05.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "endpoint": "reportData.report.events(dataType: DamageDone) & casts-friendlies for inter-boss windows",
+        "requiredFields": [
+          "timestamp",
+          "targetID",
+          "hitPoints",
+          "maxHitPoints"
+        ],
+        "scope": "All 5 reports (Encounter 2142 + inter-boss transitions for teams 02–05)",
+        "problemsSolved": "Enables objective boss HP% verification and 5-team inter-boss cooldown transition analysis.",
+        "mustCollectBeforeRelease": false
+      },
+      "affectedSpecsAndGuides": [
+        "subtlety-rogue.md",
+        "holy-paladin.md",
+        "five-player-team.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P3",
+      "minimalFixPlan": "Remove unverified boss-HP% heuristics ('8% at 225s') in favor of live boss-mod Slam timer; note n=1 +24 limitation for transition CDs.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "MC-GAP-013",
+      "encounterId": 2142,
+      "missingCapability": "Non-occurring / cleanly-avoided boss mechanics (Command Constructs / Embalm 1312848, Wretched Discharge landed damage, Open Coffin completion) cannot be discovered from clean kill damage logs alone",
+      "categories": [
+        "KNOWLEDGE_REQUIRED",
+        "NOT_RELIABLY_OBSERVABLE"
+      ],
+      "existingRawDataStatus": "0 casts of 1312848, 0 completed casts of 267763, 0 completed casts of 271290 (2 cancelled begincasts in team-02) across all 5 +24 kills because top teams handled them cleanly.",
+      "requiredDataOrKnowledge": "Mandatory external Dungeon Journal / Midnight Season 2 encounter knowledge catalog merged before guide generation, clearly labeled as external mechanism knowledge rather than WCL empirical evidence.",
+      "engineChangeNeeded": false,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "all 6 guides"
+      ],
+      "affectsRelease": true,
+      "severity": "P0",
+      "minimalFixPlan": "Require every boss guide to include all mechanics from phase13/mechanics.json + verified Dungeon Journal (including 0-hit conditional/interrupt/avoidable mechanics), explicitly separating WCL log facts from external journal rules.",
+      "sourceAgent": "Agent B (Mchimba)"
+    },
+    {
+      "gapId": "CT-GAP-001",
+      "encounterId": 2140,
+      "missingCapability": "Detection of zero-damage-event spell reflections (Arms Warrior Spell Reflection 23920 reflecting 17/23 P3 Arc Lightnings) and target-drop mechanic cancels (Subtlety Rogue Vanish 1856 in team-02 R8, Arms Shadowmeld 58984 in team-01 R7)",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "100% PRESENT in cached buffs-01/02.json (applybuff/removebuff duration < 5000ms matching exact Arc Lightning cast timestamp) and casts-friendlies-01.json (Vanish 1856 / Shadowmeld 58984 during 6s Barrel Through begincast with 0 hits). Engine only joins buffs onto damage-taken hits (`player_hits`), so any mechanic negated BEFORE a damage event is 100% invisible!",
+      "requiredDataOrKnowledge": "Engine logic comparing early-terminated Spell Reflection buff intervals against boss spell casts, plus inspecting friendly target-drop casts (Vanish/Shadowmeld/Feign Death/Invisibility) inside zero-hit boss cast windows.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "Arms (arms-warrior.md)",
+        "Subtlety (subtlety-rogue.md)",
+        "All (five-player-team.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P0",
+      "minimalFixPlan": "In analyzer.py, add a pre-hit negation check: (a) for each cast wave, check players with 0 hits who had an early-consumed Spell Reflection buff (`duration < 4800ms`, `abs(remove - cast) <= 250ms`), and (b) for zero-hit boss casts, list friendly drop-target casts (58984/1856) within `[cast, cast+6500ms]`.",
+      "sourceAgent": "Agent C (Council of Tribes)"
+    },
+    {
+      "gapId": "CT-GAP-002",
+      "encounterId": 2140,
+      "missingCapability": "Detection of player deaths (overkill > 0), cheat-death procs (Blood DK Purgatory 114556 / Shroud of Purgatory 116888), and combat resurrections (Raise Ally 61999) + inclusion of tank melee auto-attacks (abilityGameID=1)",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "100% PRESENT in cached damage-taken-01.json (`overkill`, `hitPoints`, `maxHitPoints`, `abilityGameID=1` melee), healing-01.json (`114556` Purgatory absorb & `116888` removedebuff), and casts-friendlies-01.json (`61999` Raise Ally). Yet the engine explicitly excludes `abilityGameID=1` and never scans `overkill > 0` or cheat-death IDs, completely missing team-02's Arms Warrior 100%-HP Arc Lightning one-shot AND team-02's Blood DK Barrel R5 + Melee Purgatory proc!",
+      "requiredDataOrKnowledge": "Engine death/near-death scanner (overkill > 0, hitPoints <= 1, cheat-death spell IDs) and tank melee pressure summary (especially during tankbuster vulnerability windows like Shattered Defenses).",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "Blood (blood-death-knight.md)",
+        "Arms (arms-warrior.md)",
+        "Holy (holy-paladin.md)",
+        "All (five-player-team.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P0",
+      "minimalFixPlan": "Add a lightweight post-pass on raw `damage-taken` and `healing` to emit `criticalSurvivalEvents` (all `overkill > 0`, `hitPoints <= 1`, cheat-death procs like 114556/116888, Raise Ally/Rebirth casts) and compute per-tank melee raw damage & melee Blood Shield consumption inside ±10s of tankbuster windows.",
+      "sourceAgent": "Agent C (Council of Tribes)"
+    },
+    {
+      "gapId": "CT-GAP-003",
+      "encounterId": 2140,
+      "missingCapability": "Spatial (x, y) coordinate extraction for positioning verification (e.g., Elemental Shaman Arc Lightning ranged distance, melee cleave spacing, knockback displacement)",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "100% PRESENT in cached damage-taken-01.json and healing-01.json (`x`, `y` in centi-yards!). role-comparison.md L60 falsely claimed spatial coordinates were missing. Our script directly computed Elemental Shaman's distance from Blood DK (21.62 yds median missed vs 7.09 yds hit) from existing cache!",
+      "requiredDataOrKnowledge": "Engine coordinate extractor computing inter-player distances at mechanic hit timestamps.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "Elemental (elemental-shaman.md)",
+        "Subtlety",
+        "Arms",
+        "Blood",
+        "Holy",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "Extract `(x, y)` from existing `damage-taken` and `healing` streams to report median player-to-tank distances on positional/cleave mechanics like Arc Lightning.",
+      "sourceAgent": "Agent C (Council of Tribes)"
+    },
+    {
+      "gapId": "CT-GAP-004",
+      "encounterId": 2140,
+      "missingCapability": "Continuous tank resource tracking (Runic Power `classResources`, Bone Shield `195181` stack counts) and Arms Warrior full-fight Defensive Stance (`386208`) uptime",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "100% PRESENT in cached files! `damage-taken-01.json` and `healing-01.json` contain `classResources` (Runic Power `type=6` amount/max at every hit/heal); `buffs-01/02.json` contain `applybuffstack`/`removebuffstack`/`stack` for Bone Shield `195181` (observed 2–12 stacks) and full `applybuff`/`removebuff` intervals for Defensive Stance `386208` (observed 4.36%–11.93% fight uptime). role-comparison.md L15/17/57/58 falsely classified these as invisible/unavailable!",
+      "requiredDataOrKnowledge": "Engine extraction of `classResources`, stack history for `195181` (`STACK_AURAS` currently only contains `389539`!), and total buff uptime integration.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "Blood (blood-death-knight.md)",
+        "Arms (arms-warrior.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P1",
+      "minimalFixPlan": "Add `195181` to `STACK_AURAS`, read `classResources` on tank hit/heal events, and compute total fight buff uptime % for stance/form auras (`386208`).",
+      "sourceAgent": "Agent C (Council of Tribes)"
+    },
+    {
+      "gapId": "CT-GAP-005",
+      "encounterId": 2140,
+      "missingCapability": "Preventing cross-window double-counting of healing/recovery events (Elemental Shaman Nature's Guardian 16 actual vs 23 reported; Arms Warrior Second Wind 19 actual vs 22 reported; Health Potion 1 actual vs 2 windows) and separating multi-tick DoT hit-coverage links from cast counts (BDK 14 Holy Bulwark links vs 0 direct casts)",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "100% PRESENT — raw event IDs/refs are unique; the bug is purely in Phase 13/14 aggregation summing overlapping `[-10s, +5s]` windows without deduplicating by `event.ref`, and counting DoT hit-coverage links as cast counts.",
+      "requiredDataOrKnowledge": "Deduplicate heal/absorb/buff aggregations by unique raw event reference (`ref`) when reporting fight-level or mechanic-level totals.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "Elemental (elemental-shaman.md)",
+        "Arms (arms-warrior.md)",
+        "Blood (blood-death-knight.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "Deduplicate `heals` by `event.ref` when aggregating across rounds/mechanics, and always distinguish `castCount` (unique cast `ref`) from `coveredHitCount`.",
+      "sourceAgent": "Agent C (Council of Tribes)"
+    },
+    {
+      "gapId": "CT-GAP-006",
+      "encounterId": 2140,
+      "missingCapability": "Semantic distinction of flat-DR absorb logs (Defensive Stance 386208 logged as 15% absorbed), zero-damage causes (hitType=8 Parry vs hitType=10 Immune vs Spell Reflection vs Target-Drop Cancel), and pulse tolerance (80ms vs 100ms splitting team-04 Arc Lightning R8)",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "100% PRESENT in raw events (`hitType`, `absorbed / (amount+absorbed) = 0.15`, hit timestamp spread = 90ms on team-04 Arc R8). Engine used 80ms tolerance on non-Golden-Serpent bosses and lumped 386208 into `SPOTLIGHT_ABSORBS` as '实吸'.",
+      "requiredDataOrKnowledge": "Spell knowledge classifying `386208` as 15% flat DR (not shield), explicit `zeroDamageCause` enum (`PARRY`, `IMMUNE`, `FULL_ABSORB`, `REFLECTED`, `CANCELLED`), and raising `pulseToleranceMs` from 80ms to 100ms (or 120ms) for instant AoE mechanics.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": null,
+      "affectedSpecsAndGuides": [
+        "Arms (arms-warrior.md)",
+        "Blood (blood-death-knight.md)",
+        "Elemental (elemental-shaman.md)",
+        "Subtlety (subtlety-rogue.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "Change `pulseToleranceMs` to 100ms in `phase13/run.py` & `mechanics.json`, relabel `386208` in `ABSORB_LABELS` as `'15%减伤折算'`, and tag every 0-damage event with its exact `hitType` semantics.",
+      "sourceAgent": "Agent C (Council of Tribes)"
+    },
+    {
+      "gapId": "CT-GAP-007",
+      "encounterId": 2140,
+      "missingCapability": "Direct WCL interrupt-success events, dispel-success events, enemy debuff streams (Shattered Defenses duration, Poison Nova debuff targets, Barrel Through target debuff), and player talent/combatantinfo verification",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "NOT PRESENT in cached streams (`casts-enemies`, `casts-friendlies`, `damage-taken`, `buffs`, `healing` do NOT include `interrupt`, `dispel`, `debuffs` dataType, or `combatantinfo`/`deaths` events). Because `267494` has `targetID=null` and `debuffs` is uncached, we cannot directly observe who Barrel Through targeted on BoP/DS rounds or which players got debuffed by Poison Nova before Cloak/Cleanse, nor verify exact player talent trees (e.g., Shaman Poison Cleansing Totem / Ghost Wolf DR, Paladin AW CDR).",
+      "requiredDataOrKnowledge": "Additional WCL V2 `events` queries for `dataType: Interrupts`, `Dispels`, `Debuffs`, `Deaths`, and `CombatantInfo` (talents/gear) for the 5 Council pulls.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "endpoint": "WCL V2 GraphQL reportData.report.events",
+        "dataTypes": [
+          "Debuffs",
+          "Interrupts",
+          "Dispels",
+          "Deaths",
+          "CombatantInfo"
+        ],
+        "fieldsNeeded": [
+          "timestamp",
+          "type",
+          "sourceID",
+          "targetID",
+          "abilityGameID",
+          "extraAbilityGameID",
+          "talents"
+        ],
+        "scope": "5 Council pulls (1fPnAdcbGTBJk28C f11 p9, kbFvg7yYjaTh3zAr f8 p9, jm7nPhK9VCx1y2tk f52 p9, ZjgCNa2kAH7GLvrw f1 p10, AF7PD3HBZJvGLxRY f6 p9)",
+        "solves": [
+          "Exact Barrel Through telegraph targetID (resolves whether non-targeted Paladin ever intercepted with DS)",
+          "Exact Shattered Defenses debuff apply/remove timestamps",
+          "Exact interrupt attribution on all 26 interrupted Poison Novas",
+          "Exact Poison Nova debuff application & Cleanse/Cloak dispel verification in team-02",
+          "Exact player talent builds (AW CDR, Poison Cleansing Totem, Ghost Wolf DR, Astral Shift CDR)"
+        ],
+        "requiredBeforeRelease": false
+      },
+      "affectedSpecsAndGuides": [
+        "All 6 guides",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "For Phase 15/16 revision, fix P0/P1 issues using existing raw data first; optionally run 5 lightweight pull-scoped queries (`Debuffs`, `Interrupts`, `Dispels`, `CombatantInfo`) in Phase 16 to confirm talent builds and Barrel Through debuff targeting.",
+      "sourceAgent": "Agent C (Council of Tribes)"
+    },
+    {
+      "gapId": "CT-GAP-008",
+      "encounterId": 2140,
+      "missingCapability": "Teammate coverage verification for Aura Mastery (31821), DPS cost of Defensive Stance toggling, and cross-boss trash cooldown consumption for teams 02–05",
+      "categories": [
+        "NOT_RELIABLY_OBSERVABLE",
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "Aura Mastery (31821) buff is logged ONLY on the Holy Paladin caster in WoW combat logs (confirmed 5/5 fights — WCL/game limitation, `NOT_RELIABLY_OBSERVABLE` directly via buffs, though Devotion Aura mitigation difference can be approximated via `mitigated` fields). DPS cost of Defensive Stance requires `DamageDone` stream (`ADDITIONAL_API_REQUIRED`), and pre-Council trash CD usage is cached only for team-01 (`results/phase13/cache/team-01-between-2142-2140`), not teams 02–05.",
+      "requiredDataOrKnowledge": "Acknowledge Aura Mastery teammate buff as a WoW combat-log limitation; optionally query `DamageDone` and between-boss `casts-friendlies` for teams 02–05.",
+      "engineChangeNeeded": false,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "endpoint": "WCL V2 GraphQL reportData.report.events",
+        "dataTypes": [
+          "DamageDone (optional for Def Stance DPS delta)",
+          "Casts between Mchimba and Council for teams 02–05"
+        ],
+        "fieldsNeeded": [
+          "timestamp",
+          "sourceID",
+          "abilityGameID",
+          "amount"
+        ],
+        "scope": "teams 02–05 Mchimba->Council transition windows",
+        "solves": [
+          "Verifies pre-pull CD availability entering Council across all 5 teams"
+        ],
+        "requiredBeforeRelease": false
+      },
+      "affectedSpecsAndGuides": [
+        "Holy (holy-paladin.md)",
+        "Arms (arms-warrior.md)",
+        "Five-Player Team (five-player-team.md)",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P3",
+      "minimalFixPlan": "Document Aura Mastery caster-only buff as a WoW log limitation (already noted in role-comparison.md L14) and scope the transition-CD note in five-player-team.md L14 explicitly to team-01.",
+      "sourceAgent": "Agent C (Council of Tribes)"
+    },
+    {
+      "gapId": "KD-GAP-001",
+      "encounterId": 2143,
+      "missingCapability": "Death event extraction & lethal-hit buff snapshot priority (preventing covers() from dropping active buffs on lethal hits)",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "ALREADY PRESENT in damage-taken-01.json (overkill > 0, hitPoints == 0, buffs snapshot string e.g. '1966.157128.') and casts-friendlies-01.json (Raise Ally 61999). Verified on team-01 Subtlety Rogue death at 99.036s where removebuff 1966 fired at 99.035s (1ms prior).",
+      "requiredDataOrKnowledge": "No new API needed; fix analyzer.covers() order to check hit['buffs'] snapshot BEFORE rejecting when > interval['end'], and add a deaths extractor scanning overkill > 0 / hitPoints == 0.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "None (existing damage-taken + buffs + casts-friendlies caches suffice).",
+      "affectedSpecsAndGuides": [
+        "Subtlety",
+        "Blood",
+        "Holy",
+        "All 6 guides"
+      ],
+      "affectsRelease": true,
+      "severity": "P0",
+      "minimalFixPlan": "In battle_analysis/analyzer.py covers(), evaluate str(interval['abilityID']) in hit.get('buffs','').split('.') before rejecting 1–5ms end-boundary death timestamps, and emit a top-level deaths[] summary per pull.",
+      "sourceAgent": "Agent D (King Dazar)"
+    },
+    {
+      "gapId": "KD-GAP-002",
+      "encounterId": 2143,
+      "missingCapability": "Distinguishing WCL 'absorbed' events that are actually flat/conditional percentage damage reductions (Defensive Stance 386208 = 15% DR; Will of the Necropolis 206967 = 35% low-HP DR) from finite absorb shields (Blood Shield, AMS, Holy Bulwark, Soulcoil)",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "ALREADY PRESENT in healing-01.json (absorbed events) + damage-taken-01.json (amount, absorbed, hitPoints, maxHitPoints). Verified 386208 is strictly 15.00% of raw hit across all sampled hits, and 206967 triggers only when hit crosses/lands below 35% HP.",
+      "requiredDataOrKnowledge": "Spell classification table in battle_analysis/skills.py marking DR-logged-as-absorb spell IDs (386208, 206967) with label '百分比减伤(WCL记作吸收)' rather than '实吸'.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "None.",
+      "affectedSpecsAndGuides": [
+        "Arms",
+        "Blood",
+        "arms-warrior.md",
+        "blood-death-knight.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "Add DR_LOGGED_AS_ABSORB = {386208, 206967} in skills.py and separate their display/aggregation from finite absorb shields in analyzer.py and reports.",
+      "sourceAgent": "Agent D (King Dazar)"
+    },
+    {
+      "gapId": "KD-GAP-003",
+      "encounterId": 2143,
+      "missingCapability": "Cross-mechanic healing/recovery deduplication & causal trigger attribution (fixing 86 double-counted BDK Death Strikes across Blade/Maul and misattributed -7.82s Gilded Nature's Guardian on Quaking Leap)",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "ALREADY PRESENT in healing-01.json and damage-taken-01.json (exact millisecond timestamps + hitPoints/maxHitPoints). Verified 86/114 Maul DS events are identical to Blade DS events, and team-01 Ele NG at 92.04s occurred 0ms after Gilded tick vs -7.82s before Quaking Leap!",
+      "requiredDataOrKnowledge": "Engine must deduplicate heal refs across overlapping mechanic windows and attribute reactive procs (Nature's Guardian 31616) strictly to the damage event within [-100ms, +50ms] that dropped HP below 35%, NOT any mechanic within [-10s, +5s]!",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "None.",
+      "affectedSpecsAndGuides": [
+        "Blood",
+        "Elemental",
+        "blood-death-knight.md",
+        "elemental-shaman.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P0",
+      "minimalFixPlan": "Track unique event ref sets across windows, emit overlap warnings when >0% shared heal refs exist, and restrict reactive low-HP heal attribution (31616) to triggering damage within 200ms.",
+      "sourceAgent": "Agent D (King Dazar)"
+    },
+    {
+      "gapId": "KD-GAP-004",
+      "encounterId": 2143,
+      "missingCapability": "Detection of boss-death truncation on final mechanic rounds (e.g., Gilded R6 lasting 0.01s–2.00s / 1–3 hits) and Dwarf Stoneform bleed clears (65116 reducing Savage Maul from 11 hits to 1 hit)",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "ALREADY PRESENT: pull endTime vs round cast timestamp shows remainingFightMs (0.1s & 3.0s for R6); buffs-01.json contains applybuff 65116 (Stoneform) 0.47–0.93s after Savage Maul in 3/15 rounds!",
+      "requiredDataOrKnowledge": "Classify Stoneform (65116) as a bleed-removal defensive aura (even without a matching casts-friendlies entry), and tag any round with (pull.endTime - cast.timestamp) < expectedDurationMs as TRUNCATED_BY_KILL.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "None.",
+      "affectedSpecsAndGuides": [
+        "All 5 specs",
+        "All 6 guides",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P0",
+      "minimalFixPlan": "Add truncatedByFightEnd flag to round outputs in analyzer.py, add 65116 (Stoneform) to AURAS/SUPPORT with bleed-removal tag, and exclude truncated rounds from 'full round' statistics.",
+      "sourceAgent": "Agent D (King Dazar)"
+    },
+    {
+      "gapId": "KD-GAP-005",
+      "encounterId": 2143,
+      "missingCapability": "Exact overlap duration calculation (fixing gapMs vs overlapMs confusion) and phase-aware round indexing (recognizing the 80s P1-push Gilded skip)",
+      "categories": [
+        "EXISTING_RAW_DATA",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "ALREADY PRESENT: phase13/run.py L168–169 ALREADY computes both gapMs (-8.5s) and overlapMs (2.4s), yet analyze_cohort.py L274 ONLY exported gapMs (dropping overlapMs!), causing all guides to misread -8.5s as 8.5s overlap! And casts-enemies-01.json already shows exact Reban/T'zala phase transitions.",
+      "requiredDataOrKnowledge": "Export overlapMs alongside gapMs in cohort-summary.json, and segment King Dazar rounds by P1 (Reban active) vs P2 (T'zala active / post-Quake R1).",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "None (optional: Boss HP% stream could confirm exact 80% mount threshold, but P1 vs P2 casts already separate phases cleanly).",
+      "affectedSpecsAndGuides": [
+        "All 5 specs",
+        "All 6 guides",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "Export overlapMs in phase14/analyze_cohort.py overlapsDetail, filter zero-overlap pairs (e.g., Stoneform-cleared Maul), and tag each Dazar round with phase='P1'|'P2'.",
+      "sourceAgent": "Agent D (King Dazar)"
+    },
+    {
+      "gapId": "KD-GAP-006",
+      "encounterId": 2143,
+      "missingCapability": "Extraction of existing raw BDK resources (Runic Power via classResources, Bone Shield stacks via applybuffstack/removebuffstack), per-hit parry (hitType=8) breakdown with/without DRW, BDK melee swings (abilityGameID=1), and Arms Warrior full-fight Defensive Stance uptime",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "100% ALREADY PRESENT in existing raw JSON caches (contradicting role-comparison.md L17/57/58!): Bone Shield stacks reconstructed for 100/100 Blade hits (5–12, median 11), Runic Power present on 42/100 Blade hits (26–125 RP), hitType=8 present on all 54/100 Blade parries (44 with DRW, 10 without), melee (abilityGameID=1) = 40.05% of Dazar BDK damage (48.25M Blood Shield consumed), Arms Def Stance uptime = 7.1–12.3%.",
+      "requiredDataOrKnowledge": "Engine extraction logic only — zero new WCL API queries needed for these metrics.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "None (note: Arms DPS cost of Def Stance still needs DamageDone API; see KD-GAP-010).",
+      "affectedSpecsAndGuides": [
+        "Blood",
+        "Arms",
+        "blood-death-knight.md",
+        "arms-warrior.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "Add 195181 to STACK_AURAS, parse classResources[type=6] and hitType on damage events, add DRW (49028) & Death Pact (48743) & Arms CDs to watched cooldowns, and add a tank melee summary module.",
+      "sourceAgent": "Agent D (King Dazar)"
+    },
+    {
+      "gapId": "KD-GAP-007",
+      "encounterId": 2143,
+      "missingCapability": "Pulse clustering tolerance instability (80ms vs 100ms splitting single ticks into extra pulses) and unmapped immune spell IDs (Quaking Leap 1303326)",
+      "categories": [
+        "EXISTING_RAW_DATA"
+      ],
+      "existingRawDataStatus": "Verified in raw damage-taken-01.json: team-04 Gilded R4 splits into 17 pulses at 80ms vs 16 at 100ms (81ms spread), team-04 Gilded R1 splits into 17 pulses even at 100ms (115ms spread), team-02 Hunting Leap R5 splits into 8 pulses at 80ms vs 5 at 100ms (81–89ms spread); team-05 Quaking Leap BoP/Divine Shield immunities emit spell ID 1303326 (unmapped by phase13/mechanics.json which only maps 1303327).",
+      "requiredDataOrKnowledge": "DoT/multi-target tick clustering should use >=150–200ms tolerance (given 1000ms tick cadence) or per-player tick index; mechanics.json must add 1303326 to Quaking Leap damageSpellIds and flag avoid-mode mechanics (Searing Gold 57 hits, Impaling Spear 9 hits) in guide summaries.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": false,
+      "apiDetails": "None.",
+      "affectedSpecsAndGuides": [
+        "All 5 specs",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "Raise DoT pulseToleranceMs from 80ms to 200ms for 1s-interval DoTs (Gilded, Hunting Leap bleed), add 1303326 to Quaking Leap, and promote high-damage avoid mechanics (Searing Gold 29.4M, Impaling Spear 2.7M) into guide outputs.",
+      "sourceAgent": "Agent D (King Dazar)"
+    },
+    {
+      "gapId": "KD-GAP-008",
+      "encounterId": 2143,
+      "missingCapability": "Direct verification of Debuff application/removal (Gilded Destruction DoT, Savage Maul vulnerability vs bleed, Death Pact 30% healing absorb debuff, Impaling Spear bleed) and Interrupt success attribution (Reban Deathly Roar)",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "NOT PRESENT in cached raw streams (cache only contains casts-enemies, casts-friendlies, damage-taken, healing, buffs — NO debuffs stream, NO interrupts stream, NO dispels stream!). Thus Gilded DoT prevention, Stoneform vulnerability removal, and per-player Deathly Roar interrupt credit are currently inferred rather than directly observed.",
+      "requiredDataOrKnowledge": "Requires querying WCL V2 API event dataTypes: Debuffs (hostilityType=Friendlies) and Interrupts (and optionally Dispels).",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "wclApiQuery": "reportData.report.events(dataType: Debuffs, hostilityType: Friendlies) AND reportData.report.events(dataType: Interrupts)",
+        "requiredFields": [
+          "timestamp",
+          "type (applydebuff/removedebuff/interrupt)",
+          "sourceID",
+          "targetID",
+          "abilityGameID",
+          "extraAbilityGameID"
+        ],
+        "scope": "All 5 reports / fights / King Dazar pulls (1fPnAdcbGTBJk28C#11, kbFvg7yYjaTh3zAr#8, jm7nPhK9VCx1y2tk#52, ZjgCNa2kAH7GLvrw#1, AF7PD3HBZJvGLxRY#6)",
+        "problemsSolved": [
+          "100% direct proof of Cloak/AMS/Divine Shield preventing Gilded Destruction debuff application",
+          "100% proof of whether Dwarf Stoneform removes Savage Maul's physical vulnerability debuff or only the bleed",
+          "Direct tracking of Death Pact healing absorb debuff duration & amount",
+          "Exact per-player interrupt credit on all 24 Reban Deathly Roar begincasts (resolving Known Issues #37–38)"
+        ],
+        "mustCollectBeforeRelease": false
+      },
+      "affectedSpecsAndGuides": [
+        "All 5 specs",
+        "All 6 guides",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P2",
+      "minimalFixPlan": "If exact interrupt attribution and debuff-level proof are desired, fetch Debuffs + Interrupts streams for the 5 cached pulls; until then, explicitly label DoT prevention and interrupt credit as inferred from 0-tick / 0-completed-cast evidence + game mechanics.",
+      "sourceAgent": "Agent D (King Dazar)"
+    },
+    {
+      "gapId": "KD-GAP-009",
+      "encounterId": 2143,
+      "missingCapability": "Player talent builds, exact effective cooldowns (Anti-Magic Barrier 40s AMS, Aura Mastery CDR, Ghost Wolf DR talent, Lightsmith Solidarity), and boss HP% timeline (verifying exact 80% T'zala mount trigger)",
+      "categories": [
+        "ADDITIONAL_API_REQUIRED",
+        "KNOWLEDGE_REQUIRED"
+      ],
+      "existingRawDataStatus": "NOT PRESENT in cached raw streams (cache has no combatantinfo events, no Summary table talent trees, and no Boss HP% stream). Confirmed Lightsmith Solidarity behavior indirectly via simultaneous 432496 applybuff on Holy+Blood in team-03, and AMS/Wings/AM CDR indirectly via cast intervals.",
+      "requiredDataOrKnowledge": "WCL Summary/CombatantInfo query for exact talent IDs + official Midnight S2 spell database.",
+      "engineChangeNeeded": true,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "wclApiQuery": "reportData.report.events(dataType: CombatantInfo) OR reportData.report.table(dataType: Summary)",
+        "requiredFields": [
+          "talents",
+          "gear",
+          "auras",
+          "specID"
+        ],
+        "scope": "5 reports / fights (1 lightweight query per fight)",
+        "problemsSolved": [
+          "Verify whether each BDK took Anti-Magic Barrier (40s vs 60s AMS)",
+          "Verify exact Holy Paladin Wings (~90–95s) & AM (~174.5s) CDR talents",
+          "Verify Elemental Shaman Ghost Wolf DR talent & Earth Elemental talents",
+          "Eliminate Trap #6/#7 (conflating observed cast intervals with true cooldowns)"
+        ],
+        "mustCollectBeforeRelease": true
+      },
+      "affectedSpecsAndGuides": [
+        "All 5 specs",
+        "All 6 guides",
+        "role-comparison.md"
+      ],
+      "affectsRelease": true,
+      "severity": "P1",
+      "minimalFixPlan": "Collect 1 CombatantInfo/Summary snapshot per fight (5 tiny API calls total) to ground all cooldown/talent claims in actual builds rather than reverse-engineering CDs from cast intervals.",
+      "sourceAgent": "Agent D (King Dazar)"
+    },
+    {
+      "gapId": "KD-GAP-010",
+      "encounterId": 2143,
+      "missingCapability": "Aura Mastery (31821) per-teammate coverage verification, Arms Warrior Defensive Stance DPS cost, and total Impaling Spear ground spawns (when dodged)",
+      "categories": [
+        "NOT_RELIABLY_OBSERVABLE",
+        "ADDITIONAL_API_REQUIRED"
+      ],
+      "existingRawDataStatus": "Verified in raw buffs-01/02.json across all 5 teams: Aura Mastery (31821) ONLY emits applybuff/removebuff on the Holy Paladin caster (never on the 4 teammates — Known Issue #33); Impaling Spear only appears in damage-taken when a player gets hit (total dodged ground spawns are unlogged); Defensive Stance DPS cost requires DamageDone events.",
+      "requiredDataOrKnowledge": "Aura Mastery teammate range/coverage and dodged ground swirlies are NOT_RELIABLY_OBSERVABLE via standard WCL events (range can only be approximated via x/y on simultaneous damage events); Arms Def Stance DPS cost requires WCL DamageDone API.",
+      "engineChangeNeeded": false,
+      "additionalApiNeeded": true,
+      "apiDetails": {
+        "wclApiQuery": "Optional: reportData.report.events(dataType: DamageDone) for Arms Warrior DPS loss during Defensive Stance intervals; Aura Mastery teammate buff & dodged Spear spawns are NOT reliably observable even with additional APIs.",
+        "requiredFields": [
+          "timestamp",
+          "sourceID",
+          "amount"
+        ],
+        "scope": "Optional for Arms Warrior DPS-cost quantification only.",
+        "problemsSolved": [
+          "Quantify exact DPS cost of 7.1–12.3% Defensive Stance uptime on King Dazar."
+        ],
+        "mustCollectBeforeRelease": false
+      },
+      "affectedSpecsAndGuides": [
+        "Holy",
+        "Arms",
+        "holy-paladin.md",
+        "arms-warrior.md",
+        "role-comparison.md"
+      ],
+      "affectsRelease": false,
+      "severity": "P3",
+      "minimalFixPlan": "Explicitly state in guides that Aura Mastery coverage on teammates is timing-inferred (self-only WCL buff) and that dodged Impaling Spear counts cannot be observed from logs.",
+      "sourceAgent": "Agent D (King Dazar)"
+    }
+  ]
+}

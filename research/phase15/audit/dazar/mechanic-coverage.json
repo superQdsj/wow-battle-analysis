@@ -1,0 +1,850 @@
+{
+  "encounterId": 2143,
+  "encounterName": "King Dazar (Dazar, the First King / 达萨大王)",
+  "versionContext": {
+    "expansionAndSeason": "World of Warcraft: Midnight Season 2 (Mythic+ +24)",
+    "gameVersion": 1,
+    "logVersion": 17,
+    "sampleDate": "2026-11",
+    "clientBuildLimitation": "Exact client minor build number cannot be verified from cached WCL JSON; only gameVersion=1, logVersion=17, and Nov 2026 Midnight Season 2 dungeon rotation are confirmed. External mechanism sources and WCL raw evidence are strictly separated below."
+  },
+  "mechanics": [
+    {
+      "mechanicId": "KD-MECH-01",
+      "name": "Gilded Destruction",
+      "spellIds": [1303267],
+      "sourceNpc": "King Dazar (136160)",
+      "mechanicType": "Group-wide Fire burst + 15s Fire DoT (16 hits total) + empowers melee with Searing Gold frontal waves",
+      "observedInSamples": true,
+      "damageObserved": true,
+      "sampleStats": "25 rounds across 5 teams (team-02/05: 4, team-03: 5, team-01/04: 6); 1,558 hits, 252.44M total raw damage across 5 pulls (36.80M–63.18M per fight); max single hit 993,387. Full span = 14.99–15.02s (1 initial hit + 15 DoT ticks). R6 truncated to 2.00s (3 ticks) in team-01 and 0.01s (1 hit) in team-04.",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "PARTIAL (name present in all 6 guides; spell ID 1303267 missing in all 6 guides)",
+        "2_mechanicType": "PARTIAL (described as '魔法 AoE', misses that it is 1 initial burst + 15s DoT AND triggers Searing Gold frontal waves)",
+        "3_triggerCondition": "MISSING (does NOT explain 6s cast time, ~44–47s loop, or that pushing P1 <80s skips the 2nd P1 cast at 80s!)",
+        "4_phaseAndFrequency": "PARTIAL (lists 4–6 rounds, but misattributes 4 vs 5–6 rounds to 240s fight length instead of 80s phase push, and ignores R6 truncation)",
+        "5_targeting": "COMPLETE (all 5 players)",
+        "6_damageType": "PARTIAL (says '魔法', omits Fire school)",
+        "7_durationAndPulses": "FAIL/PARTIAL (wrongly states '16 秒 16 跳' instead of 15s: 1 initial burst + 15 DoT ticks)",
+        "8_dangerLevel": "COMPLETE (highest damage threat in encounter)",
+        "9_playerActions": "PARTIAL (covers defensives, omits Searing Gold frontal dodge during Gilded window)",
+        "10_positioningAndMovement": "MISSING (does NOT warn melee/healer to stay behind boss / out of frontal during Searing Gold waves)",
+        "11_interruptControlDispelTargetSwap": "N/A (uninterruptible/undispellable boss cast)",
+        "12_immunitiesAndSpecialHandling": "PARTIAL (covers Rogue Cloak & BDK pre-AMS, but omits Holy Paladin pre-Divine Shield 16→1 immunity observed 4/5 teams, and omits AMS shield-break caveat)",
+        "13_personalDefensives": "COMPLETE (Feint/Cloak, SR/DbtS, Astral/EE, AMS/VampBlood/FrostShield)",
+        "14_healingAndExternals": "PARTIAL (covers Wings/AM/Soulcoil/AMZ/Rally, but misaligns R2–R4 across 4- vs 5–6-round teams)",
+        "15_skillTiming": "PARTIAL (pre-cast timing for Cloak/AMS/SR/AS covered, but misstates R6 AM rush)",
+        "16_crossMechanicConflicts": "PARTIAL (notes Maul+Blade & Quake conflicts, but misstates overlap duration as 8.5s/5.5–7.0s instead of 2.4s Blade / 7.0s Maul)",
+        "17_fallbacksWhenUnavailable": "PARTIAL (some fallbacks given, lacks fallback when AMS breaks or Cloak is down on 2nd P1 Gilded)",
+        "18_failureRecovery": "MISSING (no recovery plan if pre-AMS/Cloak mistimed and player eats full 15s DoT during Maul/Quake)"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "PARTIAL",
+        "arms-warrior.md": "PARTIAL",
+        "elemental-shaman.md": "PARTIAL",
+        "blood-death-knight.md": "PARTIAL",
+        "holy-paladin.md": "PARTIAL",
+        "five-player-team.md": "PARTIAL"
+      },
+      "specCoverage": {
+        "Subtlety": "PARTIAL",
+        "Arms": "PARTIAL",
+        "Elemental": "PARTIAL",
+        "Blood": "PARTIAL",
+        "Holy": "PARTIAL"
+      },
+      "omissions": [
+        "Actual duration is 15.0s (1 initial burst + 15 ticks), not 16s",
+        "80s P1 phase-push skip mechanic (explaining why 4-round vs 5–6-round teams diverge)",
+        "R6 boss-death truncation (1–3 hits, 0.01–2.00s)",
+        "Holy Paladin Divine Shield 16→1 tick immunity (hitType=10, 0 dmg, observed 4 times)",
+        "BDK pre-AMS absorbs 600k–880k initial burst rather than unconditional immunity",
+        "Linked Searing Gold frontal waves during Gilded window"
+      ],
+      "unknownItems": [
+        "Whether debuff application ID differs from 1303267 (debuff stream not cached in WCL raw files)"
+      ],
+      "evidenceRefs": {
+        "wclRaw": [
+          "1fPnAdcbGTBJk28C/11/11/casts-enemies-01.json#/data/reportData/report/events/data/87",
+          "ZjgCNa2kAH7GLvrw/1/12/casts-enemies-01.json#/data/reportData/report/events/data/87"
+        ],
+        "externalSources": [
+          "Keystone.guru / Raider.io Midnight S2 Kings' Rest King Dazar guide: Gilded Destruction Fire burst + 15s DoT + Searing Gold melee waves"
+        ]
+      },
+      "mustFixBeforeRelease": true
+    },
+    {
+      "mechanicId": "KD-MECH-02",
+      "name": "Searing Gold",
+      "spellIds": [1303374],
+      "sourceNpc": "King Dazar (136160)",
+      "mechanicType": "Avoidable frontal fire wave triggered by King Dazar's melee attacks during Gilded Destruction",
+      "observedInSamples": true,
+      "damageObserved": true,
+      "sampleStats": "57 hits across ALL 5 teams (team-01: 13, team-02: 10, team-03: 12, team-04: 12, team-05: 10), 29.41M total raw damage (5th highest damage source in the ENTIRE fight!), max single hit 621,800! Hit BDK repeatedly (3–4s cadence during Gilded) AND hit DPS twice: team-01 Subtlety Rogue at 90.88s (578,121 — directly precipitating Rogue's death 8s later!) and team-02 Arms Warrior at 39.6s (336,527).",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "MISSING (ZERO mention in ANY of the 6 guides!)",
+        "2_mechanicType": "MISSING",
+        "3_triggerCondition": "MISSING",
+        "4_phaseAndFrequency": "MISSING",
+        "5_targeting": "MISSING",
+        "6_damageType": "MISSING",
+        "7_durationAndPulses": "MISSING",
+        "8_dangerLevel": "MISSING",
+        "9_playerActions": "MISSING",
+        "10_positioningAndMovement": "MISSING",
+        "11_interruptControlDispelTargetSwap": "N/A",
+        "12_immunitiesAndSpecialHandling": "MISSING",
+        "13_personalDefensives": "MISSING",
+        "14_healingAndExternals": "MISSING",
+        "15_skillTiming": "MISSING",
+        "16_crossMechanicConflicts": "MISSING (hits DURING Gilded Destruction and right before Quaking Leap!)",
+        "17_fallbacksWhenUnavailable": "MISSING",
+        "18_failureRecovery": "MISSING"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "MISSING",
+        "arms-warrior.md": "MISSING",
+        "elemental-shaman.md": "MISSING",
+        "blood-death-knight.md": "MISSING",
+        "holy-paladin.md": "MISSING",
+        "five-player-team.md": "MISSING"
+      },
+      "specCoverage": {
+        "Subtlety": "MISSING",
+        "Arms": "MISSING",
+        "Elemental": "MISSING",
+        "Blood": "MISSING",
+        "Holy": "MISSING"
+      },
+      "omissions": [
+        "COMPLETELY OMITTED across all 6 guides despite being the #5 damage source in the fight (29.41M, 57 hits across 5/5 teams)!",
+        "No tank facing rule (face Dazar away from party during Gilded Destruction)",
+        "No melee DPS positioning warning (never stand in front of boss during Gilded)",
+        "Omitted direct contribution to the ONLY death on King Dazar (team-01 Rogue ate 578k Searing Gold at 90.88s during Gilded R2, leaving Rogue low for Quaking Leap death at 99.04s)"
+      ],
+      "unknownItems": [
+        "Exact cone width/range in Midnight S2 (not stored in WCL events)"
+      ],
+      "evidenceRefs": {
+        "wclRaw": [
+          "1fPnAdcbGTBJk28C/11/11/damage-taken-01.json#/data/reportData/report/events/data/300",
+          "kbFvg7yYjaTh3zAr/8/11/damage-taken-01.json#/data/reportData/report/events/data"
+        ],
+        "externalSources": [
+          "Raider.io / ConquestCapped Midnight S2 King Dazar guide: during Gilded Destruction, Dazar's melee swings send Searing Gold waves forward — tank must face boss away from party"
+        ]
+      },
+      "mustFixBeforeRelease": true
+    },
+    {
+      "mechanicId": "KD-MECH-03",
+      "name": "Blade Combo",
+      "spellIds": [268586, 268587, 268589, 268590, 268591],
+      "sourceNpc": "King Dazar (136160)",
+      "mechanicType": "4-hit escalating physical tank-buster combo over 2.4s (parryable!)",
+      "observedInSamples": true,
+      "damageObserved": true,
+      "sampleStats": "25 rounds (5 per team), 100 hits, 58.83M total raw damage across 5 pulls (hit 1: 9.13M, hit 2: 11.87M, hit 3: 12.99M, hit 4: 24.84M; max single hit 2,469,067). 54/100 hits parried (hitType=8): 44 with DRW active, 10 without DRW. Duration = 2.4s.",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "PARTIAL (name present; spell IDs 268586/268587-268591 omitted)",
+        "2_mechanicType": "COMPLETE (4-hit physical tank buster)",
+        "3_triggerCondition": "PARTIAL (omits cast time and escalating 4th-hit spike)",
+        "4_phaseAndFrequency": "PARTIAL (holy-paladin.md wrongly says R2/R4/R5 overlap Maul instead of R3/R4/R5!)",
+        "5_targeting": "COMPLETE (tank)",
+        "6_damageType": "COMPLETE (Physical)",
+        "7_durationAndPulses": "PARTIAL (4 hits mentioned, but actual 2.4s duration obscured by false '8.5s overlap' claim)",
+        "8_dangerLevel": "COMPLETE (lethal tank buster)",
+        "9_playerActions": "PARTIAL (BDK defensives + Death Strike covered, but misses DRW in team guide and Stoneform bleed-clear synergy)",
+        "10_positioningAndMovement": "N/A (tank stays in melee range; avoid turning boss into party)",
+        "11_interruptControlDispelTargetSwap": "N/A",
+        "12_immunitiesAndSpecialHandling": "PARTIAL (mentions parry, but severely undercounts 24/100 vs 54/100 and over-credits DRW; omits Holy Paladin Sac+self-BoP physical-transfer immunity combo!)",
+        "13_personalDefensives": "COMPLETE (VampBlood, DRW, IBF, Lichborne, Blood Shield, Death Pact)",
+        "14_healingAndExternals": "PARTIAL (covers Sac/Bulwark/LoH, misattributes team-03 Lightsmith Solidarity Bulwark, omits team-04 Sac+BoP self)",
+        "15_skillTiming": "PARTIAL (DS timing table double-counts 86 events with Maul; omits RP/Bone Shield pre-check)",
+        "16_crossMechanicConflicts": "FAIL/PARTIAL (wrongly states 8.5s overlap and R2/R4/R5 in Holy Paladin guide)",
+        "17_fallbacksWhenUnavailable": "COMPLETE (4-tier fallback in BDK guide L94–98)",
+        "18_failureRecovery": "PARTIAL (mentions Death Pact/Potion/LoH, omits Death Pact 30% healing absorb penalty)"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "PARTIAL",
+        "arms-warrior.md": "PARTIAL",
+        "elemental-shaman.md": "MISSING",
+        "blood-death-knight.md": "PARTIAL",
+        "holy-paladin.md": "PARTIAL",
+        "five-player-team.md": "PARTIAL"
+      },
+      "specCoverage": {
+        "Subtlety": "N/A",
+        "Arms": "PARTIAL",
+        "Elemental": "N/A",
+        "Blood": "PARTIAL",
+        "Holy": "PARTIAL"
+      },
+      "omissions": [
+        "Escalating damage profile (4th strike 268591 deals 42% of total Blade damage, up to 2.47M)",
+        "True parry count 54/100 (44 with DRW, 10 without DRW), not 24/100",
+        "True duration 2.4s (not 8.5s overlap)",
+        "Holy Paladin Sac + self-BoP physical-redirect immunity combo (team-04 Blade R4)",
+        "BDK Death Pact 30% healing absorb penalty"
+      ],
+      "unknownItems": [],
+      "evidenceRefs": {
+        "wclRaw": [
+          "jm7nPhK9VCx1y2tk/52/11/damage-taken-01.json#/data/reportData/report/events/data",
+          "ZjgCNa2kAH7GLvrw/1/12/casts-friendlies-01.json#/data/reportData/report/events/data/1046"
+        ],
+        "externalSources": [
+          "Icy-Veins / Raider.io Kings' Rest King Dazar guide: Blade Combo escalating 4-hit physical tank buster"
+        ]
+      },
+      "mustFixBeforeRelease": true
+    },
+    {
+      "mechanicId": "KD-MECH-04",
+      "name": "Savage Maul",
+      "spellIds": [1303488, 1303490],
+      "sourceNpc": "T'zala (136976)",
+      "mechanicType": "Tank physical bite + 10s heavy bleed + physical vulnerability debuff (dispellable by Dwarf Stoneform / bleed clears!)",
+      "observedInSamples": true,
+      "damageObserved": true,
+      "sampleStats": "15 rounds (3 per team), 135 hits, 34.24M total raw damage across 5 pulls, max single hit 389,761. Full round = 11 hits over 10.0s (12/15 rounds); in 3/15 rounds (team-03 R2, team-04 R1, team-05 R2), Dwarf Stoneform (65116) cleared the bleed within 0.47–0.93s, reducing Maul to 1 single hit (~281–348k, 0ms Blade overlap)!",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "PARTIAL (name present; IDs 1303488/1303490 omitted)",
+        "2_mechanicType": "PARTIAL (mentions vulnerability, rarely notes it is a 10s physical bleed)",
+        "3_triggerCondition": "PARTIAL (P2 T'zala mounted, every ~47s)",
+        "4_phaseAndFrequency": "COMPLETE (3 rounds per fight)",
+        "5_targeting": "COMPLETE (tank)",
+        "6_damageType": "COMPLETE (Physical)",
+        "7_durationAndPulses": "PARTIAL (only role-comparison mentions 11 ticks; BDK guide omits 10s duration and 1-hit Stoneform cases)",
+        "8_dangerLevel": "COMPLETE (extreme when stacked with Blade Combo)",
+        "9_playerActions": "PARTIAL (completely misses Dwarf Stoneform bleed removal!)",
+        "10_positioningAndMovement": "N/A",
+        "11_interruptControlDispelTargetSwap": "MISSING (bleed removal via Dwarf Stoneform / Evoker Cauterizing Flame / BoP not discussed!)",
+        "12_immunitiesAndSpecialHandling": "MISSING (3/15 rounds cleared via Dwarf Stoneform 65116 — 100% missed by all 6 guides!)",
+        "13_personalDefensives": "COMPLETE (Blood Shield 18.37M, VampBlood, DRW, IBF, Lichborne)",
+        "14_healingAndExternals": "PARTIAL (Sac/Bulwark covered; omits BoP bleed clear caution due to threat drop)",
+        "15_skillTiming": "PARTIAL (DS table double-counts 86 events with Blade)",
+        "16_crossMechanicConflicts": "FAIL/PARTIAL (wrongly states 8.5s overlap with Blade and R2/R4/R5 in Paladin guide)",
+        "17_fallbacksWhenUnavailable": "COMPLETE",
+        "18_failureRecovery": "PARTIAL"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "PARTIAL",
+        "arms-warrior.md": "PARTIAL",
+        "elemental-shaman.md": "MISSING",
+        "blood-death-knight.md": "PARTIAL",
+        "holy-paladin.md": "PARTIAL",
+        "five-player-team.md": "PARTIAL"
+      },
+      "specCoverage": {
+        "Subtlety": "N/A",
+        "Arms": "PARTIAL",
+        "Elemental": "N/A",
+        "Blood": "PARTIAL",
+        "Holy": "PARTIAL"
+      },
+      "omissions": [
+        "Dwarf Stoneform (65116) instantaneously clears Savage Maul bleed in 3/15 sample rounds (cutting ~2.7M bleed + eliminating Maul+Blade overlap!) — COMPLETELY MISSED BY ALL 6 GUIDES!",
+        "Exact 10s / 11-tick bleed profile",
+        "Whether Stoneform also removes the physical vulnerability debuff component (requires debuff stream to verify 100%, though raw Blade damage in team-03 R4 / team-04 R3 / team-05 R4 remained high)"
+      ],
+      "unknownItems": [
+        "Whether Savage Maul's physical vulnerability debuff is tied to the same bleed aura removed by Stoneform or is a separate non-bleed debuff (debuffs stream not collected)"
+      ],
+      "evidenceRefs": {
+        "wclRaw": [
+          "jm7nPhK9VCx1y2tk/52/11/buffs-01.json#/data/reportData/report/events/data",
+          "ZjgCNa2kAH7GLvrw/1/12/buffs-01.json#/data/reportData/report/events/data",
+          "AF7PD3HBZJvGLxRY/6/12/buffs-01.json#/data/reportData/report/events/data"
+        ],
+        "externalSources": [
+          "Raider.io / Icy-Veins Kings' Rest King Dazar guide: T'zala's Savage Maul applies heavy bleed + physical vulnerability before Blade Combo"
+        ]
+      },
+      "mustFixBeforeRelease": true
+    },
+    {
+      "mechanicId": "KD-MECH-05",
+      "name": "Quaking Leap",
+      "spellIds": [1303324, 1303327, 1303326],
+      "sourceNpc": "T'zala (136976)",
+      "mechanicType": "4-target sequential physical leap AoE (8-yard spread radius)",
+      "observedInSamples": true,
+      "damageObserved": true,
+      "sampleStats": "19 completed rounds across 5 teams (team-02: 3, others: 4; team-02 had 4th begincast at 227.3s interrupted by kill), 83 damaging hits (1303327) + 2 immune hits (1303326 on team-05 Arms w/ BoP & Holy w/ Divine Shield), 65.73M total raw damage (#3 damage source!), max single hit 1,092,097 (DPS) / 1,872,898 (BDK). CAUSED THE ONLY DEATH ON KING DAZAR: team-01 Subtlety Rogue at 99.04s (609,537 dmg, 31,348 overkill) WITH FEINT ACTIVE!",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "PARTIAL (name present; IDs 1303324/1303327/1303326 missing)",
+        "2_mechanicType": "PARTIAL (mentions physical heavy hit, omits sequential 4-target leap + 8-yard splash spread!)",
+        "3_triggerCondition": "MISSING (omits that T'zala upgrades Aerial Smash into Quaking Leap upon P2 mount)",
+        "4_phaseAndFrequency": "PARTIAL (3–4 rounds; falsely claims only >245s slow teams take 4th Quake when team-05 at 240.6s took 4!)",
+        "5_targeting": "MISSING (never explains 4 sequential player targets!)",
+        "6_damageType": "COMPLETE (Physical)",
+        "7_durationAndPulses": "PARTIAL (omits 4 sequential impacts ~0.8s apart over ~3.5s)",
+        "8_dangerLevel": "PARTIAL (severely understates lethality: omits team-01 Rogue death WITH Feint active AND team-03 Ele Shaman dropping to 7.7% HP!)",
+        "9_playerActions": "PARTIAL (covers Feint/Def Stance/Bulwark, omits mandatory 8-yard spread & pre-hit HP check!)",
+        "10_positioningAndMovement": "MISSING (NO mention of 8-yard spread to prevent overlapping leap splash!)",
+        "11_interruptControlDispelTargetSwap": "N/A",
+        "12_immunitiesAndSpecialHandling": "MISSING (OMITS Blessing of Protection & Divine Shield 0-damage immunity proven in team-05 R3: 1303326 hitType=10!)",
+        "13_personalDefensives": "PARTIAL (Rogue 19/19 Feint misreported as 18/19; Warrior 19/19 Def Stance mislabeled as absorb; Shaman 0/19 AS dangerously leans on post-hit Nature's Guardian!)",
+        "14_healingAndExternals": "PARTIAL (mentions Holy Bulwark 8/19 for Shaman; misses BoP on Arms & pre-topping HP before Quake!)",
+        "15_skillTiming": "COMPLETE (Feint/Def Stance pre-cast timings verified)",
+        "16_crossMechanicConflicts": "PARTIAL (notes Gilded→Quake 4s–35s proximity, misses that Gilded R2 ends only 4s before Quake R1, killing team-01 Rogue!)",
+        "17_fallbacksWhenUnavailable": "MISSING (what Shaman/Rogue should do if low HP entering Quake)",
+        "18_failureRecovery": "MISSING (battle rez / health potion / pre-top protocol)"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "PARTIAL",
+        "arms-warrior.md": "PARTIAL",
+        "elemental-shaman.md": "PARTIAL",
+        "blood-death-knight.md": "MISSING",
+        "holy-paladin.md": "PARTIAL",
+        "five-player-team.md": "PARTIAL"
+      },
+      "specCoverage": {
+        "Subtlety": "PARTIAL",
+        "Arms": "PARTIAL",
+        "Elemental": "PARTIAL",
+        "Blood": "MISSING",
+        "Holy": "PARTIAL"
+      },
+      "omissions": [
+        "8-yard spread requirement for 4 sequential leap targets (overlapping splashes = instant wipe)",
+        "team-01 Subtlety Rogue DEATH at 99.04s WITH Feint active (53% HP after Searing Gold + Gilded R2)",
+        "Elemental Shaman bare-tanking a 1.09M hit on 1.05M max HP (team-03 Q2 dropped to 7.7% HP; Nature's Guardian does NOT prevent one-shots!)",
+        "Blessing of Protection & Divine Shield complete physical immunity (proven in team-05 R3, spell 1303326, 0 dmg)",
+        "BDK took 5 Quaking Leap hits up to 1.87M (completely unmentioned in BDK guide)"
+      ],
+      "unknownItems": [],
+      "evidenceRefs": {
+        "wclRaw": [
+          "1fPnAdcbGTBJk28C/11/11/damage-taken-01.json#/data/reportData/report/events/data/327",
+          "AF7PD3HBZJvGLxRY/6/12/casts-friendlies-01.json#/data/reportData/report/events/data/1078"
+        ],
+        "externalSources": [
+          "Raider.io / Method.gg Midnight S2 King Dazar guide: Quaking Leap targets 4 players sequentially, 8-yard physical splash radius"
+        ]
+      },
+      "mustFixBeforeRelease": true
+    },
+    {
+      "mechanicId": "KD-MECH-06",
+      "name": "Aerial Smash",
+      "spellIds": [1303105, 1303115],
+      "sourceNpc": "King Dazar (136160)",
+      "mechanicType": "2-target unmounted P1 physical leap AoE (8-yard spread radius)",
+      "observedInSamples": true,
+      "damageObserved": true,
+      "sampleStats": "10 rounds (2 per team, ~19s and ~63s in P1), 25 hits total (2–3 targets hit per round; BDK 5, Arms 6, Subtlety 6, Ele 4, Holy 4), 20.91M total raw damage, max single hit 1,117,256 (BDK) / 1,096,990 (Ele).",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "PARTIAL (name present; IDs 1303105/1303115 missing)",
+        "2_mechanicType": "MISSING (guides don't explain it is a 2-target P1 leap with 8-yard spread)",
+        "3_triggerCondition": "MISSING (P1 unmounted phase only, ~19s & ~63s)",
+        "4_phaseAndFrequency": "PARTIAL (mentions 2 rounds, omits ~19s & ~63s P1 timing)",
+        "5_targeting": "MISSING (2 random players; note 25 hits / 10 rounds = 2.5 avg hits, meaning 5 times an extra player got splashed!)",
+        "6_damageType": "PARTIAL (Rogue/Arms guides imply physical)",
+        "7_durationAndPulses": "MISSING",
+        "8_dangerLevel": "PARTIAL (Ele Shaman hit 1.097M; team-02 Ele dropped to 5.6% HP / 58.8k HP at 64.66s!)",
+        "9_playerActions": "PARTIAL (defensives only; misses spread requirement)",
+        "10_positioningAndMovement": "MISSING (8-yard spread required — 5 splash hits actually occurred in logs!)",
+        "11_interruptControlDispelTargetSwap": "N/A",
+        "12_immunitiesAndSpecialHandling": "MISSING (physical — BoP/Divine Shield/Evasion? Evasion unverified)",
+        "13_personalDefensives": "PARTIAL (Rogue 6/6 Feint, Arms 4/6 Def Stance + 2/6 DbtS; Ele/BDK/Holy guidance missing)",
+        "14_healingAndExternals": "MISSING",
+        "15_skillTiming": "PARTIAL (Rogue/Arms pre-cast timings verified)",
+        "16_crossMechanicConflicts": "PARTIAL (Aerial R1 19s overlaps Hunting Leap R2 18s; Aerial R2 63s precedes Blade R2 68.5s)",
+        "17_fallbacksWhenUnavailable": "MISSING",
+        "18_failureRecovery": "MISSING"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "PARTIAL",
+        "arms-warrior.md": "PARTIAL",
+        "elemental-shaman.md": "PARTIAL",
+        "blood-death-knight.md": "MISSING",
+        "holy-paladin.md": "PARTIAL",
+        "five-player-team.md": "MISSING"
+      },
+      "specCoverage": {
+        "Subtlety": "PARTIAL",
+        "Arms": "PARTIAL",
+        "Elemental": "MISSING",
+        "Blood": "MISSING",
+        "Holy": "MISSING"
+      },
+      "omissions": [
+        "8-yard spread requirement (logs show 25 hits across 20 targeted impacts = 5 avoidable splash hits!)",
+        "Ele Shaman near-death on Aerial Smash R2 in team-02 (987k+63k hit dropped Ele to 58,816 HP = 5.6%!)",
+        "Completely absent from five-player-team.md and blood-death-knight.md"
+      ],
+      "unknownItems": [],
+      "evidenceRefs": {
+        "wclRaw": [
+          "kbFvg7yYjaTh3zAr/8/11/damage-taken-01.json#/data/reportData/report/events/data"
+        ],
+        "externalSources": [
+          "Raider.io / WowCoach Midnight S2 King Dazar guide: Aerial Smash targets 2 players, 8-yard splash"
+        ]
+      },
+      "mustFixBeforeRelease": true
+    },
+    {
+      "mechanicId": "KD-MECH-07",
+      "name": "Reban · Hunting Leap",
+      "spellIds": [269231, 269232, 1303039, 269230],
+      "sourceNpc": "Reban (136984)",
+      "mechanicType": "P1 raptor leap + physical bleed (1303039) + frontal cone (269230)",
+      "observedInSamples": true,
+      "damageObserved": true,
+      "sampleStats": "25 rounds (5 per team at ~8/18/52/62/85–93s), 121 bleed hits (1303039: 25.84M) + 12 direct hits (269230: 3.01M) = 28.85M total raw damage (#6 damage source!). Hit BDK in 22/25 rounds (23.53M, Blood Shield absorbed 12.10M) and also hit Arms/others (12 direct hits up to 543k).",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "PARTIAL (mentioned only in BDK L73 & brief Holy L97; spell IDs omitted)",
+        "2_mechanicType": "MISSING (none of the 6 guides explain leap + bleed + frontal cone)",
+        "3_triggerCondition": "MISSING (P1 Reban active)",
+        "4_phaseAndFrequency": "MISSING (5 rounds at 8/18/52/62/85–93s)",
+        "5_targeting": "MISSING",
+        "6_damageType": "PARTIAL (BDK implies physical via Blood Shield)",
+        "7_durationAndPulses": "MISSING",
+        "8_dangerLevel": "PARTIAL (28.85M total across 5 teams)",
+        "9_playerActions": "MISSING (dodge Reban frontal cone, focus-burn Reban!)",
+        "10_positioningAndMovement": "MISSING (step out of Reban frontal cone)",
+        "11_interruptControlDispelTargetSwap": "MISSING (focus Reban in P1!)",
+        "12_immunitiesAndSpecialHandling": "MISSING",
+        "13_personalDefensives": "PARTIAL (BDK Blood Shield only; Arms took Def Stance hits)",
+        "14_healingAndExternals": "MISSING",
+        "15_skillTiming": "MISSING",
+        "16_crossMechanicConflicts": "MISSING (overlaps Aerial Smash at 18–19s & 62–63s)",
+        "17_fallbacksWhenUnavailable": "MISSING",
+        "18_failureRecovery": "MISSING"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "MISSING",
+        "arms-warrior.md": "MISSING",
+        "elemental-shaman.md": "MISSING",
+        "blood-death-knight.md": "PARTIAL",
+        "holy-paladin.md": "PARTIAL",
+        "five-player-team.md": "MISSING"
+      },
+      "specCoverage": {
+        "Subtlety": "MISSING",
+        "Arms": "MISSING",
+        "Elemental": "MISSING",
+        "Blood": "PARTIAL",
+        "Holy": "MISSING"
+      },
+      "omissions": [
+        "Missing from 4/6 guides (Rogue, Arms, Shaman, Team) despite 28.85M raw damage across 5 pulls",
+        "No explanation of Reban's leap + bleed + frontal cone positioning",
+        "No P1 priority target instruction (kill Reban)"
+      ],
+      "unknownItems": [],
+      "evidenceRefs": {
+        "wclRaw": [
+          "kbFvg7yYjaTh3zAr/8/11/casts-enemies-01.json#/data/reportData/report/events/data/30",
+          "jm7nPhK9VCx1y2tk/52/11/healing-01.json#/data/reportData/report/events/data/1347"
+        ],
+        "externalSources": [
+          "Raider.io Midnight S2 King Dazar guide: Reban Hunting Leap inflicts bleed + frontal cone; burn Reban in P1"
+        ]
+      },
+      "mustFixBeforeRelease": true
+    },
+    {
+      "mechanicId": "KD-MECH-08",
+      "name": "Reban · Deathly Roar",
+      "spellIds": [269369],
+      "sourceNpc": "Reban (136984)",
+      "mechanicType": "Interruptible group-wide cast (zero-tolerance interrupt priority)",
+      "observedInSamples": true,
+      "damageObserved": false,
+      "sampleStats": "24 begincasts across 5 teams (4–5 per fight), 0 completed casts, 0 hits. Player interrupt casts during King Dazar pulls: Elemental Wind Shear 16, BDK Mind Freeze 13, Arms Pummel 6, Rogue Kick 2 (Holy Rebuke 0).",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "PARTIAL (name present; spell ID 269369 omitted)",
+        "2_mechanicType": "PARTIAL (mentions interrupt; omits exact effect if missed — group-wide damage/fear)",
+        "3_triggerCondition": "PARTIAL (Reban alive in P1)",
+        "4_phaseAndFrequency": "COMPLETE (4–5 begincasts per pull)",
+        "5_targeting": "COMPLETE (group-wide)",
+        "6_damageType": "UNKNOWN (0 hits in logs; Shadow/Physical per external sources)",
+        "7_durationAndPulses": "N/A (0 hits)",
+        "8_dangerLevel": "COMPLETE (zero-tolerance interrupt)",
+        "9_playerActions": "COMPLETE (assign 2+ interrupters)",
+        "10_positioningAndMovement": "N/A",
+        "11_interruptControlDispelTargetSwap": "COMPLETE (Ele 16, BDK 13, Arms 6, Rogue 2)",
+        "12_immunitiesAndSpecialHandling": "UNKNOWN (Tremor Totem / Berserker Rage / Lichborne if fear component exists in S2)",
+        "13_personalDefensives": "N/A",
+        "14_healingAndExternals": "MISSING (no backup plan if a Roar goes off!)",
+        "15_skillTiming": "COMPLETE",
+        "16_crossMechanicConflicts": "PARTIAL (occurs during P1 Gilded / Hunting Leap)",
+        "17_fallbacksWhenUnavailable": "PARTIAL (team guide says 2-person rotation, omits 3rd/4th backup)",
+        "18_failureRecovery": "MISSING (no recovery plan for missed kick)"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "PARTIAL",
+        "arms-warrior.md": "PARTIAL",
+        "elemental-shaman.md": "PARTIAL",
+        "blood-death-knight.md": "PARTIAL",
+        "holy-paladin.md": "MISSING",
+        "five-player-team.md": "PARTIAL"
+      },
+      "specCoverage": {
+        "Subtlety": "PARTIAL",
+        "Arms": "PARTIAL",
+        "Elemental": "COMPLETE",
+        "Blood": "COMPLETE",
+        "Holy": "MISSING"
+      },
+      "omissions": [
+        "Missing from holy-paladin.md completely (healer needs to know interrupt failure = emergency CD)",
+        "Overclaims '100% interrupted' without WCL interrupt success events (only 0 completed casts / 0 hits observed)",
+        "No missed-interrupt recovery protocol"
+      ],
+      "unknownItems": [
+        "Exact per-cast interrupt credit (WCL interrupt event stream not cached)",
+        "Exact damage/fear effect of Deathly Roar in Midnight S2 (0 hits in samples)"
+      ],
+      "evidenceRefs": {
+        "wclRaw": [
+          "1fPnAdcbGTBJk28C/11/11/casts-enemies-01.json#/data/reportData/report/events/data/15"
+        ],
+        "externalSources": [
+          "Raider.io / Icy-Veins Midnight S2 King Dazar guide: Reban Deathly Roar is #1 interrupt priority"
+        ]
+      },
+      "mustFixBeforeRelease": false
+    },
+    {
+      "mechanicId": "KD-MECH-09",
+      "name": "Impaling Spear",
+      "spellIds": [1302945, 268796],
+      "sourceNpc": "King Dazar (136160) / Environment",
+      "mechanicType": "Avoidable ground swirlies / thrown spears inflicting heavy physical hit + heavy physical bleed (dispellable by BoP / Stoneform!)",
+      "observedInSamples": true,
+      "damageObserved": true,
+      "sampleStats": "9 hits across 3 teams (team-01 Arms: 1 initial 418k + 1 bleed 141k CLEARED BY BoP at 241.66s!; team-03 BDK: 1 initial 706k + 5 bleed ticks 262–301k = 2.11M!; team-05 Arms: 0 dmg hitType=10 IMMUNED BY BoP at 185.28s!), total 2.67M raw damage.",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "MISSING (only two 2-word hints '躲矛' in Arms/Shaman quick-ref cards; zero mechanism text in all 6 guides!)",
+        "2_mechanicType": "MISSING",
+        "3_triggerCondition": "MISSING",
+        "4_phaseAndFrequency": "MISSING",
+        "5_targeting": "MISSING",
+        "6_damageType": "MISSING (Physical hit + Physical bleed!)",
+        "7_durationAndPulses": "MISSING (initial hit + 5 bleed ticks over 5s!)",
+        "8_dangerLevel": "MISSING (2.11M total on BDK in team-03; 559k on Arms before BoP cleared it!)",
+        "9_playerActions": "MISSING (dodge ground circles continuously)",
+        "10_positioningAndMovement": "MISSING (spears clutter room / dodge swirlies)",
+        "11_interruptControlDispelTargetSwap": "MISSING (bleed removable via Blessing of Protection / Stoneform!)",
+        "12_immunitiesAndSpecialHandling": "MISSING (BoP cleared bleed in team-01 AND immuned hit in team-05 — 100% OMITTED!)",
+        "13_personalDefensives": "MISSING",
+        "14_healingAndExternals": "MISSING (BoP rescue!)",
+        "15_skillTiming": "MISSING",
+        "16_crossMechanicConflicts": "MISSING (overlapped Quaking Leap in BOTH team-01 240.4s and team-05 185.3s!)",
+        "17_fallbacksWhenUnavailable": "MISSING",
+        "18_failureRecovery": "MISSING (BoP bleed clear / spot heal if hit)"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "MISSING",
+        "arms-warrior.md": "MISSING",
+        "elemental-shaman.md": "MISSING",
+        "blood-death-knight.md": "MISSING",
+        "holy-paladin.md": "MISSING",
+        "five-player-team.md": "MISSING"
+      },
+      "specCoverage": {
+        "Subtlety": "MISSING",
+        "Arms": "MISSING",
+        "Elemental": "MISSING",
+        "Blood": "MISSING",
+        "Holy": "MISSING"
+      },
+      "omissions": [
+        "COMPLETELY OMITTED from the main body of ALL 6 guides despite hitting 3/5 teams (up to 2.11M) and directly triggering 2 of the 4 Blessing of Protection casts on King Dazar!",
+        "Omits BoP bleed removal (team-01 241.66s) and BoP immunity (team-05 183.06s)",
+        "Omits lethal overlap with Quaking Leap (team-01 Arms got hit by Quake 240.1s + Spear 240.4s within 0.3s!)"
+      ],
+      "unknownItems": [
+        "Total number of ground spear spawns per fight (WCL only logs hits when players fail to dodge)"
+      ],
+      "evidenceRefs": {
+        "wclRaw": [
+          "1fPnAdcbGTBJk28C/11/11/casts-friendlies-01.json#/data/reportData/report/events/data/1500",
+          "jm7nPhK9VCx1y2tk/52/11/damage-taken-01.json#/data/reportData/report/events/data",
+          "AF7PD3HBZJvGLxRY/6/12/casts-friendlies-01.json#/data/reportData/report/events/data/1078"
+        ],
+        "externalSources": [
+          "Raider.io / Icy-Veins Midnight S2 King Dazar guide: Impaling Spears rain from ceiling, dodge swirlies, inflicts physical bleed"
+        ]
+      },
+      "mustFixBeforeRelease": true
+    },
+    {
+      "mechanicId": "KD-MECH-10",
+      "name": "Phase Transitions & Shared Health Pool (Reban Kill / T'zala Mount / 80s Gilded Skip)",
+      "spellIds": [],
+      "sourceNpc": "King Dazar (136160) / Reban (136984) / T'zala (136976)",
+      "mechanicType": "Encounter phasing, target priority, and DPS push breakpoint",
+      "observedInSamples": true,
+      "damageObserved": false,
+      "sampleStats": "Pushing P1 (killing Reban / 80% T'zala mount) before ~80.0s (team-02 & team-05) SKIPS the 2nd P1 Gilded Destruction at 80.0s, shifting P2 Gilded to 107.2/154.2/201.3s (4 total) vs 80.0/114/161/208/256s (5–6 total in team-01/03/04)!",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "MISSING",
+        "2_mechanicType": "MISSING",
+        "3_triggerCondition": "MISSING (80% HP / Reban death mount transition completely unmentioned!)",
+        "4_phaseAndFrequency": "FAIL (misrepresented as '240s fight-length watershed' across all 6 guides!)",
+        "5_targeting": "MISSING (burn Reban in P1; Dazar & T'zala share HP in P2!)",
+        "6_damageType": "N/A",
+        "7_durationAndPulses": "N/A",
+        "8_dangerLevel": "MISSING (missing the 80s push adds an ENTIRE extra 13.5M Gilded round!)",
+        "9_playerActions": "MISSING (offensive CDs / lust timing to beat 80s push; cleave Dazar+T'zala)",
+        "10_positioningAndMovement": "MISSING",
+        "11_interruptControlDispelTargetSwap": "MISSING (Reban focus in P1 -> Dazar/T'zala shared HP cleave in P2)",
+        "12_immunitiesAndSpecialHandling": "N/A",
+        "13_personalDefensives": "MISSING (how CD rotation shifts if 80s Gilded is skipped vs taken)",
+        "14_healingAndExternals": "MISSING (why 4-Gilded teams have P2 Gilded at R2/R3/R4 vs 5–6-Gilded at R3/R4/R5)",
+        "15_skillTiming": "FAIL (all 6 guides misalign R2–R4 across the two phasing branches!)",
+        "16_crossMechanicConflicts": "MISSING",
+        "17_fallbacksWhenUnavailable": "MISSING",
+        "18_failureRecovery": "MISSING"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "MISSING",
+        "arms-warrior.md": "MISSING",
+        "elemental-shaman.md": "MISSING",
+        "blood-death-knight.md": "MISSING",
+        "holy-paladin.md": "MISSING",
+        "five-player-team.md": "MISSING"
+      },
+      "specCoverage": {
+        "Subtlety": "MISSING",
+        "Arms": "MISSING",
+        "Elemental": "MISSING",
+        "Blood": "MISSING",
+        "Holy": "MISSING"
+      },
+      "omissions": [
+        "ZERO explanation of P1 Reban burn, P2 T'zala mount + shared health pool, or the massive 80-second P1 Gilded skip breakpoint",
+        "Directly caused the false '240s fast vs slow watershed' and R2/R3/R4 timeline misalignment in ALL 6 guides!"
+      ],
+      "unknownItems": [
+        "Exact HP% trigger for T'zala mount in Midnight S2 (80% per external guides; boss HP% stream not cached in raw WCL JSON)"
+      ],
+      "evidenceRefs": {
+        "wclRaw": [
+          "kbFvg7yYjaTh3zAr/8/11/casts-enemies-01.json#/data/reportData/report/events/data",
+          "AF7PD3HBZJvGLxRY/6/12/casts-enemies-01.json#/data/reportData/report/events/data",
+          "jm7nPhK9VCx1y2tk/52/11/casts-enemies-01.json#/data/reportData/report/events/data"
+        ],
+        "externalSources": [
+          "Raider.io / ConquestCapped Midnight S2 King Dazar guide: burn Reban P1; Dazar mounts T'zala at 80% and shares HP pool"
+        ]
+      },
+      "mustFixBeforeRelease": true
+    },
+    {
+      "mechanicId": "KD-MECH-11",
+      "name": "Continuous Boss & Raptor Melee Auto-Attacks",
+      "spellIds": [1],
+      "sourceNpc": "King Dazar (136160), T'zala (136976), Reban (136984)",
+      "mechanicType": "Continuous physical tank melee damage (drains Blood Shield & drives Death Strike healing)",
+      "observedInSamples": true,
+      "damageObserved": true,
+      "sampleStats": "660 hits across 5 pulls on BDK (Dazar 249 hits / 120.24M max 1.36M; T'zala 286 hits / 10.18M; Reban 112 hits / 2.84M; Phantom Hex Priest 13 hits / 0.84M) = 134.10M raw damage (40.05% of BDK total King Dazar damage!). 354/660 parried. Blood Shield absorbed 48.25M on melee alone!",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "PARTIAL (BDK L6 mentions global melee 54.8%, omits King Dazar-specific 40.05% and 3-mob split)",
+        "2_mechanicType": "PARTIAL",
+        "3_triggerCondition": "COMPLETE (continuous tanking)",
+        "4_phaseAndFrequency": "MISSING (omits dual melee pressure when Reban/T'zala are active alongside Dazar)",
+        "5_targeting": "COMPLETE (tank only — 0 hits on other 4 players)",
+        "6_damageType": "COMPLETE (Physical)",
+        "7_durationAndPulses": "MISSING",
+        "8_dangerLevel": "PARTIAL (Dazar melee alone hits up to 1.36M!)",
+        "9_playerActions": "PARTIAL",
+        "10_positioningAndMovement": "MISSING",
+        "11_interruptControlDispelTargetSwap": "N/A",
+        "12_immunitiesAndSpecialHandling": "PARTIAL (53.6% melee parry rate observed)",
+        "13_personalDefensives": "PARTIAL (Blood Shield absorbs 48.25M on melee — continuously strips Blood Shield right before Blade Combo!)",
+        "14_healingAndExternals": "MISSING",
+        "15_skillTiming": "MISSING (melee strips Blood Shield before Blade Combo if pre-DS is too early)",
+        "16_crossMechanicConflicts": "MISSING (melee swings land between Blade/Maul hits!)",
+        "17_fallbacksWhenUnavailable": "MISSING",
+        "18_failureRecovery": "MISSING"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "N/A",
+        "arms-warrior.md": "N/A",
+        "elemental-shaman.md": "N/A",
+        "blood-death-knight.md": "PARTIAL",
+        "holy-paladin.md": "MISSING",
+        "five-player-team.md": "MISSING"
+      },
+      "specCoverage": {
+        "Subtlety": "N/A",
+        "Arms": "N/A",
+        "Elemental": "N/A",
+        "Blood": "PARTIAL",
+        "Holy": "MISSING"
+      },
+      "omissions": [
+        "King Dazar melee alone hits up to 1.36M and accounts for 40.05% of BDK damage on this fight",
+        "Blood Shield absorbed 48.25M on Dazar melee alone (more than Blade 15.38M + Maul 18.37M combined!), proving melee aggressively drains Blood Shield between mechanics"
+      ],
+      "unknownItems": [],
+      "evidenceRefs": {
+        "wclRaw": [
+          "1fPnAdcbGTBJk28C/11/11/damage-taken-01.json#/data/reportData/report/events/data"
+        ],
+        "externalSources": []
+      },
+      "mustFixBeforeRelease": false
+    },
+    {
+      "mechanicId": "KD-MECH-12",
+      "name": "Co-pulled / Residual Add: Phantom Hex Priest",
+      "spellIds": [1],
+      "sourceNpc": "Phantom Hex Priest (135204)",
+      "mechanicType": "Environmental/residual trash melee in 1 sample (team-05)",
+      "observedInSamples": true,
+      "damageObserved": true,
+      "sampleStats": "13 melee hits on BDK in team-05 only (0.84M raw damage, 0.77M absorbed, max 161k).",
+      "eighteenDimensions": {
+        "1_nameAndSpellId": "MISSING",
+        "2_mechanicType": "MISSING",
+        "3_triggerCondition": "UNKNOWN (likely trash pull overlap / spawned add in team-05)",
+        "4_phaseAndFrequency": "MISSING (1/5 teams)",
+        "5_targeting": "MISSING (BDK only)",
+        "6_damageType": "MISSING (Physical melee)",
+        "7_durationAndPulses": "N/A",
+        "8_dangerLevel": "LOW (0.07M unabsorbed)",
+        "9_playerActions": "N/A",
+        "10_positioningAndMovement": "N/A",
+        "11_interruptControlDispelTargetSwap": "N/A",
+        "12_immunitiesAndSpecialHandling": "N/A",
+        "13_personalDefensives": "N/A",
+        "14_healingAndExternals": "N/A",
+        "15_skillTiming": "N/A",
+        "16_crossMechanicConflicts": "N/A",
+        "17_fallbacksWhenUnavailable": "N/A",
+        "18_failureRecovery": "N/A"
+      },
+      "guideCoverage": {
+        "subtlety-rogue.md": "N/A",
+        "arms-warrior.md": "N/A",
+        "elemental-shaman.md": "N/A",
+        "blood-death-knight.md": "MISSING",
+        "holy-paladin.md": "N/A",
+        "five-player-team.md": "N/A"
+      },
+      "specCoverage": {
+        "Subtlety": "N/A",
+        "Arms": "N/A",
+        "Elemental": "N/A",
+        "Blood": "MISSING",
+        "Holy": "N/A"
+      },
+      "omissions": [
+        "Minor anomaly: residual/unlisted NPC 135204 melee in team-05 (not in pull enemyNPCs list; 0.84M total, 0.07M unabsorbed)"
+      ],
+      "unknownItems": [
+        "Exact origin of Phantom Hex Priest melee in team-05 pull 12"
+      ],
+      "evidenceRefs": {
+        "wclRaw": [
+          "AF7PD3HBZJvGLxRY/6/12/damage-taken-01.json#/data/reportData/report/events/data"
+        ],
+        "externalSources": []
+      },
+      "mustFixBeforeRelease": false
+    }
+  ],
+  "specChecklists": {
+    "Subtlety": {
+      "feintChargeManagement": "PARTIAL (covers pre-Feint on Quake/Aerial/Gilded, but MISREPORTS 18/19 instead of 19/19 on Quake due to engine defect and OMITS Rogue's death WITH Feint active at 53% HP!)",
+      "cloakImmunityAndDebuffRemoval": "PARTIAL (covers Gilded 16→1 tick, omits R6 truncation caveat and exact hitType=0 resist behavior)",
+      "evasionApplicableTypes": "MISSING (not evaluated for physical Quake/Aerial/Impaling Spear/Hunting Leap)",
+      "crimsonVialTiming": "COMPLETE (notes mid-Gilded +7s timing; should also advise pre-Quake self-top after Gilded!)",
+      "vanishAvoidance": "UNKNOWN (not observed avoiding any King Dazar mechanic in 5 pulls; unaddressed)",
+      "kickInterruptDuty": "MISSING (Rogue cast 2 Kicks on King Dazar; guide omits Rogue backup interrupt role on Reban Deathly Roar)",
+      "crowdControl": "N/A (boss & raptors immune to stun)",
+      "mobilityShadowstepSprint": "MISSING (no mention of Shadowstep/Sprint for Quaking Leap/Aerial Smash 8-yard spread or Impaling Spear dodging)",
+      "longCdRetention": "PARTIAL (good Cloak retention for Gilded, but R3+R6 advice flawed by R6 truncation)",
+      "fallbackWhenExternalsLack": "MISSING (critical gap given team-01 Rogue died WITH Feint active!)"
+    },
+    "Arms": {
+      "spellReflectionBehavior": "PARTIAL (23/25 Gilded covered, raw data verifies ~20% magic DR, but guide fails to clarify Gilded cannot be reflected — DR only)",
+      "defensiveStanceCoverageAndSwitch": "PARTIAL (19/19 Quake, 4/6 Aerial verified, BUT mislabels 15% flat DR as '实吸' absorb shield and falsely claims full-fight uptime is unmeasurable when it is 7.1–12.3% in raw buffs)",
+      "dieByTheSwordScope": "COMPLETE (6/25 Gilded + 2/6 Aerial verified; 30% DR works on magic & physical)",
+      "rallyingCryScheduling": "COMPLETE (all 4 casts verified including 12/12 Blade coverage on BDK; correctly labeled max-HP boost)",
+      "impendingVictorySelfHeal": "PARTIAL (mentioned globally, no Dazar-specific timing e.g. between Gilded & Quake)",
+      "pummelAndControl": "COMPLETE (6 Pummel casts noted for Reban backup interrupt; stuns N/A on boss)",
+      "heroicLeapUtility": "PARTIAL (brief '大跳躲矛/震地' in quick-ref card, no main-body positioning guide for Aerial/Quake spread or Spears)",
+      "defensiveStanceDpsCost": "PARTIAL (uptime 7.1–12.3% is measurable in raw data; DPS cost correctly noted as unverified without DamageDone API)",
+      "externalsWhenShort": "FAIL (falsely claims Arms rarely needs externals/BoP, missing that 3/4 BoPs on King Dazar went to Arms Warrior!)"
+    },
+    "Elemental": {
+      "astralShiftRetention": "COMPLETE (11/25 Gilded, 0/19 Quake accurately documented)",
+      "earthElementalMaxHp": "COMPLETE (5/25 Gilded, 3/19 Quake accurately documented)",
+      "naturesGuardianPassive": "FAIL (P0: miscounts 12 vs 11 real Quake procs due to -7.82s Gilded contamination, AND dangerously portrays post-hit heal as anti-oneshot floor for a 1.09M hit on 1.05M max HP!)",
+      "survivalInCdGaps": "PARTIAL (notes Bulwark/EE, omits pre-Quake HP threshold warning and Aerial Smash 5.6% near-death)",
+      "externalsFromPaladin": "COMPLETE (8/19 Quake & 8/25 Gilded Holy Bulwark verified; notes 0 BoP on Ele for Dazar)",
+      "healingSurgeAndPotion": "PARTIAL (global low usage noted; should recommend Health Potion/Surge before Quake if <85% HP without Bulwark!)",
+      "windShearInterruptDuty": "COMPLETE (16 Wind Shear casts verified as highest on Reban Deathly Roar)",
+      "dispelPurgeTotems": "COMPLETE (correctly notes 0 casts across samples)",
+      "controlAndMobility": "PARTIAL (mentions Gust/Ghost Wolf/SWG globally; misses explicit 8-yard spread positioning for Aerial/Quake)",
+      "rangedPositioning": "MISSING (no explicit Searing Gold avoidance, 8-yard spread for Aerial/Quake, or Spear clutter positioning)",
+      "teamCoordinationWhenShort": "PARTIAL (good Bulwark callout; misses pre-Quake HP top callout)"
+    },
+    "Blood": {
+      "meleeVsMechanicDamage": "PARTIAL (global 54.8% stated; Dazar-specific 40.05% melee / 1.36M max melee / 48.25M Blood Shield melee drain missing)",
+      "tankBustersAndVulnerability": "PARTIAL (good Blade/Maul focus, but misstates overlap as 8.5s instead of 2.4s, contradicts R4 4.73M vs R5 5.03M, wrongly says R2 near Maul R1, misses Dwarf Stoneform clearing 3/15 Maul bleeds!)",
+      "boneShieldStacks": "PARTIAL (100% presence noted, but falsely claims stack count unavailable when raw buffs show 5–12 stacks, median 11 on 100/100 Blade hits)",
+      "runicPowerAndDeathStrike": "PARTIAL (good conceptual rule, but DS tables double-count 86 events across Blade & Maul, and falsely claims RP unavailable when raw damage-taken has RP on 42/100 Blade hits)",
+      "dancingRuneWeaponAndParry": "FAIL (undercounts Blade parries 24/100 vs actual 54/100, and falsely credits all parries to DRW when 10/54 occurred without DRW!)",
+      "vampiricBlood": "COMPLETE (21/25 Blade, 14/15 Maul verified)",
+      "iceboundFortitude": "COMPLETE (7 Blade rounds verified)",
+      "lichborne": "COMPLETE (6/25 Blade, 5/15 Maul verified)",
+      "antiMagicShell": "PARTIAL (10/10 pre-AMS Gilded verified, but mischaracterizes 600k–880k full absorption as unconditional 'immunity' and ignores 40s talent requirement for every-round pre-AMS)",
+      "bloodShieldAndAbsorbs": "PARTIAL (Blood Shield/AMS/Umbilicus verified; Frost Shield 3.35M on Gilded omitted; WotN 2.73M mislabeled as absorb shield instead of 35% low-HP DR)",
+      "deathPactAndSelfHeal": "FAIL (wrong effective heal range 0.7–0.9M vs actual 0.21–1.34M, and omits 30% max-HP healing absorb penalty!)",
+      "amzAllocation": "PARTIAL (2 casts verified; omits R6 2.0s truncation)",
+      "healerExternals": "PARTIAL (Sac/Bulwark/LoH verified; misses team-04 Sac+self-BoP interaction and team-03 Solidarity Bulwark)",
+      "utilityMindFreezeGripAdvance": "PARTIAL (13 Mind Freeze + 1 Raise Ally noted; omits boss facing for Searing Gold and context of Rogue battle rez)",
+      "continuousPressureRotation": "PARTIAL (good 4-tier fallback, misses Stoneform bleed-clear rotation option)",
+      "fallbacksWhenResourceLow": "COMPLETE (L94–98)"
+    },
+    "Holy": {
+      "damageWindowsAndHealingCds": "FAIL (wrongly states Maul+Blade is R2/R4/R5 instead of R3/R4/R5; misaligns Gilded R2–R4 across 4- vs 5–6-round teams; misattributes team-01 68.2s Blade-R2 Sac to Gilded R2)",
+      "avengingWrath": "PARTIAL (per-round listing has 3 timing inaccuracies on team-02/03/05)",
+      "auraMastery": "PARTIAL (falsely builds R1/R2 rush strategy around truncated 0.1–3.0s R6; omits self-only buff logging limitation)",
+      "trinketSoulcoilBarrier": "COMPLETE (per-target actual absorb verified across all 5 teams)",
+      "holyBulwark": "PARTIAL (misreads team-03 Lightsmith Solidarity self-cast Bulwark as directly targeting BDK)",
+      "sacredWeapon": "MISSING (cast 4–6 times per fight on King Dazar across all 5 teams; completely unmentioned in Holy Paladin guide!)",
+      "blessingOfSacrifice": "PARTIAL (5 BDK casts + redirected damage verified; misses team-04 Sac+self-BoP combo!)",
+      "blessingOfProtection": "MISSING (P1: ALL 4 BoP casts on King Dazar COMPLETELY OMITTED — including team-01 Impaling Spear bleed clear, team-05 Quake+Spear immunity, team-04 Sac physical-redirect immunity, team-02 Quake pre-BoP!)",
+      "layOnHands": "PARTIAL (mentions BDK LoH in BDK guide, omitted in Holy Paladin Dazar section; team-01 also cast LoH on Holy self at 71.9s!)",
+      "divineShieldAndDivineProtection": "PARTIAL (misses 2 of 4 Divine Shield Gilded immunities — team-03 R5 & team-01 R6 — and misses 16→1 tick DoT prevention + team-05 Quake R3 Divine Shield immunity!)",
+      "preHealDirectAndPassive": "MISSING (no pre-top warning before Quaking Leap despite Rogue dying at 53% HP!)",
+      "dispelInterruptControlMobility": "MISSING (Reban Deathly Roar completely absent from Holy Paladin guide; 0 Rebuke casts noted)",
+      "specialImmunityHandling": "MISSING (misses Divine Shield Gilded 16→1 immunity, Divine Shield Quake immunity, BoP Spear/Quake/Sac immunity)",
+      "healerTargetedFallback": "MISSING (what to do when Holy Paladin is targeted by Aerial Smash / Quaking Leap during Gilded)",
+      "teamVsTankExternalConflict": "PARTIAL (correctly prioritizes Sac for BDK Blade+Maul, but wrong Blade round R2/R4/R5 breaks the plan)"
+    },
+    "teamCoordination": {
+      "mechanicOwnership": "PARTIAL (missing Searing Gold facing, Impaling Spear dodging/BoP, Aerial/Quake 8-yard spread, Reban focus / T'zala shared HP)",
+      "primaryAndBackupOwners": "PARTIAL (Reban interrupt mentions 2-person rotation, lacks backup order)",
+      "teamCdAllocation": "FAIL (misaligns 4-Gilded vs 5–6-Gilded rounds and falsely treats R6 as a full 16s AoE)",
+      "personalAndHealerSync": "PARTIAL (good concept, broken by R2/R3/R4 phase mismatch)",
+      "tankExternalPlan": "PARTIAL (omits DRW and Stoneform from team tank plan)",
+      "interruptAndControlChain": "PARTIAL (Reban 2-person kick noted)",
+      "dispelDuty": "MISSING (bleed clears: Dwarf Stoneform on Savage Maul + BoP on Impaling Spear completely missing!)",
+      "stackSpreadPositioning": "MISSING (NO 8-yard spread for Aerial/Quake, NO behind-boss rule for Searing Gold!)",
+      "targetSwapPriority": "MISSING (NO P1 Reban burn or P2 Dazar/T'zala shared-HP guidance!)",
+      "specialMechanicInteractions": "MISSING (missing 80s P1 Gilded skip, BoP Spear/Quake/Sac, Stoneform Maul, Divine Shield Gilded)",
+      "immunityCheeseStrategies": "PARTIAL (mentions Rogue Cloak & BDK AMS, misses Paladin Divine Shield Gilded & BoP Quake/Spear)",
+      "crossMechanicCdConflicts": "PARTIAL (notes Gilded→Quake & triple overlap, misstates durations)",
+      "crossBossTransitionCds": "PARTIAL (mentioned in global intro only)",
+      "fastVsSlowAdjustment": "FAIL (240s watershed is wrong — 80s P1 push is the real 4 vs 5 Gilded driver, and R6 was truncated to 0.1–3.0s!)",
+      "unavailableCdFallbacks": "MISSING",
+      "failureRecovery": "MISSING (no recovery plan for Rogue/DPS death, missed Roar kick, or Impaling Spear hit)"
+    }
+  }
+}

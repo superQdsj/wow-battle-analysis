@@ -1,0 +1,2312 @@
+{
+  "cast_summary": {
+    "Subtlety": {
+      "1966:Feint": {
+        "total_casts": 217,
+        "by_boss": {
+          "2139": 57,
+          "2142": 46,
+          "2140": 60,
+          "2143": 54
+        },
+        "intervals": {
+          "n": 197,
+          "min_s": 4.44,
+          "median_s": 18.76,
+          "max_s": 82.06
+        }
+      },
+      "31224:Cloak of Shadows": {
+        "total_casts": 25,
+        "by_boss": {
+          "2139": 10,
+          "2142": 3,
+          "2140": 4,
+          "2143": 8
+        },
+        "intervals": {
+          "n": 8,
+          "min_s": 120.68,
+          "median_s": 130.6,
+          "max_s": 167.83
+        }
+      },
+      "5277:Evasion": {
+        "total_casts": 22,
+        "by_boss": {
+          "2139": 7,
+          "2142": 2,
+          "2140": 5,
+          "2143": 8
+        },
+        "intervals": {
+          "n": 7,
+          "min_s": 123.92,
+          "median_s": 126.36,
+          "max_s": 201.05
+        }
+      },
+      "185311:Crimson Vial": {
+        "total_casts": 31,
+        "by_boss": {
+          "2139": 6,
+          "2142": 5,
+          "2140": 9,
+          "2143": 11
+        },
+        "intervals": {
+          "n": 18,
+          "min_s": 37.37,
+          "median_s": 60.83,
+          "max_s": 183.77
+        }
+      },
+      "1766:Kick": {
+        "total_casts": 12,
+        "by_boss": {
+          "2139": 0,
+          "2142": 10,
+          "2140": 0,
+          "2143": 2
+        },
+        "intervals": {
+          "n": 8,
+          "min_s": 16.58,
+          "median_s": 24.83,
+          "max_s": 207.47
+        }
+      },
+      "1856:Vanish": {
+        "total_casts": 17,
+        "by_boss": {
+          "2139": 4,
+          "2142": 7,
+          "2140": 3,
+          "2143": 3
+        },
+        "intervals": {
+          "n": 4,
+          "min_s": 123.52,
+          "median_s": 135.01,
+          "max_s": 196.48
+        }
+      },
+      "408:Kidney Shot": {
+        "total_casts": 0,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "1833:Cheap Shot": {
+        "total_casts": 0,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "36554:Shadowstep": {
+        "total_casts": 46,
+        "by_boss": {
+          "2139": 2,
+          "2142": 16,
+          "2140": 17,
+          "2143": 11
+        },
+        "intervals": {
+          "n": 30,
+          "min_s": 3.1,
+          "median_s": 49.7,
+          "max_s": 248.06
+        }
+      },
+      "2983:Sprint": {
+        "total_casts": 34,
+        "by_boss": {
+          "2139": 0,
+          "2142": 13,
+          "2140": 10,
+          "2143": 11
+        },
+        "intervals": {
+          "n": 19,
+          "min_s": 59.59,
+          "median_s": 74.11,
+          "max_s": 154.03
+        }
+      },
+      "1295247:Health Potion": {
+        "total_casts": 3,
+        "by_boss": {
+          "2139": 1,
+          "2142": 0,
+          "2140": 0,
+          "2143": 2
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      }
+    },
+    "Arms": {
+      "23920:Spell Reflection": {
+        "total_casts": 109,
+        "by_boss": {
+          "2139": 40,
+          "2142": 22,
+          "2140": 24,
+          "2143": 23
+        },
+        "intervals": {
+          "n": 89,
+          "min_s": 22.49,
+          "median_s": 36.81,
+          "max_s": 71.45
+        }
+      },
+      "386208:Defensive Stance": {
+        "total_casts": 71,
+        "by_boss": {
+          "2139": 4,
+          "2142": 13,
+          "2140": 27,
+          "2143": 27
+        },
+        "intervals": {
+          "n": 53,
+          "min_s": 7.09,
+          "median_s": 42.31,
+          "max_s": 77.86
+        }
+      },
+      "118038:Die by the Sword": {
+        "total_casts": 30,
+        "by_boss": {
+          "2139": 10,
+          "2142": 4,
+          "2140": 7,
+          "2143": 9
+        },
+        "intervals": {
+          "n": 12,
+          "min_s": 117.73,
+          "median_s": 134.05,
+          "max_s": 238.47
+        }
+      },
+      "97462:Rallying Cry": {
+        "total_casts": 10,
+        "by_boss": {
+          "2139": 3,
+          "2142": 0,
+          "2140": 3,
+          "2143": 4
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "202168:Impending Victory": {
+        "total_casts": 10,
+        "by_boss": {
+          "2139": 5,
+          "2142": 1,
+          "2140": 4,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 6,
+          "min_s": 31.24,
+          "median_s": 83.84,
+          "max_s": 126.11
+        }
+      },
+      "6552:Pummel": {
+        "total_casts": 46,
+        "by_boss": {
+          "2139": 0,
+          "2142": 16,
+          "2140": 24,
+          "2143": 6
+        },
+        "intervals": {
+          "n": 35,
+          "min_s": 15.87,
+          "median_s": 21.88,
+          "max_s": 174.73
+        }
+      },
+      "6544:Heroic Leap": {
+        "total_casts": 0,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "107570:Storm Bolt": {
+        "total_casts": 22,
+        "by_boss": {
+          "2139": 8,
+          "2142": 4,
+          "2140": 7,
+          "2143": 3
+        },
+        "intervals": {
+          "n": 12,
+          "min_s": 27.01,
+          "median_s": 39.66,
+          "max_s": 126.27
+        }
+      },
+      "46968:Shockwave": {
+        "total_casts": 11,
+        "by_boss": {
+          "2139": 6,
+          "2142": 0,
+          "2140": 5,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 5,
+          "min_s": 35.64,
+          "median_s": 68.25,
+          "max_s": 77.54
+        }
+      },
+      "58984:Shadowmeld": {
+        "total_casts": 4,
+        "by_boss": {
+          "2139": 0,
+          "2142": 3,
+          "2140": 1,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "18499:Berserker Rage": {
+        "total_casts": 2,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 2,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "1295247:Health Potion": {
+        "total_casts": 3,
+        "by_boss": {
+          "2139": 2,
+          "2142": 0,
+          "2140": 1,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      }
+    },
+    "Elemental": {
+      "108271:Astral Shift": {
+        "total_casts": 36,
+        "by_boss": {
+          "2139": 12,
+          "2142": 6,
+          "2140": 7,
+          "2143": 11
+        },
+        "intervals": {
+          "n": 17,
+          "min_s": 90.95,
+          "median_s": 125.61,
+          "max_s": 261.11
+        }
+      },
+      "198103:Earth Elemental": {
+        "total_casts": 15,
+        "by_boss": {
+          "2139": 3,
+          "2142": 2,
+          "2140": 5,
+          "2143": 5
+        },
+        "intervals": {
+          "n": 1,
+          "min_s": 198.94,
+          "median_s": 198.94,
+          "max_s": 198.94
+        }
+      },
+      "8004:Healing Surge": {
+        "total_casts": 2,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 2,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 1,
+          "min_s": 1.01,
+          "median_s": 1.01,
+          "max_s": 1.01
+        }
+      },
+      "1295247:Health Potion": {
+        "total_casts": 2,
+        "by_boss": {
+          "2139": 1,
+          "2142": 0,
+          "2140": 0,
+          "2143": 1
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "57994:Wind Shear": {
+        "total_casts": 54,
+        "by_boss": {
+          "2139": 0,
+          "2142": 34,
+          "2140": 4,
+          "2143": 16
+        },
+        "intervals": {
+          "n": 41,
+          "min_s": 13.3,
+          "median_s": 22.69,
+          "max_s": 99.84
+        }
+      },
+      "2645:Ghost Wolf": {
+        "total_casts": 45,
+        "by_boss": {
+          "2139": 8,
+          "2142": 10,
+          "2140": 12,
+          "2143": 15
+        },
+        "intervals": {
+          "n": 32,
+          "min_s": 9.47,
+          "median_s": 40.81,
+          "max_s": 133.21
+        }
+      },
+      "79206:Spiritwalker's Grace": {
+        "total_casts": 34,
+        "by_boss": {
+          "2139": 9,
+          "2142": 6,
+          "2140": 11,
+          "2143": 8
+        },
+        "intervals": {
+          "n": 15,
+          "min_s": 102.81,
+          "median_s": 131.62,
+          "max_s": 206.73
+        }
+      },
+      "192063:Gust of Wind": {
+        "total_casts": 12,
+        "by_boss": {
+          "2139": 4,
+          "2142": 3,
+          "2140": 2,
+          "2143": 3
+        },
+        "intervals": {
+          "n": 4,
+          "min_s": 30.44,
+          "median_s": 46.42,
+          "max_s": 101.71
+        }
+      },
+      "58875:Spirit Walk": {
+        "total_casts": 11,
+        "by_boss": {
+          "2139": 3,
+          "2142": 4,
+          "2140": 1,
+          "2143": 3
+        },
+        "intervals": {
+          "n": 4,
+          "min_s": 66.86,
+          "median_s": 99.42,
+          "max_s": 184.52
+        }
+      },
+      "192077:Wind Rush Totem": {
+        "total_casts": 2,
+        "by_boss": {
+          "2139": 0,
+          "2142": 1,
+          "2140": 0,
+          "2143": 1
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "192058:Capacitor Totem": {
+        "total_casts": 11,
+        "by_boss": {
+          "2139": 9,
+          "2142": 0,
+          "2140": 2,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 4,
+          "min_s": 64.03,
+          "median_s": 65.99,
+          "max_s": 69.3
+        }
+      },
+      "51490:Thunderstorm": {
+        "total_casts": 4,
+        "by_boss": {
+          "2139": 2,
+          "2142": 0,
+          "2140": 2,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "51485:Earthgrab Totem": {
+        "total_casts": 2,
+        "by_boss": {
+          "2139": 2,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 1,
+          "min_s": 69.96,
+          "median_s": 69.96,
+          "max_s": 69.96
+        }
+      },
+      "51886:Cleanse Spirit": {
+        "total_casts": 0,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "383013:Poison Cleansing Totem": {
+        "total_casts": 0,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "370:Purge": {
+        "total_casts": 0,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "108270:Stone Bulwark Totem": {
+        "total_casts": 0,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "192249:Storm Elemental": {
+        "total_casts": 0,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      }
+    },
+    "Blood": {
+      "55233:Vampiric Blood": {
+        "total_casts": 135,
+        "by_boss": {
+          "2139": 30,
+          "2142": 28,
+          "2140": 40,
+          "2143": 37
+        },
+        "intervals": {
+          "n": 115,
+          "min_s": 21.68,
+          "median_s": 29.55,
+          "max_s": 103.42
+        }
+      },
+      "48707:Anti-Magic Shell": {
+        "total_casts": 57,
+        "by_boss": {
+          "2139": 16,
+          "2142": 10,
+          "2140": 10,
+          "2143": 21
+        },
+        "intervals": {
+          "n": 39,
+          "min_s": 40.5,
+          "median_s": 64.67,
+          "max_s": 159.32
+        }
+      },
+      "49039:Lichborne": {
+        "total_casts": 26,
+        "by_boss": {
+          "2139": 5,
+          "2142": 3,
+          "2140": 9,
+          "2143": 9
+        },
+        "intervals": {
+          "n": 13,
+          "min_s": 90.17,
+          "median_s": 95.45,
+          "max_s": 141.68
+        }
+      },
+      "48792:Icebound Fortitude": {
+        "total_casts": 15,
+        "by_boss": {
+          "2139": 4,
+          "2142": 0,
+          "2140": 4,
+          "2143": 7
+        },
+        "intervals": {
+          "n": 2,
+          "min_s": 146.87,
+          "median_s": 148.6,
+          "max_s": 150.34
+        }
+      },
+      "51052:Anti-Magic Zone": {
+        "total_casts": 10,
+        "by_boss": {
+          "2139": 4,
+          "2142": 1,
+          "2140": 3,
+          "2143": 2
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "49028:Dancing Rune Weapon": {
+        "total_casts": 53,
+        "by_boss": {
+          "2139": 11,
+          "2142": 12,
+          "2140": 15,
+          "2143": 15
+        },
+        "intervals": {
+          "n": 33,
+          "min_s": 89.99,
+          "median_s": 92.53,
+          "max_s": 120.63
+        }
+      },
+      "48743:Death Pact": {
+        "total_casts": 8,
+        "by_boss": {
+          "2139": 2,
+          "2142": 0,
+          "2140": 1,
+          "2143": 5
+        },
+        "intervals": {
+          "n": 2,
+          "min_s": 94.22,
+          "median_s": 97.49,
+          "max_s": 100.75
+        }
+      },
+      "49998:Death Strike": {
+        "total_casts": 1548,
+        "by_boss": {
+          "2139": 368,
+          "2142": 368,
+          "2140": 429,
+          "2143": 383
+        },
+        "intervals": {
+          "n": 1528,
+          "min_s": 0.75,
+          "median_s": 2.96,
+          "max_s": 13.23
+        }
+      },
+      "1295247:Health Potion": {
+        "total_casts": 4,
+        "by_boss": {
+          "2139": 1,
+          "2142": 0,
+          "2140": 1,
+          "2143": 2
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "48265:Death's Advance": {
+        "total_casts": 60,
+        "by_boss": {
+          "2139": 18,
+          "2142": 9,
+          "2140": 18,
+          "2143": 15
+        },
+        "intervals": {
+          "n": 42,
+          "min_s": 18.17,
+          "median_s": 47.04,
+          "max_s": 138.24
+        }
+      },
+      "49576:Death Grip": {
+        "total_casts": 59,
+        "by_boss": {
+          "2139": 11,
+          "2142": 27,
+          "2140": 18,
+          "2143": 3
+        },
+        "intervals": {
+          "n": 44,
+          "min_s": 0.98,
+          "median_s": 33.22,
+          "max_s": 129.56
+        }
+      },
+      "108199:Gorefiend's Grasp": {
+        "total_casts": 10,
+        "by_boss": {
+          "2139": 6,
+          "2142": 0,
+          "2140": 4,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 1,
+          "min_s": 92.87,
+          "median_s": 92.87,
+          "max_s": 92.87
+        }
+      },
+      "47528:Mind Freeze": {
+        "total_casts": 52,
+        "by_boss": {
+          "2139": 0,
+          "2142": 35,
+          "2140": 4,
+          "2143": 13
+        },
+        "intervals": {
+          "n": 40,
+          "min_s": 12.98,
+          "median_s": 21.63,
+          "max_s": 106.45
+        }
+      },
+      "207167:Blinding Sleet": {
+        "total_casts": 6,
+        "by_boss": {
+          "2139": 1,
+          "2142": 0,
+          "2140": 5,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 1,
+          "min_s": 73.99,
+          "median_s": 73.99,
+          "max_s": 73.99
+        }
+      },
+      "61999:Raise Ally": {
+        "total_casts": 2,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 1,
+          "2143": 1
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      }
+    },
+    "Holy": {
+      "31884:Avenging Wrath": {
+        "total_casts": 57,
+        "by_boss": {
+          "2139": 14,
+          "2142": 13,
+          "2140": 15,
+          "2143": 15
+        },
+        "intervals": {
+          "n": 37,
+          "min_s": 90.19,
+          "median_s": 95.17,
+          "max_s": 156.42
+        }
+      },
+      "31821:Aura Mastery": {
+        "total_casts": 22,
+        "by_boss": {
+          "2139": 7,
+          "2142": 4,
+          "2140": 4,
+          "2143": 7
+        },
+        "intervals": {
+          "n": 4,
+          "min_s": 157.75,
+          "median_s": 172.48,
+          "max_s": 219.86
+        }
+      },
+      "432459:Holy Bulwark": {
+        "total_casts": 94,
+        "by_boss": {
+          "2139": 24,
+          "2142": 20,
+          "2140": 28,
+          "2143": 22
+        },
+        "intervals": {
+          "n": 74,
+          "min_s": 31.63,
+          "median_s": 52.44,
+          "max_s": 90.26
+        }
+      },
+      "432472:Sacred Weapon": {
+        "total_casts": 93,
+        "by_boss": {
+          "2139": 23,
+          "2142": 19,
+          "2140": 27,
+          "2143": 24
+        },
+        "intervals": {
+          "n": 73,
+          "min_s": 27.39,
+          "median_s": 53.36,
+          "max_s": 98.91
+        }
+      },
+      "1291894:Soulcoil Barrier": {
+        "total_casts": 35,
+        "by_boss": {
+          "2139": 10,
+          "2142": 8,
+          "2140": 8,
+          "2143": 9
+        },
+        "intervals": {
+          "n": 16,
+          "min_s": 128.05,
+          "median_s": 133.49,
+          "max_s": 199.54
+        }
+      },
+      "6940:Blessing of Sacrifice": {
+        "total_casts": 18,
+        "by_boss": {
+          "2139": 7,
+          "2142": 4,
+          "2140": 2,
+          "2143": 5
+        },
+        "intervals": {
+          "n": 3,
+          "min_s": 141.12,
+          "median_s": 165.15,
+          "max_s": 179.88
+        }
+      },
+      "1022:Blessing of Protection": {
+        "total_casts": 11,
+        "by_boss": {
+          "2139": 2,
+          "2142": 0,
+          "2140": 5,
+          "2143": 4
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "633:Lay on Hands": {
+        "total_casts": 11,
+        "by_boss": {
+          "2139": 5,
+          "2142": 2,
+          "2140": 2,
+          "2143": 2
+        },
+        "intervals": {
+          "n": 3,
+          "min_s": 149.42,
+          "median_s": 149.86,
+          "max_s": 157.85
+        }
+      },
+      "498:Divine Protection": {
+        "total_casts": 56,
+        "by_boss": {
+          "2139": 18,
+          "2142": 6,
+          "2140": 12,
+          "2143": 20
+        },
+        "intervals": {
+          "n": 38,
+          "min_s": 43.46,
+          "median_s": 65.68,
+          "max_s": 210.05
+        }
+      },
+      "642:Divine Shield": {
+        "total_casts": 14,
+        "by_boss": {
+          "2139": 4,
+          "2142": 1,
+          "2140": 4,
+          "2143": 5
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "4987:Cleanse": {
+        "total_casts": 3,
+        "by_boss": {
+          "2139": 0,
+          "2142": 1,
+          "2140": 2,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "96231:Rebuke": {
+        "total_casts": 0,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      },
+      "853:Hammer of Justice": {
+        "total_casts": 3,
+        "by_boss": {
+          "2139": 1,
+          "2142": 0,
+          "2140": 2,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 1,
+          "min_s": 47.96,
+          "median_s": 47.96,
+          "max_s": 47.96
+        }
+      },
+      "190784:Divine Steed": {
+        "total_casts": 49,
+        "by_boss": {
+          "2139": 3,
+          "2142": 17,
+          "2140": 6,
+          "2143": 23
+        },
+        "intervals": {
+          "n": 32,
+          "min_s": 6.87,
+          "median_s": 47.1,
+          "max_s": 161.95
+        }
+      },
+      "1254339:Unstable Felheart Crystal": {
+        "total_casts": 0,
+        "by_boss": {
+          "2139": 0,
+          "2142": 0,
+          "2140": 0,
+          "2143": 0
+        },
+        "intervals": {
+          "n": 0,
+          "min_s": null,
+          "median_s": null,
+          "max_s": null
+        }
+      }
+    }
+  },
+  "melee_summary": {
+    "Blood": {
+      "melee_hits": 2900,
+      "melee_raw_dmg": 573481356,
+      "melee_raw_M": 573.48,
+      "melee_amount_M": 209.0,
+      "melee_absorbed_M": 364.48,
+      "melee_parried": 1510,
+      "nonmelee_hits": 1284,
+      "nonmelee_raw_dmg": 472647429,
+      "nonmelee_raw_M": 472.65,
+      "total_raw_M": 1046.13,
+      "melee_pct_of_raw": 54.82,
+      "melee_by_boss": {
+        "2139": {
+          "hits": 394,
+          "raw_M": 110.81
+        },
+        "2142": {
+          "hits": 911,
+          "raw_M": 166.5
+        },
+        "2140": {
+          "hits": 935,
+          "raw_M": 162.08
+        },
+        "2143": {
+          "hits": 660,
+          "raw_M": 134.1
+        }
+      },
+      "nonmelee_by_boss": {
+        "2139": {
+          "hits": 401,
+          "raw_M": 126.2
+        },
+        "2142": {
+          "hits": 34,
+          "raw_M": 28.71
+        },
+        "2140": {
+          "hits": 209,
+          "raw_M": 116.99
+        },
+        "2143": {
+          "hits": 640,
+          "raw_M": 200.75
+        }
+      }
+    },
+    "Arms": {
+      "melee_hits": 0,
+      "melee_raw_dmg": 0,
+      "melee_raw_M": 0.0,
+      "melee_amount_M": 0.0,
+      "melee_absorbed_M": 0.0,
+      "melee_parried": 0,
+      "nonmelee_hits": 1052,
+      "nonmelee_raw_dmg": 315618659,
+      "nonmelee_raw_M": 315.62,
+      "total_raw_M": 315.62,
+      "melee_pct_of_raw": 0.0,
+      "melee_by_boss": {},
+      "nonmelee_by_boss": {
+        "2139": {
+          "hits": 439,
+          "raw_M": 106.17
+        },
+        "2142": {
+          "hits": 68,
+          "raw_M": 47.87
+        },
+        "2140": {
+          "hits": 139,
+          "raw_M": 79.11
+        },
+        "2143": {
+          "hits": 406,
+          "raw_M": 82.47
+        }
+      }
+    },
+    "Elemental": {
+      "melee_hits": 0,
+      "melee_raw_dmg": 0,
+      "melee_raw_M": 0.0,
+      "melee_amount_M": 0.0,
+      "melee_absorbed_M": 0.0,
+      "melee_parried": 0,
+      "nonmelee_hits": 999,
+      "nonmelee_raw_dmg": 287063139,
+      "nonmelee_raw_M": 287.06,
+      "total_raw_M": 287.06,
+      "melee_pct_of_raw": 0.0,
+      "melee_by_boss": {},
+      "nonmelee_by_boss": {
+        "2139": {
+          "hits": 446,
+          "raw_M": 116.13
+        },
+        "2142": {
+          "hits": 61,
+          "raw_M": 44.11
+        },
+        "2140": {
+          "hits": 96,
+          "raw_M": 45.15
+        },
+        "2143": {
+          "hits": 396,
+          "raw_M": 81.68
+        }
+      }
+    },
+    "Subtlety": {
+      "melee_hits": 0,
+      "melee_raw_dmg": 0,
+      "melee_raw_M": 0.0,
+      "melee_amount_M": 0.0,
+      "melee_absorbed_M": 0.0,
+      "melee_parried": 0,
+      "nonmelee_hits": 879,
+      "nonmelee_raw_dmg": 210240253,
+      "nonmelee_raw_M": 210.24,
+      "total_raw_M": 210.24,
+      "melee_pct_of_raw": 0.0,
+      "melee_by_boss": {},
+      "nonmelee_by_boss": {
+        "2139": {
+          "hits": 421,
+          "raw_M": 72.37
+        },
+        "2142": {
+          "hits": 43,
+          "raw_M": 26.32
+        },
+        "2140": {
+          "hits": 121,
+          "raw_M": 58.09
+        },
+        "2143": {
+          "hits": 294,
+          "raw_M": 53.46
+        }
+      }
+    },
+    "Holy": {
+      "melee_hits": 0,
+      "melee_raw_dmg": 0,
+      "melee_raw_M": 0.0,
+      "melee_amount_M": 0.0,
+      "melee_absorbed_M": 0.0,
+      "melee_parried": 0,
+      "nonmelee_hits": 1024,
+      "nonmelee_raw_dmg": 283451727,
+      "nonmelee_raw_M": 283.45,
+      "total_raw_M": 283.45,
+      "melee_pct_of_raw": 0.0,
+      "melee_by_boss": {},
+      "nonmelee_by_boss": {
+        "2139": {
+          "hits": 430,
+          "raw_M": 98.8
+        },
+        "2142": {
+          "hits": 46,
+          "raw_M": 37.29
+        },
+        "2140": {
+          "hits": 182,
+          "raw_M": 72.65
+        },
+        "2143": {
+          "hits": 366,
+          "raw_M": 74.71
+        }
+      }
+    }
+  },
+  "bdk_blood_shield_absorbs": {
+    "melee": {
+      "count": 935,
+      "amount": 231148680,
+      "M": 231.15
+    },
+    "non_melee": {
+      "count": 353,
+      "amount": 91942505,
+      "M": 91.94
+    },
+    "top_spells": [
+      [
+        "1:Melee",
+        231148680
+      ],
+      [
+        "1303490:Savage Maul",
+        18372756
+      ],
+      [
+        "265910:Tail Thrash",
+        16836638
+      ],
+      [
+        "1303039:Hunting Leap",
+        11790775
+      ],
+      [
+        "1310761:Barrel Through",
+        10704225
+      ],
+      [
+        "268589:Blade Combo",
+        4581875
+      ],
+      [
+        "268591:Blade Combo",
+        4520582
+      ],
+      [
+        "1301851:Bloodthirsty Axe",
+        4371522
+      ],
+      [
+        "266237:Debilitating Backhand",
+        3563955
+      ],
+      [
+        "268590:Blade Combo",
+        3143993
+      ],
+      [
+        "268587:Blade Combo",
+        3135048
+      ],
+      [
+        "1303327:Quaking Leap",
+        2525063
+      ],
+      [
+        "266191:Whirling Axe",
+        2154708
+      ],
+      [
+        "1303115:Aerial Smash",
+        1546158
+      ],
+      [
+        "1310755:Heavy Slams",
+        1422224
+      ]
+    ]
+  },
+  "bdk_all_absorbs_by_spell": {
+    "77535:Blood Shield": {
+      "count": 1288,
+      "total_M": 323.09,
+      "vs_melee_M": 231.15,
+      "vs_non_melee_M": 91.94
+    },
+    "432607:Holy Bulwark": {
+      "count": 438,
+      "total_M": 64.09,
+      "vs_melee_M": 34.67,
+      "vs_non_melee_M": 29.42
+    },
+    "391527:Umbilicus Eternus": {
+      "count": 234,
+      "total_M": 58.76,
+      "vs_melee_M": 32.57,
+      "vs_non_melee_M": 26.19
+    },
+    "48707:Anti-Magic Shell": {
+      "count": 150,
+      "total_M": 42.14,
+      "vs_melee_M": 0.0,
+      "vs_non_melee_M": 42.14
+    },
+    "207203:Frost Shield": {
+      "count": 1037,
+      "total_M": 35.7,
+      "vs_melee_M": 17.9,
+      "vs_non_melee_M": 17.81
+    },
+    "414019:Greater Judgment": {
+      "count": 301,
+      "total_M": 26.39,
+      "vs_melee_M": 22.06,
+      "vs_non_melee_M": 4.32
+    },
+    "1307578:Soulcoil Barrier": {
+      "count": 128,
+      "total_M": 19.95,
+      "vs_melee_M": 6.63,
+      "vs_non_melee_M": 13.32
+    },
+    "206967:Will of the Necropolis": {
+      "count": 124,
+      "total_M": 11.05,
+      "vs_melee_M": 5.86,
+      "vs_non_melee_M": 5.19
+    },
+    "1241866:Glistening Radiance": {
+      "count": 148,
+      "total_M": 8.29,
+      "vs_melee_M": 3.98,
+      "vs_non_melee_M": 4.31
+    },
+    "1245369:Beacon of the Savior": {
+      "count": 290,
+      "total_M": 7.81,
+      "vs_melee_M": 4.65,
+      "vs_non_melee_M": 3.16
+    },
+    "1239002:Lesser Bulwark": {
+      "count": 149,
+      "total_M": 5.03,
+      "vs_melee_M": 3.3,
+      "vs_non_melee_M": 1.73
+    },
+    "157128:Saved by the Light": {
+      "count": 196,
+      "total_M": 0.57,
+      "vs_melee_M": 0.32,
+      "vs_non_melee_M": 0.25
+    },
+    "114556:Purgatory": {
+      "count": 1,
+      "total_M": 0.54,
+      "vs_melee_M": 0.54,
+      "vs_non_melee_M": 0.0
+    }
+  },
+  "special_absorbs": {
+    "206967": {
+      "count": 124,
+      "total_M": 11.05,
+      "top_extra_spells": [
+        [
+          "1:Melee",
+          5862156
+        ],
+        [
+          "268591:Blade Combo",
+          2061526
+        ],
+        [
+          "268589:Blade Combo",
+          536614
+        ],
+        [
+          "265910:Tail Thrash",
+          481541
+        ],
+        [
+          "1310761:Barrel Through",
+          472370
+        ],
+        [
+          "1303374:Searing Gold",
+          348097
+        ],
+        [
+          "1303039:Hunting Leap",
+          296776
+        ],
+        [
+          "1303267:Gilded Destruction",
+          210200
+        ],
+        [
+          "266237:Debilitating Backhand",
+          187449
+        ],
+        [
+          "1301851:Bloodthirsty Axe",
+          167852
+        ]
+      ],
+      "samples": [
+        {
+          "team": "team-01",
+          "boss": 2139,
+          "targetSpec": "Blood",
+          "sourceSpec": "Blood",
+          "extraAbilityID": 265910,
+          "extraAbility": "Tail Thrash",
+          "amount": 116111,
+          "rel_s": 9.52,
+          "ref": "1fPnAdcbGTBJk28C/fight11/pull2/healing-01.json#/data/reportData/report/events/data/177"
+        },
+        {
+          "team": "team-01",
+          "boss": 2139,
+          "targetSpec": "Blood",
+          "sourceSpec": "Blood",
+          "extraAbilityID": 1,
+          "extraAbility": "Melee",
+          "amount": 103759,
+          "rel_s": 10.19,
+          "ref": "1fPnAdcbGTBJk28C/fight11/pull2/healing-01.json#/data/reportData/report/events/data/189"
+        },
+        {
+          "team": "team-01",
+          "boss": 2139,
+          "targetSpec": "Blood",
+          "sourceSpec": "Blood",
+          "extraAbilityID": 1310755,
+          "extraAbility": "Heavy Slams",
+          "amount": 8388,
+          "rel_s": 10.22,
+          "ref": "1fPnAdcbGTBJk28C/fight11/pull2/healing-01.json#/data/reportData/report/events/data/194"
+        },
+        {
+          "team": "team-01",
+          "boss": 2139,
+          "targetSpec": "Blood",
+          "sourceSpec": "Blood",
+          "extraAbilityID": 1311988,
+          "extraAbility": "Serpentine Gust",
+          "amount": 77886,
+          "rel_s": 20.0,
+          "ref": "1fPnAdcbGTBJk28C/fight11/pull2/healing-01.json#/data/reportData/report/events/data/437"
+        },
+        {
+          "team": "team-01",
+          "boss": 2139,
+          "targetSpec": "Blood",
+          "sourceSpec": "Blood",
+          "extraAbilityID": 265910,
+          "extraAbility": "Tail Thrash",
+          "amount": 210260,
+          "rel_s": 34.52,
+          "ref": "1fPnAdcbGTBJk28C/fight11/pull2/healing-01.json#/data/reportData/report/events/data/667"
+        }
+      ]
+    },
+    "386208": {
+      "count": 88,
+      "total_M": 8.94,
+      "top_extra_spells": [
+        [
+          "1310761:Barrel Through",
+          2357811
+        ],
+        [
+          "1303327:Quaking Leap",
+          2182534
+        ],
+        [
+          "267618:Drain Fluids",
+          1651907
+        ],
+        [
+          "1305810:Arc Lightning",
+          704038
+        ],
+        [
+          "267639:Burn Corruption",
+          544795
+        ],
+        [
+          "1303115:Aerial Smash",
+          489912
+        ],
+        [
+          "266231:Severing Axe",
+          263082
+        ],
+        [
+          "1311988:Serpentine Gust",
+          156397
+        ],
+        [
+          "265773:Spit Gold",
+          145064
+        ],
+        [
+          "269230:Hunting Leap",
+          144588
+        ]
+      ],
+      "samples": [
+        {
+          "team": "team-01",
+          "boss": 2140,
+          "targetSpec": "Arms",
+          "sourceSpec": "Arms",
+          "extraAbilityID": 266231,
+          "extraAbility": "Severing Axe",
+          "amount": 63305,
+          "rel_s": 41.02,
+          "ref": "1fPnAdcbGTBJk28C/fight11/pull9/healing-01.json#/data/reportData/report/events/data/628"
+        },
+        {
+          "team": "team-01",
+          "boss": 2140,
+          "targetSpec": "Arms",
+          "sourceSpec": "Arms",
+          "extraAbilityID": 266231,
+          "extraAbility": "Severing Axe",
+          "amount": 44313,
+          "rel_s": 43.02,
+          "ref": "1fPnAdcbGTBJk28C/fight11/pull9/healing-01.json#/data/reportData/report/events/data/651"
+        },
+        {
+          "team": "team-01",
+          "boss": 2140,
+          "targetSpec": "Arms",
+          "sourceSpec": "Arms",
+          "extraAbilityID": 1310761,
+          "extraAbility": "Barrel Through",
+          "amount": 134446,
+          "rel_s": 80.47,
+          "ref": "1fPnAdcbGTBJk28C/fight11/pull9/healing-01.json#/data/reportData/report/events/data/1053"
+        },
+        {
+          "team": "team-01",
+          "boss": 2140,
+          "targetSpec": "Arms",
+          "sourceSpec": "Arms",
+          "extraAbilityID": 1310761,
+          "extraAbility": "Barrel Through",
+          "amount": 118861,
+          "rel_s": 101.04,
+          "ref": "1fPnAdcbGTBJk28C/fight11/pull9/healing-01.json#/data/reportData/report/events/data/1226"
+        },
+        {
+          "team": "team-01",
+          "boss": 2140,
+          "targetSpec": "Arms",
+          "sourceSpec": "Arms",
+          "extraAbilityID": 1310761,
+          "extraAbility": "Barrel Through",
+          "amount": 121001,
+          "rel_s": 121.31,
+          "ref": "1fPnAdcbGTBJk28C/fight11/pull9/healing-01.json#/data/reportData/report/events/data/1506"
+        }
+      ]
+    }
+  },
+  "bdk_resource_check": {
+    "damage_events_with_rp": 2068,
+    "damage_events_total": 4184,
+    "heal_events_with_rp": 9026,
+    "heal_events_total": 9026,
+    "sample_rp_event": {
+      "ref": "1fPnAdcbGTBJk28C/fight11/pull2/damage-taken-01.json#/data/reportData/report/events/data/2",
+      "hitPoints": 2042449,
+      "maxHitPoints": 2256114,
+      "absorb": 0,
+      "classResources": [
+        {
+          "amount": 569,
+          "max": 1250,
+          "type": 6
+        }
+      ],
+      "x": -258864,
+      "y": -105161
+    },
+    "sample_bs_stack_events": [
+      {
+        "team": "team-01",
+        "boss": 2139,
+        "type": "removebuffstack",
+        "stack": 7,
+        "rel_s": 1.97,
+        "ref": "1fPnAdcbGTBJk28C/fight11/pull2/buffs-01.json#/data/reportData/report/events/data/87"
+      },
+      {
+        "team": "team-01",
+        "boss": 2139,
+        "type": "removebuffstack",
+        "stack": 6,
+        "rel_s": 4.73,
+        "ref": "1fPnAdcbGTBJk28C/fight11/pull2/buffs-01.json#/data/reportData/report/events/data/242"
+      },
+      {
+        "team": "team-01",
+        "boss": 2139,
+        "type": "removebuffstack",
+        "stack": 5,
+        "rel_s": 7.45,
+        "ref": "1fPnAdcbGTBJk28C/fight11/pull2/buffs-01.json#/data/reportData/report/events/data/360"
+      },
+      {
+        "team": "team-01",
+        "boss": 2139,
+        "type": "applybuffstack",
+        "stack": 7,
+        "rel_s": 9.27,
+        "ref": "1fPnAdcbGTBJk28C/fight11/pull2/buffs-01.json#/data/reportData/report/events/data/444"
+      },
+      {
+        "team": "team-01",
+        "boss": 2139,
+        "type": "removebuffstack",
+        "stack": 6,
+        "rel_s": 10.2,
+        "ref": "1fPnAdcbGTBJk28C/fight11/pull2/buffs-01.json#/data/reportData/report/events/data/462"
+      },
+      {
+        "team": "team-01",
+        "boss": 2139,
+        "type": "removebuffstack",
+        "stack": 5,
+        "rel_s": 12.95,
+        "ref": "1fPnAdcbGTBJk28C/fight11/pull2/buffs-01.json#/data/reportData/report/events/data/592"
+      },
+      {
+        "team": "team-01",
+        "boss": 2139,
+        "type": "removebuffstack",
+        "stack": 4,
+        "rel_s": 15.7,
+        "ref": "1fPnAdcbGTBJk28C/fight11/pull2/buffs-01.json#/data/reportData/report/events/data/712"
+      },
+      {
+        "team": "team-01",
+        "boss": 2139,
+        "type": "applybuffstack",
+        "stack": 5,
+        "rel_s": 16.09,
+        "ref": "1fPnAdcbGTBJk28C/fight11/pull2/buffs-01.json#/data/reportData/report/events/data/732"
+      }
+    ],
+    "bone_shield_stack_events": {
+      "removebuffstack": 785,
+      "applybuffstack": 690,
+      "refreshbuff": 1670,
+      "removebuff": 1,
+      "applybuff": 1
+    }
+  },
+  "spatial_check": {
+    "damage_with_xy": 6346,
+    "damage_total": 9928,
+    "heal_with_xy": 44752,
+    "heal_total": 44752
+  },
+  "aura_mastery_buff_targets": {
+    "applybuff:Holy": 22,
+    "removebuff:Holy": 19
+  },
+  "removedebuff_events": [
+    {
+      "team": "team-02",
+      "boss": 2140,
+      "abilityID": 48743,
+      "ability": "Death Pact",
+      "source": "Blood",
+      "target": "Blood",
+      "rel_s": 103.87,
+      "ref": "kbFvg7yYjaTh3zAr/fight8/pull9/healing-01.json#/data/reportData/report/events/data/1256"
+    },
+    {
+      "team": "team-02",
+      "boss": 2140,
+      "abilityID": 116888,
+      "ability": "Shroud of Purgatory",
+      "source": "Blood",
+      "target": "Blood",
+      "rel_s": 152.86,
+      "ref": "kbFvg7yYjaTh3zAr/fight8/pull9/healing-01.json#/data/reportData/report/events/data/1774"
+    },
+    {
+      "team": "team-02",
+      "boss": 2143,
+      "abilityID": 48743,
+      "ability": "Death Pact",
+      "source": "Blood",
+      "target": "Blood",
+      "rel_s": 168.06,
+      "ref": "kbFvg7yYjaTh3zAr/fight8/pull11/healing-01.json#/data/reportData/report/events/data/1993"
+    },
+    {
+      "team": "team-03",
+      "boss": 2139,
+      "abilityID": 48743,
+      "ability": "Death Pact",
+      "source": "Blood",
+      "target": "Blood",
+      "rel_s": 245.21,
+      "ref": "jm7nPhK9VCx1y2tk/fight52/pull2/healing-01.json#/data/reportData/report/events/data/3815"
+    },
+    {
+      "team": "team-03",
+      "boss": 2143,
+      "abilityID": 48743,
+      "ability": "Death Pact",
+      "source": "Blood",
+      "target": "Blood",
+      "rel_s": 173.23,
+      "ref": "jm7nPhK9VCx1y2tk/fight52/pull11/healing-01.json#/data/reportData/report/events/data/2585"
+    },
+    {
+      "team": "team-04",
+      "boss": 2139,
+      "abilityID": 48743,
+      "ability": "Death Pact",
+      "source": "Blood",
+      "target": "Blood",
+      "rel_s": 18.73,
+      "ref": "ZjgCNa2kAH7GLvrw/fight1/pull2/healing-01.json#/data/reportData/report/events/data/377"
+    },
+    {
+      "team": "team-04",
+      "boss": 2143,
+      "abilityID": 48743,
+      "ability": "Death Pact",
+      "source": "Blood",
+      "target": "Blood",
+      "rel_s": 26.95,
+      "ref": "ZjgCNa2kAH7GLvrw/fight1/pull12/healing-01.json#/data/reportData/report/events/data/249"
+    },
+    {
+      "team": "team-04",
+      "boss": 2143,
+      "abilityID": 48743,
+      "ability": "Death Pact",
+      "source": "Blood",
+      "target": "Blood",
+      "rel_s": 128.8,
+      "ref": "ZjgCNa2kAH7GLvrw/fight1/pull12/healing-01.json#/data/reportData/report/events/data/1866"
+    },
+    {
+      "team": "team-04",
+      "boss": 2143,
+      "abilityID": 48743,
+      "ability": "Death Pact",
+      "source": "Blood",
+      "target": "Blood",
+      "rel_s": 222.04,
+      "ref": "ZjgCNa2kAH7GLvrw/fight1/pull12/healing-01.json#/data/reportData/report/events/data/3147"
+    }
+  ],
+  "zero_hp_damage_events": [
+    {
+      "team": "team-01",
+      "boss": 2143,
+      "spec": "Subtlety",
+      "rel_s": 99.04,
+      "spell": "Quaking Leap",
+      "abilityID": 1303327,
+      "amount": 609537,
+      "overkill": 31348,
+      "ref": "1fPnAdcbGTBJk28C/fight11/pull11/damage-taken-01.json#/data/reportData/report/events/data/327"
+    },
+    {
+      "team": "team-02",
+      "boss": 2140,
+      "spec": "Arms",
+      "rel_s": 159.47,
+      "spell": "Arc Lightning",
+      "abilityID": 1305810,
+      "amount": 999540,
+      "overkill": 36473,
+      "ref": "kbFvg7yYjaTh3zAr/fight8/pull9/damage-taken-01.json#/data/reportData/report/events/data/215"
+    }
+  ],
+  "tolerance_diffs_80_vs_100": [
+    {
+      "team": "team-02",
+      "boss": 2143,
+      "mechanic": "hunting",
+      "round": 5,
+      "configured_tol": 80,
+      "pulses_at_80ms": 8,
+      "pulses_at_100ms": 5,
+      "hits": 8,
+      "cast_ref": "kbFvg7yYjaTh3zAr/fight8/pull11/casts-enemies-01.json#/data/reportData/report/events/data/30"
+    },
+    {
+      "team": "team-04",
+      "boss": 2139,
+      "mechanic": "spit",
+      "round": 7,
+      "configured_tol": 80,
+      "pulses_at_80ms": 6,
+      "pulses_at_100ms": 5,
+      "hits": 9,
+      "cast_ref": "ZjgCNa2kAH7GLvrw/fight1/pull2/casts-enemies-01.json#/data/reportData/report/events/data/59"
+    },
+    {
+      "team": "team-04",
+      "boss": 2140,
+      "mechanic": "arc",
+      "round": 8,
+      "configured_tol": 80,
+      "pulses_at_80ms": 2,
+      "pulses_at_100ms": 1,
+      "hits": 2,
+      "cast_ref": "ZjgCNa2kAH7GLvrw/fight1/pull10/casts-enemies-01.json#/data/reportData/report/events/data/126"
+    },
+    {
+      "team": "team-04",
+      "boss": 2143,
+      "mechanic": "gilded",
+      "round": 4,
+      "configured_tol": 80,
+      "pulses_at_80ms": 17,
+      "pulses_at_100ms": 16,
+      "hits": 65,
+      "cast_ref": "ZjgCNa2kAH7GLvrw/fight1/pull12/casts-enemies-01.json#/data/reportData/report/events/data/60"
+    }
+  ],
+  "fight_summary_and_inter_boss_gaps": [
+    {
+      "team": "team-01",
+      "code": "1fPnAdcbGTBJk28C",
+      "fight": 11,
+      "boss": 2139,
+      "pull_id": 2,
+      "duration_s": 242.53,
+      "startTime": 5114856,
+      "endTime": 5357381
+    },
+    {
+      "team": "team-01",
+      "code": "1fPnAdcbGTBJk28C",
+      "fight": 11,
+      "boss": 2142,
+      "pull_id": 7,
+      "duration_s": 225.11,
+      "startTime": 5852577,
+      "endTime": 6077685
+    },
+    {
+      "team": "team-01",
+      "code": "1fPnAdcbGTBJk28C",
+      "fight": 11,
+      "boss": 2140,
+      "pull_id": 9,
+      "duration_s": 285.18,
+      "startTime": 6191054,
+      "endTime": 6476232
+    },
+    {
+      "team": "team-01",
+      "code": "1fPnAdcbGTBJk28C",
+      "fight": 11,
+      "boss": 2143,
+      "pull_id": 11,
+      "duration_s": 258.68,
+      "startTime": 6606680,
+      "endTime": 6865359
+    },
+    {
+      "team": "team-01",
+      "inter_boss_gaps": [
+        {
+          "from": "2139",
+          "to": "2142",
+          "gap_s": 495.2
+        },
+        {
+          "from": "2142",
+          "to": "2140",
+          "gap_s": 113.37
+        },
+        {
+          "from": "2140",
+          "to": "2143",
+          "gap_s": 130.45
+        }
+      ]
+    },
+    {
+      "team": "team-02",
+      "code": "kbFvg7yYjaTh3zAr",
+      "fight": 8,
+      "boss": 2139,
+      "pull_id": 2,
+      "duration_s": 247.22,
+      "startTime": 4536101,
+      "endTime": 4783322
+    },
+    {
+      "team": "team-02",
+      "code": "kbFvg7yYjaTh3zAr",
+      "fight": 8,
+      "boss": 2142,
+      "pull_id": 7,
+      "duration_s": 236.43,
+      "startTime": 5275593,
+      "endTime": 5512023
+    },
+    {
+      "team": "team-02",
+      "code": "kbFvg7yYjaTh3zAr",
+      "fight": 8,
+      "boss": 2140,
+      "pull_id": 9,
+      "duration_s": 284.69,
+      "startTime": 5631647,
+      "endTime": 5916340
+    },
+    {
+      "team": "team-02",
+      "code": "kbFvg7yYjaTh3zAr",
+      "fight": 8,
+      "boss": 2143,
+      "pull_id": 11,
+      "duration_s": 229.88,
+      "startTime": 6042051,
+      "endTime": 6271930
+    },
+    {
+      "team": "team-02",
+      "inter_boss_gaps": [
+        {
+          "from": "2139",
+          "to": "2142",
+          "gap_s": 492.27
+        },
+        {
+          "from": "2142",
+          "to": "2140",
+          "gap_s": 119.62
+        },
+        {
+          "from": "2140",
+          "to": "2143",
+          "gap_s": 125.71
+        }
+      ]
+    },
+    {
+      "team": "team-03",
+      "code": "jm7nPhK9VCx1y2tk",
+      "fight": 52,
+      "boss": 2139,
+      "pull_id": 2,
+      "duration_s": 255.15,
+      "startTime": 49793466,
+      "endTime": 50048613
+    },
+    {
+      "team": "team-03",
+      "code": "jm7nPhK9VCx1y2tk",
+      "fight": 52,
+      "boss": 2142,
+      "pull_id": 7,
+      "duration_s": 236.87,
+      "startTime": 50532889,
+      "endTime": 50769754
+    },
+    {
+      "team": "team-03",
+      "code": "jm7nPhK9VCx1y2tk",
+      "fight": 52,
+      "boss": 2140,
+      "pull_id": 9,
+      "duration_s": 297.38,
+      "startTime": 50879690,
+      "endTime": 51177070
+    },
+    {
+      "team": "team-03",
+      "code": "jm7nPhK9VCx1y2tk",
+      "fight": 52,
+      "boss": 2143,
+      "pull_id": 11,
+      "duration_s": 241.63,
+      "startTime": 51305789,
+      "endTime": 51547422
+    },
+    {
+      "team": "team-03",
+      "inter_boss_gaps": [
+        {
+          "from": "2139",
+          "to": "2142",
+          "gap_s": 484.28
+        },
+        {
+          "from": "2142",
+          "to": "2140",
+          "gap_s": 109.94
+        },
+        {
+          "from": "2140",
+          "to": "2143",
+          "gap_s": 128.72
+        }
+      ]
+    },
+    {
+      "team": "team-04",
+      "code": "ZjgCNa2kAH7GLvrw",
+      "fight": 1,
+      "boss": 2139,
+      "pull_id": 2,
+      "duration_s": 250.65,
+      "startTime": 1022883,
+      "endTime": 1273531
+    },
+    {
+      "team": "team-04",
+      "code": "ZjgCNa2kAH7GLvrw",
+      "fight": 1,
+      "boss": 2142,
+      "pull_id": 7,
+      "duration_s": 251.85,
+      "startTime": 1739154,
+      "endTime": 1991000
+    },
+    {
+      "team": "team-04",
+      "code": "ZjgCNa2kAH7GLvrw",
+      "fight": 1,
+      "boss": 2140,
+      "pull_id": 10,
+      "duration_s": 294.53,
+      "startTime": 2100473,
+      "endTime": 2395001
+    },
+    {
+      "team": "team-04",
+      "code": "ZjgCNa2kAH7GLvrw",
+      "fight": 1,
+      "boss": 2143,
+      "pull_id": 12,
+      "duration_s": 256.18,
+      "startTime": 2526573,
+      "endTime": 2782756
+    },
+    {
+      "team": "team-04",
+      "inter_boss_gaps": [
+        {
+          "from": "2139",
+          "to": "2142",
+          "gap_s": 465.62
+        },
+        {
+          "from": "2142",
+          "to": "2140",
+          "gap_s": 109.47
+        },
+        {
+          "from": "2140",
+          "to": "2143",
+          "gap_s": 131.57
+        }
+      ]
+    },
+    {
+      "team": "team-05",
+      "code": "AF7PD3HBZJvGLxRY",
+      "fight": 6,
+      "boss": 2139,
+      "pull_id": 2,
+      "duration_s": 246.53,
+      "startTime": 1251579,
+      "endTime": 1498111
+    },
+    {
+      "team": "team-05",
+      "code": "AF7PD3HBZJvGLxRY",
+      "fight": 6,
+      "boss": 2142,
+      "pull_id": 7,
+      "duration_s": 238.12,
+      "startTime": 1996070,
+      "endTime": 2234193
+    },
+    {
+      "team": "team-05",
+      "code": "AF7PD3HBZJvGLxRY",
+      "fight": 6,
+      "boss": 2140,
+      "pull_id": 9,
+      "duration_s": 290.97,
+      "startTime": 2364341,
+      "endTime": 2655315
+    },
+    {
+      "team": "team-05",
+      "code": "AF7PD3HBZJvGLxRY",
+      "fight": 6,
+      "boss": 2143,
+      "pull_id": 12,
+      "duration_s": 240.62,
+      "startTime": 2784629,
+      "endTime": 3025247
+    },
+    {
+      "team": "team-05",
+      "inter_boss_gaps": [
+        {
+          "from": "2139",
+          "to": "2142",
+          "gap_s": 497.96
+        },
+        {
+          "from": "2142",
+          "to": "2140",
+          "gap_s": 130.15
+        },
+        {
+          "from": "2140",
+          "to": "2143",
+          "gap_s": 129.31
+        }
+      ]
+    }
+  ],
+  "phase13_transitions": [
+    {
+      "file": "plus22-between-2139-2142.json",
+      "from": "2139",
+      "to": "2142",
+      "gap_s": 480.3,
+      "watchedCasts": 3,
+      "nominallyRecent": 0,
+      "recentSkills": []
+    },
+    {
+      "file": "plus22-between-2140-2143.json",
+      "from": "2140",
+      "to": "2143",
+      "gap_s": 130.28,
+      "watchedCasts": 1,
+      "nominallyRecent": 1,
+      "recentSkills": [
+        {
+          "abilityID": 6940,
+          "beforeNextBoss_s": 67.61
+        }
+      ]
+    },
+    {
+      "file": "plus22-between-2142-2140.json",
+      "from": "2142",
+      "to": "2140",
+      "gap_s": 140.35,
+      "watchedCasts": 1,
+      "nominallyRecent": 1,
+      "recentSkills": [
+        {
+          "abilityID": 102342,
+          "beforeNextBoss_s": 66.59
+        }
+      ]
+    },
+    {
+      "file": "plus24-between-2139-2142.json",
+      "from": "2139",
+      "to": "2142",
+      "gap_s": 495.2,
+      "watchedCasts": 23,
+      "nominallyRecent": 1,
+      "recentSkills": [
+        {
+          "abilityID": 31884,
+          "beforeNextBoss_s": 106.19
+        }
+      ]
+    },
+    {
+      "file": "plus24-between-2140-2143.json",
+      "from": "2140",
+      "to": "2143",
+      "gap_s": 130.45,
+      "watchedCasts": 5,
+      "nominallyRecent": 3,
+      "recentSkills": [
+        {
+          "abilityID": 31224,
+          "beforeNextBoss_s": 95.34
+        },
+        {
+          "abilityID": 108271,
+          "beforeNextBoss_s": 94.72
+        },
+        {
+          "abilityID": 31884,
+          "beforeNextBoss_s": 84.9
+        }
+      ]
+    },
+    {
+      "file": "plus24-between-2142-2140.json",
+      "from": "2142",
+      "to": "2140",
+      "gap_s": 113.37,
+      "watchedCasts": 6,
+      "nominallyRecent": 3,
+      "recentSkills": [
+        {
+          "abilityID": 108271,
+          "beforeNextBoss_s": 87.64
+        },
+        {
+          "abilityID": 31884,
+          "beforeNextBoss_s": 86.0
+        },
+        {
+          "abilityID": 6940,
+          "beforeNextBoss_s": 28.07
+        }
+      ]
+    }
+  ],
+  "cohort_nominal_reuse_risks": {
+    "Holy": {
+      "total": 217,
+      "by_boss": {
+        "2139": 46,
+        "2142": 13,
+        "2140": 121,
+        "2143": 37
+      }
+    },
+    "Elemental": {
+      "total": 57,
+      "by_boss": {
+        "2139": 24,
+        "2142": 10,
+        "2143": 16,
+        "2140": 7
+      }
+    },
+    "Subtlety": {
+      "total": 31,
+      "by_boss": {
+        "2139": 24,
+        "2140": 7
+      }
+    }
+  }
+}

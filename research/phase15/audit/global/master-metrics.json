@@ -1,0 +1,233 @@
+{
+  "totalClaims": 258,
+  "claimsByStatus": {
+    "PARTIAL": 99,
+    "PASS": 74,
+    "FAIL": 84,
+    "UNVERIFIABLE": 1
+  },
+  "claimsBySeverity": {
+    "P2": 74,
+    "NONE": 72,
+    "P1": 75,
+    "P3": 20,
+    "P0": 17
+  },
+  "statusSeverityAnomalies": [
+    [
+      "MC-017",
+      "PASS",
+      "P3"
+    ],
+    [
+      "MC-044",
+      "PASS",
+      "P3"
+    ]
+  ],
+  "byGuideStatus": {
+    "phase14/arms-warrior.md": {
+      "PARTIAL": 16,
+      "PASS": 19,
+      "FAIL": 9
+    },
+    "phase14/blood-death-knight.md": {
+      "PASS": 12,
+      "PARTIAL": 17,
+      "FAIL": 12
+    },
+    "phase14/elemental-shaman.md": {
+      "PARTIAL": 11,
+      "FAIL": 9,
+      "PASS": 15
+    },
+    "phase14/five-player-team.md": {
+      "PARTIAL": 9,
+      "PASS": 3,
+      "FAIL": 10
+    },
+    "phase14/holy-paladin.md": {
+      "PARTIAL": 17,
+      "FAIL": 9,
+      "PASS": 9
+    },
+    "phase14/role-comparison.md": {
+      "FAIL": 15,
+      "PASS": 4,
+      "PARTIAL": 7
+    },
+    "phase14/subtlety-rogue.md": {
+      "PASS": 12,
+      "PARTIAL": 22,
+      "FAIL": 20,
+      "UNVERIFIABLE": 1
+    }
+  },
+  "byGuideSeverity": {
+    "phase14/arms-warrior.md": {
+      "P2": 9,
+      "NONE": 18,
+      "P1": 9,
+      "P0": 4,
+      "P3": 4
+    },
+    "phase14/blood-death-knight.md": {
+      "NONE": 12,
+      "P2": 12,
+      "P1": 12,
+      "P0": 2,
+      "P3": 3
+    },
+    "phase14/elemental-shaman.md": {
+      "P2": 8,
+      "P1": 8,
+      "NONE": 15,
+      "P3": 3,
+      "P0": 1
+    },
+    "phase14/five-player-team.md": {
+      "P2": 6,
+      "NONE": 3,
+      "P1": 10,
+      "P3": 1,
+      "P0": 2
+    },
+    "phase14/holy-paladin.md": {
+      "P1": 12,
+      "NONE": 8,
+      "P0": 3,
+      "P2": 9,
+      "P3": 3
+    },
+    "phase14/role-comparison.md": {
+      "P1": 10,
+      "P2": 9,
+      "NONE": 4,
+      "P3": 3
+    },
+    "phase14/subtlety-rogue.md": {
+      "NONE": 12,
+      "P2": 21,
+      "P1": 14,
+      "P3": 3,
+      "P0": 5
+    }
+  },
+  "byBossStatus": {
+    "0": {
+      "PARTIAL": 5,
+      "PASS": 7,
+      "FAIL": 6
+    },
+    "2139": {
+      "PASS": 19,
+      "PARTIAL": 20,
+      "FAIL": 25
+    },
+    "2140": {
+      "PASS": 16,
+      "PARTIAL": 23,
+      "FAIL": 21
+    },
+    "2142": {
+      "PASS": 17,
+      "PARTIAL": 28,
+      "FAIL": 12,
+      "UNVERIFIABLE": 1
+    },
+    "2143": {
+      "PASS": 15,
+      "FAIL": 20,
+      "PARTIAL": 23
+    }
+  },
+  "byBossSeverity": {
+    "0": {
+      "P2": 6,
+      "NONE": 7,
+      "P1": 5
+    },
+    "2139": {
+      "NONE": 19,
+      "P2": 17,
+      "P1": 20,
+      "P3": 3,
+      "P0": 5
+    },
+    "2140": {
+      "NONE": 16,
+      "P1": 19,
+      "P2": 11,
+      "P3": 9,
+      "P0": 5
+    },
+    "2142": {
+      "NONE": 15,
+      "P3": 5,
+      "P1": 12,
+      "P2": 23,
+      "P0": 3
+    },
+    "2143": {
+      "NONE": 15,
+      "P1": 19,
+      "P2": 17,
+      "P0": 4,
+      "P3": 3
+    }
+  },
+  "totalMechanics": 42,
+  "totalMechanicsMustFix": 36,
+  "totalTactical": 39,
+  "tacticalBySeverity": {
+    "P1": 18,
+    "P2": 5,
+    "P0": 13,
+    "P3": 2,
+    "NONE": 1
+  },
+  "tacticalByVerdict": {
+    "CONDITIONAL": 3,
+    "PARTIAL": 3,
+    "CONDITIONAL_PASS_NEEDS_REVISION": 1,
+    "FAIL": 5,
+    "PASS_WITH_MINOR_GAPS": 1,
+    "MISSING_CRITICAL_FALLBACK": 1,
+    "UNEXECUTABLE_OR_MISLEADING": 2,
+    "REQUIRES_REVISION": 4,
+    "VALID_WITH_CAVEATS": 5,
+    "INCOMPLETE_MISSING_CRITICAL_MECHANICS": 1,
+    "UNSAFE_MUST_FIX": 4,
+    "NEEDS_REVISION": 1,
+    "VALID": 1,
+    "INVALID_REVISE": 1,
+    "FLAWED": 4,
+    "UNEXECUTABLE": 2
+  },
+  "totalConflicts": 39,
+  "conflictsBySeverity": {
+    "P2": 13,
+    "P1": 17,
+    "P0": 9
+  },
+  "totalDataGaps": 52,
+  "dataGapsBySeverity": {
+    "P1": 20,
+    "P2": 16,
+    "P0": 10,
+    "P3": 6
+  },
+  "dataGapsByCategory": {
+    "EXISTING_RAW_DATA": 35,
+    "KNOWLEDGE_REQUIRED": 17,
+    "ADDITIONAL_API_REQUIRED": 16,
+    "NOT_RELIABLY_OBSERVABLE": 7
+  },
+  "deduplicatedIssues": 23,
+  "issuesBySeverity": {
+    "P0": 9,
+    "P1": 9,
+    "P2": 5
+  },
+  "issuesBlockingRelease": 18
+}

@@ -1,0 +1,2105 @@
+{
+  "teams": [
+    {
+      "id": "team-01",
+      "code": "1fPnAdcbGTBJk28C",
+      "fight": 11,
+      "pulls": {
+        "2139": {
+          "path": "raw",
+          "pull_id": 2,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 5114856,
+          "endTime": 5357381,
+          "durationMs": 242525,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795787725356,
+          "reportEndTime": 1795794591137,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": null,
+          "roster": {
+            "Holy": {
+              "id": 3,
+              "name": "呆呆骑丶",
+              "server": "凤凰之神",
+              "class": "Paladin"
+            },
+            "Elemental": {
+              "id": 4,
+              "name": "Gravy",
+              "server": "白银之手",
+              "class": "Shaman"
+            },
+            "Subtlety": {
+              "id": 5,
+              "name": "等一只七影蝶",
+              "server": "伊森利恩",
+              "class": "Rogue"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "大面包块",
+              "server": "伊森利恩",
+              "class": "DeathKnight"
+            },
+            "Arms": {
+              "id": 2,
+              "name": "Ysemeow",
+              "server": "白银之手",
+              "class": "Warrior"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1429,
+              "incomplete": false,
+              "revs": [
+                null
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 71,
+              "incomplete": false,
+              "revs": [
+                null
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 636,
+              "incomplete": false,
+              "revs": [
+                null
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 10120,
+              "incomplete": false,
+              "revs": [
+                null
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3681,
+              "incomplete": false,
+              "revs": [
+                null
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2142": {
+          "path": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2142-auto",
+          "pull_id": 7,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 5852577,
+          "endTime": 6077685,
+          "durationMs": 225108,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795787725356,
+          "reportEndTime": 1795794591137,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Holy": {
+              "id": 3,
+              "name": "呆呆骑丶",
+              "server": "凤凰之神",
+              "class": "Paladin"
+            },
+            "Elemental": {
+              "id": 4,
+              "name": "Gravy",
+              "server": "白银之手",
+              "class": "Shaman"
+            },
+            "Subtlety": {
+              "id": 5,
+              "name": "等一只七影蝶",
+              "server": "伊森利恩",
+              "class": "Rogue"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "大面包块",
+              "server": "伊森利恩",
+              "class": "DeathKnight"
+            },
+            "Arms": {
+              "id": 2,
+              "name": "Ysemeow",
+              "server": "白银之手",
+              "class": "Warrior"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1359,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 60,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 343,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 1,
+              "events": 9989,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 2243,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2140": {
+          "path": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2140-auto",
+          "pull_id": 9,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 6191054,
+          "endTime": 6476232,
+          "durationMs": 285178,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795787725356,
+          "reportEndTime": 1795794591137,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Holy": {
+              "id": 3,
+              "name": "呆呆骑丶",
+              "server": "凤凰之神",
+              "class": "Paladin"
+            },
+            "Elemental": {
+              "id": 4,
+              "name": "Gravy",
+              "server": "白银之手",
+              "class": "Shaman"
+            },
+            "Subtlety": {
+              "id": 5,
+              "name": "等一只七影蝶",
+              "server": "伊森利恩",
+              "class": "Rogue"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "大面包块",
+              "server": "伊森利恩",
+              "class": "DeathKnight"
+            },
+            "Arms": {
+              "id": 2,
+              "name": "Ysemeow",
+              "server": "白银之手",
+              "class": "Warrior"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1684,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 186,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 474,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 12057,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3557,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2143": {
+          "path": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2143-auto",
+          "pull_id": 11,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 6606680,
+          "endTime": 6865359,
+          "durationMs": 258679,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795787725356,
+          "reportEndTime": 1795794591137,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Holy": {
+              "id": 3,
+              "name": "呆呆骑丶",
+              "server": "凤凰之神",
+              "class": "Paladin"
+            },
+            "Elemental": {
+              "id": 4,
+              "name": "Gravy",
+              "server": "白银之手",
+              "class": "Shaman"
+            },
+            "Subtlety": {
+              "id": 5,
+              "name": "等一只七影蝶",
+              "server": "伊森利恩",
+              "class": "Rogue"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "大面包块",
+              "server": "伊森利恩",
+              "class": "DeathKnight"
+            },
+            "Arms": {
+              "id": 2,
+              "name": "Ysemeow",
+              "server": "白银之手",
+              "class": "Warrior"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1618,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 88,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 830,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 11511,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 4071,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        }
+      }
+    },
+    {
+      "id": "team-02",
+      "code": "kbFvg7yYjaTh3zAr",
+      "fight": 8,
+      "pulls": {
+        "2139": {
+          "path": "results/phase12/cache/kbFvg7yYjaTh3zAr-8-2139-auto",
+          "pull_id": 2,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 4536101,
+          "endTime": 4783322,
+          "durationMs": 247221,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795933398724,
+          "reportEndTime": 1795944929288,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 16,
+          "roster": {
+            "Holy": {
+              "id": 64,
+              "name": "Bbpaladin",
+              "server": "罗宁",
+              "class": "Paladin"
+            },
+            "Subtlety": {
+              "id": 34,
+              "name": "Didada",
+              "server": "格瑞姆巴托",
+              "class": "Rogue"
+            },
+            "Elemental": {
+              "id": 37,
+              "name": "小奈电下",
+              "server": "无尽之海",
+              "class": "Shaman"
+            },
+            "Arms": {
+              "id": 48,
+              "name": "Mjtwarrior",
+              "server": "凤凰之神",
+              "class": "Warrior"
+            },
+            "Blood": {
+              "id": 197,
+              "name": "Warme",
+              "server": "燃烧之刃",
+              "class": "DeathKnight"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1543,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 69,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 506,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 10373,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3713,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2142": {
+          "path": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2142-auto",
+          "pull_id": 7,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 5275593,
+          "endTime": 5512023,
+          "durationMs": 236430,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795933398724,
+          "reportEndTime": 1795944929288,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 16,
+          "roster": {
+            "Holy": {
+              "id": 64,
+              "name": "Bbpaladin",
+              "server": "罗宁",
+              "class": "Paladin"
+            },
+            "Subtlety": {
+              "id": 34,
+              "name": "Didada",
+              "server": "格瑞姆巴托",
+              "class": "Rogue"
+            },
+            "Elemental": {
+              "id": 37,
+              "name": "小奈电下",
+              "server": "无尽之海",
+              "class": "Shaman"
+            },
+            "Arms": {
+              "id": 48,
+              "name": "Mjtwarrior",
+              "server": "凤凰之神",
+              "class": "Warrior"
+            },
+            "Blood": {
+              "id": 197,
+              "name": "Warme",
+              "server": "燃烧之刃",
+              "class": "DeathKnight"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1447,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 64,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 247,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 10110,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 2185,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2140": {
+          "path": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2140-auto",
+          "pull_id": 9,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 5631647,
+          "endTime": 5916340,
+          "durationMs": 284693,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795933398724,
+          "reportEndTime": 1795944929288,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 16,
+          "roster": {
+            "Holy": {
+              "id": 64,
+              "name": "Bbpaladin",
+              "server": "罗宁",
+              "class": "Paladin"
+            },
+            "Subtlety": {
+              "id": 34,
+              "name": "Didada",
+              "server": "格瑞姆巴托",
+              "class": "Rogue"
+            },
+            "Elemental": {
+              "id": 37,
+              "name": "小奈电下",
+              "server": "无尽之海",
+              "class": "Shaman"
+            },
+            "Arms": {
+              "id": 48,
+              "name": "Mjtwarrior",
+              "server": "凤凰之神",
+              "class": "Warrior"
+            },
+            "Blood": {
+              "id": 197,
+              "name": "Warme",
+              "server": "燃烧之刃",
+              "class": "DeathKnight"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1742,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 141,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 326,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 12021,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3230,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2143": {
+          "path": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2143-auto",
+          "pull_id": 11,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 6042051,
+          "endTime": 6271930,
+          "durationMs": 229879,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795933398724,
+          "reportEndTime": 1795944929288,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 16,
+          "roster": {
+            "Holy": {
+              "id": 64,
+              "name": "Bbpaladin",
+              "server": "罗宁",
+              "class": "Paladin"
+            },
+            "Subtlety": {
+              "id": 34,
+              "name": "Didada",
+              "server": "格瑞姆巴托",
+              "class": "Rogue"
+            },
+            "Elemental": {
+              "id": 37,
+              "name": "小奈电下",
+              "server": "无尽之海",
+              "class": "Shaman"
+            },
+            "Arms": {
+              "id": 48,
+              "name": "Mjtwarrior",
+              "server": "凤凰之神",
+              "class": "Warrior"
+            },
+            "Blood": {
+              "id": 197,
+              "name": "Warme",
+              "server": "燃烧之刃",
+              "class": "DeathKnight"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1502,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 74,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 503,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 10290,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 2816,
+              "incomplete": false,
+              "revs": [
+                16
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        }
+      }
+    },
+    {
+      "id": "team-03",
+      "code": "jm7nPhK9VCx1y2tk",
+      "fight": 52,
+      "pulls": {
+        "2139": {
+          "path": "results/phase12/cache/jm7nPhK9VCx1y2tk-52-2139-auto",
+          "pull_id": 2,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 49793466,
+          "endTime": 50048613,
+          "durationMs": 255147,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795585454781,
+          "reportEndTime": 1795637002619,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 39,
+          "roster": {
+            "Subtlety": {
+              "id": 6,
+              "name": "驱夜断愁",
+              "server": "熊猫酒仙",
+              "class": "Rogue"
+            },
+            "Elemental": {
+              "id": 138,
+              "name": "风摧雪",
+              "server": "冰风岗",
+              "class": "Shaman"
+            },
+            "Holy": {
+              "id": 5,
+              "name": "哎呀进度不够",
+              "server": "罗宁",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 4,
+              "name": "内心充满阳光",
+              "server": "凤凰之神",
+              "class": "DeathKnight"
+            },
+            "Arms": {
+              "id": 2,
+              "name": "Ysemeow",
+              "server": "白银之手",
+              "class": "Warrior"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1528,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 68,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 598,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "buffs": {
+              "pages": 1,
+              "events": 9700,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3921,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2142": {
+          "path": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2142-auto",
+          "pull_id": 7,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 50532889,
+          "endTime": 50769754,
+          "durationMs": 236865,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795585454781,
+          "reportEndTime": 1795637002619,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 39,
+          "roster": {
+            "Subtlety": {
+              "id": 6,
+              "name": "驱夜断愁",
+              "server": "熊猫酒仙",
+              "class": "Rogue"
+            },
+            "Elemental": {
+              "id": 138,
+              "name": "风摧雪",
+              "server": "冰风岗",
+              "class": "Shaman"
+            },
+            "Holy": {
+              "id": 5,
+              "name": "哎呀进度不够",
+              "server": "罗宁",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 4,
+              "name": "内心充满阳光",
+              "server": "凤凰之神",
+              "class": "DeathKnight"
+            },
+            "Arms": {
+              "id": 2,
+              "name": "Ysemeow",
+              "server": "白银之手",
+              "class": "Warrior"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1437,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 66,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 290,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "buffs": {
+              "pages": 1,
+              "events": 9349,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 2318,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2140": {
+          "path": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2140-auto",
+          "pull_id": 9,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 50879690,
+          "endTime": 51177070,
+          "durationMs": 297380,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795585454781,
+          "reportEndTime": 1795637002619,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 39,
+          "roster": {
+            "Subtlety": {
+              "id": 6,
+              "name": "驱夜断愁",
+              "server": "熊猫酒仙",
+              "class": "Rogue"
+            },
+            "Elemental": {
+              "id": 138,
+              "name": "风摧雪",
+              "server": "冰风岗",
+              "class": "Shaman"
+            },
+            "Holy": {
+              "id": 5,
+              "name": "哎呀进度不够",
+              "server": "罗宁",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 4,
+              "name": "内心充满阳光",
+              "server": "凤凰之神",
+              "class": "DeathKnight"
+            },
+            "Arms": {
+              "id": 2,
+              "name": "Ysemeow",
+              "server": "白银之手",
+              "class": "Warrior"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1745,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 159,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 425,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 10928,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3288,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2143": {
+          "path": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2143-auto",
+          "pull_id": 11,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 51305789,
+          "endTime": 51547422,
+          "durationMs": 241633,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795585454781,
+          "reportEndTime": 1795637002619,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 39,
+          "roster": {
+            "Subtlety": {
+              "id": 6,
+              "name": "驱夜断愁",
+              "server": "熊猫酒仙",
+              "class": "Rogue"
+            },
+            "Elemental": {
+              "id": 138,
+              "name": "风摧雪",
+              "server": "冰风岗",
+              "class": "Shaman"
+            },
+            "Holy": {
+              "id": 5,
+              "name": "哎呀进度不够",
+              "server": "罗宁",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 4,
+              "name": "内心充满阳光",
+              "server": "凤凰之神",
+              "class": "DeathKnight"
+            },
+            "Arms": {
+              "id": 2,
+              "name": "Ysemeow",
+              "server": "白银之手",
+              "class": "Warrior"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1506,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 81,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 631,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "buffs": {
+              "pages": 1,
+              "events": 9906,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3444,
+              "incomplete": false,
+              "revs": [
+                39
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        }
+      }
+    },
+    {
+      "id": "team-04",
+      "code": "ZjgCNa2kAH7GLvrw",
+      "fight": 1,
+      "pulls": {
+        "2139": {
+          "path": "results/phase12/cache/ZjgCNa2kAH7GLvrw-1-2139-auto",
+          "pull_id": 2,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 1022883,
+          "endTime": 1273531,
+          "durationMs": 250648,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795760450757,
+          "reportEndTime": 1795763233921,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Holy": {
+              "id": 3,
+              "name": "Smalln",
+              "server": "影之哀伤",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "一二三骑",
+              "server": "无尽之海",
+              "class": "DeathKnight"
+            },
+            "Elemental": {
+              "id": 2,
+              "name": "只打地震术",
+              "server": "主宰之剑",
+              "class": "Shaman"
+            },
+            "Arms": {
+              "id": 5,
+              "name": "末诚",
+              "server": "死亡之翼",
+              "class": "Warrior"
+            },
+            "Subtlety": {
+              "id": 4,
+              "name": "圣糖刺客",
+              "server": "玛维·影歌",
+              "class": "Rogue"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1504,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 72,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 629,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 10039,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3624,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2142": {
+          "path": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2142-auto",
+          "pull_id": 7,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 1739154,
+          "endTime": 1991000,
+          "durationMs": 251846,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795760450757,
+          "reportEndTime": 1795763233921,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Holy": {
+              "id": 3,
+              "name": "Smalln",
+              "server": "影之哀伤",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "一二三骑",
+              "server": "无尽之海",
+              "class": "DeathKnight"
+            },
+            "Elemental": {
+              "id": 2,
+              "name": "只打地震术",
+              "server": "主宰之剑",
+              "class": "Shaman"
+            },
+            "Arms": {
+              "id": 5,
+              "name": "末诚",
+              "server": "死亡之翼",
+              "class": "Warrior"
+            },
+            "Subtlety": {
+              "id": 4,
+              "name": "圣糖刺客",
+              "server": "玛维·影歌",
+              "class": "Rogue"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1533,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 73,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 314,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 10049,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 2302,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2140": {
+          "path": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2140-auto",
+          "pull_id": 10,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 2100473,
+          "endTime": 2395001,
+          "durationMs": 294528,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795760450757,
+          "reportEndTime": 1795763233921,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Holy": {
+              "id": 3,
+              "name": "Smalln",
+              "server": "影之哀伤",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "一二三骑",
+              "server": "无尽之海",
+              "class": "DeathKnight"
+            },
+            "Elemental": {
+              "id": 2,
+              "name": "只打地震术",
+              "server": "主宰之剑",
+              "class": "Shaman"
+            },
+            "Arms": {
+              "id": 5,
+              "name": "末诚",
+              "server": "死亡之翼",
+              "class": "Warrior"
+            },
+            "Subtlety": {
+              "id": 4,
+              "name": "圣糖刺客",
+              "server": "玛维·影歌",
+              "class": "Rogue"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1729,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 161,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 459,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 11479,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3067,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2143": {
+          "path": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2143-auto",
+          "pull_id": 12,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 2526573,
+          "endTime": 2782756,
+          "durationMs": 256183,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795760450757,
+          "reportEndTime": 1795763233921,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Holy": {
+              "id": 3,
+              "name": "Smalln",
+              "server": "影之哀伤",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "一二三骑",
+              "server": "无尽之海",
+              "class": "DeathKnight"
+            },
+            "Elemental": {
+              "id": 2,
+              "name": "只打地震术",
+              "server": "主宰之剑",
+              "class": "Shaman"
+            },
+            "Arms": {
+              "id": 5,
+              "name": "末诚",
+              "server": "死亡之翼",
+              "class": "Warrior"
+            },
+            "Subtlety": {
+              "id": 4,
+              "name": "圣糖刺客",
+              "server": "玛维·影歌",
+              "class": "Rogue"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1637,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 88,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 685,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 10921,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3502,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        }
+      }
+    },
+    {
+      "id": "team-05",
+      "code": "AF7PD3HBZJvGLxRY",
+      "fight": 6,
+      "pulls": {
+        "2139": {
+          "path": "results/phase12/cache/AF7PD3HBZJvGLxRY-6-2139-auto",
+          "pull_id": 2,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 1251579,
+          "endTime": 1498111,
+          "durationMs": 246532,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795599365503,
+          "reportEndTime": 1795602391929,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Subtlety": {
+              "id": 3,
+              "name": "丶吮指原味鸡",
+              "server": "鬼雾峰",
+              "class": "Rogue"
+            },
+            "Arms": {
+              "id": 6,
+              "name": "Nwarrior",
+              "server": "燃烧之刃",
+              "class": "Warrior"
+            },
+            "Elemental": {
+              "id": 2,
+              "name": "小红手牟牟",
+              "server": "凤凰之神",
+              "class": "Shaman"
+            },
+            "Holy": {
+              "id": 7,
+              "name": "白白月光",
+              "server": "格瑞姆巴托",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "明夜雪",
+              "server": "影之哀伤",
+              "class": "DeathKnight"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1455,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 73,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 567,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 1,
+              "events": 9580,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3495,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2142": {
+          "path": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2142-auto",
+          "pull_id": 7,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 1996070,
+          "endTime": 2234193,
+          "durationMs": 238123,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795599365503,
+          "reportEndTime": 1795602391929,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Subtlety": {
+              "id": 3,
+              "name": "丶吮指原味鸡",
+              "server": "鬼雾峰",
+              "class": "Rogue"
+            },
+            "Arms": {
+              "id": 6,
+              "name": "Nwarrior",
+              "server": "燃烧之刃",
+              "class": "Warrior"
+            },
+            "Elemental": {
+              "id": 2,
+              "name": "小红手牟牟",
+              "server": "凤凰之神",
+              "class": "Shaman"
+            },
+            "Holy": {
+              "id": 7,
+              "name": "白白月光",
+              "server": "格瑞姆巴托",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "明夜雪",
+              "server": "影之哀伤",
+              "class": "DeathKnight"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1364,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 63,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 335,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 1,
+              "events": 9247,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 2167,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2140": {
+          "path": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2140-auto",
+          "pull_id": 9,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 2364341,
+          "endTime": 2655315,
+          "durationMs": 290974,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795599365503,
+          "reportEndTime": 1795602391929,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Subtlety": {
+              "id": 3,
+              "name": "丶吮指原味鸡",
+              "server": "鬼雾峰",
+              "class": "Rogue"
+            },
+            "Arms": {
+              "id": 6,
+              "name": "Nwarrior",
+              "server": "燃烧之刃",
+              "class": "Warrior"
+            },
+            "Elemental": {
+              "id": 2,
+              "name": "小红手牟牟",
+              "server": "凤凰之神",
+              "class": "Shaman"
+            },
+            "Holy": {
+              "id": 7,
+              "name": "白白月光",
+              "server": "格瑞姆巴托",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "明夜雪",
+              "server": "影之哀伤",
+              "class": "DeathKnight"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1707,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 154,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 490,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 11323,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3232,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        },
+        "2143": {
+          "path": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2143-auto",
+          "pull_id": 12,
+          "kill": true,
+          "fight_kill": true,
+          "keystoneLevel": 24,
+          "startTime": 2784629,
+          "endTime": 3025247,
+          "durationMs": 240618,
+          "gameVersion": 1,
+          "logVersion": 17,
+          "lang": "cn",
+          "reportStartTime": 1795599365503,
+          "reportEndTime": 1795602391929,
+          "reportTitle": "Mythic+ Season 2",
+          "revision": 1,
+          "roster": {
+            "Subtlety": {
+              "id": 3,
+              "name": "丶吮指原味鸡",
+              "server": "鬼雾峰",
+              "class": "Rogue"
+            },
+            "Arms": {
+              "id": 6,
+              "name": "Nwarrior",
+              "server": "燃烧之刃",
+              "class": "Warrior"
+            },
+            "Elemental": {
+              "id": 2,
+              "name": "小红手牟牟",
+              "server": "凤凰之神",
+              "class": "Shaman"
+            },
+            "Holy": {
+              "id": 7,
+              "name": "白白月光",
+              "server": "格瑞姆巴托",
+              "class": "Paladin"
+            },
+            "Blood": {
+              "id": 1,
+              "name": "明夜雪",
+              "server": "影之哀伤",
+              "class": "DeathKnight"
+            }
+          },
+          "streams": {
+            "casts-friendlies": {
+              "pages": 1,
+              "events": 1485,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "casts-enemies": {
+              "pages": 1,
+              "events": 79,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "damage-taken": {
+              "pages": 1,
+              "events": 2003,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "buffs": {
+              "pages": 2,
+              "events": 10514,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            },
+            "healing": {
+              "pages": 1,
+              "events": 3442,
+              "incomplete": false,
+              "revs": [
+                1
+              ]
+            }
+          },
+          "candidate_pulls_for_bid": 1
+        }
+      }
+    }
+  ],
+  "duplicate_players": {
+    "Ysemeow@白银之手": [
+      [
+        "team-01",
+        "Arms"
+      ],
+      [
+        "team-03",
+        "Arms"
+      ]
+    ]
+  },
+  "raw_event_types": {
+    "casts-friendlies": {
+      "cast": 26981,
+      "begincast": 3973
+    },
+    "casts-enemies": {
+      "begincast": 803,
+      "cast": 1087
+    },
+    "damage-taken": {
+      "damage": 11291
+    },
+    "buffs": {
+      "applybuff": 52372,
+      "applybuffstack": 39469,
+      "refreshbuff": 43676,
+      "removebuff": 50628,
+      "removebuffstack": 23361
+    },
+    "healing": {
+      "absorbed": 10817,
+      "heal": 44752,
+      "removebuff": 7720,
+      "removedebuff": 9
+    }
+  },
+  "raw_fields_sample": {
+    "casts-friendlies": [
+      "abilityGameID",
+      "fake",
+      "fight",
+      "sourceID",
+      "targetID",
+      "targetInstance",
+      "timestamp",
+      "type"
+    ],
+    "casts-enemies": [
+      "abilityGameID",
+      "fight",
+      "sourceID",
+      "sourceInstance",
+      "targetID",
+      "timestamp",
+      "type"
+    ],
+    "damage-taken": [
+      "abilityGameID",
+      "absorb",
+      "absorbed",
+      "amount",
+      "armor",
+      "attackPower",
+      "avoidance",
+      "buffs",
+      "classResources",
+      "facing",
+      "fight",
+      "hitPoints",
+      "hitType",
+      "isAoE",
+      "itemLevel",
+      "mapID",
+      "maxHitPoints",
+      "mitigated",
+      "resourceActor",
+      "sourceID",
+      "sourceInstance",
+      "spellPower",
+      "targetID",
+      "tick",
+      "timestamp",
+      "type",
+      "unmitigatedAmount",
+      "versatility",
+      "x",
+      "y"
+    ],
+    "buffs": [
+      "abilityGameID",
+      "absorb",
+      "fight",
+      "sourceID",
+      "sourceInstance",
+      "stack",
+      "targetID",
+      "targetInstance",
+      "timestamp",
+      "type"
+    ],
+    "healing": [
+      "abilityGameID",
+      "absorb",
+      "amount",
+      "armor",
+      "attackPower",
+      "attackerID",
+      "attackerInstance",
+      "avoidance",
+      "buffs",
+      "classResources",
+      "extraAbilityGameID",
+      "facing",
+      "fight",
+      "hitPoints",
+      "hitType",
+      "itemLevel",
+      "mapID",
+      "maxHitPoints",
+      "overheal",
+      "resourceActor",
+      "sourceID",
+      "sourceInstance",
+      "spellPower",
+      "targetID",
+      "targetInstance",
+      "tick",
+      "timestamp",
+      "type",
+      "versatility",
+      "x",
+      "y"
+    ]
+  },
+  "sample_damage_event": {
+    "timestamp": 5115310,
+    "type": "damage",
+    "sourceID": 4,
+    "targetID": 4,
+    "abilityGameID": 1292299,
+    "fight": 11,
+    "buffs": "432502.1245369.",
+    "hitType": 1,
+    "amount": 0,
+    "mitigated": 412,
+    "unmitigatedAmount": 2003,
+    "absorbed": 1591,
+    "isAoE": false,
+    "tick": true
+  },
+  "sample_heal_event": {
+    "timestamp": 5115310,
+    "type": "absorbed",
+    "sourceID": 3,
+    "targetID": 4,
+    "abilityGameID": 1245369,
+    "fight": 11,
+    "buffs": "53563.54149.387178.400745.432502.1241866.1264426.1271436.1287770.",
+    "attackerID": 4,
+    "amount": 1591,
+    "extraAbilityGameID": 1292299
+  },
+  "sample_absorb_event": {
+    "timestamp": 5115310,
+    "type": "absorbed",
+    "sourceID": 3,
+    "targetID": 4,
+    "abilityGameID": 1245369,
+    "fight": 11,
+    "buffs": "53563.54149.387178.400745.432502.1241866.1264426.1271436.1287770.",
+    "attackerID": 4,
+    "amount": 1591,
+    "extraAbilityGameID": 1292299
+  },
+  "phase13_transitions": [
+    {
+      "file": "results/phase13/analysis/plus22-between-2139-2142.json",
+      "from": "2139",
+      "to": "2142",
+      "gapMs": 480303,
+      "watchedCasts": 3,
+      "nominallyRecent": 0
+    },
+    {
+      "file": "results/phase13/analysis/plus22-between-2140-2143.json",
+      "from": "2140",
+      "to": "2143",
+      "gapMs": 130285,
+      "watchedCasts": 1,
+      "nominallyRecent": 1
+    },
+    {
+      "file": "results/phase13/analysis/plus22-between-2142-2140.json",
+      "from": "2142",
+      "to": "2140",
+      "gapMs": 140354,
+      "watchedCasts": 1,
+      "nominallyRecent": 1
+    },
+    {
+      "file": "results/phase13/analysis/plus24-between-2139-2142.json",
+      "from": "2139",
+      "to": "2142",
+      "gapMs": 495196,
+      "watchedCasts": 23,
+      "nominallyRecent": 1
+    },
+    {
+      "file": "results/phase13/analysis/plus24-between-2140-2143.json",
+      "from": "2140",
+      "to": "2143",
+      "gapMs": 130448,
+      "watchedCasts": 5,
+      "nominallyRecent": 3
+    },
+    {
+      "file": "results/phase13/analysis/plus24-between-2142-2140.json",
+      "from": "2142",
+      "to": "2140",
+      "gapMs": 113369,
+      "watchedCasts": 6,
+      "nominallyRecent": 3
+    }
+  ]
+}

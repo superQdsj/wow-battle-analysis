@@ -1,0 +1,917 @@
+[
+  {
+    "conflictId": "GL-CON-001",
+    "encounterId": 0,
+    "claimIds": [
+      "GL-001",
+      "GS-019",
+      "MC-020"
+    ],
+    "guidesAndLines": [
+      "phase14/five-player-team.md L5",
+      "phase14/arms-warrior.md L3, L38, L55",
+      "phase14/subtlety-rogue.md L3",
+      "phase14/elemental-shaman.md L3",
+      "phase14/blood-death-knight.md L3",
+      "phase14/holy-paladin.md L3",
+      "phase14/role-comparison.md L3"
+    ],
+    "conflictDescription": "仅 five-player-team.md L5 披露武器战 Ysemeow@白银之手在 team-01 与 team-03 重复出现，其余 5 份个人攻略（含武器战自身攻略）及 role-comparison.md 均隐含 5 名独立玩家，导致武器战个人习惯（如黄金巨蛇 R7 集结呐喊 2/3 来自 Ysemeow、姆沁巴 15/16 次拳击来自 Ysemeow）被高估为全员共识。",
+    "rawDataEvidence": "master-data.json: Ysemeow@白银之手 appears as Arms Warrior in both team-01 (1fPnAdcbGTBJk28C/11) and team-03 (jm7nPhK9VCx1y2tk/52).",
+    "correctExplanation": "本批 5 场通关样本实际仅含 4 名独立武器战玩家，跨队统计必须注明 n=5 场 / 4 名独立武器战。",
+    "impactScope": "All 6 guides + role-comparison.md (especially arms-warrior.md)",
+    "severity": "P2",
+    "unifiedStandard": "全部 6 份攻略及横向对比报告统一在样本说明中注明“5 场样本含 4 名独立武器战（Ysemeow 出现于 team-01/03）”。",
+    "sourceAgent": "Master (Global)"
+  },
+  {
+    "conflictId": "GL-CON-002",
+    "encounterId": 0,
+    "claimIds": [
+      "GL-007"
+    ],
+    "guidesAndLines": [
+      "phase14/elemental-shaman.md L7",
+      "phase14/arms-warrior.md L7",
+      "phase14/role-comparison.md L15-L17"
+    ],
+    "conflictDescription": "elemental-shaman.md L7 宣称“元素萨满触发了全队最多的 57 次跨机制名义冷却冲突预警”，直接与同批 cohort-summary.json 中神圣圣骑士的 217 次（46+13+121+37）矛盾，且未说明武器战与血 DK 为 0 是因未纳入冷却监控表。",
+    "rawDataEvidence": "results/phase14/analysis/cohort-summary.json: nominalReuseRisks Holy=217, Elemental=57, Subtlety=31, Arms=0 (unmonitored), Blood=0 (unmonitored).",
+    "correctExplanation": "全队最多的是神圣圣骑士（217 次）；元素萨 57 次仅是已纳入监控的两名 DPS 中最多（高于敏锐贼 31 次）。",
+    "impactScope": "phase14/elemental-shaman.md, phase14/role-comparison.md",
+    "severity": "P1",
+    "unifiedStandard": "统一口径为：已配置监控的三专精预警数为神圣骑 217 次、元素萨 57 次、敏锐贼 31 次；武器战与血 DK 未配置监控。",
+    "sourceAgent": "Master (Global)"
+  },
+  {
+    "conflictId": "GL-CON-003",
+    "encounterId": 0,
+    "claimIds": [
+      "GL-015"
+    ],
+    "guidesAndLines": [
+      "phase14/five-player-team.md L14",
+      "phase14/role-comparison.md L61"
+    ],
+    "conflictDescription": "role-comparison.md L61 声称总则“仅沿用第十三阶段单队全本转场观察”，但 five-player-team.md L14 的“113–140s、1–3 个技能”实际混入了第十三阶段 +22 恢复德样本（140.35s、1 个铁木树皮）与本批 team-01（113.37s、3 个技能）。",
+    "rawDataEvidence": "results/phase13/analysis/plus22-between-2142-2140.json (140.35s, 1 cast: Ironbark 102342) vs plus24-between-2142-2140.json (113.37s, 3 casts).",
+    "correctExplanation": "5 队 +24 实际转场时长可直接从 fights.json 计算（109.5–130.2s 与 125.7–131.6s），但仅 team-01 有转场施法数据；不应混入 +22 恢复德数据。",
+    "impactScope": "phase14/five-player-team.md, phase14/role-comparison.md",
+    "severity": "P2",
+    "unifiedStandard": "剔除 +22 恢复德数据，分别报告本批 5 队实测转场时长与 team-01 单队转场施法消耗。",
+    "sourceAgent": "Master (Global)"
+  },
+  {
+    "conflictId": "GS-CON-001",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-002",
+      "GS-020",
+      "GS-030",
+      "GS-041",
+      "GS-052"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:12",
+      "phase14/holy-paladin.md:14",
+      "phase14/five-player-team.md:21",
+      "phase14/arms-warrior.md:27",
+      "phase14/elemental-shaman.md:26",
+      "phase14/blood-death-knight.md:45"
+    ],
+    "conflictDescription": "同一机制 Serpentine Gust 与 Spit Gold 的“总伤”统计口径在六份攻略中完全不统一且均未注明单位：盗贼/奶骑/五人队写 Gust 总伤 55.8–62.0M、Spit 总伤 24.7–29.4M（单场全队 5 人口径），而武器战写 Gust 总伤 60.35M / Spit 36.57M、元素萨写 66.98M / 39.58M、血 DK 写 Gust 总伤 73.51M（5 场累计单人口径！），导致血 DK 个人“总伤”73.51M 甚至高于全队 5 人“总伤”62.0M！",
+    "rawDataEvidence": "单场全队原始总伤(amount+absorbed)：Gust 55.80–61.96M（5 场全队合计 297.59M），Spit 24.69–29.44M（5 场全队合计 134.45M）；5 场累计单人原始总伤：血 DK Gust 73.51M（单场均 14.70M）、元素萨 66.98M（均 13.40M）、武器战 60.35M（均 12.07M）、奶骑 59.83M（均 11.97M）、盗贼 36.92M（均 7.38M）。",
+    "correctExplanation": "两套数字本身都是原始数据算出来的，但前三份用的是“单场全队 5 人范围”，后三份用的是“5 场累计单人总和”，混用同一名词“总伤”构成严重统计口径冲突（已知问题 #14）。",
+    "impactScope": "全部 6 份攻略",
+    "severity": "P1",
+    "unifiedStandard": "全部 6 份攻略统一使用“单场全队范围（含吸收）”作为全局威胁标尺，单职业专章若报个人承伤则统一写“单场个人均值（5 场累计值）”，严禁省略“单场/5场”与“个人/全队”定语。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "GS-CON-002",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-018",
+      "GS-024",
+      "GS-054"
+    ],
+    "guidesAndLines": [
+      "phase14/arms-warrior.md:34,36,115",
+      "phase14/five-player-team.md:28,30,32,33"
+    ],
+    "conflictDescription": "武器战士剑在人在（118038）在黄金巨蛇的轮次安排在两份攻略中完全相反：arms-warrior.md 写 R1 + R5（4/5 队实测，间隔 130s 可行），而 five-player-team.md 五人协同总表写 R3 + R6（0/5 队实测，且两轮仅隔 93s < 120s CD 根本转不好！），且 R1/R5 只写“战：法反”。",
+    "rawDataEvidence": "5 场全部 10 次剑在人在：team-02/03/04/05 均为 R1(~16s) + R5(~146s)，team-01 为 R2(~44s) + R7(~211s)；R3 与 R6 均为 0/5 队。",
+    "correctExplanation": "five-player-team.md 编写总表时手工错位，不仅违背原始数据，还制造了 R3(81s)→R6(174s) 仅 93s 的冷却不可执行冲突。",
+    "impactScope": "武器战与五人固定队排班",
+    "severity": "P0",
+    "unifiedStandard": "统一对齐为 arms-warrior.md 的实测主轴：R1 + R5（间隔 130s，4/5 队），备选 R2 + R6/R7（参考 team-01 R2+R7）。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "GS-CON-003",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-033",
+      "GS-054"
+    ],
+    "guidesAndLines": [
+      "phase14/elemental-shaman.md:33,37,38,39,121",
+      "phase14/five-player-team.md:28,32,33,34"
+    ],
+    "conflictDescription": "元素萨土元素（198103→381755）时机跨攻略矛盾：elemental-shaman.md 写土元素全在中后期无星界 Gust（R5/R6/R7，实际 R1 为 0/5 队），而 five-player-team.md L28 把“萨：星界/土元素”写进了 R1。",
+    "rawDataEvidence": "5 场全部 3 次土元素施法：team-04 R5(143.0s)、team-01 R6(172.5s)、team-05 R7(211.2s，延续至 R8)；R1 为 0/5 队。",
+    "correctExplanation": "五人队总表未与元素萨实测对齐，错误将中后期填补星界空窗的 5 分钟长 CD 土元素推荐到 R1。",
+    "impactScope": "元素萨与五人固定队排班",
+    "severity": "P2",
+    "unifiedStandard": "统一为 R1 星界转移（4/5 队），土元素专留中后期无星界真空轮（R5/R6/R7）。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "GS-CON-004",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-043",
+      "GS-050"
+    ],
+    "guidesAndLines": [
+      "phase14/blood-death-knight.md:49,112",
+      "phase14/holy-paladin.md:22,28",
+      "phase14/elemental-shaman.md:34"
+    ],
+    "conflictDescription": "血 DK 反魔法领域（AMZ）是否交在奶骑无翅膀空窗轮存在直接矛盾：blood-death-knight.md L49 声称“4 支队伍把 AMZ 精准交在奶骑无翅膀空窗轮——team-04 R2、team-05 R3、team-01 R4、team-02 R8”，但 holy-paladin.md L22/L28 自己明确写着 team-04 R2 开了复仇之怒、team-02 R8 也开了复仇之怒！",
+    "rawDataEvidence": "team-04 复仇之怒 32.3–50.3s 与 AMZ 42.0s 直接重叠于 Gust R2(44–49s)；team-02 复仇之怒 231.2s–结束与 AMZ 238.4s 直接重叠于 Gust R8(239–244s)。仅 team-05 R3 与 team-01 R4 为无翅膀轮。",
+    "correctExplanation": "blood-death-knight.md 仅凭战术直觉将全部 4 次 AMZ 统称为“无翅膀空窗轮”，未核对对应场次奶骑翅膀时间轴。",
+    "impactScope": "血 DK、奶骑、五人队团队减伤排班",
+    "severity": "P1",
+    "unifiedStandard": "实测陈述统一为“2 次交在无翅膀轮（team-05 R3、team-01 R4），2 次与奶骑复仇之怒叠加（team-04 R2、team-02 R8）”；战术建议仍优先将 AMZ 错开翅膀排在 R3/R4/R6。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "GS-CON-005",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-044",
+      "GS-048"
+    ],
+    "guidesAndLines": [
+      "phase14/blood-death-knight.md:50,112",
+      "phase14/holy-paladin.md:36",
+      "phase14/arms-warrior.md:34,37,41"
+    ],
+    "conflictDescription": "奶骑神圣壁垒（432459）的目标归属冲突：blood-death-knight.md L50 声称“奶骑在开场同拉卫兵给血 DK 铺神圣壁垒（11 次），在 Tail 常规轮补神圣壁垒（4 次）”，而原始施法中奶骑 24 次神圣壁垒全给武器战(11)/自身(5)/元素萨(4)/盗贼(4)，0 次直接给血 DK！",
+    "rawDataEvidence": "computed-stats.json#teams[*].specialChecks.holyBulwarkCastTargets：5 场合计 Arms 11, Holy 5, Elemental 4, Subtlety 4, Blood 0。血 DK 获得的 432496 Buff 来自圣光锻造师英雄天赋自动联动。",
+    "correctExplanation": "blood-death-knight.md 将 allocation.json 中 mode='hits' 的 11 笔命中关联误读为 11 次施法，造成坦克攻略与奶骑实际外部施法目标矛盾。",
+    "impactScope": "血 DK 与奶骑外部协同",
+    "severity": "P1",
+    "unifiedStandard": "两份攻略统一说明：奶骑主动施放神圣壁垒优先给脆皮 DPS 或自身，血 DK 通过圣光锻造师天赋联动同步获得护盾覆盖（Tail 13/40 轮，实吸 4.14M），不占用额外单体外部槽位。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "GS-CON-006",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-019",
+      "GS-050",
+      "GS-055"
+    ],
+    "guidesAndLines": [
+      "phase14/arms-warrior.md:38,115",
+      "phase14/five-player-team.md:34",
+      "phase14/holy-paladin.md:27,33"
+    ],
+    "conflictDescription": "集结呐喊 R7 安排与奶骑 1/4/7 及 2/7 翅膀轴冲突：arms-warrior.md L115 与 five-player-team.md L34 要求“固定 R7 交集结呐喊”，但在 holy-paladin.md L27 中，team-05(1/4/7 轴) R7 已双开复仇之怒+光环掌握、team-01(2/7 轴) R7 已开复仇之怒、team-03 R7 已开光环掌握，全队真正最缺大牌的真空轮其实是 R6（5/5 队无翼无光掌）！",
+    "rawDataEvidence": "5 队 R6 无翼无光掌 = 5/5 队（team-05 甚至在 R6 交了元素萨药水+奶骑圣疗！），而 R7 无翼无光掌仅 2/5 队（team-02/04）；且 R7 交集结的 3 场中 2 场来自同一武器战 Ysemeow。",
+    "correctExplanation": "单看武器战 3 场施法频率而未结合全队治疗真空轮与玩家去重，导致将局部做法僵化为“固定 R7”。",
+    "impactScope": "武器战、奶骑、五人队排班",
+    "severity": "P1",
+    "unifiedStandard": "统一改为“集结呐喊按本队奶骑空窗动态排班：2/5/8 轴优先交 R6 或无光掌的 R7；1/4/7 轴优先交 R5/R6”。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "GS-CON-007",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-028",
+      "GS-053"
+    ],
+    "guidesAndLines": [
+      "phase14/elemental-shaman.md:7,26",
+      "phase14/five-player-team.md:22"
+    ],
+    "conflictDescription": "黄金巨蛇元素萨星界转移在 Gust 与 Spit 之间的名义冷却预警次数两份攻略数字打架：elemental-shaman.md L7/26 写 24 次（Gust→Spit 19 次 + Spit→Gust 5 次），five-player-team.md L22 写 19 次。",
+    "rawDataEvidence": "5 队 2139 allocation.json 实测：('Elemental', '星界转移', ('gust',), 'spit') = 19，('Elemental', '星界转移', ('spit',), 'gust') = 5，合计 24 次；同理暗影斗篷 Gust→Spit 14 次 + Spit→Gust 4 次 = 18 次。",
+    "correctExplanation": "five-player-team.md 仅截取了单向 Gust→Spit 计数(19/14/14)，却表述成双向“在 Gust 与 Spit 之间”。",
+    "impactScope": "元素萨攻略与五人队攻略",
+    "severity": "P2",
+    "unifiedStandard": "统一使用双向总计（星界 24 次、斗篷 18 次、牺牲 14 次）并标注方向拆分。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "GS-CON-008",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-022",
+      "GS-026",
+      "GS-047",
+      "GS-050"
+    ],
+    "guidesAndLines": [
+      "phase14/arms-warrior.md:34,41",
+      "phase14/holy-paladin.md:21,28,36",
+      "phase14/role-comparison.md:39"
+    ],
+    "conflictDescription": "保护祝福（1022）适用伤害类型跨文档自相矛盾：role-comparison.md L39 正确写出“保护祝福仅免疫物理伤害”，但 arms-warrior.md L34/41 和 holy-paladin.md L21/28/36 却把保护祝福列为纯魔法机制 Serpentine Gust (R1/R8) 与 Spit Gold 的保护/稳血技能。",
+    "rawDataEvidence": "team-02 6.4s BoP 仅免疫 5 笔卫兵物理 Heavy Slams(hitType=10)，期间 4 笔 Spit Gold 与 1 笔 Gust 均全额命中；team-04 229.1s BoP 期间 3 笔 Spit Gold 全额命中并在 Gust R8 落地毫秒过期。",
+    "correctExplanation": "攻略撰写者直接抄录了 allocation.json/evidence.json 中 BoP Buff 与机制的时间重叠，未做物理/魔法类型一致性校对。",
+    "impactScope": "武器战攻略与奶骑攻略",
+    "severity": "P0",
+    "unifiedStandard": "全系列攻略严格遵守“保护祝福仅对物理伤害（本战仅限同拉卫兵 Heavy Slams）有效，严禁作为魔法 Spit Gold / Serpentine Gust 的防御牌”。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "GS-CON-009",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-012",
+      "GS-015",
+      "GS-049",
+      "GS-055",
+      "GS-060"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:32,102",
+      "phase14/holy-paladin.md:37",
+      "phase14/five-player-team.md:35",
+      "phase14/role-comparison.md:30",
+      "phase14/arms-warrior.md:39"
+    ],
+    "conflictDescription": "R8 截断节点与第 4 波小怪时间关系表述混乱且共同违背物理时间轴：多份攻略把“255s”当第 4 波小怪门槛，并声称其会叠加/强化 R8 Gust；实测 R8 打满 6 段只需 >244.1s（4/5 队均打满），第 4 波小怪在 251.0s（R8 结束 7 秒后）才召唤。",
+    "rawDataEvidence": "R8 Gust 结束时间：242.05s(team-01 截断4段)、244.07s(team-02)、244.03s(team-03)、244.10s(team-04)、244.06s(team-05)；第 4 次 Lucre's Call 起手 249.02/249.12s，完成 251.03s(team-03)。",
+    "correctExplanation": "把样本最长时长(255.1s)误当作机制分界点，并把两项时间分离的机制强行编成因果叠加。",
+    "impactScope": "盗贼、战士、奶骑、五人队、横向对比 5 份文档",
+    "severity": "P0",
+    "unifiedStandard": "全系列攻略统一两道准确节点：1）>244.1s 吃满 R8 Gust 全 6 段；2）>251.0s（249s 起手）在 R8 结束后多出第 4 波 Lucre's Call 小怪。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "GS-CON-010",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-051"
+    ],
+    "guidesAndLines": [
+      "phase14/five-player-team.md:5",
+      "phase14/arms-warrior.md:3,38",
+      "phase14/subtlety-rogue.md:3",
+      "phase14/elemental-shaman.md:3",
+      "phase14/blood-death-knight.md:3",
+      "phase14/holy-paladin.md:3"
+    ],
+    "conflictDescription": "样本独立性披露不一致：仅 five-player-team.md L5 披露武器战 Ysemeow 在 team-01 与 team-03 跨队重复出现一次，其余 5 份单专精攻略（尤其是直接受影响的武器战攻略！）均未披露，导致武器战攻略把 Ysemeow 贡献 2/3 次的 R7 集结写成了“3/5 队共识”。",
+    "rawDataEvidence": "computed-stats.json#duplicatePlayers: Ysemeow@白银之手 (Arms) 出现在 team-01 与 team-03。",
+    "correctExplanation": "样本元数据披露未在全套 6 份攻略中同步。",
+    "impactScope": "全部 5 份单专精攻略（武器战最重）",
+    "severity": "P2",
+    "unifiedStandard": "全部 6 份攻略导言统一披露 5 场含 4 名独立武器战玩家（Ysemeow 重复 2 场），所有武器战频率统计同步标注独立玩家数。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "GS-CON-011",
+    "encounterId": 2139,
+    "claimIds": [
+      "GS-008",
+      "GS-050"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:22,24,27",
+      "phase14/holy-paladin.md:21"
+    ],
+    "conflictDescription": "team-05 盗贼开场策略遗漏导致与奶骑开场救急不自洽：subtlety-rogue.md 称 team-05 R1“延迟斗篷流，开佯攻配奶骑神圣壁垒稳过”，却隐去了 team-05 盗贼早在 6.14s 已用斗篷免疫 Spit R1、且在 Gust R1(+3.9s) 实际被迫吃到奶骑圣疗术救急的事实；holy-paladin.md L21 同样遗漏了这发 R1 圣疗术。",
+    "rawDataEvidence": "team-05 盗贼 6.14s Cloak 免疫 Spit R1(hitType=10)；Gust R1 19.9s 获奶骑 Lay on Hands(+3.9s)。",
+    "correctExplanation": "只从 Gust 单机制切面看流派，未追踪 Spit→Gust 连续消耗与圣疗救急。",
+    "impactScope": "盗贼攻略与奶骑攻略",
+    "severity": "P2",
+    "unifiedStandard": "两份攻略同步补齐 team-05 R1 完整链路（6.1s 斗篷免 Spit R1 → 16s 佯攻+壁垒吃 Gust R1 → 19.9s 奶骑圣疗补血）。",
+    "sourceAgent": "Agent A (Golden Serpent)"
+  },
+  {
+    "conflictId": "MC-CON-001",
+    "encounterId": 2142,
+    "claimIds": [
+      "MC-026",
+      "MC-035",
+      "MC-048",
+      "MC-058",
+      "MC-021"
+    ],
+    "guidesAndLines": [
+      "phase14/elemental-shaman.md:50 (与血 DK 35 次并列全队第一主断位)",
+      "phase14/elemental-shaman.md:122 (木乃伊第一主断（风剪 34 次）)",
+      "phase14/blood-death-knight.md:56,104 (心灵冰冻 35 次，第一主力)",
+      "phase14/five-player-team.md:48 (固定 1–2 名近战盯死，元素萨远程补断)",
+      "phase14/arms-warrior.md:55 (拳击 16 次参与打断)"
+    ],
+    "conflictDescription": "Four guides contradict each other (and Elemental contradicts itself) on who is the primary interrupter for Half-Finished Mummy Wretched Discharge: BDK claims #1 (35), Elemental L50 claims tied #1 (34 vs 35), Elemental L122 claims Elemental is #1 (34), while five-player-team.md demotes Elemental to ranged backup behind melee!",
+    "rawDataEvidence": "Across 5 Mchimba fights (81 enemy Wretched Discharge begincasts, 0 casts, 0 hits): Mind Freeze 35 casts (team-01..05: 4/6/8/9/8), Wind Shear 34 casts (4/7/6/9/8), Pummel 16 casts (7/0/8/1/0—15/16 from duplicate player Ysemeow!), Kick 10 casts (7/0/0/2/1), Rebuke 0. Total = 95 interrupt casts for 81 begincasts (>=14 overlapping casts; no raw interrupt-success events).",
+    "correctExplanation": "BDK (35) and Elemental Shaman (34) are co-primary interrupters across all 5 teams (accounting for 69/95 = 72.6% of casts and active in 5/5 teams), whereas Arms Pummel (16) and Rogue Kick (10) are team-dependent backup (0 Pummels in team-02/05; 0 Kicks in team-02/03). Cast counts cannot prove exact successful-interrupt ranking without WCL interrupt events.",
+    "impactScope": [
+      "elemental-shaman.md",
+      "blood-death-knight.md",
+      "five-player-team.md",
+      "arms-warrior.md",
+      "role-comparison.md"
+    ],
+    "severity": "P2",
+    "unifiedStandard": "Standardize across all guides: 'Blood DK (Mind Freeze 35 casts) + Elemental Shaman (Wind Shear 34 casts) serve as co-primary interrupters in all 5 teams; Arms Warrior (Pummel 16, 15 by duplicate player Ysemeow) and Subtlety Rogue (Kick 10) provide backup. Note: raw logs record cast counts (95 casts vs 81 begincasts), not confirmed interrupt-success attribution.'",
+    "sourceAgent": "Agent B (Mchimba)"
+  },
+  {
+    "conflictId": "MC-CON-002",
+    "encounterId": 2142,
+    "claimIds": [
+      "MC-040",
+      "MC-049"
+    ],
+    "guidesAndLines": [
+      "phase14/holy-paladin.md:48-49 (开场+双覆盖翅膀轴 4/5 队：team-01/02/03/05，Slam R2 + Drain R4)",
+      "phase14/five-player-team.md:51 (Slam R2：奶骑复仇之怒 3/5 队，顺带覆盖紧随的 Drain R4)"
+    ],
+    "conflictDescription": "holy-paladin.md states 4/5 teams (including team-05) used Avenging Wrath to double-cover Slam R2 + Drain R4, whereas five-player-team.md states 3/5 teams covered Slam R2 with Avenging Wrath.",
+    "rawDataEvidence": "team-05 Slam R2 cast at 102.377s (AF7PD3HBZJvGLxRY/6/7/casts-enemies-01.json#/data/reportData/report/events/data/26); team-05 Avenging Wrath #2 cast at 109.205s (casts-friendlies-01.json#/data/reportData/report/events/data/645)—6.83s AFTER Slam R2! Only team-01 (94.3s), team-02 (101.6s), and team-03 (96.8s) covered Slam R2 + Drain R4 (3/5 teams).",
+    "correctExplanation": "4/5 teams opened with Avenging Wrath on Drain R1 (team-01/02/03/05), but ONLY 3/5 teams (team-01/02/03) actually double-covered Slam R2 + Drain R4; team-05 delayed its 2nd Wings until Drain R4 (109.2s).",
+    "impactScope": [
+      "holy-paladin.md",
+      "five-player-team.md"
+    ],
+    "severity": "P1",
+    "unifiedStandard": "Both guides must state: 4/5 teams opened with Wings on Drain R1; 3/5 teams (team-01/02/03) double-covered Slam R2 + Drain R4 with Wings #2; team-05 cast Wings #2 only on Drain R4 (109.2s); team-04 used offset Wings on Drain R2 & R5.",
+    "sourceAgent": "Agent B (Mchimba)"
+  },
+  {
+    "conflictId": "MC-CON-003",
+    "encounterId": 2142,
+    "claimIds": [
+      "MC-012",
+      "MC-014",
+      "MC-022",
+      "MC-036",
+      "MC-045",
+      "MC-049",
+      "MC-056"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:49 (约 236 秒；慢队 team-03/05/04 多吃 R4 Slam 与第 8 轮 Drain)",
+      "phase14/subtlety-rogue.md:103 (237s+ 多第 4 轮 Slam 与第 8 轮 Drain)",
+      "phase14/arms-warrior.md:56 (约 236.5 秒；超过 237 秒会出第 4 轮 Slam 230–237s)",
+      "phase14/holy-paladin.md:56 (236.4 秒内仅 3 轮 Slam；超过 237 秒 team-03/04/05 必出第 4 轮 Slam)",
+      "phase14/five-player-team.md:53 (仅慢队 >236.5s 出现！team-03/04/05 吃满 R4)",
+      "phase14/role-comparison.md:30 (姆沁巴 236.5s 通用分水岭)"
+    ],
+    "conflictDescription": "Six documents cite four different cutoff numbers (236s, 236.4s, 236.5s, 237s), misclassify team-03 (236.87s) as '>237s', contradict themselves on R4 timing (230–237s vs '>237s'), and Rogue falsely claims team-05 (238.12s) had Drain R8.",
+    "rawDataEvidence": "Exact kill times & Slam R4 / Drain R8 timestamps: team-01 225.11s (3 Slam, 7 Drain); team-02 236.43s (3 completed Slam + R4 begincast at 235.67s interrupted by boss death, 7 Drain); team-03 236.87s (Slam R4 at 229.93s, Drain R8 at 236.23s truncated 635ms before death); team-05 238.12s (Slam R4 at 237.19s only 930ms before death, ONLY 7 Drains!); team-04 251.85s (Slam R4 at 230.99s, Drain R8 at 237.26s).",
+    "correctExplanation": "Slam R4 does NOT occur at a fixed 236.5s—it occurs between ~230s and ~237s (~65–68s after Slam R3 depending on spell queue/Entomb drift). Drain R8 occurs ~6–7s after Slam R4 (~236–238s) and only happened in 2/5 teams (team-03 truncated at 635ms, team-04 full).",
+    "impactScope": [
+      "subtlety-rogue.md",
+      "arms-warrior.md",
+      "elemental-shaman.md",
+      "blood-death-knight.md",
+      "holy-paladin.md",
+      "five-player-team.md",
+      "role-comparison.md"
+    ],
+    "severity": "P1",
+    "unifiedStandard": "Standardize everywhere: 'Slam R4 casts at ~230–237s (~65–68s after Slam R3); in these 5 samples, 2 teams avoided completed R4 (team-01 225.1s; team-02 killed mid-cast at 236.4s) and 3 took R4 (team-03 at 229.9s, team-04 at 231.0s, team-05 at 237.2s just 0.9s before kill). Only 2 teams saw Drain R8 (team-03 truncated at 635ms, team-04 full); team-05 had 7 Drains.'",
+    "sourceAgent": "Agent B (Mchimba)"
+  },
+  {
+    "conflictId": "MC-CON-004",
+    "encounterId": 2142,
+    "claimIds": [
+      "MC-003",
+      "MC-017",
+      "MC-025",
+      "MC-033",
+      "MC-046"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:39 (Drain Fluids 单跳最高 758–1,099k)",
+      "phase14/five-player-team.md:44 (Drain Fluids 单跳最高 1.10M)",
+      "phase14/arms-warrior.md:48 (Drain Fluids 单跳最高 878k)",
+      "phase14/elemental-shaman.md:49 (Drain Fluids 单跳最高 745k)",
+      "phase14/blood-death-knight.md:53,55 (偶发被点 Drain Fluids，仅 team-02 吃到 3 轮，AMS 实吸 2.76M)"
+    ],
+    "conflictDescription": "Rogue and Five-Player-Team report Drain Fluids max single tick as 1.10M (1,099k) and BDK claims BDK was targeted by Drain Fluids 3 times, whereas true Drain Fluids (267618) max tick across all 5 fights is 878k (Arms Warrior) and 0/37 hits targeted BDK.",
+    "rawDataEvidence": "In team-02, all 6 hits of 1,078k–1,099k on Blood DK were Spell ID 1312143 (Explosive Acids), NOT 267618 (Drain Fluids): R2 (59), R4 (147), R6 (214), and R7 unmatched at 222.38s (242: 1,099,444 raw, 100% absorbed by AMS). True Drain Fluids (267618) max single tick across all 5 fights is 877,669 (team-01 R5 Arms).",
+    "correctExplanation": "phase13/mechanics.json merged 267618 (Drain Fluids) and 1312143 (Explosive Acids) into one 'drain' bucket, causing Explosive Acids hits on team-02 BDK to contaminate Drain Fluids' max hit and target list.",
+    "impactScope": [
+      "subtlety-rogue.md",
+      "blood-death-knight.md",
+      "five-player-team.md"
+    ],
+    "severity": "P0",
+    "unifiedStandard": "Separate the two spells in all guides: Drain Fluids (267618, 7–8 rounds, non-tank only, max tick 758–878k) vs Explosive Acids (1312143, avoidable/soakable acid burst spawned during Drain, up to 1.10M, soaked 4 rounds by team-02 BDK with AMS for 3.86M total).",
+    "sourceAgent": "Agent B (Mchimba)"
+  },
+  {
+    "conflictId": "MC-CON-005",
+    "encounterId": 2142,
+    "claimIds": [
+      "MC-039",
+      "MC-047"
+    ],
+    "guidesAndLines": [
+      "phase14/holy-paladin.md:45 (在 Drain Fluids 交掉复仇之怒后，24–32 秒后紧接着来 Awakening Slam)",
+      "phase14/five-player-team.md:45 (Drain 与 Slam 间隔仅 24–56 秒)"
+    ],
+    "conflictDescription": "holy-paladin.md reports Drain->Slam gap as 24–32s while five-player-team.md reports 24–56s, and neither states the tightest gap (Slam -> next Drain = 6.3–7.5s).",
+    "rawDataEvidence": "Adjacent odd Drain cast -> Slam cast is 25.3–26.5s (Drain last hit -> Slam is 19.2–26.5s). Slam cast -> next even Drain cast is ONLY 6.3–7.5s! Non-adjacent even Drain -> next Slam is ~58–63s.",
+    "correctExplanation": "Mchimba alternates ~33s Drains with ~65s Slams, producing a fixed rhythm: Drain -> (+25–26.5s) -> Slam -> (+6.3–7.5s) -> Drain.",
+    "impactScope": [
+      "holy-paladin.md",
+      "five-player-team.md"
+    ],
+    "severity": "P2",
+    "unifiedStandard": "Use unified timing across all guides: 'prior Drain -> Slam = ~25–26.5s; Slam -> next Drain = ~6.3–7.5s'.",
+    "sourceAgent": "Agent B (Mchimba)"
+  },
+  {
+    "conflictId": "MC-CON-006",
+    "encounterId": 2142,
+    "claimIds": [
+      "MC-042",
+      "MC-045",
+      "MC-049"
+    ],
+    "guidesAndLines": [
+      "phase14/holy-paladin.md:53 (新手推荐：Slam R1 Soulcoil，Slam R2 复仇之怒+光环掌握，Slam R3 Soulcoil)",
+      "phase14/holy-paladin.md:57 (220s 未进斩杀线切勿在 200s 浪费光环掌握，务必留给第 4 轮 Slam)",
+      "phase14/five-player-team.md:51,53 (Slam R2 光环掌握 team-01/04；Slam R4 必须预留光环掌握/AMZ/Soulcoil 之一)"
+    ],
+    "conflictDescription": "holy-paladin.md L53 recommends spending Aura Mastery on Slam R2 (~100s) and Soulcoil on R1+R3, which makes Aura Mastery (158–180s CD) and Soulcoil (~130s CD) BOTH unavailable for Slam R4 (230–237s), directly contradicting L57's instruction to keep Aura Mastery for R4!",
+    "rawDataEvidence": "Aura Mastery observed minimum CD across dungeon is 157.7s (median 172.5s; nominal 180s). Cast at ~95–97s (Slam R2), earliest return is ~253–275s (well after Slam R4 at 230–237s). Indeed, team-04 (AM on R2) had to rely on BDK AMZ for R4, while team-05 saved AM for R4 (232.7s) and team-03 ran Soulcoil on R2+R4 + AM on R3.",
+    "correctExplanation": "You cannot both cast Aura Mastery on R2 AND have Aura Mastery ready for R4. Two mutually exclusive plans exist for slow fights (>230s).",
+    "impactScope": [
+      "holy-paladin.md",
+      "five-player-team.md",
+      "blood-death-knight.md"
+    ],
+    "severity": "P1",
+    "unifiedStandard": "Present explicit mutually consistent team plans: Plan A (R1+R3 Soulcoil, R2 Wings+AM, R4 BDK AMZ / Arms Rallying Cry); Plan B (R1+R3 Soulcoil, R2 Wings, R4 AM); Plan C (R2+R4 Soulcoil, R3 AM).",
+    "sourceAgent": "Agent B (Mchimba)"
+  },
+  {
+    "conflictId": "MC-CON-007",
+    "encounterId": 2142,
+    "claimIds": [
+      "MC-009",
+      "MC-019",
+      "MC-044"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:44,103 (无需交暗影斗篷，5 队实测均未在 Mchimba 依赖斗篷)",
+      "phase14/arms-warrior.md:54,106 (Mchimba 未提影遁，文末提全本影遁 4 次)",
+      "phase14/holy-paladin.md:44-58 (未提圣盾术消 Drain)"
+    ],
+    "conflictDescription": "Subtlety Rogue explicitly claims 0 reliance on Cloak of Shadows on Mchimba, while Arms and Holy omit Shadowmeld and Divine Shield Drain cancellations—hiding a unified high-key tactic used across 12 of 37 Drain Fluids rounds!",
+    "rawDataEvidence": "12/37 Drain rounds ended after 1 tick due to active cancellations: Rogue Vanish 5x (team-01 R1/R7, team-03 R3, team-04 R3, team-05 R3), Rogue Cloak of Shadows 3x (team-01 R2, team-04 R4, team-05 R2), Arms Shadowmeld 3x (team-01 R5, team-03 R1, team-05 R7—HP never >46.9% in team-05 R7!), Holy Divine Shield 1x (team-03 R2—HP stayed 62.6–63.5%!). (13th 1-tick Drain was team-03 R8 truncated at 635ms.)",
+    "correctExplanation": "High-key teams routinely cancel Drain Fluids after tick 1 using target-drop / magic-immunity abilities (Vanish, Cloak, Shadowmeld, Divine Shield), which the engine missed because 0 post-cast hits occurred during those buffs.",
+    "impactScope": [
+      "subtlety-rogue.md",
+      "arms-warrior.md",
+      "holy-paladin.md",
+      "five-player-team.md"
+    ],
+    "severity": "P0",
+    "unifiedStandard": "Document Drain Fluids cancellation consistently across Rogue (Vanish/Cloak), Arms (Night Elf Shadowmeld), Holy Paladin (Divine Shield on self), and Team guides.",
+    "sourceAgent": "Agent B (Mchimba)"
+  },
+  {
+    "conflictId": "MC-CON-008",
+    "encounterId": 2142,
+    "claimIds": [
+      "MC-004",
+      "MC-007",
+      "MC-018",
+      "MC-025"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:39,43 (Burn Corruption 7 轮，6/7 预开佯攻)",
+      "phase14/arms-warrior.md:48,53 (Burn Corruption 7/35 轮，防御姿态 5/7 实吸 0.54M)",
+      "phase14/elemental-shaman.md:49 (Burn Corruption 11/35 轮，最高 905k)",
+      "phase14/holy-paladin.md:41-58 (完全未提及 Burn Corruption)",
+      "phase14/blood-death-knight.md:52-59 (完全未提及 Burn Corruption)",
+      "phase14/five-player-team.md:41-54 (完全未提及 Burn Corruption)"
+    ],
+    "conflictDescription": "Burn Corruption is covered (with a 6/7 vs 7/8 counting error in Rogue and a 'real absorb' error in Arms) in 3 DPS guides, yet completely omitted from Holy Paladin (who took 11/37 hits = 9.20M, tied highest!), Blood DK, and Five-Player-Team guides.",
+    "rawDataEvidence": "35 completed casts across 5 fights, 37 total hits (team-02 R1 & R4 hit 2 players): Holy 11 hits (9.20M), Elemental 11 hits (9.17M), Subtlety 8 hits (7/8 Feint, 4.50M), Arms 7 hits (5/7 Def Stance 15% DR, 5.35M), Blood 0 hits. Spawns Burning Ground (267874, 26 casts, 783k hit in team-02).",
+    "correctExplanation": "Burn Corruption is a core room-management & Fire burst mechanic affecting all 4 non-tanks and requiring tank/team positioning away from coffins.",
+    "impactScope": [
+      "subtlety-rogue.md",
+      "arms-warrior.md",
+      "elemental-shaman.md",
+      "blood-death-knight.md",
+      "holy-paladin.md",
+      "five-player-team.md"
+    ],
+    "severity": "P1",
+    "unifiedStandard": "Include Burn Corruption (267639, Fire, 7 rounds/fight) + Burning Ground (267874) in all 6 guides; fix Rogue count to 7/8 and Arms Def Stance to 15% DR.",
+    "sourceAgent": "Agent B (Mchimba)"
+  },
+  {
+    "conflictId": "MC-CON-009",
+    "encounterId": 2142,
+    "claimIds": [
+      "MC-002",
+      "MC-037",
+      "MC-046"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:39 (单人最高 1.13–1.18M)",
+      "phase14/holy-paladin.md:44 (全队瞬发 1.13–1.18M/人)",
+      "phase14/five-player-team.md:44 (全队瞬发 1.13–1.18M)"
+    ],
+    "conflictDescription": "Unit inconsistency on Awakening Slam damage: Rogue specifies '单人最高' (max single player), Holy Paladin writes '1.13–1.18M/人' (implying every player takes that much), and Team writes '全队瞬发 1.13–1.18M' (ambiguous between per-player max and team total).",
+    "rawDataEvidence": "Per-round 5-player total raw damage = 3.88–4.87M; per-fight max single-player raw hit = 1.126–1.182M (unmitigated base 1.482M; Rogue w/ Feint 556–769k, Arms w/ SR 577–978k).",
+    "correctExplanation": "1.13–1.18M is strictly the per-fight maximum single-player post-mitigation raw hit (amount+absorbed), not an average per person or team total.",
+    "impactScope": [
+      "subtlety-rogue.md",
+      "holy-paladin.md",
+      "five-player-team.md"
+    ],
+    "severity": "P2",
+    "unifiedStandard": "Write consistently across all guides: 'Awakening Slam: per-round party total 3.88–4.87M, single-player max raw hit 1.13–1.18M (unmitigated 1.48M)'.",
+    "sourceAgent": "Agent B (Mchimba)"
+  },
+  {
+    "conflictId": "MC-CON-010",
+    "encounterId": 2142,
+    "claimIds": [
+      "MC-011",
+      "MC-028",
+      "MC-041",
+      "MC-049"
+    ],
+    "guidesAndLines": [
+      "phase14/elemental-shaman.md:55 (神圣壁垒 5/18 轮 1.81M；Soulcoil 8/18 3.08M；未提光环掌握 4 轮)",
+      "phase14/holy-paladin.md:50-51 (Soulcoil R1+R3 3/5 队；光环掌握 R2/R3/R4；未提 team-02 0 Soulcoil & 0 AM)",
+      "phase14/subtlety-rogue.md:48 (R1/R3 Soulcoil 3/5 队，R2/R4 光掌或 AMZ，遗漏 team-03 R2/R4 Soulcoil + R3 光掌)"
+    ],
+    "conflictDescription": "Inconsistent descriptions of Holy Paladin team mitigation coverage on Awakening Slam across Elemental, Holy, and Rogue guides (Bulwark 5/18 vs 7/18, omitting team-03 R2/R4 Soulcoil + R3 AM, omitting team-02 0 Soulcoil / 0 AM, omitting Aura Mastery from Elemental's Slam breakdown).",
+    "rawDataEvidence": "Across 18 Slam rounds: Soulcoil absorbed 8/18 rounds on Elemental (team-01 R1/R3, team-03 R2/R4, team-04 R1/R3, team-05 R1/R3 = 3.08M; team-02 0 casts); Holy Bulwark shield (432607) absorbed 7/18 rounds on Elemental (1.81M; aura 432496 still active on 5/18); Aura Mastery covered 4/18 rounds (team-01 R2, team-03 R3, team-04 R2, team-05 R4; team-02 0 casts); BDK AMZ covered 1/18 (team-04 R4).",
+    "correctExplanation": "All 5 teams' Slam CD distributions should match identically across guides, separating Holy Bulwark shield absorbs (7/18, 1.81M) from aura uptime (5/18).",
+    "impactScope": [
+      "elemental-shaman.md",
+      "holy-paladin.md",
+      "subtlety-rogue.md",
+      "five-player-team.md"
+    ],
+    "severity": "P1",
+    "unifiedStandard": "Use one unified 5-team Slam coverage table across all guides: Soulcoil 4/5 teams (8/18 Slam rounds: R1+R3 in team-01/04/05, R2+R4 in team-03, 0 in team-02), Aura Mastery 4/5 teams (R2 team-01/04, R3 team-03, R4 team-05, 0 in team-02), Holy Bulwark shield 7/18 on Elemental (1.81M), AMZ 1/18 (team-04 R4).",
+    "sourceAgent": "Agent B (Mchimba)"
+  },
+  {
+    "conflictId": "CT-CON-001",
+    "encounterId": 2140,
+    "claimIds": [
+      "CT-027",
+      "CT-045",
+      "CT-052"
+    ],
+    "guidesAndLines": [
+      "phase14/elemental-shaman.md:17,66",
+      "phase14/holy-paladin.md:71-73",
+      "phase14/five-player-team.md:66"
+    ],
+    "conflictDescription": "elemental-shaman.md (L17, L66) claims there were 4 Blessing of Protection (BoP) casts on Council P3 Barrel Through and ALL 4 went to Elemental Shaman, whereas holy-paladin.md (L71–73) lists 5 BoP casts (4 to Elemental Shaman AND 1 to Subtlety Rogue in team-05 R6), and five-player-team.md (L66) says BoP goes to Elemental Shaman or Subtlety Rogue.",
+    "rawDataEvidence": "5 BoP (1022) casts across the 5 Council fights: team-01 R6 (213.3s -> Elemental), team-02 R6 (185.1s -> Elemental), team-03 R8 (279.7s -> Elemental), team-04 R7 (244.0s -> Elemental), AND team-05 R6 (199.6s -> Subtlety Rogue, 266951 hitType=10 IMMUNE). Verified in computed-stats.json#cohort.barrelThrough.bopCastsAllTeams.",
+    "correctExplanation": "Holy Paladin cast BoP 5 times (once per fight) on whichever non-tank DPS was targeted by P3 Barrel Through: 4/5 times Elemental Shaman, 1/5 times Subtlety Rogue (team-05 R6). elemental-shaman.md only checked Elemental Shaman's own incoming buffs (4) and erroneously wrote '4 次 BoP 全给元素萨'.",
+    "impactScope": "Elemental Shaman, Subtlety Rogue, Holy Paladin, Five-Player Team guides.",
+    "severity": "P1",
+    "unifiedStandard": "统一表述：5 场部落议会 P3 共施放 5 次保护祝福（每场 1 次：4 次给元素萨、1 次在 team-05 R6 给敏锐贼），原则为“谁被点名且可吃保护就给谁出人群单吃”，5/5 次均触发 hitType=10 物理免疫（0 伤害）。",
+    "sourceAgent": "Agent C (Council of Tribes)"
+  },
+  {
+    "conflictId": "CT-CON-002",
+    "encounterId": 2140,
+    "claimIds": [
+      "CT-009",
+      "CT-016",
+      "CT-021",
+      "CT-031",
+      "CT-040",
+      "CT-045",
+      "CT-047",
+      "CT-053"
+    ],
+    "guidesAndLines": [
+      "phase14/arms-warrior.md:20,71,74",
+      "phase14/holy-paladin.md:73,81",
+      "phase14/blood-death-knight.md:68",
+      "phase14/elemental-shaman.md:75",
+      "phase14/subtlety-rogue.md:63",
+      "phase14/five-player-team.md:68"
+    ],
+    "conflictDescription": "Direct contradiction on team-05's Rallying Cry (97462) and P3 R8 hard-soak combo: arms-warrior.md (L20, L71, L74) and holy-paladin.md (L81) correctly state team-05 cast Rallying Cry in P2 Barrel R2 (100.1s) and ONLY team-03 R7 & team-04 R8 had Rallying Cry in P3; meanwhile blood-death-knight.md (L68), elemental-shaman.md (L75), subtlety-rogue.md (L63), five-player-team.md (L68), and holy-paladin.md (L73 — self-contradicting its own L81!) falsely claim team-05 ALSO synced Rallying Cry with AMZ in P3 R8 (and five-player-team.md L68 even misassigns team-03's R7 hard soak to R8!).",
+    "rawDataEvidence": "Exactly 3 Rallying Cry (97462) casts across all 5 Council fights: team-03 at 242.38s (P3 R7), team-04 at 283.69s (P3 R8), team-05 at 100.09s (P2 R2). Exactly 3 AMZ (51052) casts: team-03 at 241.29s (P3 R7), team-04 at 284.78s (P3 R8), team-05 at 279.78s (P3 R8). In team-05 R8, Holy Paladin cast Soulcoil Barrier (277.35s) instead of Rallying Cry; in team-04 R8, Soulcoil was NOT used. Verified in computed-stats.json#cohort.rallyingCry5Fights and amz5Fights.",
+    "correctExplanation": "Only 2/3 P3 hard-soak rounds synced AMZ + Rallying Cry (team-03 R7, team-04 R8); team-05 used Rallying Cry in P2 R2 and substituted Holy Paladin Soulcoil Barrier alongside AMZ in P3 R8.",
+    "impactScope": "All 6 guides (subtlety-rogue, arms-warrior, elemental-shaman, blood-death-knight, holy-paladin, five-player-team).",
+    "severity": "P1",
+    "unifiedStandard": "统一三轮 P3 硬分摊实测组合：team-03 R7 = AMZ + 集结呐喊 + 斗篷 + 星界；team-04 R8 = AMZ + 集结呐喊 + 斗篷 + 星界 + 剑在人在；team-05 R8 = AMZ + Soulcoil Barrier + 斗篷 + 星界 + 土元素 + 剑在人在（team-05 集结呐喊交于 P2 R2 100.1s）。",
+    "sourceAgent": "Agent C (Council of Tribes)"
+  },
+  {
+    "conflictId": "CT-CON-003",
+    "encounterId": 2140,
+    "claimIds": [
+      "CT-036",
+      "CT-047",
+      "CT-049"
+    ],
+    "guidesAndLines": [
+      "phase14/blood-death-knight.md:62,114",
+      "phase14/holy-paladin.md:80-83"
+    ],
+    "conflictDescription": "blood-death-knight.md (L62, L114) claims Holy Paladin cast/applied 14 Holy Bulwarks on Blood DK in P1 to stabilize co-pulled Royal Berserker bleeds, whereas holy-paladin.md mentions Holy Bulwark primarily for DPS (Subtlety/Elemental/Arms) and P2 Backhand rather than 14 P1 casts on tank.",
+    "rawDataEvidence": "Holy Paladin cast Holy Bulwark (432459) 28 times across 5 Council fights: 11 -> Elemental, 9 -> Arms, 6 -> Subtlety, 2 -> Holy, and ZERO (0/28!) directly on Blood DK! Blood DK received only 5 passive/Lightsmith-bounce Holy Bulwark buff (432496) intervals in P1 across all 5 fights (0, 2, 1, 1, 1). '14' was the number of multi-tick Bloodthirsty Axe hit-coverage links in allocation.json.",
+    "correctExplanation": "Holy Paladins NEVER directly targeted Blood DK with Holy Bulwark (432459) on Council; BDK only received incidental bounce buffs (5 in P1 across 5 fights) that happened to cover 14 individual bleed ticks.",
+    "impactScope": "Blood Death Knight and Holy Paladin guides.",
+    "severity": "P1",
+    "unifiedStandard": "统一口径：5 场议会中奶骑对血 DK 直接施放神圣壁垒为 0/28 次（全部直接施放给脆皮 DPS 或自保），血 DK 在 P1 仅通过天赋联动获得 5 次壁垒 Buff 覆盖。",
+    "sourceAgent": "Agent C (Council of Tribes)"
+  },
+  {
+    "conflictId": "CT-CON-004",
+    "encounterId": 2140,
+    "claimIds": [
+      "CT-007",
+      "CT-029",
+      "CT-043",
+      "CT-045",
+      "CT-052"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:60-61",
+      "phase14/arms-warrior.md:70,74",
+      "phase14/elemental-shaman.md:72",
+      "phase14/holy-paladin.md:66-67,71",
+      "phase14/five-player-team.md:64,66"
+    ],
+    "conflictDescription": "Barrel Through round numbering jumps mysteriously from P2 'R1–R4' to P3 'R6–R8' across subtlety-rogue.md, arms-warrior.md, holy-paladin.md, and five-player-team.md (completely omitting R5!), while elemental-shaman.md L72 says '4–5 轮' without explaining R5, and five-player-team.md L66 claims 5/5 teams used BoP+DS on R6/R7 when team-01 had only 7 casts (Shadowmelded R7) and team-03 hard-soaked R7.",
+    "rawDataEvidence": "Across 5 fights (39 Barrel 267494 casts): R1–R4 occurred in P2 in 5/5 teams (20 group soaks); R5 occurred at late P2 (~143–161s) in 5/5 teams — in team-02 (143.1s, 6.08M, Purgatory trigger!) & team-04 (154.3s, 4.70M) R5 completed as a 5th P2 group soak, while in team-01/03/05 Aka'ali died during the 6s R5 cast (0 hits)! P3 ghost Barrels were R6–R7 in team-01 (2 casts: R6 Ele BoP, R7 Arms Shadowmeld cancel) and R6–R8 in teams 02–05 (3 casts each, including team-02 R8 Rogue Vanish cancel).",
+    "correctExplanation": "R5 is the late-P2 Barrel Through cast: 2/5 teams ate R5 as a full 5th P2 soak (team-02/04), while 3/5 teams killed Aka'ali before R5 finished casting (0 hits), which is why P3 ghost Barrels start at index R6.",
+    "impactScope": "All 6 guides.",
+    "severity": "P1",
+    "unifiedStandard": "统一轮次说明：P2 固定出 4–5 轮分摊（R1–R4 必吃；R5 在 3/5 队因击杀 Aka'ali 中断为 0 命中，在 team-02/04 实测落地成第 5 轮分摊）；P3 鬼魂冲锋从 R6 起算（共 2–3 轮：R6–R7 或 R6–R8）。",
+    "sourceAgent": "Agent C (Council of Tribes)"
+  },
+  {
+    "conflictId": "CT-CON-005",
+    "encounterId": 2140,
+    "claimIds": [
+      "CT-002",
+      "CT-017",
+      "CT-029",
+      "CT-035",
+      "CT-038"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:56",
+      "phase14/holy-paladin.md:67",
+      "phase14/five-player-team.md:60",
+      "phase14/arms-warrior.md:63",
+      "phase14/elemental-shaman.md:65",
+      "phase14/blood-death-knight.md:64"
+    ],
+    "conflictDescription": "Unlabeled unit mixing across guides (Known Issue #14): subtlety-rogue.md, holy-paladin.md, and five-player-team.md report PER-FIGHT team totals (e.g., Arc Lightning '总伤 26.8–34.9M', Barrel '总伤 17.3–25.8M'), whereas arms-warrior.md, elemental-shaman.md, and blood-death-knight.md use the EXACT SAME label '总伤' for 5-FIGHT CUMULATIVE single-player totals (e.g., Blood DK Arc '总伤 52.60M', Arms Arc '总伤 38.89M', Ele Barrel '总伤 25.40M') — making a single player's '总伤' look LARGER than the whole 5-man party's '总伤'!",
+    "rawDataEvidence": "Per-fight 5-player Arc Lightning raw total = 26.84M–34.94M (5-fight 5-player total = 156.70M). Single-player 5-fight cumulative Arc Lightning raw total: Blood DK = 52.60M (~10.52M/fight), Arms = 38.89M (~7.78M/fight), Subtlety = 34.37M, Holy = 26.05M, Elemental = 4.79M.",
+    "correctExplanation": "The two groups of guides used incompatible denominators ('单场全队总伤' vs '5 场单人累计承伤') under the identical label '总伤'.",
+    "impactScope": "All 6 guides.",
+    "severity": "P2",
+    "unifiedStandard": "强制所有伤害数字显式标注口径与单位：全队视角统一写“单场全队总伤（范围）”，单职业视角统一写“5 场个人累计承伤（场均 X.XXM）”。",
+    "sourceAgent": "Agent C (Council of Tribes)"
+  },
+  {
+    "conflictId": "CT-CON-006",
+    "encounterId": 2140,
+    "claimIds": [
+      "CT-013",
+      "CT-053",
+      "CT-057"
+    ],
+    "guidesAndLines": [
+      "phase14/five-player-team.md:68",
+      "phase14/subtlety-rogue.md:68,104",
+      "phase14/holy-paladin.md:83"
+    ],
+    "conflictDescription": "Inconsistent and factually false fast/slow fight-duration cutoffs for P3 R8 Barrel Through: five-player-team.md L68 sets the cutoff at '>285 秒', whereas subtlety-rogue.md L104 & holy-paladin.md L83 set it at '290s+' (and subtlety-rogue.md L68 says '295–300 秒'). In reality, team-02 finished in 284.69s (under ALL cutoffs!) and STILL spawned R8 Barrel at 263.3s AND 16 Arc Lightnings!",
+    "rawDataEvidence": "Durations vs Barrel/Arc counts: team-02 = 284.69s (8 Barrels, 16 Arcs — fastest kill, most P3 mechanics!), team-01 = 285.18s (7 Barrels, 15 Arcs), team-05 = 290.97s (8 Barrels, 15 Arcs), team-04 = 294.53s (8 Barrels, 13 Arcs), team-03 = 297.38s (8 Barrels, 14 Arcs).",
+    "correctExplanation": "Because Council is a 3-phase sequential fight, P3 mechanic count depends on P3 phase duration (Zanazal kill time), NOT total encounter duration.",
+    "impactScope": "Five-player team, Subtlety Rogue, and Holy Paladin guides.",
+    "severity": "P2",
+    "unifiedStandard": "全攻略统一取消总时长 285s/290s 分界线，统一改用【P3 单阶段耗时（Zanazal 激活后约 105s+ 出第 3 轮鬼魂冲锋）】作为快慢队判定标准。",
+    "sourceAgent": "Agent C (Council of Tribes)"
+  },
+  {
+    "conflictId": "CT-CON-007",
+    "encounterId": 2140,
+    "claimIds": [
+      "CT-022",
+      "CT-058"
+    ],
+    "guidesAndLines": [
+      "phase14/arms-warrior.md:17,75,117",
+      "phase14/five-player-team.md:13"
+    ],
+    "conflictDescription": "arms-warrior.md L17 & five-player-team.md L13 establish the core rule '武器战魔法伤害首选法术反射', yet arms-warrior.md L117 explicitly contradicts this by stating '部落议会 | 法术反射（魔法）：常规不用' — even though Arc Lightning is Nature magic and all 5 Warriors cast Spell Reflection 23 times in P3 (17 reflections!).",
+    "rawDataEvidence": "24 Spell Reflection (23920) casts on Council (23 in P3 across all 5 teams), 17 early-consumed at exact Arc Lightning cast timestamps (0–91ms delta, 0 damage to Warrior); team-02 Warrior without Spell Reflection was one-shot from 100% HP by Arc Lightning R1 (+159.47s).",
+    "correctExplanation": "Engine blind spot missed reflected hits (0 damage-taken events), causing arms-warrior.md to erroneously exclude Spell Reflection on Council.",
+    "impactScope": "Arms Warrior and Five-Player Team guides.",
+    "severity": "P0",
+    "unifiedStandard": "统一确认武器战在部落议会 P3 必须高频使用法术反射（23920）反射 Arc Lightning，与其他 Boss 的魔法减伤总则完全一致。",
+    "sourceAgent": "Agent C (Council of Tribes)"
+  },
+  {
+    "conflictId": "KD-CON-001",
+    "encounterId": 2143,
+    "claimIds": [
+      "KD-040",
+      "KD-036"
+    ],
+    "guidesAndLines": [
+      "phase14/holy-paladin.md:92",
+      "phase14/blood-death-knight.md:80-86"
+    ],
+    "conflictDescription": "Direct factual contradiction on which Blade Combo rounds overlap Savage Maul: holy-paladin.md L92 states 'Savage Maul + Blade Combo（R2/R4/R5 100% 重叠）', whereas blood-death-knight.md L80–86 states Blade R3 / R4 / R5 overlap Savage Maul (and Blade R2 does NOT!).",
+    "rawDataEvidence": "Across all 5 teams, Blade R2 occurs at 68.5–71.0s (P1), while Savage Maul R1 does not occur until 115.2–123.1s (44–52s later!). Savage Maul R1/R2/R3 align with Blade R3 (116.7–127.0s), Blade R4 (163.7–174.0s), and Blade R5 (210.8–221.1s). (Note: 3/15 Maul bleeds were cleared by Dwarf Stoneform before Blade began.)",
+    "correctExplanation": "blood-death-knight.md is correct on the round numbers (R3 / R4 / R5), though its L83 note 'Blade R2 部分近 R1 Maul' is also wrong (44–52s gap). holy-paladin.md L92 is a P0 error that will cause healers to mis-assign Sacrifice/Bulwark to Blade R2 instead of Blade R3.",
+    "impactScope": "Holy Paladin & Blood Death Knight tank external coordination (causes tank death on Blade R3 + Maul R1).",
+    "severity": "P0",
+    "unifiedStandard": "All 6 guides must state: Savage Maul R1/R2/R3 align exclusively with Blade Combo R3 / R4 / R5 (115–221s, P2 mounted phase); Blade R1 (~24.5s) and Blade R2 (~68.5s) NEVER overlap Savage Maul.",
+    "sourceAgent": "Agent D (King Dazar)"
+  },
+  {
+    "conflictId": "KD-CON-002",
+    "encounterId": 2143,
+    "claimIds": [
+      "KD-002",
+      "KD-011",
+      "KD-044",
+      "KD-046",
+      "KD-050"
+    ],
+    "guidesAndLines": [
+      "phase14/five-player-team.md:87",
+      "phase14/subtlety-rogue.md:76,94",
+      "phase14/holy-paladin.md:91,102,110",
+      "phase14/arms-warrior.md:84,99",
+      "phase14/elemental-shaman.md:93,97"
+    ],
+    "conflictDescription": "Severe distortion of Gilded Destruction R6 (~256s): five-player-team.md L87 claims slow teams take 'R5 和 R6 两轮整套 16 秒 AoE', subtle-rogue.md L91/94 & holy-paladin.md L102/110 plan full Cloak/AM/AMZ/Wings cycles around R6 as if it were a full 16-hit AoE, whereas raw logs prove R6 was truncated by boss death to 0.01s (1 hit) in team-04 and 2.00s (3 hits) in team-01!",
+    "rawDataEvidence": "team-01 Gilded R6 cast 255.70s, pull end 258.68s (rem 3.0s, span 2.00s, 3 hits/player, Holy 1 immune hit, total 2.77M vs 13.82M in R5); team-04 Gilded R6 cast 256.09s, pull end 256.18s (rem 0.1s, span 0.01s, 1 single initial hit for ALL 5 players, total 2.93M vs 12.01M in R5). Full Gilded duration is 15.00s (1 initial burst + 15 ticks), not 16s.",
+    "correctExplanation": "Neither slow team ever survived a full R6 AoE; R6 was merely a 1–3 hit death-throe truncation. All 6 guides must drop '16 秒 AoE' and '整套 R6' wording.",
+    "impactScope": "All 6 guides (distorts Cloak, Aura Mastery, AMZ, and team CD planning).",
+    "severity": "P0",
+    "unifiedStandard": "Unify across all 6 guides: Gilded Destruction full duration = 15s (1 initial burst + 15 DoT ticks = 16 hits); slow-team R6 (~256s) in samples was truncated to 1–3 hits (0.01–2.0s) by boss kill, NOT a full AoE.",
+    "sourceAgent": "Agent D (King Dazar)"
+  },
+  {
+    "conflictId": "KD-CON-003",
+    "encounterId": 2143,
+    "claimIds": [
+      "KD-010",
+      "KD-011",
+      "KD-019",
+      "KD-025",
+      "KD-042",
+      "KD-043",
+      "KD-049"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:90-94",
+      "phase14/arms-warrior.md:95-99",
+      "phase14/elemental-shaman.md:93-97",
+      "phase14/holy-paladin.md:97-102,107-110",
+      "phase14/five-player-team.md:81-87",
+      "phase14/role-comparison.md:30"
+    ],
+    "conflictDescription": "Systematic round-number & fast/slow misalignment across ALL 6 guides + role-comparison.md: 'Gilded R2', 'R3', 'R4' refer to DIFFERENT boss phases in 4-Gilded teams (team-02/05: 36/107/154/201s) vs 5–6-Gilded teams (team-01/03/04: 36/80/114/161/208/256s), and all guides falsely claim '240s fight length' is the watershed separating 4 vs 5–6 Gilded!",
+    "rawDataEvidence": "team-05 (240.62s) took 4 Gilded (skipped 80s P1 Gilded via fast P1 push) and 4 Quaking Leaps; team-03 (241.63s, only 1.0s slower!) took 5 Gilded (did NOT skip 80s P1 Gilded). Thus team-02/05 R2 (107s) = P2 #1 (overlaps Maul R1 + Blade R3), whereas team-01/03/04 R2 (80s) = P1 #2 (NO Maul/Blade)!",
+    "correctExplanation": "The true watershed is the ~80s P1 phase-push breakpoint (skipping or taking the 2nd P1 Gilded at 80s), NOT 240s total fight time. Mixing 4-round and 5–6-round indices makes cross-guide CD alignment ('R2/R3/R4') unusable.",
+    "impactScope": "All 6 guides + role-comparison.md.",
+    "severity": "P1",
+    "unifiedStandard": "Label Gilded rounds by phase across all 6 guides: P1-1 (36s), optional P1-2 (80s, skipped if P1 pushed <80s), P2-1 (107–115s, Maul R1+Blade R3), P2-2 (154–162s, Maul R2+Blade R4), P2-3 (201–209s, Maul R3+Blade R5), optional P2-4 (256s, truncated in samples).",
+    "sourceAgent": "Agent D (King Dazar)"
+  },
+  {
+    "conflictId": "KD-CON-004",
+    "encounterId": 2143,
+    "claimIds": [
+      "KD-002",
+      "KD-014",
+      "KD-021",
+      "KD-033"
+    ],
+    "guidesAndLines": [
+      "phase14/subtlety-rogue.md:76-77",
+      "phase14/holy-paladin.md:91",
+      "phase14/five-player-team.md:75",
+      "phase14/arms-warrior.md:84-86",
+      "phase14/elemental-shaman.md:84-85",
+      "phase14/blood-death-knight.md:72-73"
+    ],
+    "conflictDescription": "Conflicting, unlabeled damage aggregation units across the 6 guides: subtlety-rogue.md, holy-paladin.md, and five-player-team.md report Gilded '整场总伤 36.8–63.2M' (PER-FIGHT 5-PLAYER TEAM TOTAL), whereas arms-warrior.md ('总伤 61.02M'), elemental-shaman.md ('总伤 58.18M'), and blood-death-knight.md ('Blade 58.83M, Maul 34.24M') report 5-FIGHT CUMULATIVE PERSONAL TOTALS — using the exact same word '总伤' and identical ~60M magnitude!",
+    "rawDataEvidence": "Per-fight 5-player team Gilded raw damage = 36.80M–63.18M (avg 50.49M/fight, 252.44M across 5 fights). 5-fight cumulative personal Gilded raw damage = Arms 61.02M (12.2M/fight), Elemental 58.18M (11.6M/fight), Holy 52.39M, BDK 43.20M, Subtlety 37.66M.",
+    "correctExplanation": "Because 5 fights × 1 player ≈ 1 fight × 5 players, omitting '单场全队' vs '5 场累计个人' causes readers comparing two guides to misread damage scales by 5×! Similarly, subtlety-rogue.md L77 cites team-wide max hits (1.03–1.12M Aerial) without noting Rogue personal max was 590k.",
+    "impactScope": "All 6 guides (Known Issue #14).",
+    "severity": "P2",
+    "unifiedStandard": "Explicitly label every damage metric with both aggregation scope and player scope: '单场全队总伤' vs '5 场累计个人承伤（场均 X.XM）', and separate '全队最高单次' from '本专精实测最高单次'.",
+    "sourceAgent": "Agent D (King Dazar)"
+  },
+  {
+    "conflictId": "KD-CON-005",
+    "encounterId": 2143,
+    "claimIds": [
+      "KD-020",
+      "KD-045"
+    ],
+    "guidesAndLines": [
+      "phase14/arms-warrior.md:107",
+      "phase14/holy-paladin.md:95-105",
+      "phase14/five-player-team.md:77-87"
+    ],
+    "conflictDescription": "arms-warrior.md L107 claims Arms Warrior is the DPS least needing Paladin externals so Paladin can reserve Blessing of Protection for Elemental Shaman & BDK; meanwhile holy-paladin.md & five-player-team.md omit Blessing of Protection on King Dazar entirely — contradicting the raw fact that 3 of 4 BoP casts on King Dazar went to ARMS WARRIOR (and 1 to Holy Paladin self, 0 to Shaman/BDK)!",
+    "rawDataEvidence": "4 BoP (1022) casts on King Dazar: team-01 Arms 241.66s (cleared Impaling Spear bleed), team-02 Arms 228.94s (pre-Quake), team-05 Arms 183.06s (immuned Impaling Spear + Quaking Leap 0 dmg), team-04 Holy self 167.63s (immuned physical Sac transfer during Maul+Blade).",
+    "correctExplanation": "On King Dazar specifically, BoP is a clutch physical-bleed clear (Impaling Spear), Quaking Leap immunity (physical), and Paladin self-Sac immunity — and Arms Warrior received 75% of all King Dazar BoPs.",
+    "impactScope": "Holy Paladin, Arms Warrior, and Five-Player Team guides.",
+    "severity": "P1",
+    "unifiedStandard": "Document King Dazar Blessing of Protection use cases consistently across Arms Warrior, Holy Paladin, and Team guides: (1) emergency Impaling Spear bleed clear, (2) Quaking Leap physical immunity, (3) Holy Paladin self-BoP after casting Sacrifice on BDK during Maul+Blade.",
+    "sourceAgent": "Agent D (King Dazar)"
+  },
+  {
+    "conflictId": "KD-CON-006",
+    "encounterId": 2143,
+    "claimIds": [
+      "KD-005",
+      "KD-033",
+      "KD-040",
+      "KD-047",
+      "KD-055"
+    ],
+    "guidesAndLines": [
+      "phase14/blood-death-knight.md:72",
+      "phase14/holy-paladin.md:92",
+      "phase14/five-player-team.md:75",
+      "phase14/subtlety-rogue.md:79",
+      "phase14/role-comparison.md:29"
+    ],
+    "conflictDescription": "Uniformly repeated mathematical impossibility across 5 documents: claims Savage Maul + Blade Combo overlap for '~8.5 seconds' and triple-overlap with Gilded for '5.5–7.0 seconds' across '15/15 (100%)' rounds.",
+    "rawDataEvidence": "Blade Combo lasts ONLY 2.4 seconds (2,384–2,415 ms), so Maul+Blade and triple overlap CANNOT exceed 2.4s! (8.5s was misread from negative gapMs = Blade.firstMs - Maul.lastMs!) Moreover, 3/15 Maul bleeds (team-03 R2, team-04 R1, team-05 R2) were cleared by Dwarf Stoneform within 0.5–0.9s, leaving 0ms actual overlap with Blade (12/15 actual triple damage overlaps).",
+    "correctExplanation": "Actual overlap spans: Maul (10s) overlaps Gilded for ~7.0s; Blade (2.4s) sits inside both for a ~2.4s triple overlap (12/15 rounds; 3/15 cleared early by Dwarf Stoneform).",
+    "impactScope": "BDK, Holy Paladin, Rogue, Team guides, and role-comparison.md.",
+    "severity": "P1",
+    "unifiedStandard": "Unify across all guides: Maul (10s) overlaps Gilded ~7.0s and wraps the 2.4s Blade Combo for a ~2.4s triple-overlap window (12/15 actual overlaps in samples; 3/15 cleared pre-Blade via Dwarf Stoneform).",
+    "sourceAgent": "Agent D (King Dazar)"
+  },
+  {
+    "conflictId": "KD-CON-007",
+    "encounterId": 2143,
+    "claimIds": [
+      "KD-007",
+      "KD-038"
+    ],
+    "guidesAndLines": [
+      "phase14/blood-death-knight.md:104",
+      "phase14/subtlety-rogue.md:83",
+      "phase14/holy-paladin.md:87-110",
+      "phase14/five-player-team.md:72-87"
+    ],
+    "conflictDescription": "blood-death-knight.md L104 quietly mentions '达萨 1 次复活盟友战复', yet subtlety-rogue.md, holy-paladin.md, and five-player-team.md contain ZERO mention of any death on King Dazar — and subtlety-rogue.md L83 misreports 18/19 Feint on Quaking Leap (hiding that the Rogue died WITH Feint active on the 19th hit!).",
+    "rawDataEvidence": "team-01 Subtlety Rogue died at 99.04s to Quaking Leap (609,537 dmg, 31,348 overkill) WITH Feint (1966) active after eating Searing Gold (578k at 90.88s) + Gilded R2 ticks; BDK cast Raise Ally (61999) at 100.37s.",
+    "correctExplanation": "Engine defect in covers() dropped Feint on the death millisecond (removebuff at 99.035s vs dmg at 99.036s), and the pipeline never surfaced player deaths.",
+    "impactScope": "Subtlety Rogue, Blood DK, Holy Paladin, and Team guides.",
+    "severity": "P0",
+    "unifiedStandard": "Surface the team-01 Rogue death transparently in Rogue, BDK, Holy Paladin, and Team guides to reinforce: (1) Searing Gold tank facing/melee avoidance, and (2) pre-Quake HP ≥70% requirement even with Feint.",
+    "sourceAgent": "Agent D (King Dazar)"
+  },
+  {
+    "conflictId": "KD-CON-008",
+    "encounterId": 2143,
+    "claimIds": [
+      "KD-027",
+      "KD-048",
+      "KD-051"
+    ],
+    "guidesAndLines": [
+      "phase14/blood-death-knight.md:18,80-86",
+      "phase14/five-player-team.md:79",
+      "phase14/role-comparison.md:17,43"
+    ],
+    "conflictDescription": "blood-death-knight.md L80–86 emphasizes Dancing Rune Weapon as BDK's core Blade Combo defensive (20/25 rounds, 14/15 of R3–R5), yet five-player-team.md L79 omits Dancing Rune Weapon completely from BDK's rotation ('固定轮换 吸血鬼之血 + 冰封之韧 + 巫妖之躯'); meanwhile both BDK guide & role-comparison.md undercount Blade parries as 24/100 instead of 54/100.",
+    "rawDataEvidence": "DRW covered 20/25 Blade rounds (14/15 of R3–R5); total Blade parries = 54/100 (44 with DRW, 10 without DRW; 6 full-0.00M rounds = 24 hits).",
+    "correctExplanation": "Because DRW (49028) was omitted from allocation.json watched casts, the team guide author overlooked it while summarizing allocation.json.",
+    "impactScope": "BDK guide, Team guide, role-comparison.md.",
+    "severity": "P2",
+    "unifiedStandard": "Include Dancing Rune Weapon (49028/81256) in BDK's primary Blade rotation across both BDK and Team guides, and report accurate parry counts (54/100 total: 44 with DRW, 10 without DRW).",
+    "sourceAgent": "Agent D (King Dazar)"
+  }
+]
