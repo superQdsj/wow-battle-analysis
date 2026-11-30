@@ -1,0 +1,208 @@
+"""Phase 22 shared engine modules: skill configuration, Buff intervals, pull view, page reading, replay."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from battle_analysis import buffs, paths, replay, skills, validator
+from battle_analysis.collector import EVIDENCE_ROOT, read_sample, read_window_pages
+from battle_analysis.events import Pull, hit_batches, select
+
+# Arbitrary IDs: the generic modules must work for any class, boss or spell.
+AURA, OTHER, PLAYER, HEALER, BOSS, SPELL = 990001, 990002, 11, 12, 50, 990003
+
+
+def ev(timestamp, kind, ability=AURA, source=HEALER, target=PLAYER, **fields):
+    return {'timestamp': timestamp, 'type': kind, 'sourceID': source, 'targetID': target,
+            'abilityGameID': ability, 'ref': f'buffs-01.json#{EVIDENCE_ROOT}/events/data/{timestamp}', **fields}
+
+
+def hit(timestamp, buff_ids=(), **fields):
+    return {'timestamp': timestamp, 'type': 'damage', 'sourceID': BOSS, 'targetID': PLAYER,
+            'abilityGameID': SPELL, 'buffs': ''.join(f'{aid}.' for aid in buff_ids), **fields}
+
+
+def cohort_pull(team, boss):
+    sample = next(row for row in json.loads(paths.KINGS_REST_COHORT.read_bytes()) if row['id'] == team)
+    directory = paths.resolve(sample['pulls'][str(boss)])
+    if not (directory / 'fights.json').is_file():
+        raise unittest.SkipTest(f'Requires the cached {team}/{boss} pull')
+    return sample, read_sample(directory, sample, boss)
+
+
+class SkillConfigTests(unittest.TestCase):
+    def test_base_tables_are_read_only(self):
+        with self.assertRaises(TypeError):
+            skills.AURAS[AURA] = ('x', 'y')
+        with self.assertRaises(TypeError):
+            skills.BASE.cast_to_aura[AURA] = AURA
+        with self.assertRaises(AttributeError):
+            skills.SUPPORT.add(AURA)
+        with self.assertRaises(Exception):
+            skills.BASE.auras = {}
+
+    def test_extend_returns_a_new_config(self):
+        extended = skills.BASE.extend(auras={AURA: ('测试', '个人减伤')}, cast_to_aura={SPELL: AURA}, support={OTHER})
+        self.assertIn(AURA, extended.auras)
+        self.assertIn(OTHER, extended.watched_auras)
+        self.assertNotIn(AURA, skills.BASE.auras)
+        self.assertNotIn(SPELL, skills.BASE.cast_to_aura)
+        self.assertNotIn(OTHER, skills.BASE.support)
+        self.assertEqual(list(extended.auras)[:len(skills.BASE.auras)], list(skills.BASE.auras))
+
+    def test_dungeon_additions_come_from_knowledge(self):
+        settings = replay.load_settings()
+        config = replay.skill_config(settings)
+        additions = settings['attributionAdditions']
+        for aid, (label, role) in additions['auras'].items():
+            self.assertEqual(config.auras[int(aid)], (label, role))
+            self.assertNotIn(int(aid), skills.BASE.auras)
+        self.assertEqual(config.recovery.keys() - skills.BASE.recovery.keys(),
+                         {int(aid) for aid in additions['recovery']})
+
+
+class BuffIntervalTests(unittest.TestCase):
+    def test_boundaries_are_explicit(self):
+        events = [ev(100, 'removebuff'),                       # active before observation, removal seen
+                  ev(200, 'applybuff'), ev(300, 'removebuff'),  # complete
+                  ev(400, 'applybuff')]                         # never removed
+        before, complete, open_end = buffs.buff_intervals(events)
+        self.assertEqual(buffs.boundaries(before), {'start': buffs.ACTIVE_BEFORE_OBSERVATION, 'end': buffs.REMOVED})
+        self.assertEqual(buffs.boundaries(complete), {'start': buffs.APPLIED, 'end': buffs.REMOVED})
+        self.assertEqual(buffs.boundaries(open_end), {'start': buffs.APPLIED, 'end': buffs.NO_REMOVAL_OBSERVED})
+        self.assertEqual([event['ref'] for event in complete['events']],
+                         [events[1]['ref'], events[2]['ref']])
+
+    def test_covers_states(self):
+        known, = buffs.buff_intervals([ev(100, 'applybuff'), ev(500, 'removebuff')])
+        unknown_start, = buffs.buff_intervals([ev(300, 'refreshbuff'), ev(900, 'removebuff')])
+        self.assertEqual(buffs.covers(known, hit(50)), 'outside')
+        self.assertEqual(buffs.covers(known, hit(600, [AURA])), 'outside')
+        self.assertEqual(buffs.covers(known, hit(200)), 'interval')
+        self.assertEqual(buffs.covers(known, hit(200, [AURA])), 'snapshot_and_interval')
+        self.assertEqual(buffs.covers(known, hit(100)), 'unknown')
+        self.assertEqual(buffs.covers(unknown_start, hit(200)), 'unknown')
+        self.assertEqual(buffs.covers(unknown_start, hit(200, [AURA])), 'snapshot_only')
+        self.assertTrue(buffs.snapshot_after_removal(known, hit(503, [AURA]), 5))
+        self.assertFalse(buffs.snapshot_after_removal(known, hit(503), 5))
+        self.assertFalse(buffs.snapshot_after_removal(known, hit(510, [AURA]), 5))
+
+    def test_stack_events_only_for_stack_auras(self):
+        events = [ev(100, 'applybuffstack'), ev(200, 'removebuff')]
+        self.assertEqual(len(buffs.buff_intervals(events)[0]['events']), 1)
+        self.assertEqual(len(buffs.buff_intervals(events, {AURA})[0]['events']), 2)
+
+    def test_first_evidence_policy_and_source_merging(self):
+        events = [ev(100, 'removebuff', target=PLAYER),
+                  ev(150, 'refreshbuff', target=HEALER), ev(250, 'removebuff', target=HEALER),
+                  ev(300, 'applybuff', source=HEALER), ev(350, 'applybuff', source=PLAYER),
+                  ev(400, 'removebuff', source=HEALER)]
+        per_source = buffs.buff_intervals(events)
+        merged = buffs.buff_intervals(events, key=('targetID', 'abilityGameID'))
+        self.assertEqual(len(per_source), 4)
+        self.assertEqual(len(merged), 3)
+        spans = buffs.active_spans(merged, window_end=1000)
+        self.assertEqual(spans, [(150, 250), (300, 400)])
+        self.assertEqual(buffs.active_spans(per_source, window_end=1000), [(150, 250), (300, 400), (350, 1000)])
+        self.assertTrue(buffs.is_active(spans, 260, pad_ms=10))
+        self.assertFalse(buffs.is_active(spans, 260))
+
+    def test_real_pull_intervals_resolve_and_partition_events(self):
+        _, loaded = cohort_pull('team-01', 2143)
+        view = Pull(loaded)
+        rows = view.party_buffs()
+        intervals = buffs.buff_intervals(rows, skills.BASE.stack_auras)
+        validator.verify_references(intervals, view.streams)
+        counted = sum(len(interval['events']) for interval in intervals)
+        kept = [row for row in rows if row['type'] in buffs.AURA_EVENTS
+                or (row['type'] in buffs.STACK_EVENTS and row['abilityGameID'] in skills.BASE.stack_auras)]
+        self.assertEqual(counted, len(kept))
+        states = {(state['start'], state['end']) for state in map(buffs.boundaries, intervals)}
+        # Real logs contain every boundary state: prepull auras and auras alive at the kill.
+        self.assertIn((buffs.ACTIVE_BEFORE_OBSERVATION, buffs.REMOVED), states)
+        self.assertIn((buffs.APPLIED, buffs.NO_REMOVAL_OBSERVED), states)
+        for interval in intervals:
+            if interval['start'] is not None and interval['end'] is not None:
+                self.assertLessEqual(interval['start'], interval['end'])
+
+
+class PullViewTests(unittest.TestCase):
+    def test_party_window_and_selection(self):
+        sample, loaded = cohort_pull('team-02', 2139)
+        meta, fight, pull, master, streams = loaded
+        view = Pull(loaded)
+        self.assertEqual(list(view.party), fight['friendlyPlayers'])
+        self.assertEqual([info['spec'] for info in view.party.values()], fight['friendlySpecs'])
+        self.assertEqual(view.duration, pull['endTime'] - pull['startTime'])
+        self.assertEqual(view.offset(None), None)
+        self.assertTrue(all(cast['sourceID'] in view.party for cast in view.player_casts()))
+        boss = {actor['id'] for actor in pull['enemyNPCs']}
+        hits = select(streams['damage-taken'], 'damage', boss, {1311988}, view.party)
+        self.assertTrue(hits)
+        batches = hit_batches(hits, 80)
+        self.assertEqual(sum(map(len, batches)), len(hits))
+        for batch in batches:
+            self.assertLessEqual(batch[-1]['timestamp'] - batch[0]['timestamp'], 80)
+
+
+class WindowPageTests(unittest.TestCase):
+    def page(self, directory, number, rows, following, revision=7):
+        body = {'data': {'reportData': {'report': {'revision': revision, 'events': {
+            'data': rows, 'nextPageTimestamp': following}}}}}
+        (directory / f'casts-friendlies-{number:02}.json').write_text(json.dumps(body))
+
+    def test_synthetic_pages(self):
+        with TemporaryDirectory() as name:
+            directory = Path(name)
+            self.page(directory, 1, [{'fight': 3, 'timestamp': 10}], 20)
+            self.page(directory, 2, [{'fight': 3, 'timestamp': 25}], None)
+            events, revision = read_window_pages(directory, 'casts-friendlies', 3, 0, 30)
+            self.assertEqual(revision, 7)
+            self.assertEqual(events[1]['ref'], f'casts-friendlies-02.json#{EVIDENCE_ROOT}/events/data/0')
+            for kwargs in ({'fight_id': 4}, {'stop': 20}, {'revision': 8}):
+                arguments = {'fight_id': 3, 'start': 0, 'stop': 30, **kwargs}
+                with self.subTest(**kwargs), self.assertRaises(ValueError):
+                    read_window_pages(directory, 'casts-friendlies', arguments.pop('fight_id'),
+                                      arguments.pop('start'), arguments.pop('stop'), **arguments)
+            self.page(directory, 2, [{'fight': 3, 'timestamp': 25}], 28)
+            with self.assertRaises(ValueError):
+                read_window_pages(directory, 'casts-friendlies', 3, 0, 30)
+
+    def test_real_transition_cache(self):
+        sample, loaded = cohort_pull('team-01', 2143)
+        directory = paths.supplementary_cache() / 'plus24-between-2140-2143'
+        if not directory.is_dir():
+            self.skipTest('Requires the Council → Dazar transition cache')
+        _, council = read_sample(paths.resolve(sample['pulls']['2140']), sample, 2140)[1:3]
+        meta, fight, dazar = loaded[:3]
+        events, revision = read_window_pages(directory, 'casts-friendlies', fight['id'],
+                                             council['endTime'], dazar['startTime'], revision=meta['revision'])
+        self.assertTrue(events)
+        self.assertEqual(revision, meta['revision'])
+        self.assertTrue(all(council['endTime'] <= event['timestamp'] <= dazar['startTime'] for event in events))
+
+
+class ReplayTests(unittest.TestCase):
+    def test_replay_uses_explicit_config_and_leaves_skills_untouched(self):
+        sample, loaded = cohort_pull('team-04', 2143)
+        before = (dict(skills.BASE.auras), dict(skills.BASE.cast_to_aura), dict(skills.BASE.recovery))
+        settings = replay.load_settings()
+        config = replay.skill_config(settings)
+        from battle_analysis import mechanics
+        _, encounter = mechanics.encounter(mechanics.read_config(), 2143)
+        specs = [spec for spec in replay.load_catalog()[2143] if spec['key'] == 'gilded']
+        with TemporaryDirectory() as name:
+            results, allocation, issues = replay.replay_boss(loaded, encounter, specs, Path(name),
+                                                            settings=settings, config=config)
+            self.assertTrue((Path(name) / 'allocation.json').is_file())
+            self.assertTrue((Path(name) / 'gilded' / 'evidence.json').is_file())
+        self.assertEqual(before, (dict(skills.BASE.auras), dict(skills.BASE.cast_to_aura), dict(skills.BASE.recovery)))
+        # The reviewed Blessing of Protection addition is visible only through this config.
+        self.assertTrue(any(row['skillID'] == 1022 for row in allocation['casts']))
+        self.assertIn('association', issues)
+        _, evidence = results[0]
+        self.assertTrue(all(round_data['lifecycle']['completeness'] for round_data in evidence['rounds']))
+
+
+if __name__ == '__main__':
+    unittest.main()

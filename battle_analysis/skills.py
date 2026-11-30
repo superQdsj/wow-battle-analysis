@@ -1,4 +1,14 @@
-"""Reviewed player spell rules and evidence policies."""
+"""Reviewed player spell rules and evidence policies.
+
+The attribution tables (auras, cast-to-aura and cast-to-heal links, recovery and
+support IDs) are combined into one immutable ``SkillConfig``. ``BASE`` is the
+configuration of ``main.py`` and the research reproductions; pipelines that use
+reviewed additions build their own with ``BASE.extend(...)`` (the dungeon
+pipelines read theirs from ``knowledge/dungeon-skills.json``). Nothing in this
+module is mutated at run time.
+"""
+from dataclasses import dataclass, field
+from types import MappingProxyType
 # An aura interval is timing evidence. Only a matching absorbed event measures its absorption.
 AURAS = {
     48792: ('冰封之韧','个人减伤'), 48707: ('反魔法护罩','个人护盾'),
@@ -85,8 +95,60 @@ HEALER_AURAS = {31884: '翼', 31821: '光'}
 ITEM_ABSORBS = {1307578: 'Soulcoil Barrier', 1255200: 'Unstable Felheart Crystal'}
 ITEM_CASTS = {1291894, 1254339}
 
-AURAS |= CROSS_SPEC_AURAS | ADDITIONAL_AURAS | REVIEWED_AURAS
-CAST_TO_AURA |= CROSS_SPEC_CAST_TO_AURA | {aid: aid for aid in ADDITIONAL_AURAS} | REVIEWED_CAST_TO_AURA
-CAST_TO_HEAL |= CROSS_SPEC_CAST_TO_HEAL | REVIEWED_CAST_TO_HEAL
-RECOVERY |= CROSS_SPEC_RECOVERY | REVIEWED_RECOVERY
-SUPPORT |= CROSS_SPEC_SUPPORT
+
+
+def _frozen(mapping):
+    return MappingProxyType(dict(mapping))
+
+
+@dataclass(frozen=True)
+class SkillConfig:
+    """Immutable attribution tables passed explicitly to the analysis modules."""
+    auras: MappingProxyType
+    cast_to_aura: MappingProxyType
+    cast_to_heal: MappingProxyType
+    recovery: MappingProxyType
+    support: frozenset
+    stack_auras: frozenset = field(default_factory=frozenset)
+
+    def __post_init__(self):
+        for name in ('auras', 'cast_to_aura', 'cast_to_heal', 'recovery'):
+            object.__setattr__(self, name, _frozen(getattr(self, name)))
+        object.__setattr__(self, 'support', frozenset(self.support))
+        object.__setattr__(self, 'stack_auras', frozenset(self.stack_auras))
+
+    @property
+    def watched_auras(self):
+        """Aura IDs whose intervals count as coverage evidence."""
+        return self.auras.keys() | self.support
+
+    def extend(self, *, auras=None, cast_to_aura=None, cast_to_heal=None, recovery=None, support=()):
+        """Return a new configuration with reviewed additions; this one is unchanged."""
+        return SkillConfig(auras={**self.auras, **(auras or {})},
+                           cast_to_aura={**self.cast_to_aura, **(cast_to_aura or {})},
+                           cast_to_heal={**self.cast_to_heal, **(cast_to_heal or {})},
+                           recovery={**self.recovery, **(recovery or {})},
+                           support=self.support | set(support), stack_auras=self.stack_auras)
+
+    @classmethod
+    def from_json(cls, base, additions):
+        """Extend ``base`` with a JSON object of ``auras``/``castToAura``/``castToHeal``/``recovery``/``support``."""
+        ints = lambda mapping: {int(key): value for key, value in (mapping or {}).items()}
+        return base.extend(auras={key: tuple(value) for key, value in ints(additions.get('auras')).items()},
+                           cast_to_aura=ints(additions.get('castToAura')),
+                           cast_to_heal=ints(additions.get('castToHeal')),
+                           recovery=ints(additions.get('recovery')),
+                           support=additions.get('support', ()))
+
+
+BASE = SkillConfig(
+    auras=AURAS | CROSS_SPEC_AURAS | ADDITIONAL_AURAS | REVIEWED_AURAS,
+    cast_to_aura=CAST_TO_AURA | CROSS_SPEC_CAST_TO_AURA | {aid: aid for aid in ADDITIONAL_AURAS} | REVIEWED_CAST_TO_AURA,
+    cast_to_heal=CAST_TO_HEAL | CROSS_SPEC_CAST_TO_HEAL | REVIEWED_CAST_TO_HEAL,
+    recovery=RECOVERY | CROSS_SPEC_RECOVERY | REVIEWED_RECOVERY,
+    support=SUPPORT | CROSS_SPEC_SUPPORT,
+    stack_auras=STACK_AURAS,
+)
+# Read-only views of BASE under the historical names (aggregator, skill_review, Phase 18 scripts).
+AURAS, CAST_TO_AURA, CAST_TO_HEAL, RECOVERY = BASE.auras, BASE.cast_to_aura, BASE.cast_to_heal, BASE.recovery
+SUPPORT = BASE.support

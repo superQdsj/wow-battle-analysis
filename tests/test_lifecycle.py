@@ -2,7 +2,7 @@ import unittest
 
 from battle_analysis import analyzer, mechanics, validator
 from battle_analysis.collector import read_sample
-from battle_analysis import dungeon as p13, paths
+from battle_analysis import dungeon as p13, paths, replay
 
 
 
@@ -244,14 +244,14 @@ class LifecycleAndHitSummaryTests(unittest.TestCase):
 class DazarGildedOfflineRegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.samples = {s['id']: s for s in p13.read_json(paths.KINGS_REST_COHORT)}
+        cls.samples = {s['id']: s for s in replay.read_json(paths.KINGS_REST_COHORT)}
         cls.spec = next(
-            spec for spec in p13.read_json(p13.MECHANICS_PATH)['2143']
+            spec for spec in replay.read_json(replay.MECHANICS_PATH)['2143']
             if spec['key'] == 'gilded'
         )
         config = mechanics.read_config()
         _, cls.encounter = mechanics.encounter(config, 2143)
-        cls.rule = p13.engine_rule(cls.spec, cls.encounter)
+        cls.rule = replay.engine_rule(cls.spec, cls.encounter)
 
     def analyze_team(self, team_id):
         sample = self.samples[team_id]

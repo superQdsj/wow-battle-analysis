@@ -5,20 +5,15 @@ Introduced in Phase 13 (formerly ``phase13/run.py``)::
     python3 -m battle_analysis.dungeon [--no-guide] [--output DIR]
 """
 import argparse
-from collections import Counter, defaultdict
-from itertools import combinations
-import json
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from battle_analysis import analyzer, damage_done, mechanics, paths, skills, validator
-from battle_analysis.collector import EVIDENCE_ROOT, load_events, read_report, read_sample
+from battle_analysis import damage_done, mechanics, paths, replay, skills, validator
+from battle_analysis.collector import load_events, read_sample, read_window_pages
 from battle_analysis.guide_input import table
 from battle_analysis.pipeline import write_json
 
-ROOT = paths.REPO_ROOT
-MECHANICS_PATH = paths.DUNGEON_MECHANICS
-SKILLS_PATH = paths.DUNGEON_SKILLS
 SAMPLES_PATH = paths.KINGS_REST_PILOT
 SKILL_REVIEW_INPUT = 'phase12-cold'
 JOURNAL = 'https://www.wowhead.com/ptr/guide/midnight/kings-rest-dungeon-overview-mythic-plus'
@@ -55,230 +50,9 @@ AUDIT_LABELS = {'defensive':'主动防御','recovery':'自疗或被动恢复','h
                 'unresolved':'尚待归类'}
 
 
-def read_json(path):
-    return json.loads(path.read_bytes())
-
-
-def engine_rule(spec, encounter):
-    if 'base' in spec:
-        return mechanics.select_mechanic(encounter, spec['base'])
-    rule = {'name':spec['name'], 'sourceNpcGameIds':spec['npc'], 'castSpellIds':spec['cast'],
-            'damageSpellIds':spec['damage'], 'type':'observed', 'targetPolicy':spec.get('target','group'),
-            'matchWindowMs':spec['window'], 'pulseToleranceMs':spec.get('pulseToleranceMs', 80), 'absorbMatchMs':80}
-    if 'expectedDamageOffsetsMs' in spec:
-        rule['expectedDamageOffsetsMs'] = spec['expectedDamageOffsetsMs']
-    if 'responseAnalysis' in spec:
-        rule['responseAnalysis'] = spec['responseAnalysis']
-    return mechanics.select_mechanic({'mechanics':[rule]}, rule['name'])
-
-
-def events(stream, actors, ids, kind, party=None):
-    return [row for row in stream if row['type'] == kind and row['sourceID'] in actors
-            and row['abilityGameID'] in ids and (party is None or row['targetID'] in party)]
-
-
-def hit_batches(hits, tolerance=80):
-    # These are observed timestamp batches, even when a DoT produced them.
-    groups = []
-    last = {}
-    for hit in hits:
-        key = hit['sourceID'], hit['abilityGameID']
-        group = last.get(key)
-        if group is None or hit['timestamp'] - group[0]['timestamp'] > tolerance:
-            group = []
-            groups.append(group)
-            last[key] = group
-        group.append(hit)
-    return groups
-
-
-def window(spec, number, anchor, hits, start):
-    return {'mechanic':spec['key'], 'priority':spec['priority'], 'occurrence':number,
-            'anchorRef':anchor['ref'], 'anchorMs':anchor['timestamp']-start,
-            'firstMs':hits[0]['timestamp']-start if hits else None,
-            'lastMs':hits[-1]['timestamp']-start if hits else None,
-            'targets':sorted({hit['targetID'] for hit in hits}), 'hitRefs':[hit['ref'] for hit in hits]}
-
-
-def analyze_mechanic(spec, loaded, encounter, folder, covered, *, effect_cache=None):
-    _, fight, pull, master, streams = loaded
-    party = set(fight['friendlyPlayers'])
-    rule = engine_rule(spec, encounter) if spec.get('mode','engine') == 'engine' else None
-    npc_ids = rule['sourceNpcGameIds'] if rule else spec['npc']
-    actors = {actor['id'] for actor in pull['enemyNPCs'] if actor['gameID'] in npc_ids}
-    if rule is None:
-        actors.update(actor['id'] for actor in master['actors'] if actor['gameID'] in npc_ids)
-    if 0 in npc_ids:
-        actors.add(-1)
-    cast_ids = rule['castSpellIds'] if rule else spec.get('cast', [])
-    damage_ids = rule['damageSpellIds'] if rule else spec.get('damage', [])
-    enemy = streams['casts-enemies']
-    casts = events(enemy, actors, cast_ids, 'cast')
-    starts = events(enemy, actors, cast_ids, 'begincast')
-    hits = events(streams['damage-taken'], actors, damage_ids, 'damage', party)
-    absorbs = [event for event in streams['healing'] if event['type']=='absorbed'
-               and event.get('attackerID') in actors and event.get('extraAbilityGameID') in damage_ids
-               and event['targetID'] in party]
-    covered.update(row['ref'] for row in hits)
-    start = pull['startTime']
-    batches = hit_batches(hits)
-    engine = None
-    if rule and casts:
-        engine = analyzer.analyze(loaded, encounter, rule, effect_cache=effect_cache)
-        validator.verify_accounting(engine, streams, rule)
-        validator.verify_references(engine, streams)
-        names = {row['gameID']:row['name'] for row in master['abilities']}
-        write_json(folder/'evidence.json', engine)
-        (folder/'matrix.md').write_text(analyzer.matrix(engine, names, spec['name']), encoding='utf-8')
-        windows = [window(spec, wave['round'], wave['cast'],
-                          [hit for pulse in wave['pulses'] for hit in pulse['hits']], start)
-                   for wave in engine['rounds']]
-        windows.extend(window(spec, None, group[0], group, start)
-                       for group in hit_batches(engine['unmatchedDamage']))
-    else:
-        marker = starts if spec.get('mode') == 'attempts' else casts
-        windows = [window(spec, i, event, [], start) for i, event in enumerate(marker, 1)]
-        windows.extend(window(spec, i, group[0], group, start) for i, group in enumerate(batches, 1))
-    mode = spec.get('mode','engine')
-    count = len(starts) if mode == 'attempts' else len(batches) if mode == 'hits' else len(casts)
-    result = {
-        'key':spec['key'], 'mode':mode, 'count':count, 'castsCompleted':len(casts), 'castStarts':len(starts),
-        'hitCount':len(hits), 'hitBatches':len(batches), 'absorbRecords':len(absorbs),
-        'damageByID':dict(Counter(hit['abilityGameID'] for hit in hits)),
-        'earlyCastRefs':[row['ref'] for row in starts], 'completedCastRefs':[row['ref'] for row in casts],
-        'windows':windows, 'damageRefs':[hit['ref'] for hit in hits],
-        'absorbRefs':[event['ref'] for event in absorbs],
-        'engineRun':engine is not None,
-        'unmatchedDamageRefs':[hit['ref'] for hit in engine['unmatchedDamage']] if engine else [],
-        'unmatchedAbsorbRefs':[event['ref'] for event in engine['unmatchedAbsorbs']] if engine else [],
-    }
-    if engine and 'responseAnalysis' in rule:
-        result['responseRounds'] = [
-            {'round':wave['round'], **wave['responseAnalysis']} for wave in engine['rounds']
-        ]
-    validator.verify_references(result, streams)
-    write_json(folder/'observations.json', result)
-    return result, engine
-
-
-def allocation(loaded, results, cooldowns):
-    _, fight, pull, master, streams = loaded
-    start = pull['startTime']
-    actors = {actor['id']:actor for actor in master['actors']}
-    party = {actor:{'name':actors[actor]['name'], 'spec':spec, 'class':actors[actor]['subType']}
-             for actor, spec in zip(fight['friendlyPlayers'], fight['friendlySpecs'], strict=True)}
-    names = {row['gameID']:row['name'] for row in master['abilities']}
-    watched = skills.CAST_TO_AURA.keys() | cooldowns.keys() | {185311,633}
-    by_actor = defaultdict(list)
-    for cast in streams['casts-friendlies']:
-        if cast['type']=='cast' and cast['sourceID'] in party and cast['abilityGameID'] in watched:
-            by_actor[cast['sourceID']].append(cast)
-    intervals = analyzer.buff_intervals([row for row in streams['buffs'] if row['targetID'] in party], set())
-    overlaps, usage, near = [], {}, []
-    windows = sorted((row for result, _ in results for row in result['windows'] if row['firstMs'] is not None),
-                     key=lambda row:row['firstMs'])
-    important = [row for row in windows if row['priority'] in {'team','target','tank'}]
-    for left, right in combinations(important, 2):
-        if left['mechanic'] == right['mechanic'] or right['firstMs'] > left['lastMs']+5000:
-            continue
-        overlaps.append({'left':left, 'right':right, 'gapMs':right['firstMs']-left['lastMs'],
-                         'overlapMs':max(0,min(left['lastMs'], right['lastMs'])-right['firstMs'])})
-
-    # Links from the original analyzer are recipient-specific. Self-only healer Buffs
-    # get a separate timing-only association with damage windows.
-    damage_index = {row['ref']:row for row in streams['damage-taken']}
-    intervals_by_target = defaultdict(list)
-    for interval in intervals:
-        if interval['abilityID'] in skills.AURAS:
-            intervals_by_target[interval['targetID']].append(interval)
-    for result, evidence in results:
-        if not evidence:
-            for row in result['windows']:
-                for ref in row['hitRefs']:
-                    hit = damage_index[ref]
-                    for interval in intervals_by_target[hit['targetID']]:
-                        if analyzer.covers(interval, hit) in {'outside','unknown'}:
-                            continue
-                        cast = analyzer.link_cast_to_interval(interval, by_actor, skills.CAST_TO_AURA)
-                        if cast and cast['abilityGameID'] in watched:
-                            entry = usage.setdefault(cast['ref'], {'cast':cast, 'links':[]})
-                            entry['links'].append({'mechanic':result['key'],'occurrence':row['occurrence'],
-                                                   'targetID':hit['targetID'],'scope':'recipient_buff',
-                                                   'buffRefs':[e['ref'] for e in interval['events']],
-                                                   'hitRefs':[ref]})
-            continue
-        for wave in evidence['rounds']:
-            for aid, player in wave['players'].items():
-                for incoming in player['incoming']:
-                    cast = incoming['cast']
-                    if cast and cast['abilityGameID'] in watched:
-                        entry = usage.setdefault(cast['ref'], {'cast':cast, 'links':[]})
-                        entry['links'].append({'mechanic':result['key'],'occurrence':wave['round'],
-                                               'targetID':int(aid),'scope':'recipient_buff',
-                                               'buffRefs':[event['ref'] for event in incoming['events']],
-                                               'hitRefs':[hit['hitRef'] for hit in incoming['hitCoverage']]})
-    for interval in intervals:
-        if interval['abilityID'] not in {31821,31884,391528,740}:
-            continue
-        cast = analyzer.link_cast_to_interval(interval, by_actor, skills.CAST_TO_AURA)
-        if not cast or interval['start'] is None:
-            continue
-        for row in important:
-            onset = row['firstMs']+start
-            end = row['lastMs']+start
-            if interval['start'] > end or (interval['end'] is not None and interval['end'] < onset):
-                continue
-            entry = usage.setdefault(cast['ref'], {'cast':cast,'links':[]})
-            entry['links'].append({'mechanic':row['mechanic'],'occurrence':row['occurrence'],
-                                   'scope':'healer_buff_timing_only',
-                                   'buffRefs':[event['ref'] for event in interval['events']],
-                                   'hitRefs':row['hitRefs']})
-    window_starts = {(row['mechanic'], row['occurrence']):row['firstMs'] for row in important}
-    for aid, casts in by_actor.items():
-        for row in important:
-            for spell, model in cooldowns.items():
-                if 'mechanics' in model and row['mechanic'] not in model['mechanics']:
-                    continue
-                if model['use']=='personal' and aid not in row['targets']:
-                    continue
-                if model['use']=='healer' and (party[aid]['spec']!='Holy' or row['priority']!='team'):
-                    continue
-                if model['use']=='external' and row['priority'] not in {'tank','target'}:
-                    continue
-                onset = start + row['firstMs']
-                previous = [cast for cast in casts if cast['abilityGameID']==spell
-                            and onset-model['nominalMs'] < cast['timestamp'] < onset]
-                if not previous:
-                    continue
-                cast = previous[-1]
-                links = usage.get(cast['ref'], {}).get('links', [])
-                if any(link['mechanic']==row['mechanic'] and link['occurrence']==row['occurrence'] for link in links):
-                    continue
-                prior = sorted({link['mechanic'] for link in links
-                                if link['mechanic']!=row['mechanic']
-                                and window_starts.get((link['mechanic'], link['occurrence']), float('inf'))<row['firstMs']})
-                elapsed = onset-cast['timestamp']
-                if prior and elapsed > model['durationMs']:
-                    near.append({'actorID':aid,'skillID':spell,'skill':model['name'],
-                                 'previousCastRef':cast['ref'],'earlierMechanics':prior,
-                                 'nextWindow':row,'elapsedMs':elapsed,'nominalMs':model['nominalMs']})
-    timeline = [
-        {'actorID':aid, 'skillID':cast['abilityGameID'], 'name':names.get(cast['abilityGameID']),
-         'castMs':cast['timestamp']-start, 'cast':cast,
-         'links':usage.get(cast['ref'],{}).get('links',[])}
-        for aid, casts in by_actor.items() for cast in casts
-    ]
-    timeline.sort(key=lambda row:row['castMs'])
-    shared = [row for row in timeline if len({link['mechanic'] for link in row['links']})>1]
-    output = {'party':party,'windows':windows,'casts':timeline,'nearOrOverlapping':overlaps,
-              'sharedCasts':shared,'nominalReuseRisks':near}
-    validator.verify_references(output, streams)
-    return output
-
-
 def review_queue(path, settings):
-    queue = read_json(path/'skill-review.json')
-    index = {row['team']:row for row in read_json(path/'sample-index.json')}
+    queue = replay.read_json(path/'skill-review.json')
+    index = {row['team']:row for row in replay.read_json(path/'sample-index.json')}
     streams = {team:load_events(paths.resolve(sample['raw'])) for team,sample in index.items()}
     wanted = {int(aid) for aid in settings['review']}
     decisions = []
@@ -315,28 +89,7 @@ def transition(sample, previous, current, pull, fight, cooldowns, output):
     end = pull['startTime']
     name = f"{sample['id']}-between-{previous_boss}-{current}"
     raw = paths.supplementary_cache()/name
-    pages = sorted(raw.glob('casts-friendlies-*.json'), key=lambda p:int(p.stem.rsplit('-',1)[1]))
-    if not pages:
-        raise ValueError(f'Missing existing-report transition cache: {raw}')
-    cursor = start
-    events = []
-    revisions = set()
-    for number, path in enumerate(pages, 1):
-        if cursor is None or path.name != f'casts-friendlies-{number:02}.json':
-            raise ValueError(f'Unexpected transition page {path}')
-        record = read_report(path)
-        revisions.add(record.get('revision'))
-        paginator = record['events']
-        for index, event in enumerate(paginator['data']):
-            if event['fight']!=fight['id'] or not cursor<=event['timestamp']<=end:
-                raise ValueError(f'Out-of-window transition event at {path}:{index}')
-            events.append({**event,'ref':f'{path.name}#{EVIDENCE_ROOT}/events/data/{index}'})
-        next_cursor = paginator['nextPageTimestamp']
-        if next_cursor is not None and not cursor<next_cursor<=end:
-            raise ValueError(f'Invalid transition cursor at {path}')
-        cursor = next_cursor
-    if cursor is not None or len(revisions)!=1:
-        raise ValueError(f'Incomplete or inconsistent transition cache: {raw}')
+    events, _ = read_window_pages(raw, 'casts-friendlies', fight['id'], start, end)
     party = set(fight['friendlyPlayers'])
     observed = [event for event in events
                 if event['type']=='cast' and event['sourceID'] in party
@@ -450,20 +203,17 @@ def render(data):
 
 
 def run(output, *, write_guide=True, effect_cache=None):
-    catalog = {int(key):rows for key,rows in read_json(MECHANICS_PATH).items()}
-    settings = read_json(SKILLS_PATH)
-    cooldowns = {int(key):value for key,value in settings['cooldowns'].items()}
+    catalog = replay.load_catalog()
+    settings = replay.load_settings()
+    cooldowns = replay.cooldowns(settings)
+    config = replay.skill_config(settings)
     reviews = review_queue(paths.derived_data(SKILL_REVIEW_INPUT), settings)
     assert len(reviews)==190 and len({row['id'] for row in reviews})==190
     write_json(output/'skill-audit.json', reviews)
 
-    # Use only the reviewed phase-thirteen additions in this command.
-    skills.AURAS.update({1022:('保护祝福','物理免疫'),185311:('猩红之瓶','主动自疗 Buff')})
-    skills.CAST_TO_AURA.update({1022:1022,185311:185311})
-    skills.RECOVERY.update({185311:'猩红之瓶',326808:'Rune of Sanguination',458245:'Second Wind'})
-    config = mechanics.read_config()
+    encounters = mechanics.read_config()
     samples = []
-    for sample in read_json(SAMPLES_PATH):
+    for sample in replay.read_json(SAMPLES_PATH):
         record = {**sample,'bosses':{}, 'betweenBosses':[]}
         previous = None
         for bid, specs in catalog.items():
@@ -472,7 +222,7 @@ def run(output, *, write_guide=True, effect_cache=None):
             meta, fight, pull, master, streams = loaded = read_sample(path, sample, bid)
             if not fight['kill'] or not pull['kill']:
                 raise ValueError(f"Incomplete cached sample {sample['id']}/{bid}")
-            _, encounter = mechanics.encounter(config, bid)
+            _, encounter = mechanics.encounter(encounters, bid)
             record['level'] = fight['keystoneLevel']
             record['specs'] = fight['friendlySpecs']
             record['healer'] = next(spec for spec in fight['friendlySpecs'] if spec in skills.HEALER_SPECS)
@@ -481,30 +231,10 @@ def run(output, *, write_guide=True, effect_cache=None):
                     transition(sample, previous, key, pull, fight, cooldowns, output))
             previous = key, pull['endTime']
             folder = output/sample['id']/key
-            covered = set()
-            results = []
-            for spec in specs:
-                target = folder/spec['key']
-                target.mkdir(parents=True)
-                results.append(analyze_mechanic(spec, loaded, encounter, target, covered, effect_cache=effect_cache))
-
-            allocation_data = allocation(loaded, results, cooldowns)
-            alloc_file = folder/'allocation.json'
-            write_json(alloc_file, allocation_data)
-            enemy_ids = {actor['id'] for actor in pull['enemyNPCs']} | {-1}
-            unmapped = [row for row in streams['damage-taken'] if row['type']=='damage'
-                        and row['sourceID'] in enemy_ids and row['targetID'] in fight['friendlyPlayers']
-                        and row['abilityGameID']!=1 and row['ref'] not in covered]
+            results, allocation_data, issues = replay.replay_boss(
+                loaded, encounter, specs, folder, settings=settings, config=config, effect_cache=effect_cache)
             by_mechanic = {result['key']:{k:v for k,v in result.items() if k not in {'windows','damageRefs','absorbRefs'}}
                            for result, _ in results}
-            issues = {'unmappedEnemyDamage':unmapped,
-                      'bySkill':dict(Counter(event['abilityGameID'] for event in unmapped)),
-                      'association':{result['key']:{'damageRefs':result['unmatchedDamageRefs'],
-                                                   'absorbRefs':result['unmatchedAbsorbRefs']}
-                                     for result,_ in results
-                                     if result['unmatchedDamageRefs'] or result['unmatchedAbsorbRefs']}}
-            validator.verify_references(issues, streams)
-            write_json(folder/'anomalies.json', issues)
             overlaps = allocation_data['nearOrOverlapping']
             nominal = allocation_data['nominalReuseRisks']
             examples = {}
@@ -521,15 +251,13 @@ def run(output, *, write_guide=True, effect_cache=None):
                 'cooldownExamples':list(risk_examples.values())[:3],
                 'nearOrOverlapping':len(overlaps),'sharedCasts':len(allocation_data['sharedCasts']),
                 'nominalReuseRisks':len(nominal),
-                'unmatchedDamage':sum(len(row['damageRefs']) for row in issues['association'].values()),
-                'unmatchedAbsorbs':sum(len(row['absorbRefs']) for row in issues['association'].values()),
-                'unmappedDamage':len(unmapped),
+                **replay.association_counts(issues),
             }
             print(sample['id'], bid, sum(result['engineRun'] for result, _ in results), flush=True)
         samples.append(record)
 
     data = {'samples':samples, 'bosses':catalog,
-            'bossNames':{str(bid):mechanics.encounter(config,bid)[1]['title'] for bid in catalog},
+            'bossNames':{str(bid):mechanics.encounter(encounters,bid)[1]['title'] for bid in catalog},
             'journal':JOURNAL,'cooldowns':cooldowns,
             'skillAuditCounts':dict(Counter(row['status'] for row in reviews))}
     write_json(output/'dungeon-input.json', data)

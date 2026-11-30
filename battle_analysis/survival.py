@@ -1,7 +1,8 @@
 """Offline analysis of lethal damage, cheat-death triggers, and battle rez events."""
 from collections import defaultdict
 
-from . import analyzer, skills
+from . import analyzer, buffs, skills
+from .events import Pull
 
 BATTLE_REZ_SPELLS = {
     61999: 'Raise Ally',
@@ -100,30 +101,27 @@ def _is_cheat_death_trigger(event, matching_absorbs):
     return any(ab['abilityGameID'] in CHEAT_DEATH_ABSORB_SPELLS for ab in matching_absorbs)
 
 
-def _active_defensives_for_hit(hit, intervals_by_target, casts_by_source, party, actors, names):
+def _active_defensives_for_hit(hit, intervals_by_target, casts_by_source, party, actors, names, skill_config):
     pid = hit['targetID']
-    buff_tokens = {tok for tok in (hit.get('buffs') or '').split('.') if tok}
-    watched = skills.AURAS.keys() | skills.SUPPORT
+    watched = skill_config.watched_auras
     results = []
     for interval in intervals_by_target.get(pid, ()):
         aid = interval['abilityID']
         if aid not in watched:
             continue
-        cov = analyzer.covers(interval, hit)
-        if cov == 'outside':
-            end = interval['end']
-            if str(aid) in buff_tokens and end is not None and 0 < hit['timestamp'] - end <= DEATH_STRIP_BOUNDARY_MS:
-                cov = 'snapshot_and_death_strip_boundary'
-        if cov in {'outside', 'unknown'}:
+        cov = buffs.covers(interval, hit)
+        if cov == buffs.OUTSIDE and buffs.snapshot_after_removal(interval, hit, DEATH_STRIP_BOUNDARY_MS):
+            cov = 'snapshot_and_death_strip_boundary'
+        if cov in buffs.NOT_CONFIRMED:
             continue
-        cast = analyzer.link_cast_to_interval(interval, casts_by_source, skills.CAST_TO_AURA)
-        is_def = aid in skills.AURAS
+        cast = analyzer.link_cast_to_interval(interval, casts_by_source, skill_config.cast_to_aura)
+        is_def = aid in skill_config.auras
         src_id = interval['sourceID']
         results.append({
             'category': 'defensive' if is_def else 'support',
             'abilityID': aid,
-            'label': skills.AURAS[aid][0] if is_def else names.get(aid, str(aid)),
-            'role': skills.AURAS[aid][1] if is_def else 'support',
+            'label': skill_config.auras[aid][0] if is_def else names.get(aid, str(aid)),
+            'role': skill_config.auras[aid][1] if is_def else 'support',
             'sourceID': src_id,
             'sourceName': actors.get(src_id, {}).get('name'),
             'sourceSpec': party[src_id]['spec'] if src_id in party else None,
@@ -209,16 +207,13 @@ def analyze_survival(
     pre_window_ms=5000,
     post_window_ms=5000,
     context_window_ms=15000,
+    skill_config=skills.BASE,
 ):
     """Analyze lethal damage, cheat-death triggers, and battle rez events offline."""
+    view = Pull(loaded)
     _, fight, pull, master, streams = loaded
-    start, end = pull['startTime'], pull['endTime']
-    names = {ability['gameID']: ability['name'] for ability in master['abilities']}
-    actors = {actor['id']: actor for actor in master['actors']}
-    party = {
-        actor_id: {**actors[actor_id], 'spec': spec}
-        for actor_id, spec in zip(fight['friendlyPlayers'], fight['friendlySpecs'], strict=True)
-    }
+    start, end = view.start, view.end
+    names, actors, party = view.names, view.actors, view.party
 
     def actor_name(aid):
         if aid is None:
@@ -246,8 +241,7 @@ def analyze_survival(
 
     enemy_casts = [e for e in streams['casts-enemies'] if e['type'] == 'cast']
 
-    buff_rows = [e for e in streams['buffs'] if e['targetID'] in party]
-    intervals = analyzer.buff_intervals(buff_rows, skills.STACK_AURAS)
+    intervals = buffs.buff_intervals(view.party_buffs(), skill_config.stack_auras)
     intervals_by_target = defaultdict(list)
     for interval in intervals:
         intervals_by_target[interval['targetID']].append(interval)
@@ -369,7 +363,7 @@ def analyze_survival(
                 for ab in matched_abs
             ]
             active_defensives = _active_defensives_for_hit(
-                anchor, intervals_by_target, casts_by_source, party, actors, names
+                anchor, intervals_by_target, casts_by_source, party, actors, names, skill_config
             )
         else:
             trigger_hit = None

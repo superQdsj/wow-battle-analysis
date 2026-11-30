@@ -5,17 +5,15 @@ Introduced in Phase 14 (formerly ``phase14/analyze_cohort.py``)::
     python3 -m battle_analysis.dungeon_cohort [--output DIR]
 """
 import argparse
-from collections import Counter, defaultdict
-import json
+from collections import defaultdict
 from pathlib import Path
-from statistics import median
 from tempfile import TemporaryDirectory
 
-from battle_analysis import damage_done, dungeon as p13, mechanics, paths, skills, survival, validator
+from battle_analysis import damage_done, mechanics, paths, replay, survival, validator
 from battle_analysis.collector import read_sample
+from battle_analysis.events import hit_amount as hit_damage
 from battle_analysis.pipeline import write_json
 
-ROOT = paths.REPO_ROOT
 SAMPLES_PATH = paths.KINGS_REST_COHORT
 
 KEY_TEAM_CDS = {
@@ -52,10 +50,6 @@ KEY_PERSONAL_CDS = {
     498: '圣佑术',
     642: '圣盾术',
 }
-
-
-def hit_damage(hit):
-    return hit.get('amount', 0) + hit.get('absorbed', 0)
 
 
 def summarize_boss_round_data(loaded, results, alloc_data):
@@ -203,20 +197,15 @@ def summarize_boss_round_data(loaded, results, alloc_data):
 
 
 def run(output, *, effect_cache=None):
-    catalog = {int(k): v for k, v in p13.read_json(p13.MECHANICS_PATH).items()}
-    settings = p13.read_json(p13.SKILLS_PATH)
-    cooldowns = {int(k): v for k, v in settings['cooldowns'].items()}
+    catalog = replay.load_catalog()
+    settings = replay.load_settings()
+    config = replay.skill_config(settings)
 
-    # Apply the same Phase 13 reviewed skill additions
-    skills.AURAS.update({1022: ('保护祝福', '物理免疫'), 185311: ('猩红之瓶', '主动自疗 Buff')})
-    skills.CAST_TO_AURA.update({1022: 1022, 185311: 185311})
-    skills.RECOVERY.update({185311: '猩红之瓶', 326808: 'Rune of Sanguination', 458245: 'Second Wind'})
-
-    config = mechanics.read_config()
-    samples = p13.read_json(SAMPLES_PATH)
+    encounters = mechanics.read_config()
+    samples = replay.read_json(SAMPLES_PATH)
 
     cohort = {
-        'bossNames': {str(bid): mechanics.encounter(config, bid)[1]['title'] for bid in catalog},
+        'bossNames': {str(bid): mechanics.encounter(encounters, bid)[1]['title'] for bid in catalog},
         'teams': [],
     }
     all_player_names = defaultdict(set)
@@ -234,7 +223,7 @@ def run(output, *, effect_cache=None):
             meta, fight, pull, master, streams = loaded = read_sample(path, sample, bid)
             if not fight['kill'] or not pull['kill']:
                 raise ValueError(f"Incomplete pull: {sample['id']}/{bid}")
-            _, encounter = mechanics.encounter(config, bid)
+            _, encounter = mechanics.encounter(encounters, bid)
             team_rec['level'] = fight['keystoneLevel']
             team_rec['specs'] = fight['friendlySpecs']
             actors = {a['id']: a for a in master['actors']}
@@ -246,35 +235,12 @@ def run(output, *, effect_cache=None):
                 all_player_names[sample['id']].add(actors[aid]['name'])
 
             folder = output / sample['id'] / key
-            covered = set()
-            results = []
-            for spec in specs:
-                target = folder / spec['key']
-                target.mkdir(parents=True)
-                results.append(p13.analyze_mechanic(spec, loaded, encounter, target, covered, effect_cache=effect_cache))
+            results, alloc_data, issues = replay.replay_boss(
+                loaded, encounter, specs, folder, settings=settings, config=config, effect_cache=effect_cache)
+            counts = replay.association_counts(issues)
+            unmapped = issues['unmappedEnemyDamage']
 
-            alloc_data = p13.allocation(loaded, results, cooldowns)
-            write_json(folder / 'allocation.json', alloc_data)
-
-            enemy_ids = {actor['id'] for actor in pull['enemyNPCs']} | {-1}
-            unmapped = [
-                row for row in streams['damage-taken']
-                if row['type'] == 'damage' and row['sourceID'] in enemy_ids
-                and row['targetID'] in fight['friendlyPlayers']
-                and row['abilityGameID'] != 1 and row['ref'] not in covered
-            ]
-            issues = {
-                'unmappedEnemyDamage': unmapped,
-                'bySkill': dict(Counter(e['abilityGameID'] for e in unmapped)),
-                'association': {
-                    r['key']: {'damageRefs': r['unmatchedDamageRefs'], 'absorbRefs': r['unmatchedAbsorbRefs']}
-                    for r, _ in results if r['unmatchedDamageRefs'] or r['unmatchedAbsorbRefs']
-                },
-            }
-            validator.verify_references(issues, streams)
-            write_json(folder / 'anomalies.json', issues)
-
-            survival_data = survival.analyze_survival(loaded, results)
+            survival_data = survival.analyze_survival(loaded, results, skill_config=config)
             validator.verify_references(survival_data, streams)
             write_json(folder / 'survival.json', survival_data)
 
@@ -282,9 +248,9 @@ def run(output, *, effect_cache=None):
             team_rec['bosses'][key] = {
                 'pull': pull['id'],
                 'lengthMs': pull['endTime'] - pull['startTime'],
-                'unmappedDamage': len(unmapped),
-                'unmatchedDamage': sum(len(v['damageRefs']) for v in issues['association'].values()),
-                'unmatchedAbsorbs': sum(len(v['absorbRefs']) for v in issues['association'].values()),
+                'unmappedDamage': counts['unmappedDamage'],
+                'unmatchedDamage': counts['unmatchedDamage'],
+                'unmatchedAbsorbs': counts['unmatchedAbsorbs'],
                 'nearOrOverlapping': len(alloc_data['nearOrOverlapping']),
                 'sharedCasts': len(alloc_data['sharedCasts']),
                 'nominalReuseRisks': len(alloc_data['nominalReuseRisks']),

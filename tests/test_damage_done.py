@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from battle_analysis import damage_done, skills
-from battle_analysis import dungeon as p13, paths
+from battle_analysis import dungeon as p13, paths, replay
 from battle_analysis import dungeon_cohort as p14
 
 SCOPE = ('test', 11, 1)
@@ -126,17 +126,17 @@ def import_cohort(cache):
     if len(pairs) != 6 or not all(path.is_file() for pair in pairs for path in pair):
         return False
     for request, response in pairs:
-        cache.import_response(p13.read_json(request), response.read_bytes())
+        cache.import_response(replay.read_json(request), response.read_bytes())
     return True
 
 
 def replay_cohort(output, cache):
-    read_json = p13.read_json
+    read_json = replay.read_json
     samples = read_json(paths.KINGS_REST_COHORT)
-    spec = next(spec for spec in read_json(p13.MECHANICS_PATH)['2140'] if spec['key'] == 'arc')
+    spec = next(spec for spec in read_json(replay.MECHANICS_PATH)['2140'] if spec['key'] == 'arc')
 
     def scoped_json(path):
-        if path == p13.MECHANICS_PATH:
+        if path == replay.MECHANICS_PATH:
             return {'2140': [spec]}
         if path == p13.SAMPLES_PATH:
             return samples
@@ -145,17 +145,14 @@ def replay_cohort(output, cache):
     for phase, run, kwargs in (('phase13', p13.run, {'write_guide': False}), ('phase14', p14.run, {})):
         destination = output / phase
         destination.mkdir(parents=True)
-        with (patch.object(p13, 'read_json', scoped_json),
-              patch.object(skills, 'AURAS', skills.AURAS.copy()),
-              patch.object(skills, 'CAST_TO_AURA', skills.CAST_TO_AURA.copy()),
-              patch.object(skills, 'RECOVERY', skills.RECOVERY.copy()),
+        with (patch.object(replay, 'read_json', scoped_json),
               patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('Offline replay'))):
             run(destination, effect_cache=cache, **kwargs)
 
 
 class DamageDoneReplayTests(unittest.TestCase):
     def test_five_cached_reports_reach_both_structured_outputs(self):
-        samples = p13.read_json(paths.KINGS_REST_COHORT)
+        samples = replay.read_json(paths.KINGS_REST_COHORT)
         if not all((paths.resolve(sample['pulls']['2140']) / 'fights.json').is_file() for sample in samples):
             self.skipTest('Requires the five offline Arc Lightning reports')
         with TemporaryDirectory() as directory:
@@ -166,10 +163,10 @@ class DamageDoneReplayTests(unittest.TestCase):
                 self.skipTest('Requires existing independent DamageDone responses')
             replay_cohort(output, cache)
             self.assertEqual(client.calls, [])
-            expected = p13.read_json(EXPERIMENTS / 'arc-lightning-reflection-cohort/verification.json')
+            expected = replay.read_json(EXPERIMENTS / 'arc-lightning-reflection-cohort/verification.json')
             prior = {(case['team'], case['round']): case for case in expected['cases']}
-            phase13 = p13.read_json(output / 'phase13/dungeon-input.json')['samples']
-            phase14 = p13.read_json(output / 'phase14/cohort-summary.json')['teams']
+            phase13 = replay.read_json(output / 'phase13/dungeon-input.json')['samples']
+            phase14 = replay.read_json(output / 'phase14/cohort-summary.json')['teams']
             counts = Counter()
             for left, right in zip(phase13, phase14, strict=True):
                 rounds13 = left['bosses']['2140']['mechanics']['arc']['responseRounds']
@@ -186,7 +183,7 @@ class DamageDoneReplayTests(unittest.TestCase):
                         self.assertFalse(evidence['ambiguousEvents'])
                         counts[evidence['status']] += 1
                         for hit in evidence['events']:
-                            raw = p13.read_json(Path(hit['rawFile']))
+                            raw = replay.read_json(Path(hit['rawFile']))
                             for part in hit['jsonPointer'].strip('/').split('/'):
                                 raw = raw[int(part)] if isinstance(raw, list) else raw[part]
                             self.assertEqual(raw, hit['event'])

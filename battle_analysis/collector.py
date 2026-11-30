@@ -82,6 +82,41 @@ def load_events(raw, *metadata_revisions):
     return streams
 
 
+def read_window_pages(directory, stem, fight_id, start, stop, *, revision=None):
+    """Read one paginated event stream collected for the window ``start``..``stop``.
+
+    Used for supplementary caches such as the friendly casts between two bosses.
+    Pages must be numbered consecutively, belong to ``fight_id``, stay inside the
+    window, advance the cursor and share one log revision (``revision`` when given).
+    Returns ``(events, revision)``; each event carries its ``ref``.
+    """
+    pages = sorted(directory.glob(f'{stem}-*.json'), key=lambda path: int(path.stem.rsplit('-', 1)[1]))
+    if not pages:
+        raise ValueError(f'Missing {stem} pages: {directory}')
+    cursor = start
+    events = []
+    revisions = set()
+    for number, path in enumerate(pages, 1):
+        if cursor is None or path.name != f'{stem}-{number:02}.json':
+            raise ValueError(f'Unexpected window page {path}')
+        report = read_report(path)
+        revisions.add(report.get('revision'))
+        if revision is not None and report.get('revision') != revision:
+            raise ValueError(f'Window page revision differs from the report: {path}')
+        paginator = report['events']
+        for index, event in enumerate(paginator['data']):
+            if event['fight'] != fight_id or not cursor <= event['timestamp'] <= stop:
+                raise ValueError(f'Out-of-window event at {path}:{index}')
+            events.append({**event, 'ref': f'{path.name}#{EVIDENCE_ROOT}/events/data/{index}'})
+        following = paginator['nextPageTimestamp']
+        if following is not None and not cursor < following <= stop:
+            raise ValueError(f'Invalid window cursor at {path}')
+        cursor = following
+    if cursor is not None or len(revisions) != 1:
+        raise ValueError(f'Incomplete or inconsistent window pages: {directory}')
+    return events, next(iter(revisions))
+
+
 class PullSelectionError(ValueError):
     pass
 

@@ -271,5 +271,43 @@
     "441640": "https://worldofwarcraft.blizzard.com/en-us/news/24276957/hotfixes-june-12-2026",
     "1271383": "https://www.wowhead.com/spell=1271383/masterwork-bulwark",
     "1305846": "https://www.wowhead.com/item=270171/preternatural-antivenom"
+  },
+  "attributionAdditions": {
+    "note": "Phase 13 审核后的归因补充，只用于 dungeon 与 dungeon_cohort。Phase 21 及以前由两条流水线在运行时写入 skills 模块的全局表，Phase 22 改为在此登记、由 replay.skill_config 显式合成；main.py 与研究复现使用 skills.BASE，不含这些条目。",
+    "auras": {
+      "1022": [
+        "保护祝福",
+        "物理免疫"
+      ],
+      "185311": [
+        "猩红之瓶",
+        "主动自疗 Buff"
+      ]
+    },
+    "castToAura": {
+      "1022": 1022,
+      "185311": 185311
+    },
+    "recovery": {
+      "185311": "猩红之瓶",
+      "326808": "Rune of Sanguination",
+      "458245": "Second Wind"
+    }
+  },
+  "allocation": {
+    "note": "replay.allocation 的专精规则，原硬编码于 phase13/run.py 与 dungeon.allocation（Phase 22 移入）。extraWatchedCasts：除施法到光环映射与名义冷却外额外纳入时间轴的施法（猩红之瓶、圣疗术）；healerTimingOnlyAuras：只见施法者自身 Buff 的团队技能，仅作时间关联（光环掌握、复仇之怒、万灵之召、宁静）；healerSpecs：名义冷却 use=healer 适用的专精。",
+    "extraWatchedCasts": [
+      185311,
+      633
+    ],
+    "healerTimingOnlyAuras": [
+      31821,
+      31884,
+      391528,
+      740
+    ],
+    "healerSpecs": [
+      "Holy"
+    ]
   }
 }

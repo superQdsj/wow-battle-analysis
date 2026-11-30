@@ -12,8 +12,8 @@ sys.path.insert(0, str(ROOT))
 
 from battle_analysis import analyzer, mechanics, responses, validator
 from battle_analysis import paths
-from battle_analysis.collector import EVIDENCE_ROOT, read_report, read_sample
-from battle_analysis.dungeon import engine_rule
+from battle_analysis.collector import read_sample, read_window_pages
+from battle_analysis.replay import engine_rule
 
 
 DAZAR = 2143
@@ -34,28 +34,9 @@ def event_location(event, directory, pull_start):
 
 
 def transition_events(archive, directory, report_revision, fight_id, start, stop):
-    records = []
-    cursor = start
-    pages = sorted(paths.resolve(directory, archive).glob('casts-friendlies-*.json'))
-    if not pages:
-        raise ValueError(f'Missing transition pages: {directory}')
-    for page_number, page in enumerate(pages, 1):
-        report = read_report(page)
-        if (cursor is None or page.name != f'casts-friendlies-{page_number:02}.json'
-                or report['revision'] != report_revision):
-            raise ValueError(f'Unexpected transition page: {page}')
-        for index, event in enumerate(report['events']['data']):
-            if event['fight'] != fight_id or not cursor <= event['timestamp'] <= stop:
-                raise ValueError(f'Out-of-window transition row: {page.name}:{index}')
-            ref = f'{page.name}#{EVIDENCE_ROOT}/events/data/{index}'
-            records.append({**event, 'ref': ref})
-        next_cursor = report['events']['nextPageTimestamp']
-        if next_cursor is not None and not cursor < next_cursor <= stop:
-            raise ValueError(f'Invalid transition pagination: {page}')
-        cursor = next_cursor
-    if cursor is not None:
-        raise ValueError(f'Incomplete transition pages: {directory}')
-    return records
+    events, _ = read_window_pages(paths.resolve(directory, archive), 'casts-friendlies', fight_id, start, stop,
+                                  revision=report_revision)
+    return events
 
 
 def prepull_context(archive, sample, dazar_meta, dazar, rogue):

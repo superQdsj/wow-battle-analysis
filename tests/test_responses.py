@@ -6,25 +6,25 @@ from unittest.mock import patch
 
 from battle_analysis import analyzer, mechanics, skills, validator
 from battle_analysis.collector import read_sample
-from battle_analysis import dungeon as p13, paths
+from battle_analysis import dungeon as p13, paths, replay
 from battle_analysis import dungeon_cohort as p14
 
 EXPERIMENT = paths.experiments_data() / 'drain-fluids/candidates.json'
 
 
 def drain_config():
-    return next(spec for spec in p13.read_json(p13.MECHANICS_PATH)['2142']
+    return next(spec for spec in replay.read_json(replay.MECHANICS_PATH)['2142']
                 if spec['key'] == 'drain')
 
 
 def replay_five_pulls(output):
     """Run both production serializers against just the Phase 16 cohort."""
-    read_json = p13.read_json
+    read_json = replay.read_json
     samples = read_json(paths.KINGS_REST_COHORT)
     spec = drain_config()
 
     def scoped_json(path):
-        if path == p13.MECHANICS_PATH:
+        if path == replay.MECHANICS_PATH:
             return {'2142': [spec]}
         if path == p13.SAMPLES_PATH:
             return samples
@@ -33,10 +33,7 @@ def replay_five_pulls(output):
     for name, run in (('phase13', p13.run), ('phase14', p14.run)):
         destination = output / name
         destination.mkdir(parents=True)
-        with (patch.object(p13, 'read_json', scoped_json),
-              patch.object(skills, 'AURAS', skills.AURAS.copy()),
-              patch.object(skills, 'CAST_TO_AURA', skills.CAST_TO_AURA.copy()),
-              patch.object(skills, 'RECOVERY', skills.RECOVERY.copy()),
+        with (patch.object(replay, 'read_json', scoped_json),
               patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('Offline only'))):
             if name == 'phase13':
                 run(destination, write_guide=False)
@@ -197,22 +194,22 @@ class ResponseTests(unittest.TestCase):
 
 class CachedResponseTests(unittest.TestCase):
     def test_experiment_parity_and_final_outputs(self):
-        samples = p13.read_json(paths.KINGS_REST_COHORT)
+        samples = replay.read_json(paths.KINGS_REST_COHORT)
         if not EXPERIMENT.is_file() or not all(
             (paths.resolve(sample['pulls']['2142']) / 'fights.json').is_file() for sample in samples
         ):
             self.skipTest('Requires the five offline caches and the independent experiment artifact')
-        original = p13.read_json(EXPERIMENT)
+        original = replay.read_json(EXPERIMENT)
         _, encounter = mechanics.encounter(mechanics.read_config(), 2142)
-        rule = p13.engine_rule(drain_config(), encounter)
+        rule = replay.engine_rule(drain_config(), encounter)
         self.assertEqual(rule['damageSpellIds'], [267618])
         rounds = candidates = damage_count = 0
         clipped = []
         with TemporaryDirectory() as directory:
             output = Path(directory)
             replay_five_pulls(output)
-            phase13 = p13.read_json(output / 'phase13/dungeon-input.json')['samples']
-            phase14 = p13.read_json(output / 'phase14/cohort-summary.json')['teams']
+            phase13 = replay.read_json(output / 'phase13/dungeon-input.json')['samples']
+            phase14 = replay.read_json(output / 'phase14/cohort-summary.json')['teams']
             self.assertFalse((output / 'phase13/guide-input.md').exists())
             for sample, old, p13_team, p14_team in zip(samples, original['teams'], phase13, phase14, strict=True):
                 with self.subTest(team=sample['id']):
@@ -220,8 +217,8 @@ class CachedResponseTests(unittest.TestCase):
                     p13_mech = p13_team['bosses']['2142']['mechanics']['drain']
                     p14_mech = p14_team['bosses']['2142']['mechanics']['drain']
                     folder = Path(sample['id']) / '2142/drain'
-                    p13_obs = p13.read_json(output / 'phase13' / folder / 'observations.json')
-                    p14_evidence = p13.read_json(output / 'phase14' / folder / 'evidence.json')
+                    p13_obs = replay.read_json(output / 'phase13' / folder / 'observations.json')
+                    p14_evidence = replay.read_json(output / 'phase14' / folder / 'evidence.json')
                     self.assertEqual(p13_mech['responseRounds'], p13_obs['responseRounds'])
                     self.assertEqual(p13_mech['hitCount'], p14_mech['hitCount'])
                     self.assertEqual(p13_mech['damageByID'], {'267618': p14_mech['hitCount']})

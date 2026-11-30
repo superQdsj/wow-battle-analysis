@@ -13,6 +13,7 @@ from pathlib import Path
 from statistics import median
 from typing import Any
 
+from battle_analysis import buffs
 from research.phase20.loader import (
     EXPLORATION_2139_CODES,
     HOLDOUT_2139_CODES,
@@ -106,30 +107,21 @@ def build_buff_intervals(
     target_id: int | None = None,
     end_ms: int | None = None,
 ) -> list[tuple[int, int]]:
-    """Build (start_ms, end_ms) intervals for a buff. If target_id is None, tracks party-wide."""
-    intervals: list[tuple[int, int]] = []
-    open_ts: dict[int, int] = {}
-    for e in events:
-        if e.get("abilityGameID") != ability_id:
-            continue
-        tgt = e.get("targetID")
-        if target_id is not None and tgt != target_id:
-            continue
-        typ = e.get("type")
-        if typ in ("applybuff", "refreshbuff"):
-            if tgt not in open_ts:
-                open_ts[tgt] = e["timestamp"]
-        elif typ == "removebuff":
-            if tgt in open_ts:
-                intervals.append((open_ts.pop(tgt), e["timestamp"]))
-    if end_ms is not None:
-        for start in open_ts.values():
-            intervals.append((start, end_ms))
-    return intervals
+    """(start_ms, end_ms) spans of one buff per target, sources merged (target_id None: every target).
+
+    Uses battle_analysis.buffs under its ``first_evidence`` policy: an aura already
+    active at the first observed event counts from that event, one seen only
+    through its removal is dropped, and an unremoved aura is closed at ``end_ms``.
+    """
+    rows = [e for e in events if e.get("abilityGameID") == ability_id
+            and (target_id is None or e.get("targetID") == target_id)]
+    intervals = buffs.buff_intervals(rows, key=("targetID", "abilityGameID"))
+    if end_ms is None:
+        intervals = [iv for iv in intervals if iv["end"] is not None]
+    return buffs.active_spans(intervals, window_end=end_ms)
 
 
-def is_active(intervals: list[tuple[int, int]], ts: int, pad_ms: int = 0) -> bool:
-    return any(a - pad_ms <= ts <= b + pad_ms for a, b in intervals)
+is_active = buffs.is_active
 
 
 def analyze_evasion_magic_dr(

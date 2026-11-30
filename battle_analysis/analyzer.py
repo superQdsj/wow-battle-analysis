@@ -1,6 +1,13 @@
-"""Produce an evidence-linked boss mechanic matrix from saved WCL raw pages."""
-from collections import Counter, defaultdict
+"""Produce an evidence-linked boss mechanic matrix from saved WCL raw pages.
+
+Skill attribution comes from an explicit ``skills.SkillConfig`` (default
+``skills.BASE``). Buff intervals and coverage live in ``buffs``; the names
+are re-exported here for existing callers.
+"""
+from collections import defaultdict
 from . import damage_done, responses, skills
+from .buffs import buff_intervals, covers  # noqa: F401  (re-exported)
+from .events import Pull
 from .mechanics import source_actors, targets_for
 
 def waves_from_events(casts, damage, window, tolerance):
@@ -19,42 +26,6 @@ def waves_from_events(casts, damage, window, tolerance):
             pulses.append([])
         pulses[-1].append(hit)
     return waves, residual
-
-
-def buff_intervals(events, stack_auras):
-    current = {}
-    intervals = []
-    for event in events:
-        key = tuple(event[field] for field in ('sourceID','targetID','abilityGameID'))
-        kind = event['type']
-        stack_change = kind in {'applybuffstack','removebuffstack'} and key[2] in stack_auras
-        if kind not in {'applybuff','refreshbuff','removebuff'} and not stack_change:
-            continue
-        interval = current.get(key)
-        if interval is None:
-            interval = {'sourceID':key[0], 'targetID':key[1], 'abilityID':key[2],
-                        'start':event['timestamp'] if kind=='applybuff' else None,
-                        'end':None, 'events':[]}
-            intervals.append(interval)
-            current[key] = interval
-        interval['events'].append(event)
-        if kind == 'removebuff':
-            interval['end'] = event['timestamp']
-            del current[key]
-    return intervals
-
-
-def covers(interval, hit):
-    when = hit['timestamp']
-    start, end = interval['start'], interval['end']
-    if (start is not None and when < start) or (end is not None and when > end):
-        return 'outside'
-    tokens = hit.get('buffs', '').split('.')
-    if str(interval['abilityID']) in tokens:
-        return 'snapshot_and_interval' if start is not None else 'snapshot_only'
-    if start is None or when in (start, end):
-        return 'unknown'
-    return 'interval'
 
 
 def closest_absorb(absorb, waves, tolerance):
@@ -146,7 +117,8 @@ def round_lifecycle(wave, pulses, hits, start, end, pull, rule):
     }
 
 
-def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cache=None):
+def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cache=None, skill_config=skills.BASE):
+    view = Pull(loaded)
     meta, fight, pull, master, streams = loaded
     fight_id = fight['id']
     bosses = source_actors(pull, rule)
@@ -154,19 +126,14 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
     damage_ids = set(rule['damageSpellIds'])
     tolerance = rule['pulseToleranceMs']
     targeted = rule['targetPolicy']=='single'
-    names = {ability['gameID']:ability['name'] for ability in master['abilities']}
-    actors = {actor['id']: actor for actor in master['actors']}
-    party = {actor_id:{**actors[actor_id], 'spec':spec}
-             for actor_id,spec in zip(fight['friendlyPlayers'],fight['friendlySpecs'],strict=True)}
-    start, end = pull['startTime'], pull['endTime']
-    auras = skills.AURAS
-    cast_to_aura = skills.CAST_TO_AURA
-    cast_to_heal = skills.CAST_TO_HEAL
-    support = skills.SUPPORT
-    casts = [c for c in streams['casts-friendlies'] if c['type']=='cast' and c['sourceID'] in party]
-    casts_by_source = defaultdict(list)
-    for cast in casts:
-        casts_by_source[cast['sourceID']].append(cast)
+    names, actors, party = view.names, view.actors, view.party
+    start, end = view.start, view.end
+    auras = skill_config.auras
+    cast_to_aura = skill_config.cast_to_aura
+    cast_to_heal = skill_config.cast_to_heal
+    support = skill_config.support
+    casts = view.player_casts()
+    casts_by_source = view.casts_by_source()
     boss_casts = [event for event in streams['casts-enemies'] if event['abilityGameID'] in cast_ids
                   and event['sourceID'] in bosses and event['type']=='cast']
     damage = [event for event in streams['damage-taken'] if event['abilityGameID'] in damage_ids
@@ -189,12 +156,11 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
                                     'deltaMs':event['timestamp']-hit['timestamp']})
         else:
             unmatched_absorbs.append(event)
-    buff_rows = [e for e in streams['buffs'] if e['targetID'] in party]
-    active = buff_intervals(buff_rows, skills.STACK_AURAS)
+    active = buff_intervals(view.party_buffs(), skill_config.stack_auras)
     intervals_by_key = defaultdict(list)
     for interval in active:
         intervals_by_key[interval['sourceID'],interval['targetID'],interval['abilityID']].append(interval)
-    offset = lambda stamp: None if stamp is None else stamp-start
+    offset = view.offset
     results = []
     for number, wave in enumerate(waves,1):
         pulses = wave['pulses']
@@ -323,8 +289,8 @@ def audit_unknown(streams, party, names, baseline_streams, auras, cast_to_aura, 
     return audit
 
 
-def matrix(data, names, title):
-    auras, recovery, support = skills.AURAS, skills.RECOVERY, skills.SUPPORT
+def matrix(data, names, title, skill_config=skills.BASE):
+    auras, recovery, support = skill_config.auras, skill_config.recovery, skill_config.support
     party = data['party']
     ids = sorted(party, key=lambda i: skills.ROLE_ORDER.get(party[i]['spec'], 99))
     start = data['startReportMs']
