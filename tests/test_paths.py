@@ -32,6 +32,13 @@ class PathResolutionTests(unittest.TestCase):
         absolute = paths.REPO_ROOT/'results/phase12/cache/kbFvg7yYjaTh3zAr-8-2139-auto'
         self.assertEqual(paths.resolve(str(absolute)), self.data/'wcl/kbFvg7yYjaTh3zAr-8-2139-auto')
 
+    def test_absolute_paths_from_another_checkout_map_by_legacy_location(self):
+        recorded = '/elsewhere/checkout/results/phase12/cache/kbFvg7yYjaTh3zAr-8-2139-auto'
+        self.assertEqual(paths.resolve(recorded), self.data/'wcl/kbFvg7yYjaTh3zAr-8-2139-auto')
+        self.assertEqual(paths.resolve('/elsewhere/phase9/samples/team-03/raw/fights.json'),
+                         self.data/'wcl/GJgWMpTVHcwqkYtA-1-2139-auto/fights.json')
+        self.assertEqual(paths.resolve('/elsewhere/raw'), Path('/elsewhere/raw'))
+
     def test_existing_literal_path_wins(self):
         base = Path(self.directory.name)/'old-checkout'
         (base/'raw').mkdir(parents=True)

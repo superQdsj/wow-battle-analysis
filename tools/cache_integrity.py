@@ -4,7 +4,9 @@ The digest is the Phase 19 fingerprint: every ``*.json`` file under the
 pre-Phase 21 cache roots, hashed by its legacy repository-relative path. Files
 now living under the data root are listed by their legacy path through
 knowledge/data-layout.json, so the value stays comparable across the migration
-(Phase 19 recorded 410 files, sha256 1621cb46...).
+(Phase 19 recorded 410 files, sha256 1621cb46...). A few legacy roots hold
+files outside the data root (results/phase16/damage-done outputs), so ARCHIVE
+defaults to the checkout that contains the data root.
 
     python3 tools/cache_integrity.py [ARCHIVE]
 """
@@ -23,6 +25,11 @@ LEGACY_ROOTS = [
     *(f'results/phase{number}/cache' for number in (12, 13, 14)),
 ]
 RAW_PARENTS = [f'phase{number}' for number in (6, 7, 8, 9)]
+
+
+def default_archive():
+    """The checkout holding the data root (this one unless WOW_DATA_ROOT points elsewhere)."""
+    return paths.data_root().parent
 
 
 def legacy_files(archive):
@@ -59,7 +66,7 @@ def fingerprint(archive):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('archive', type=Path, nargs='?', default=paths.REPO_ROOT,
+    parser.add_argument('archive', type=Path, nargs='?', default=default_archive(),
                         help='repository root holding the legacy or Phase 21 layout')
     options = parser.parse_args()
     print(json.dumps(fingerprint(options.archive.resolve()), ensure_ascii=False, indent=2))

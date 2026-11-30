@@ -72,12 +72,25 @@ def legacy_layout():
 
 def _relative_parts(reference):
     path = Path(reference)
-    if path.is_absolute():
-        try:
-            return PurePosixPath(path.resolve().relative_to(REPO_ROOT).as_posix())
-        except ValueError:
-            return None
-    return PurePosixPath(PurePosixPath(*path.parts))
+    if not path.is_absolute():
+        return PurePosixPath(PurePosixPath(*path.parts))
+    try:
+        return PurePosixPath(path.resolve().relative_to(REPO_ROOT).as_posix())
+    except ValueError:
+        pass
+    # Absolute paths recorded by another checkout (for example in
+    # data/derived/phase12-cold/sample-index.json): match a legacy location
+    # by its path components. A bare ``raw`` is too generic to match.
+    parts = PurePosixPath(path.as_posix()).parts
+    matches = [(len(legacy_parts), index) for legacy in legacy_layout()
+               for legacy_parts in [PurePosixPath(legacy).parts]
+               if len(legacy_parts) > 1
+               for index in range(1, len(parts) - len(legacy_parts) + 1)
+               if parts[index:index + len(legacy_parts)] == legacy_parts]
+    if not matches:
+        return None
+    _, index = max(matches)
+    return PurePosixPath(*parts[index:])
 
 
 def resolve(reference, base=REPO_ROOT):

@@ -99,8 +99,8 @@ def check_research(name):
 
 
 def check_cache():
-    from tools.cache_integrity import fingerprint
-    result = fingerprint(paths.REPO_ROOT)
+    from tools.cache_integrity import default_archive, fingerprint
+    result = fingerprint(default_archive())
     actual = {key: result[key] for key in CACHE_FINGERPRINT}
     return ('ok', []) if actual == CACHE_FINGERPRINT else ('FAIL', [f'{actual} != {CACHE_FINGERPRINT}'])
 
