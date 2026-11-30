@@ -47,6 +47,8 @@ RESEARCH = {
                             'research/phase19/guide-input.json'),
     'phase20_evidence': ([sys.executable, '-m', 'research.phase20.run_analysis', '--output', '{out}/result.json'],
                          'research/phase20/evidence.json'),
+    'phase22_mitigation_probe': ([sys.executable, '-m', 'research.phase22.mitigation_probe', '--output', '{out}/result.json'],
+                                 'research/phase22/mitigation-probe.json'),
 }
 
 
@@ -79,6 +81,8 @@ def requirements(name):
         'phase19_experiment': [*cohort, paths.supplementary_cache()/'plus24-between-2140-2143'],
         'phase19_guide_input': [],
         'phase20_evidence': [*golden, *cohort, *legacy_dirs('results/phase12/cache/')],
+        'phase22_mitigation_probe': [*golden, *cohort, *pull_dirs(paths.KINGS_REST_PILOT),
+                                     *legacy_dirs('results/phase12/cache/')],
     }[name]
     if name in RESEARCH:
         needs = [*needs, paths.resolve(RESEARCH[name][1])]

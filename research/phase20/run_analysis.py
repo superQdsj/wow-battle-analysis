@@ -13,7 +13,7 @@ from pathlib import Path
 from statistics import median
 from typing import Any
 
-from battle_analysis import buffs
+from battle_analysis import buffs, mitigation
 from research.phase20.loader import (
     EXPLORATION_2139_CODES,
     HOLDOUT_2139_CODES,
@@ -154,36 +154,17 @@ def analyze_evasion_magic_dr(
         if include_beacon:
             buff_map["BeaconSavior"] = build_buff_intervals(p.buffs, SPELL_BEACON_SAVIOR, p.rogue_id, p.end_ms)
 
-        by_sig: dict[tuple[str, ...], list[dict[str, Any]]] = defaultdict(list)
-        used_eva = False
-        for e in p.rogue_damage_taken():
-            if e.get("abilityGameID") != mech_id or e.get("hitType") != 1:
-                continue
-            unmit = e.get("unmitigatedAmount")
-            amt = e.get("amount", 0) + e.get("absorbed", 0)
-            if not unmit or unmit <= 0:
-                continue
-            ts = e["timestamp"]
-            sig = tuple(sorted(name for name, ivs in buff_map.items() if is_active(ivs, ts)))
-            mit_pct = 1.0 - (amt / unmit)
-            total_ticks += 1
-            if "Evasion" in sig:
-                evasion_ticks += 1
-                used_eva = True
-            by_sig[sig].append({"ts": ts, "rel_s": round(p.rel_s(ts), 2), "mit_pct": mit_pct, "unmit": unmit, "taken": amt})
-
-        if used_eva:
+        hits = [e for e in p.rogue_damage_taken() if e.get("abilityGameID") == mech_id]
+        by_sig = mitigation.group_by_signature(hits, buff_map)
+        ticks = sum(len(rows) for rows in by_sig.values())
+        eva_ticks = sum(len(rows) for sig, rows in by_sig.items() if "Evasion" in sig)
+        total_ticks += ticks
+        evasion_ticks += eva_ticks
+        if eva_ticks:
             pulls_with_evasion += 1
 
-        for sig, rows in sorted(by_sig.items()):
-            if "Evasion" not in sig:
-                continue
-            base_sig = tuple(x for x in sig if x != "Evasion")
-            if base_sig not in by_sig:
-                continue
-            m_base = median(r["mit_pct"] for r in by_sig[base_sig])
-            m_eva = median(r["mit_pct"] for r in rows)
-            implied_dr = 1.0 - (1.0 - m_eva) / (1.0 - m_base)
+        for pair in mitigation.paired_estimates(by_sig, "Evasion"):
+            first = pair["focalRows"][0]["hit"]
             paired_records.append({
                 "pull_id": p.pull_id,
                 "code": p.code,
@@ -192,14 +173,14 @@ def analyze_evasion_magic_dr(
                 "cache_dir": rel_cache_dir(p),
                 "split": "holdout" if p.code in HOLDOUT_2139_CODES else "exploration",
                 "rogue": p.rogue_name,
-                "base_sig": list(base_sig),
-                "n_base": len(by_sig[base_sig]),
-                "n_evasion": len(rows),
-                "base_mit_pct": round(100 * m_base, 2),
-                "evasion_mit_pct": round(100 * m_eva, 2),
-                "implied_evasion_dr_pct": round(100 * implied_dr, 2),
-                "sample_evasion_ts_ms": rows[0]["ts"],
-                "sample_evasion_rel_s": rows[0]["rel_s"],
+                "base_sig": list(pair["baseline"]),
+                "n_base": len(pair["baselineRows"]),
+                "n_evasion": len(pair["focalRows"]),
+                "base_mit_pct": round(100 * pair["baselineMedian"], 2),
+                "evasion_mit_pct": round(100 * pair["focalMedian"], 2),
+                "implied_evasion_dr_pct": round(100 * pair["impliedReduction"], 2),
+                "sample_evasion_ts_ms": first["timestamp"],
+                "sample_evasion_rel_s": round(p.rel_s(first["timestamp"]), 2),
             })
 
     drs = [r["implied_evasion_dr_pct"] for r in paired_records]

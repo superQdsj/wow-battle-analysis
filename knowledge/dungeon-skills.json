@@ -309,5 +309,19 @@
     "healerSpecs": [
       "Holy"
     ]
+  },
+  "mitigationProbe": {
+    "note": "Phase 22 减伤反推探针（research/phase22/mitigation_probe.py）的知识输入。mechanics：按 Boss 列出参与反推的机制键（dungeon-mechanics.json），均为全队魔法伤害；partyWideCasterAuras：WCL 只在施法者身上记录 Buff 的团队减伤（光环掌握，见 Phase 20 盲测），按任一目标的区间计入每名玩家。",
+    "mechanics": {
+      "2139": [
+        "gust"
+      ],
+      "2143": [
+        "gilded"
+      ]
+    },
+    "partyWideCasterAuras": [
+      31821
+    ]
   }
 }
