@@ -79,21 +79,24 @@ def run():
         if boss not in damage_ids:
             continue
         view = Pull(read_sample(paths.resolve(ref), sample, boss))
-        merged = buffs.buff_intervals([event for event in view.streams['buffs'] if event['abilityGameID'] in config.auras],
-                                      key=('targetID', 'abilityGameID'))
-        hits_by_player = defaultdict(list)
+        intervals = buffs.buff_intervals(
+            [event for event in view.streams['buffs'] if event['abilityGameID'] in config.auras])
+        hits_by_stratum = defaultdict(list)
         for hit in view.streams['damage-taken']:
             if hit['type'] == 'damage' and hit['abilityGameID'] in damage_ids[boss] and hit['targetID'] in view.party:
-                hits_by_player[hit['targetID']].append(hit)
+                hits_by_stratum[(hit['targetID'], hit['abilityGameID'], hit.get('sourceID'))].append(hit)
         pulls.append({'pull': label, 'cache': ref, 'code': sample['code'], 'fight': view.fight['id'],
                       'encounterID': boss, 'pullID': view.pull['id']})
-        for player, hits in hits_by_player.items():
-            spans = spans_for(view, merged, player, labels, party_wide)
-            groups = mitigation.group_by_signature(hits, spans)
+        spans_cache = {}
+        for (player, ability_id, source_id), hits in sorted(hits_by_stratum.items()):
+            if player not in spans_cache:
+                spans_cache[player] = spans_for(view, intervals, player, labels, party_wide)
+            groups = mitigation.group_by_signature(hits, spans_cache[player])
             for aura in {int(name) for sig in groups for name in sig}:
                 for pair in mitigation.paired_estimates(groups, str(aura)):
                     refs = lambda rows: [row['hit']['ref'] for row in rows[:REFS_PER_SIDE]]
                     record = {'pull': label, 'encounterID': boss, 'playerID': player,
+                              'abilityID': ability_id, 'sourceID': source_id,
                               'spec': view.spec_of(player), 'baseline': [int(x) for x in pair['baseline']],
                               'baselineHits': len(pair['baselineRows']), 'focalHits': len(pair['focalRows']),
                               'baselineMitigationPct': round(100 * pair['baselineMedian'], 2),
@@ -118,12 +121,22 @@ def run():
             'records': rows,
         }
     return {
-        'method': ('Per pull and player, normal hits (hitType 1) of the probed mechanics are grouped by the exact set '
-                   'of dungeon-config auras active on that player (caster-only auras counted party-wide). Observed '
-                   'mitigation = 1 - (amount + absorbed) / unmitigatedAmount. Each signature containing the focal aura '
-                   'is paired with the same signature without it in the same pull; implied = 1 - (1 - with) / (1 - without). '
+        'method': ('Per (pull, player, damage ability, damage source), normal hits (hitType 1) of the probed '
+                   'mechanics are grouped by the exact set of dungeon-config auras active on that player '
+                   '(caster-only auras counted party-wide). Observed mitigation = 1 - (amount + absorbed) / '
+                   'unmitigatedAmount. Each signature containing the focal aura is paired with the same signature '
+                   'without it in the same stratum; implied = 1 - (1 - with) / (1 - without). '
                    'Conditional estimate (条件推算): unlabelled modifiers (talents, debuffs, stacking effects) are assumed equal.'),
-        'spanPolicy': 'battle_analysis.buffs.active_spans first_evidence; open spans close at pull end',
+        'applicability': {
+            'pairingStratum': ['pull', 'playerID', 'abilityID', 'sourceID'],
+            'hitFilter': 'hitType == 1 (normal hits) with finite positive unmitigatedAmount',
+            'unestimablePairs': 'omitted when baseline median mitigation >= 1.0 (zero residual damage)',
+            'absorbs': 'counted as taken damage (amount + absorbed); pure absorb shields estimate near 0%',
+            'crossStratumSummary': ('auras[*] aggregates pairs across encounters and specs; consult byEncounter '
+                                    'and records[*].spec before generalizing across bosses or specs'),
+            'unlabelledConfounders': 'assumes unlabelled talents, debuffs, armor/versatility procs and stacking effects are equal between paired signatures',
+        },
+        'spanPolicy': 'battle_analysis.buffs.active_spans first_evidence (DEFAULT_KEY per source/target/aura); open spans close at pull end',
         'mechanics': {boss: sorted(ids) for boss, ids in damage_ids.items()},
         'pulls': pulls,
         'auras': auras,
