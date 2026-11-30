@@ -1,0 +1,2006 @@
+{
+  "dataset": {
+    "total_unique_pulls": 34,
+    "exploration_2139_pulls": 11,
+    "holdout_2139_pulls": 8,
+    "other_3boss_pulls": 15,
+    "unique_rogues_all_34": 17,
+    "unique_rogues_exploration_2139": 11,
+    "unique_rogues_holdout_2139": 8,
+    "overlap_rogues_exp_vs_holdout_2139": [
+      "驱夜断愁",
+      "黑川茜贼贼"
+    ],
+    "unseen_new_rogues_in_holdout_2139": 6,
+    "holdout_scope_note": "8 held-out pulls cover Golden Serpent (2139) only; bosses 2142/2140/2143 have 5 pulls each with no separate holdout split.",
+    "mplus_fight_id_note": "In WCL Mythic+ dungeon logs, all 4 bosses of a single key run share the same report code and dungeon fight ID; each pull is uniquely identified by (code, fight, encounter_id, cache_dir, pull_id).",
+    "exploration_2139_codes": [
+      "189gnHqXw3rWC4Qa",
+      "1b9v7Z4FqkCwxpdX",
+      "1fPnAdcbGTBJk28C",
+      "6Fvn7bLgTdaGpyD1",
+      "AF7PD3HBZJvGLxRY",
+      "GJgWMpTVHcwqkYtA",
+      "ZjgCNa2kAH7GLvrw",
+      "jm7nPhK9VCx1y2tk",
+      "kbFvg7yYjaTh3zAr",
+      "qPA7pCNtzcwF29YM",
+      "tBqcKNg7W96nFGHr"
+    ],
+    "holdout_2139_codes": [
+      "3RqCaFm7fhDWQjcK",
+      "CjrmV1Ht8MBLNAQZ",
+      "DTNp3wMR7jdCnKWr",
+      "N4Zq8TgJhBajdDAy",
+      "Wvkyb1AVZpm26tHa",
+      "cXbdMFxawr7qDRtT",
+      "hLDXVWNBCwaR3j6r",
+      "vNHF8mLjBPwn16ah"
+    ]
+  },
+  "finding_1_evasion_magic_dr": {
+    "total_hit_ticks": 1007,
+    "evasion_ticks": 168,
+    "pulls_with_evasion": 18,
+    "paired_comparisons": 35,
+    "positive_pairs": 35,
+    "median_implied_dr_pct": 20.0,
+    "min_implied_dr_pct": 9.48,
+    "max_implied_dr_pct": 31.69,
+    "by_encounter": {
+      "2139": {
+        "pairs": 20,
+        "median_implied_dr_pct": 20.0
+      },
+      "2143": {
+        "pairs": 15,
+        "median_implied_dr_pct": 20.0
+      }
+    },
+    "by_split_2139": {
+      "exploration": {
+        "pairs": 14,
+        "median_implied_dr_pct": 19.77
+      },
+      "holdout": {
+        "pairs": 6,
+        "median_implied_dr_pct": 22.0
+      }
+    },
+    "records": [
+      {
+        "pull_id": "team-01",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 1,
+        "encounter_id": "2139",
+        "cache_dir": "raw",
+        "split": "exploration",
+        "rogue": "等一只七影蝶",
+        "base_sig": [
+          "Feint"
+        ],
+        "n_base": 8,
+        "n_evasion": 6,
+        "base_mit_pct": 47.88,
+        "evasion_mit_pct": 58.3,
+        "implied_evasion_dr_pct": 20.0,
+        "sample_evasion_ts_ms": 5325888,
+        "sample_evasion_rel_s": 210.4
+      },
+      {
+        "pull_id": "team-02",
+        "code": "kbFvg7yYjaTh3zAr",
+        "fight": 8,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/kbFvg7yYjaTh3zAr-8-2139-auto",
+        "split": "exploration",
+        "rogue": "Didada",
+        "base_sig": [
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 5,
+        "n_evasion": 1,
+        "base_mit_pct": 56.76,
+        "evasion_mit_pct": 63.96,
+        "implied_evasion_dr_pct": 16.65,
+        "sample_evasion_ts_ms": 4622143,
+        "sample_evasion_rel_s": 86.02
+      },
+      {
+        "pull_id": "team-02",
+        "code": "kbFvg7yYjaTh3zAr",
+        "fight": 8,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/kbFvg7yYjaTh3zAr-8-2139-auto",
+        "split": "exploration",
+        "rogue": "Didada",
+        "base_sig": [
+          "Feint"
+        ],
+        "n_base": 14,
+        "n_evasion": 5,
+        "base_mit_pct": 51.61,
+        "evasion_mit_pct": 59.96,
+        "implied_evasion_dr_pct": 17.24,
+        "sample_evasion_ts_ms": 4617140,
+        "sample_evasion_rel_s": 81.01
+      },
+      {
+        "pull_id": "team-03",
+        "code": "jm7nPhK9VCx1y2tk",
+        "fight": 52,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/jm7nPhK9VCx1y2tk-52-2139-auto",
+        "split": "exploration",
+        "rogue": "驱夜断愁",
+        "base_sig": [
+          "AM",
+          "Feint"
+        ],
+        "n_base": 6,
+        "n_evasion": 1,
+        "base_mit_pct": 53.37,
+        "evasion_mit_pct": 61.74,
+        "implied_evasion_dr_pct": 17.95,
+        "sample_evasion_ts_ms": 49841476,
+        "sample_evasion_rel_s": 47.99
+      },
+      {
+        "pull_id": "team-03",
+        "code": "jm7nPhK9VCx1y2tk",
+        "fight": 52,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/jm7nPhK9VCx1y2tk-52-2139-auto",
+        "split": "exploration",
+        "rogue": "驱夜断愁",
+        "base_sig": [
+          "Feint"
+        ],
+        "n_base": 15,
+        "n_evasion": 1,
+        "base_mit_pct": 45.68,
+        "evasion_mit_pct": 56.29,
+        "implied_evasion_dr_pct": 19.54,
+        "sample_evasion_ts_ms": 49842469,
+        "sample_evasion_rel_s": 48.98
+      },
+      {
+        "pull_id": "team-04",
+        "code": "ZjgCNa2kAH7GLvrw",
+        "fight": 1,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/ZjgCNa2kAH7GLvrw-1-2139-auto",
+        "split": "exploration",
+        "rogue": "圣糖刺客",
+        "base_sig": [
+          "AMZ",
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 1,
+        "n_evasion": 2,
+        "base_mit_pct": 61.75,
+        "evasion_mit_pct": 70.93,
+        "implied_evasion_dr_pct": 24.0,
+        "sample_evasion_ts_ms": 1067917,
+        "sample_evasion_rel_s": 44.68
+      },
+      {
+        "pull_id": "team-04",
+        "code": "ZjgCNa2kAH7GLvrw",
+        "fight": 1,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/ZjgCNa2kAH7GLvrw-1-2139-auto",
+        "split": "exploration",
+        "rogue": "圣糖刺客",
+        "base_sig": [
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 7,
+        "n_evasion": 3,
+        "base_mit_pct": 53.51,
+        "evasion_mit_pct": 68.25,
+        "implied_evasion_dr_pct": 31.69,
+        "sample_evasion_ts_ms": 1071900,
+        "sample_evasion_rel_s": 48.67
+      },
+      {
+        "pull_id": "team-05",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/AF7PD3HBZJvGLxRY-6-2139-auto",
+        "split": "exploration",
+        "rogue": "丶吮指原味鸡",
+        "base_sig": [
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 17,
+        "n_evasion": 5,
+        "base_mit_pct": 54.25,
+        "evasion_mit_pct": 63.4,
+        "implied_evasion_dr_pct": 20.0,
+        "sample_evasion_ts_ms": 1398650,
+        "sample_evasion_rel_s": 146.78
+      },
+      {
+        "pull_id": "p9-team-03",
+        "code": "GJgWMpTVHcwqkYtA",
+        "fight": 1,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-03/raw",
+        "split": "exploration",
+        "rogue": "斗篷小王子",
+        "base_sig": [
+          "AMZ",
+          "Feint"
+        ],
+        "n_base": 1,
+        "n_evasion": 4,
+        "base_mit_pct": 56.69,
+        "evasion_mit_pct": 65.35,
+        "implied_evasion_dr_pct": 20.0,
+        "sample_evasion_ts_ms": 8981653,
+        "sample_evasion_rel_s": 110.62
+      },
+      {
+        "pull_id": "p9-team-06",
+        "code": "qPA7pCNtzcwF29YM",
+        "fight": 9,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-06/raw",
+        "split": "exploration",
+        "rogue": "小草莓丶",
+        "base_sig": [
+          "AMZ",
+          "Feint"
+        ],
+        "n_base": 2,
+        "n_evasion": 3,
+        "base_mit_pct": 57.97,
+        "evasion_mit_pct": 67.19,
+        "implied_evasion_dr_pct": 21.94,
+        "sample_evasion_ts_ms": 5682586,
+        "sample_evasion_rel_s": 43.95
+      },
+      {
+        "pull_id": "p9-team-06",
+        "code": "qPA7pCNtzcwF29YM",
+        "fight": 9,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-06/raw",
+        "split": "exploration",
+        "rogue": "小草莓丶",
+        "base_sig": [
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 5,
+        "n_evasion": 1,
+        "base_mit_pct": 54.73,
+        "evasion_mit_pct": 63.21,
+        "implied_evasion_dr_pct": 18.73,
+        "sample_evasion_ts_ms": 5812616,
+        "sample_evasion_rel_s": 173.98
+      },
+      {
+        "pull_id": "p9-team-06",
+        "code": "qPA7pCNtzcwF29YM",
+        "fight": 9,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-06/raw",
+        "split": "exploration",
+        "rogue": "小草莓丶",
+        "base_sig": [
+          "Feint"
+        ],
+        "n_base": 10,
+        "n_evasion": 3,
+        "base_mit_pct": 49.99,
+        "evasion_mit_pct": 65.05,
+        "implied_evasion_dr_pct": 30.1,
+        "sample_evasion_ts_ms": 5813622,
+        "sample_evasion_rel_s": 174.99
+      },
+      {
+        "pull_id": "p9-team-07",
+        "code": "189gnHqXw3rWC4Qa",
+        "fight": 20,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-07/raw",
+        "split": "exploration",
+        "rogue": "芜碘公园",
+        "base_sig": [
+          "AM",
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 1,
+        "n_evasion": 5,
+        "base_mit_pct": 61.26,
+        "evasion_mit_pct": 65.57,
+        "implied_evasion_dr_pct": 11.11,
+        "sample_evasion_ts_ms": 8542130,
+        "sample_evasion_rel_s": 174.87
+      },
+      {
+        "pull_id": "p9-team-07",
+        "code": "189gnHqXw3rWC4Qa",
+        "fight": 20,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-07/raw",
+        "split": "exploration",
+        "rogue": "芜碘公园",
+        "base_sig": [
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 14,
+        "n_evasion": 1,
+        "base_mit_pct": 52.32,
+        "evasion_mit_pct": 60.5,
+        "implied_evasion_dr_pct": 17.15,
+        "sample_evasion_ts_ms": 8383069,
+        "sample_evasion_rel_s": 15.81
+      },
+      {
+        "pull_id": "p9-team-08",
+        "code": "Wvkyb1AVZpm26tHa",
+        "fight": 8,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-08/raw",
+        "split": "holdout",
+        "rogue": "驱夜断愁",
+        "base_sig": [
+          "Feint"
+        ],
+        "n_base": 9,
+        "n_evasion": 5,
+        "base_mit_pct": 45.68,
+        "evasion_mit_pct": 58.72,
+        "implied_evasion_dr_pct": 24.0,
+        "sample_evasion_ts_ms": 5202544,
+        "sample_evasion_rel_s": 239.91
+      },
+      {
+        "pull_id": "p9-team-09",
+        "code": "cXbdMFxawr7qDRtT",
+        "fight": 6,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-09/raw",
+        "split": "holdout",
+        "rogue": "Flowervv",
+        "base_sig": [
+          "Feint"
+        ],
+        "n_base": 6,
+        "n_evasion": 9,
+        "base_mit_pct": 48.17,
+        "evasion_mit_pct": 58.54,
+        "implied_evasion_dr_pct": 20.0,
+        "sample_evasion_ts_ms": 2448235,
+        "sample_evasion_rel_s": 46.87
+      },
+      {
+        "pull_id": "p9-team-10",
+        "code": "vNHF8mLjBPwn16ah",
+        "fight": 12,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-10/raw",
+        "split": "holdout",
+        "rogue": "Soulzz",
+        "base_sig": [
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 6,
+        "n_evasion": 4,
+        "base_mit_pct": 55.41,
+        "evasion_mit_pct": 66.2,
+        "implied_evasion_dr_pct": 24.2,
+        "sample_evasion_ts_ms": 5246580,
+        "sample_evasion_rel_s": 173.96
+      },
+      {
+        "pull_id": "p9-team-10",
+        "code": "vNHF8mLjBPwn16ah",
+        "fight": 12,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-10/raw",
+        "split": "holdout",
+        "rogue": "Soulzz",
+        "base_sig": [
+          "Feint"
+        ],
+        "n_base": 12,
+        "n_evasion": 3,
+        "base_mit_pct": 50.43,
+        "evasion_mit_pct": 62.74,
+        "implied_evasion_dr_pct": 24.84,
+        "sample_evasion_ts_ms": 5116539,
+        "sample_evasion_rel_s": 43.92
+      },
+      {
+        "pull_id": "p12-3RqCaFm7fhDWQjcK",
+        "code": "3RqCaFm7fhDWQjcK",
+        "fight": 6,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/3RqCaFm7fhDWQjcK-6-2139-auto",
+        "split": "holdout",
+        "rogue": "黑川茜贼贼",
+        "base_sig": [
+          "Feint"
+        ],
+        "n_base": 15,
+        "n_evasion": 2,
+        "base_mit_pct": 48.44,
+        "evasion_mit_pct": 53.45,
+        "implied_evasion_dr_pct": 9.72,
+        "sample_evasion_ts_ms": 3696190,
+        "sample_evasion_rel_s": 80.73
+      },
+      {
+        "pull_id": "p12-hLDXVWNBCwaR3j6r",
+        "code": "hLDXVWNBCwaR3j6r",
+        "fight": 39,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/hLDXVWNBCwaR3j6r-39-2139-auto",
+        "split": "holdout",
+        "rogue": "Mysticrogue",
+        "base_sig": [
+          "Feint"
+        ],
+        "n_base": 11,
+        "n_evasion": 6,
+        "base_mit_pct": 47.6,
+        "evasion_mit_pct": 57.84,
+        "implied_evasion_dr_pct": 19.54,
+        "sample_evasion_ts_ms": 18006764,
+        "sample_evasion_rel_s": 210.86
+      },
+      {
+        "pull_id": "team-01-2143",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 11,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2143-auto",
+        "split": "exploration",
+        "rogue": "等一只七影蝶",
+        "base_sig": [],
+        "n_base": 6,
+        "n_evasion": 2,
+        "base_mit_pct": 8.31,
+        "evasion_mit_pct": 27.76,
+        "implied_evasion_dr_pct": 21.21,
+        "sample_evasion_ts_ms": 6728326,
+        "sample_evasion_rel_s": 121.26
+      },
+      {
+        "pull_id": "team-01-2143",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 11,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2143-auto",
+        "split": "exploration",
+        "rogue": "等一只七影蝶",
+        "base_sig": [
+          "FTN"
+        ],
+        "n_base": 20,
+        "n_evasion": 2,
+        "base_mit_pct": 17.89,
+        "evasion_mit_pct": 39.42,
+        "implied_evasion_dr_pct": 26.22,
+        "sample_evasion_ts_ms": 6721330,
+        "sample_evasion_rel_s": 114.26
+      },
+      {
+        "pull_id": "team-01-2143",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 11,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2143-auto",
+        "split": "exploration",
+        "rogue": "等一只七影蝶",
+        "base_sig": [
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 5,
+        "n_evasion": 6,
+        "base_mit_pct": 52.61,
+        "evasion_mit_pct": 64.35,
+        "implied_evasion_dr_pct": 24.78,
+        "sample_evasion_ts_ms": 6722325,
+        "sample_evasion_rel_s": 115.26
+      },
+      {
+        "pull_id": "team-02-2143",
+        "code": "kbFvg7yYjaTh3zAr",
+        "fight": 8,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2143-auto",
+        "split": "exploration",
+        "rogue": "Didada",
+        "base_sig": [
+          "AM",
+          "Feint"
+        ],
+        "n_base": 2,
+        "n_evasion": 3,
+        "base_mit_pct": 56.82,
+        "evasion_mit_pct": 64.44,
+        "implied_evasion_dr_pct": 17.63,
+        "sample_evasion_ts_ms": 6198352,
+        "sample_evasion_rel_s": 156.21
+      },
+      {
+        "pull_id": "team-02-2143",
+        "code": "kbFvg7yYjaTh3zAr",
+        "fight": 8,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2143-auto",
+        "split": "exploration",
+        "rogue": "Didada",
+        "base_sig": [],
+        "n_base": 5,
+        "n_evasion": 5,
+        "base_mit_pct": 15.48,
+        "evasion_mit_pct": 26.98,
+        "implied_evasion_dr_pct": 13.61,
+        "sample_evasion_ts_ms": 6202351,
+        "sample_evasion_rel_s": 160.21
+      },
+      {
+        "pull_id": "team-02-2143",
+        "code": "kbFvg7yYjaTh3zAr",
+        "fight": 8,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2143-auto",
+        "split": "exploration",
+        "rogue": "Didada",
+        "base_sig": [
+          "FTN"
+        ],
+        "n_base": 16,
+        "n_evasion": 1,
+        "base_mit_pct": 17.68,
+        "evasion_mit_pct": 34.28,
+        "implied_evasion_dr_pct": 20.17,
+        "sample_evasion_ts_ms": 6207355,
+        "sample_evasion_rel_s": 165.21
+      },
+      {
+        "pull_id": "team-03-2143",
+        "code": "jm7nPhK9VCx1y2tk",
+        "fight": 52,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2143-auto",
+        "split": "exploration",
+        "rogue": "驱夜断愁",
+        "base_sig": [],
+        "n_base": 22,
+        "n_evasion": 7,
+        "base_mit_pct": 9.17,
+        "evasion_mit_pct": 27.03,
+        "implied_evasion_dr_pct": 19.67,
+        "sample_evasion_ts_ms": 51390806,
+        "sample_evasion_rel_s": 84.6
+      },
+      {
+        "pull_id": "team-03-2143",
+        "code": "jm7nPhK9VCx1y2tk",
+        "fight": 52,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2143-auto",
+        "split": "exploration",
+        "rogue": "驱夜断愁",
+        "base_sig": [
+          "FTN"
+        ],
+        "n_base": 8,
+        "n_evasion": 2,
+        "base_mit_pct": 14.2,
+        "evasion_mit_pct": 34.33,
+        "implied_evasion_dr_pct": 23.46,
+        "sample_evasion_ts_ms": 51518257,
+        "sample_evasion_rel_s": 212.05
+      },
+      {
+        "pull_id": "team-03-2143",
+        "code": "jm7nPhK9VCx1y2tk",
+        "fight": 52,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2143-auto",
+        "split": "exploration",
+        "rogue": "驱夜断愁",
+        "base_sig": [
+          "Feint"
+        ],
+        "n_base": 7,
+        "n_evasion": 5,
+        "base_mit_pct": 47.56,
+        "evasion_mit_pct": 56.29,
+        "implied_evasion_dr_pct": 16.64,
+        "sample_evasion_ts_ms": 51385813,
+        "sample_evasion_rel_s": 79.61
+      },
+      {
+        "pull_id": "team-04-2143",
+        "code": "ZjgCNa2kAH7GLvrw",
+        "fight": 1,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2143-auto",
+        "split": "exploration",
+        "rogue": "圣糖刺客",
+        "base_sig": [],
+        "n_base": 18,
+        "n_evasion": 1,
+        "base_mit_pct": 10.13,
+        "evasion_mit_pct": 28.11,
+        "implied_evasion_dr_pct": 20.0,
+        "sample_evasion_ts_ms": 2695647,
+        "sample_evasion_rel_s": 168.63
+      },
+      {
+        "pull_id": "team-04-2143",
+        "code": "ZjgCNa2kAH7GLvrw",
+        "fight": 1,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2143-auto",
+        "split": "exploration",
+        "rogue": "圣糖刺客",
+        "base_sig": [
+          "FTN"
+        ],
+        "n_base": 15,
+        "n_evasion": 7,
+        "base_mit_pct": 19.12,
+        "evasion_mit_pct": 35.3,
+        "implied_evasion_dr_pct": 20.0,
+        "sample_evasion_ts_ms": 2568595,
+        "sample_evasion_rel_s": 41.58
+      },
+      {
+        "pull_id": "team-04-2143",
+        "code": "ZjgCNa2kAH7GLvrw",
+        "fight": 1,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2143-auto",
+        "split": "exploration",
+        "rogue": "圣糖刺客",
+        "base_sig": [
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 6,
+        "n_evasion": 2,
+        "base_mit_pct": 55.65,
+        "evasion_mit_pct": 65.68,
+        "implied_evasion_dr_pct": 22.61,
+        "sample_evasion_ts_ms": 2567599,
+        "sample_evasion_rel_s": 40.58
+      },
+      {
+        "pull_id": "team-05-2143",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2143-auto",
+        "split": "exploration",
+        "rogue": "丶吮指原味鸡",
+        "base_sig": [],
+        "n_base": 2,
+        "n_evasion": 2,
+        "base_mit_pct": 19.18,
+        "evasion_mit_pct": 26.84,
+        "implied_evasion_dr_pct": 9.48,
+        "sample_evasion_ts_ms": 2897853,
+        "sample_evasion_rel_s": 112.4
+      },
+      {
+        "pull_id": "team-05-2143",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2143-auto",
+        "split": "exploration",
+        "rogue": "丶吮指原味鸡",
+        "base_sig": [
+          "FTN"
+        ],
+        "n_base": 16,
+        "n_evasion": 2,
+        "base_mit_pct": 21.58,
+        "evasion_mit_pct": 40.25,
+        "implied_evasion_dr_pct": 23.8,
+        "sample_evasion_ts_ms": 2896850,
+        "sample_evasion_rel_s": 111.39
+      },
+      {
+        "pull_id": "team-05-2143",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2143-auto",
+        "split": "exploration",
+        "rogue": "丶吮指原味鸡",
+        "base_sig": [
+          "FTN",
+          "Feint"
+        ],
+        "n_base": 2,
+        "n_evasion": 5,
+        "base_mit_pct": 55.19,
+        "evasion_mit_pct": 63.03,
+        "implied_evasion_dr_pct": 17.5,
+        "sample_evasion_ts_ms": 2891850,
+        "sample_evasion_rel_s": 106.39
+      }
+    ]
+  },
+  "finding_1_sensitivity_with_beacon": {
+    "total_hit_ticks": 1007,
+    "evasion_ticks": 168,
+    "pulls_with_evasion": 18,
+    "paired_comparisons": 43,
+    "positive_pairs": 43,
+    "median_implied_dr_pct": 20.0,
+    "min_implied_dr_pct": 9.81,
+    "max_implied_dr_pct": 31.69,
+    "by_encounter": {
+      "2139": {
+        "pairs": 24,
+        "median_implied_dr_pct": 20.0
+      },
+      "2143": {
+        "pairs": 19,
+        "median_implied_dr_pct": 20.33
+      }
+    },
+    "by_split_2139": {
+      "exploration": {
+        "pairs": 15,
+        "median_implied_dr_pct": 20.0
+      },
+      "holdout": {
+        "pairs": 9,
+        "median_implied_dr_pct": 20.0
+      }
+    }
+  },
+  "finding_2_drain_fluids_cancel": {
+    "rogue_total_instances": 11,
+    "non_boss_death_instances": 10,
+    "vanish_1tick": 5,
+    "cloak_1tick": 3,
+    "no_cancel_4tick": 2,
+    "non_rogue_4tick_rate": "22/26 (84.6%)",
+    "instances": [
+      {
+        "pull_id": "team-01-2142",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 11,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2142-auto",
+        "rogue": "等一只七影蝶",
+        "instance_num": 1,
+        "tick1_ts_ms": 5860450,
+        "tick1_rel_s": 7.61,
+        "ticks": 1,
+        "tick_offsets_ms": [
+          0
+        ],
+        "total_damage": 631282,
+        "post_tick1_hp_pct": 30.6,
+        "max_hp_before_tick2_pct": 93.9,
+        "time_to_90pct_hp_ms": 946,
+        "time_to_100pct_hp_ms": 2074,
+        "first_100pct_heal_event": {
+          "ts_ms": 5862524,
+          "offset_ms": 2074,
+          "spell": "Word of Glory",
+          "spell_id": 85673,
+          "hitPoints": 909480,
+          "maxHitPoints": 909480,
+          "amount": 55532
+        },
+        "defensives_window": [
+          {
+            "offset_ms": 628,
+            "spell": "Feint",
+            "spell_id": 1966
+          },
+          {
+            "offset_ms": 1244,
+            "spell": "Vanish",
+            "spell_id": 1856
+          }
+        ],
+        "cancelled_by": "vanish"
+      },
+      {
+        "pull_id": "team-01-2142",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 11,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2142-auto",
+        "rogue": "等一只七影蝶",
+        "instance_num": 2,
+        "tick1_ts_ms": 5893275,
+        "tick1_rel_s": 40.43,
+        "ticks": 1,
+        "tick_offsets_ms": [
+          0
+        ],
+        "total_damage": 416491,
+        "post_tick1_hp_pct": 54.2,
+        "max_hp_before_tick2_pct": 100.0,
+        "time_to_90pct_hp_ms": 435,
+        "time_to_100pct_hp_ms": 435,
+        "first_100pct_heal_event": {
+          "ts_ms": 5893710,
+          "offset_ms": 435,
+          "spell": "Flash of Light",
+          "spell_id": 19750,
+          "hitPoints": 909480,
+          "maxHitPoints": 909480,
+          "amount": 393260
+        },
+        "defensives_window": [
+          {
+            "offset_ms": 752,
+            "spell": "Cloak of Shadows",
+            "spell_id": 31224
+          }
+        ],
+        "cancelled_by": "cloak"
+      },
+      {
+        "pull_id": "team-01-2142",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 11,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2142-auto",
+        "rogue": "等一只七影蝶",
+        "instance_num": 3,
+        "tick1_ts_ms": 5958846,
+        "tick1_rel_s": 106.0,
+        "ticks": 4,
+        "tick_offsets_ms": [
+          0,
+          2006,
+          4005,
+          6000
+        ],
+        "total_damage": 1907271,
+        "post_tick1_hp_pct": 29.9,
+        "max_hp_before_tick2_pct": 100.0,
+        "time_to_90pct_hp_ms": 1633,
+        "time_to_100pct_hp_ms": 1633,
+        "first_100pct_heal_event": {
+          "ts_ms": 5960479,
+          "offset_ms": 1633,
+          "spell": "Flash of Light",
+          "spell_id": 19750,
+          "hitPoints": 909480,
+          "maxHitPoints": 909480,
+          "amount": 194772
+        },
+        "defensives_window": [
+          {
+            "offset_ms": 629,
+            "spell": "Feint",
+            "spell_id": 1966
+          },
+          {
+            "offset_ms": 2068,
+            "spell": "Evasion",
+            "spell_id": 5277
+          }
+        ],
+        "cancelled_by": "none"
+      },
+      {
+        "pull_id": "team-01-2142",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 11,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2142-auto",
+        "rogue": "等一只七影蝶",
+        "instance_num": 4,
+        "tick1_ts_ms": 6057271,
+        "tick1_rel_s": 204.43,
+        "ticks": 1,
+        "tick_offsets_ms": [
+          0
+        ],
+        "total_damage": 683286,
+        "post_tick1_hp_pct": 24.9,
+        "max_hp_before_tick2_pct": 100.0,
+        "time_to_90pct_hp_ms": 1909,
+        "time_to_100pct_hp_ms": 1909,
+        "first_100pct_heal_event": {
+          "ts_ms": 6059180,
+          "offset_ms": 1909,
+          "spell": "Word of Glory",
+          "spell_id": 85673,
+          "hitPoints": 909480,
+          "maxHitPoints": 909480,
+          "amount": 224413
+        },
+        "defensives_window": [
+          {
+            "offset_ms": 410,
+            "spell": "Feint",
+            "spell_id": 1966
+          },
+          {
+            "offset_ms": 905,
+            "spell": "Vanish",
+            "spell_id": 1856
+          }
+        ],
+        "cancelled_by": "vanish"
+      },
+      {
+        "pull_id": "team-03-2142",
+        "code": "jm7nPhK9VCx1y2tk",
+        "fight": 52,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2142-auto",
+        "rogue": "驱夜断愁",
+        "instance_num": 1,
+        "tick1_ts_ms": 50606463,
+        "tick1_rel_s": 73.06,
+        "ticks": 1,
+        "tick_offsets_ms": [
+          0
+        ],
+        "total_damage": 423070,
+        "post_tick1_hp_pct": 53.5,
+        "max_hp_before_tick2_pct": 99.0,
+        "time_to_90pct_hp_ms": 1822,
+        "time_to_100pct_hp_ms": 2120,
+        "first_100pct_heal_event": {
+          "ts_ms": 50608583,
+          "offset_ms": 2120,
+          "spell": "Light of Dawn",
+          "spell_id": 85222,
+          "hitPoints": 909480,
+          "maxHitPoints": 909480,
+          "amount": 9265
+        },
+        "defensives_window": [
+          {
+            "offset_ms": -62,
+            "spell": "Feint",
+            "spell_id": 1966
+          },
+          {
+            "offset_ms": 961,
+            "spell": "Vanish",
+            "spell_id": 1856
+          }
+        ],
+        "cancelled_by": "vanish"
+      },
+      {
+        "pull_id": "team-03-2142",
+        "code": "jm7nPhK9VCx1y2tk",
+        "fight": 52,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2142-auto",
+        "rogue": "驱夜断愁",
+        "instance_num": 2,
+        "tick1_ts_ms": 50769120,
+        "tick1_rel_s": 235.72,
+        "ticks": 1,
+        "tick_offsets_ms": [
+          0
+        ],
+        "total_damage": 502111,
+        "post_tick1_hp_pct": 44.8,
+        "max_hp_before_tick2_pct": 90.2,
+        "time_to_90pct_hp_ms": 409,
+        "time_to_100pct_hp_ms": null,
+        "first_100pct_heal_event": null,
+        "defensives_window": [],
+        "cancelled_by": "boss_death"
+      },
+      {
+        "pull_id": "team-04-2142",
+        "code": "ZjgCNa2kAH7GLvrw",
+        "fight": 1,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2142-auto",
+        "rogue": "圣糖刺客",
+        "instance_num": 1,
+        "tick1_ts_ms": 1812443,
+        "tick1_rel_s": 72.77,
+        "ticks": 1,
+        "tick_offsets_ms": [
+          0
+        ],
+        "total_damage": 585085,
+        "post_tick1_hp_pct": 35.6,
+        "max_hp_before_tick2_pct": 100.0,
+        "time_to_90pct_hp_ms": 832,
+        "time_to_100pct_hp_ms": 832,
+        "first_100pct_heal_event": {
+          "ts_ms": 1813275,
+          "offset_ms": 832,
+          "spell": "Flash of Light",
+          "spell_id": 19750,
+          "hitPoints": 909100,
+          "maxHitPoints": 909100,
+          "amount": 577235
+        },
+        "defensives_window": [
+          {
+            "offset_ms": 595,
+            "spell": "Feint",
+            "spell_id": 1966
+          },
+          {
+            "offset_ms": 1429,
+            "spell": "Vanish",
+            "spell_id": 1856
+          }
+        ],
+        "cancelled_by": "vanish"
+      },
+      {
+        "pull_id": "team-04-2142",
+        "code": "ZjgCNa2kAH7GLvrw",
+        "fight": 1,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2142-auto",
+        "rogue": "圣糖刺客",
+        "instance_num": 2,
+        "tick1_ts_ms": 1845264,
+        "tick1_rel_s": 105.59,
+        "ticks": 1,
+        "tick_offsets_ms": [
+          0
+        ],
+        "total_damage": 611933,
+        "post_tick1_hp_pct": 32.7,
+        "max_hp_before_tick2_pct": 100.0,
+        "time_to_90pct_hp_ms": 797,
+        "time_to_100pct_hp_ms": 797,
+        "first_100pct_heal_event": {
+          "ts_ms": 1846061,
+          "offset_ms": 797,
+          "spell": "Flash of Light",
+          "spell_id": 19750,
+          "hitPoints": 909100,
+          "maxHitPoints": 909100,
+          "amount": 564722
+        },
+        "defensives_window": [
+          {
+            "offset_ms": -346,
+            "spell": "Crimson Vial",
+            "spell_id": 185311
+          },
+          {
+            "offset_ms": 1169,
+            "spell": "Feint",
+            "spell_id": 1966
+          },
+          {
+            "offset_ms": 1451,
+            "spell": "Cloak of Shadows",
+            "spell_id": 31224
+          }
+        ],
+        "cancelled_by": "cloak"
+      },
+      {
+        "pull_id": "team-05-2142",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2142-auto",
+        "rogue": "丶吮指原味鸡",
+        "instance_num": 1,
+        "tick1_ts_ms": 2036701,
+        "tick1_rel_s": 40.61,
+        "ticks": 1,
+        "tick_offsets_ms": [
+          0
+        ],
+        "total_damage": 485576,
+        "post_tick1_hp_pct": 31.0,
+        "max_hp_before_tick2_pct": 100.0,
+        "time_to_90pct_hp_ms": 1149,
+        "time_to_100pct_hp_ms": 1149,
+        "first_100pct_heal_event": {
+          "ts_ms": 2037850,
+          "offset_ms": 1149,
+          "spell": "Lay on Hands",
+          "spell_id": 633,
+          "hitPoints": 909480,
+          "maxHitPoints": 909480,
+          "amount": 624365
+        },
+        "defensives_window": [
+          {
+            "offset_ms": 632,
+            "spell": "Feint",
+            "spell_id": 1966
+          },
+          {
+            "offset_ms": 975,
+            "spell": "Cloak of Shadows",
+            "spell_id": 31224
+          },
+          {
+            "offset_ms": 2555,
+            "spell": "Crimson Vial",
+            "spell_id": 185311
+          }
+        ],
+        "cancelled_by": "cloak"
+      },
+      {
+        "pull_id": "team-05-2142",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2142-auto",
+        "rogue": "丶吮指原味鸡",
+        "instance_num": 2,
+        "tick1_ts_ms": 2073145,
+        "tick1_rel_s": 77.05,
+        "ticks": 1,
+        "tick_offsets_ms": [
+          0
+        ],
+        "total_damage": 511175,
+        "post_tick1_hp_pct": 43.8,
+        "max_hp_before_tick2_pct": 100.0,
+        "time_to_90pct_hp_ms": 645,
+        "time_to_100pct_hp_ms": 757,
+        "first_100pct_heal_event": {
+          "ts_ms": 2073902,
+          "offset_ms": 757,
+          "spell": "Word of Glory",
+          "spell_id": 85673,
+          "hitPoints": 909480,
+          "maxHitPoints": 909480,
+          "amount": 45826
+        },
+        "defensives_window": [
+          {
+            "offset_ms": -202,
+            "spell": "Feint",
+            "spell_id": 1966
+          },
+          {
+            "offset_ms": 825,
+            "spell": "Vanish",
+            "spell_id": 1856
+          }
+        ],
+        "cancelled_by": "vanish"
+      },
+      {
+        "pull_id": "team-05-2142",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2142-auto",
+        "rogue": "丶吮指原味鸡",
+        "instance_num": 3,
+        "tick1_ts_ms": 2105959,
+        "tick1_rel_s": 109.87,
+        "ticks": 4,
+        "tick_offsets_ms": [
+          0,
+          1995,
+          4003,
+          6007
+        ],
+        "total_damage": 1631886,
+        "post_tick1_hp_pct": 33.7,
+        "max_hp_before_tick2_pct": 100.0,
+        "time_to_90pct_hp_ms": 681,
+        "time_to_100pct_hp_ms": 681,
+        "first_100pct_heal_event": {
+          "ts_ms": 2106640,
+          "offset_ms": 681,
+          "spell": "Holy Light",
+          "spell_id": 82326,
+          "hitPoints": 909480,
+          "maxHitPoints": 909480,
+          "amount": 589350
+        },
+        "defensives_window": [
+          {
+            "offset_ms": 154,
+            "spell": "Feint",
+            "spell_id": 1966
+          },
+          {
+            "offset_ms": 1477,
+            "spell": "Evasion",
+            "spell_id": 5277
+          }
+        ],
+        "cancelled_by": "none"
+      }
+    ]
+  },
+  "finding_3_shuriken_toss_weave": {
+    "total_shuriken_toss_casts": 54,
+    "unique_pulls_with_st": 26,
+    "after_sectech_count": 53,
+    "before_cdg_count": 54,
+    "ancient_arts_delay_median_ms": 139.0,
+    "ancient_arts_delay_max_ms": 312,
+    "sectech_x_cdg_slot_total": 219,
+    "sectech_x_cdg_top3_total": 207,
+    "sectech_x_cdg_slot_distribution": {
+      "Shadowstrike": 80,
+      "Shuriken Storm": 74,
+      "Shuriken Toss": 53,
+      "Shiv": 9,
+      "Backstab": 3
+    },
+    "slot_comparison": {
+      "Shuriken Storm": {
+        "n": 74,
+        "in_sb": 23,
+        "in_sb_pct": 31.1,
+        "in_sd_pct": 93.2,
+        "pre_premed_pct": 82.4,
+        "pre_silst_pct": 87.8,
+        "rem_silst_pct": 87.8,
+        "app_aa_within_400ms_pct": 100.0,
+        "ss_later_in_sd_pct": 83.8,
+        "avg_distinct_spells_in_sd": 5.04
+      },
+      "Shuriken Toss": {
+        "n": 53,
+        "in_sb": 27,
+        "in_sb_pct": 50.9,
+        "in_sd_pct": 94.3,
+        "pre_premed_pct": 81.1,
+        "pre_silst_pct": 83.0,
+        "rem_silst_pct": 0.0,
+        "app_aa_within_400ms_pct": 100.0,
+        "ss_later_in_sd_pct": 81.1,
+        "avg_distinct_spells_in_sd": 5.5
+      },
+      "Shadowstrike": {
+        "n": 80,
+        "in_sb": 8,
+        "in_sb_pct": 10.0,
+        "in_sd_pct": 100.0,
+        "pre_premed_pct": 72.5,
+        "pre_silst_pct": 75.0,
+        "rem_silst_pct": 0.0,
+        "app_aa_within_400ms_pct": 100.0,
+        "ss_later_in_sd_pct": 90.0,
+        "avg_distinct_spells_in_sd": 4.45
+      }
+    },
+    "joint_condition_distribution": {
+      "shuriken_toss_all_54": {
+        "SD=1,SB=1,Premed=1,SilentStorm=1": 27,
+        "SD=1,SB=0,Premed=1,SilentStorm=1": 16,
+        "SD=1,SB=0,Premed=0,SilentStorm=0": 6,
+        "SD=0,SB=0,Premed=0,SilentStorm=0": 4,
+        "SD=1,SB=0,Premed=0,SilentStorm=1": 1
+      },
+      "shadowstrike_slot_80": {
+        "SD=1,SB=0,Premed=1,SilentStorm=1": 52,
+        "SD=1,SB=0,Premed=0,SilentStorm=0": 19,
+        "SD=1,SB=1,Premed=1,SilentStorm=1": 6,
+        "SD=1,SB=1,Premed=0,SilentStorm=1": 1,
+        "SD=1,SB=0,Premed=0,SilentStorm=1": 1,
+        "SD=1,SB=1,Premed=0,SilentStorm=0": 1
+      }
+    },
+    "no_sd_counterexamples": [
+      {
+        "pull_id": "p9-team-04",
+        "code": "6Fvn7bLgTdaGpyD1",
+        "fight": 14,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-04/raw",
+        "split": "exploration",
+        "rogue": "Qingxinlucky",
+        "ts_ms": 6544662,
+        "rel_s": 56.99,
+        "prev_spell": "Backstab",
+        "next_spell": "Coup de Grace",
+        "in_sd": false,
+        "in_sb": false,
+        "pre_premed": false,
+        "pre_silent_storm": false,
+        "shadowstrike_later_in_sd": false,
+        "ancient_arts_delay_ms": 220
+      },
+      {
+        "pull_id": "p9-team-05",
+        "code": "tBqcKNg7W96nFGHr",
+        "fight": 22,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-05/raw",
+        "split": "exploration",
+        "rogue": "黑川茜贼贼",
+        "ts_ms": 14114983,
+        "rel_s": 16.73,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": false,
+        "in_sb": false,
+        "pre_premed": false,
+        "pre_silent_storm": false,
+        "shadowstrike_later_in_sd": false,
+        "ancient_arts_delay_ms": 174
+      },
+      {
+        "pull_id": "p9-team-10",
+        "code": "vNHF8mLjBPwn16ah",
+        "fight": 12,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-10/raw",
+        "split": "holdout",
+        "rogue": "Soulzz",
+        "ts_ms": 5113468,
+        "rel_s": 40.85,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": false,
+        "in_sb": false,
+        "pre_premed": false,
+        "pre_silent_storm": false,
+        "shadowstrike_later_in_sd": false,
+        "ancient_arts_delay_ms": 281
+      },
+      {
+        "pull_id": "team-04-2142",
+        "code": "ZjgCNa2kAH7GLvrw",
+        "fight": 1,
+        "encounter_id": "2142",
+        "cache_dir": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2142-auto",
+        "split": "exploration",
+        "rogue": "圣糖刺客",
+        "ts_ms": 1776399,
+        "rel_s": 36.73,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": false,
+        "in_sb": false,
+        "pre_premed": false,
+        "pre_silent_storm": false,
+        "shadowstrike_later_in_sd": false,
+        "ancient_arts_delay_ms": 137
+      }
+    ],
+    "by_split_2139": {
+      "exploration": {
+        "casts": 14,
+        "in_sb": 7,
+        "after_sectech": 13,
+        "before_cdg": 14
+      },
+      "holdout": {
+        "casts": 4,
+        "in_sb": 3,
+        "after_sectech": 4,
+        "before_cdg": 4
+      }
+    },
+    "sample_events": [
+      {
+        "pull_id": "team-01",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 1,
+        "encounter_id": "2139",
+        "cache_dir": "raw",
+        "split": "exploration",
+        "rogue": "等一只七影蝶",
+        "ts_ms": 5153969,
+        "rel_s": 38.48,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": true,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 196
+      },
+      {
+        "pull_id": "team-01",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 1,
+        "encounter_id": "2139",
+        "cache_dir": "raw",
+        "split": "exploration",
+        "rogue": "等一只七影蝶",
+        "ts_ms": 5216223,
+        "rel_s": 100.74,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": false,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 147
+      },
+      {
+        "pull_id": "team-01",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 1,
+        "encounter_id": "2139",
+        "cache_dir": "raw",
+        "split": "exploration",
+        "rogue": "等一只七影蝶",
+        "ts_ms": 5234470,
+        "rel_s": 118.98,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": false,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 164
+      },
+      {
+        "pull_id": "team-02",
+        "code": "kbFvg7yYjaTh3zAr",
+        "fight": 8,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/kbFvg7yYjaTh3zAr-8-2139-auto",
+        "split": "exploration",
+        "rogue": "Didada",
+        "ts_ms": 4752225,
+        "rel_s": 216.1,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": false,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 200
+      },
+      {
+        "pull_id": "team-05",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/AF7PD3HBZJvGLxRY-6-2139-auto",
+        "split": "exploration",
+        "rogue": "丶吮指原味鸡",
+        "ts_ms": 1396399,
+        "rel_s": 144.52,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": true,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 140
+      },
+      {
+        "pull_id": "team-05",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2139",
+        "cache_dir": "results/phase12/cache/AF7PD3HBZJvGLxRY-6-2139-auto",
+        "split": "exploration",
+        "rogue": "丶吮指原味鸡",
+        "ts_ms": 1444549,
+        "rel_s": 192.67,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": false,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 306
+      },
+      {
+        "pull_id": "p9-team-02",
+        "code": "1b9v7Z4FqkCwxpdX",
+        "fight": 7,
+        "encounter_id": "2139",
+        "cache_dir": "phase6/sample-2/raw",
+        "split": "exploration",
+        "rogue": "叶落初冬",
+        "ts_ms": 1788351,
+        "rel_s": 55.73,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": true,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 226
+      },
+      {
+        "pull_id": "p9-team-03",
+        "code": "GJgWMpTVHcwqkYtA",
+        "fight": 1,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-03/raw",
+        "split": "exploration",
+        "rogue": "斗篷小王子",
+        "ts_ms": 8905207,
+        "rel_s": 34.17,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": true,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 213
+      },
+      {
+        "pull_id": "p9-team-03",
+        "code": "GJgWMpTVHcwqkYtA",
+        "fight": 1,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-03/raw",
+        "split": "exploration",
+        "rogue": "斗篷小王子",
+        "ts_ms": 8995889,
+        "rel_s": 124.86,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": true,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 269
+      },
+      {
+        "pull_id": "p9-team-04",
+        "code": "6Fvn7bLgTdaGpyD1",
+        "fight": 14,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-04/raw",
+        "split": "exploration",
+        "rogue": "Qingxinlucky",
+        "ts_ms": 6517442,
+        "rel_s": 29.77,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": true,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 236
+      },
+      {
+        "pull_id": "p9-team-04",
+        "code": "6Fvn7bLgTdaGpyD1",
+        "fight": 14,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-04/raw",
+        "split": "exploration",
+        "rogue": "Qingxinlucky",
+        "ts_ms": 6544662,
+        "rel_s": 56.99,
+        "prev_spell": "Backstab",
+        "next_spell": "Coup de Grace",
+        "in_sd": false,
+        "in_sb": false,
+        "pre_premed": false,
+        "pre_silent_storm": false,
+        "shadowstrike_later_in_sd": false,
+        "ancient_arts_delay_ms": 220
+      },
+      {
+        "pull_id": "p9-team-05",
+        "code": "tBqcKNg7W96nFGHr",
+        "fight": 22,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-05/raw",
+        "split": "exploration",
+        "rogue": "黑川茜贼贼",
+        "ts_ms": 14114983,
+        "rel_s": 16.73,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": false,
+        "in_sb": false,
+        "pre_premed": false,
+        "pre_silent_storm": false,
+        "shadowstrike_later_in_sd": false,
+        "ancient_arts_delay_ms": 174
+      },
+      {
+        "pull_id": "p9-team-05",
+        "code": "tBqcKNg7W96nFGHr",
+        "fight": 22,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-05/raw",
+        "split": "exploration",
+        "rogue": "黑川茜贼贼",
+        "ts_ms": 14223562,
+        "rel_s": 125.31,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": false,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 238
+      },
+      {
+        "pull_id": "p9-team-06",
+        "code": "qPA7pCNtzcwF29YM",
+        "fight": 9,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-06/raw",
+        "split": "exploration",
+        "rogue": "小草莓丶",
+        "ts_ms": 5795999,
+        "rel_s": 157.36,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": true,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 197
+      },
+      {
+        "pull_id": "p9-team-08",
+        "code": "Wvkyb1AVZpm26tHa",
+        "fight": 8,
+        "encounter_id": "2139",
+        "cache_dir": "phase9/samples/team-08/raw",
+        "split": "holdout",
+        "rogue": "驱夜断愁",
+        "ts_ms": 5009113,
+        "rel_s": 46.48,
+        "prev_spell": "Secret Technique",
+        "next_spell": "Coup de Grace",
+        "in_sd": true,
+        "in_sb": true,
+        "pre_premed": true,
+        "pre_silent_storm": true,
+        "shadowstrike_later_in_sd": true,
+        "ancient_arts_delay_ms": 144
+      }
+    ]
+  },
+  "finding_4_gilded_cloak_immune": {
+    "cloak_rounds_total": 8,
+    "pre_cast_count": 8,
+    "zero_damage_immune_count": 8,
+    "non_truncated_immune_count": 7,
+    "truncated_immune_count": 1,
+    "non_cloak_rounds_count": 17,
+    "non_cloak_median_ticks": 16,
+    "non_cloak_tick_range": [
+      3,
+      16
+    ],
+    "records": [
+      {
+        "pull_id": "team-01-2143",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 11,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2143-auto",
+        "rogue": "等一只七影蝶",
+        "round": 1,
+        "cast_rel_s": 35.63,
+        "remaining_fight_after_cast_ms": 222430,
+        "boss_death_truncated": false,
+        "cloak_ts_ms": 6641573,
+        "cloak_vs_begincast_ms": 4868,
+        "cloak_vs_cast_ms": -1124,
+        "damage_events_count": 1,
+        "total_amount": 0,
+        "total_absorbed": 0,
+        "hit_types": [
+          0
+        ]
+      },
+      {
+        "pull_id": "team-01-2143",
+        "code": "1fPnAdcbGTBJk28C",
+        "fight": 11,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase13/cache/1fPnAdcbGTBJk28C-11-2143-auto",
+        "rogue": "等一只七影蝶",
+        "round": 4,
+        "cast_rel_s": 161.27,
+        "remaining_fight_after_cast_ms": 96790,
+        "boss_death_truncated": false,
+        "cloak_ts_ms": 6767241,
+        "cloak_vs_begincast_ms": 4903,
+        "cloak_vs_cast_ms": -1096,
+        "damage_events_count": 1,
+        "total_amount": 0,
+        "total_absorbed": 0,
+        "hit_types": [
+          0
+        ]
+      },
+      {
+        "pull_id": "team-02-2143",
+        "code": "kbFvg7yYjaTh3zAr",
+        "fight": 8,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/kbFvg7yYjaTh3zAr-8-2143-auto",
+        "rogue": "Didada",
+        "round": 2,
+        "cast_rel_s": 107.16,
+        "remaining_fight_after_cast_ms": 122541,
+        "boss_death_truncated": false,
+        "cloak_ts_ms": 6147652,
+        "cloak_vs_begincast_ms": 4344,
+        "cloak_vs_cast_ms": -1653,
+        "damage_events_count": 1,
+        "total_amount": 0,
+        "total_absorbed": 0,
+        "hit_types": [
+          0
+        ]
+      },
+      {
+        "pull_id": "team-03-2143",
+        "code": "jm7nPhK9VCx1y2tk",
+        "fight": 52,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/jm7nPhK9VCx1y2tk-52-2143-auto",
+        "rogue": "驱夜断愁",
+        "round": 3,
+        "cast_rel_s": 113.02,
+        "remaining_fight_after_cast_ms": 128019,
+        "boss_death_truncated": false,
+        "cloak_ts_ms": 51418019,
+        "cloak_vs_begincast_ms": 4798,
+        "cloak_vs_cast_ms": -1207,
+        "damage_events_count": 1,
+        "total_amount": 0,
+        "total_absorbed": 0,
+        "hit_types": [
+          0
+        ]
+      },
+      {
+        "pull_id": "team-04-2143",
+        "code": "ZjgCNa2kAH7GLvrw",
+        "fight": 1,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2143-auto",
+        "rogue": "圣糖刺客",
+        "round": 3,
+        "cast_rel_s": 114.6,
+        "remaining_fight_after_cast_ms": 141050,
+        "boss_death_truncated": false,
+        "cloak_ts_ms": 2638489,
+        "cloak_vs_begincast_ms": 2869,
+        "cloak_vs_cast_ms": -3129,
+        "damage_events_count": 1,
+        "total_amount": 0,
+        "total_absorbed": 0,
+        "hit_types": [
+          0
+        ]
+      },
+      {
+        "pull_id": "team-04-2143",
+        "code": "ZjgCNa2kAH7GLvrw",
+        "fight": 1,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/ZjgCNa2kAH7GLvrw-1-2143-auto",
+        "rogue": "圣糖刺客",
+        "round": 6,
+        "cast_rel_s": 255.65,
+        "remaining_fight_after_cast_ms": 0,
+        "boss_death_truncated": true,
+        "cloak_ts_ms": 2780435,
+        "cloak_vs_begincast_ms": 3690,
+        "cloak_vs_cast_ms": -2233,
+        "damage_events_count": 1,
+        "total_amount": 0,
+        "total_absorbed": 0,
+        "hit_types": [
+          0
+        ]
+      },
+      {
+        "pull_id": "team-05-2143",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2143-auto",
+        "rogue": "丶吮指原味鸡",
+        "round": 1,
+        "cast_rel_s": 35.19,
+        "remaining_fight_after_cast_ms": 204416,
+        "boss_death_truncated": false,
+        "cloak_ts_ms": 2816880,
+        "cloak_vs_begincast_ms": 2247,
+        "cloak_vs_cast_ms": -3763,
+        "damage_events_count": 1,
+        "total_amount": 0,
+        "total_absorbed": 0,
+        "hit_types": [
+          0
+        ]
+      },
+      {
+        "pull_id": "team-05-2143",
+        "code": "AF7PD3HBZJvGLxRY",
+        "fight": 6,
+        "encounter_id": "2143",
+        "cache_dir": "results/phase14/cache/AF7PD3HBZJvGLxRY-6-2143-auto",
+        "rogue": "丶吮指原味鸡",
+        "round": 3,
+        "cast_rel_s": 153.42,
+        "remaining_fight_after_cast_ms": 86181,
+        "boss_death_truncated": false,
+        "cloak_ts_ms": 2937560,
+        "cloak_vs_begincast_ms": 4678,
+        "cloak_vs_cast_ms": -1318,
+        "damage_events_count": 1,
+        "total_amount": 0,
+        "total_absorbed": 0,
+        "hit_types": [
+          0
+        ]
+      }
+    ]
+  },
+  "finding_5_cd_and_shadowstep": {
+    "shadow_blades": {
+      "total_casts": 85,
+      "voracious_heart_synced_2s": 85,
+      "trinket_delta_median_ms": 0,
+      "interval_median_s": 96.4,
+      "interval_min_s": 90.0,
+      "interval_max_s": 119.1,
+      "potion_total_casts": 22,
+      "potion_synced_5s": 18,
+      "golden_serpent_long_hold_gt105s": [
+        {
+          "pull_id": "team-01",
+          "code": "1fPnAdcbGTBJk28C",
+          "split": "exploration",
+          "rogue": "等一只七影蝶",
+          "int12_s": 119.1,
+          "sb2_rel_s": 156.3,
+          "pot_rel_s": [
+            156.3
+          ],
+          "synced_with_pot": true
+        },
+        {
+          "pull_id": "p9-team-04",
+          "code": "6Fvn7bLgTdaGpyD1",
+          "split": "exploration",
+          "rogue": "Qingxinlucky",
+          "int12_s": 118.9,
+          "sb2_rel_s": 147.6,
+          "pot_rel_s": [
+            147.4
+          ],
+          "synced_with_pot": true
+        },
+        {
+          "pull_id": "p9-team-05",
+          "code": "tBqcKNg7W96nFGHr",
+          "split": "exploration",
+          "rogue": "黑川茜贼贼",
+          "int12_s": 118.3,
+          "sb2_rel_s": 154.1,
+          "pot_rel_s": [
+            153.9
+          ],
+          "synced_with_pot": true
+        },
+        {
+          "pull_id": "p9-team-06",
+          "code": "qPA7pCNtzcwF29YM",
+          "split": "exploration",
+          "rogue": "小草莓丶",
+          "int12_s": 108.2,
+          "sb2_rel_s": 156.4,
+          "pot_rel_s": [
+            155.7
+          ],
+          "synced_with_pot": true
+        },
+        {
+          "pull_id": "p9-team-10",
+          "code": "vNHF8mLjBPwn16ah",
+          "split": "holdout",
+          "rogue": "Soulzz",
+          "int12_s": 110.5,
+          "sb2_rel_s": 168.5,
+          "pot_rel_s": [
+            168.2
+          ],
+          "synced_with_pot": true
+        },
+        {
+          "pull_id": "p12-CjrmV1Ht8MBLNAQZ",
+          "code": "CjrmV1Ht8MBLNAQZ",
+          "split": "holdout",
+          "rogue": "Serog",
+          "int12_s": 111.0,
+          "sb2_rel_s": 157.8,
+          "pot_rel_s": [
+            157.8
+          ],
+          "synced_with_pot": true
+        }
+      ]
+    },
+    "shadowstep_20pulls": {
+      "total_casts": 46,
+      "friendly_player_casts": 4,
+      "friendly_cast_rogues": {
+        "等一只七影蝶": 4
+      },
+      "explosive_totem_waves": 10,
+      "explosive_totem_attacked": 9,
+      "explosive_totem_shadowstep": 6
+    }
+  },
+  "negative_finding_feint_vs_sd": {
+    "total_feints": 372,
+    "feints_in_sd": 154,
+    "feint_in_sd_pct": 41.4,
+    "baseline_sd_uptime_pct": 42.1,
+    "z_score": -0.28,
+    "by_boss": {
+      "2139": {
+        "pulls": 19,
+        "feints": 212,
+        "feints_in_sd": 85,
+        "feint_in_sd_pct": 40.09,
+        "sd_uptime_pct": 41.85
+      },
+      "2142": {
+        "pulls": 5,
+        "feints": 46,
+        "feints_in_sd": 24,
+        "feint_in_sd_pct": 52.17,
+        "sd_uptime_pct": 42.87
+      },
+      "2140": {
+        "pulls": 5,
+        "feints": 60,
+        "feints_in_sd": 30,
+        "feint_in_sd_pct": 50.0,
+        "sd_uptime_pct": 41.49
+      },
+      "2143": {
+        "pulls": 5,
+        "feints": 54,
+        "feints_in_sd": 15,
+        "feint_in_sd_pct": 27.78,
+        "sd_uptime_pct": 43.08
+      }
+    }
+  }
+}
