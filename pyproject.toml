@@ -1,0 +1,8 @@
+[project]
+name = "wow-battle-analysis"
+version = "0.21.0"
+description = "Evidence-linked Mythic+ combat analysis from Warcraft Logs raw events"
+requires-python = ">=3.10"
+dependencies = []
+
+# Run from a checkout: battle_analysis reads knowledge/ and cohorts/ beside the package.

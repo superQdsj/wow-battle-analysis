@@ -1,0 +1,43 @@
+# AI Agent 工作约定
+
+本项目从 WCL 原始日志重建大秘境战斗，产出带原始事件引用的证据与攻略。先读 [README.md](README.md)，再按任务读 [docs/](docs)。
+
+## 先知道的事
+
+- 生产代码只在 `battle_analysis/`；入口是 `main.py`、`python3 -m battle_analysis.dungeon`、`python3 -m battle_analysis.dungeon_cohort`。
+- 所有路径经 `battle_analysis/paths.py`。不要拼 `__file__`，不要硬编码 `results/...`、`raw`、`phase*/`。
+- 原始缓存在 `data/`（不入库，`WOW_DATA_ROOT` 可覆盖）。worktree 里没有 `data/`：`export WOW_DATA_ROOT=<主工作区>/data`。
+- `cohorts/*.json` 里的旧路径是有意保留的冻结标识，由 `paths.resolve` 映射；不要“修正”它们（原因见 [docs/data.md](docs/data.md#路径解析规则)）。
+- `archive/` 是不运行的历史；`research/phaseNN/` 是阶段记录，报告原文中的旧路径按 [docs/history.md](docs/history.md#phase-21-路径对照) 换算。
+
+## 必须遵守
+
+1. **只读原始数据。** 不修改、移动或删除 `data/` 下的文件（迁移只能用 `tools/migrate_data.py`）。研究输出写到 `research/phaseNN/` 或 `results/`。
+2. **默认零 WCL 请求。** 用 `--offline` 和现有缓存。需要补采时先征得同意并记录请求与响应。
+3. **改动前后跑回归。** `make test` 与 `make regress`。纯重构必须全部 `ok`；有意改变结果时说明原因、逐项核对差异后才 `--update-golden`。
+4. **不动冻结基线。** `knowledge/phase9-baseline.json`、`cohorts/` 已有条目、`research/` 历史证据文件不随新口径改写。
+5. **证据先于结论。** 每条结论能追溯到 `文件#JSON Pointer`。区分现场观察、条件推算与未知；没有施放记录不等于技能不可用。
+6. **不自动合并。** 阶段分支完成后交给人审阅，不推送、不合并 `main`，除非明确要求。
+
+## 常见任务
+
+| 任务 | 看哪里 |
+| --- | --- |
+| 改机制或技能配置 | [knowledge/README.md](knowledge/README.md)、[docs/development.md](docs/development.md#修改知识配置) |
+| 理解分析逻辑与统计口径 | [docs/architecture.md](docs/architecture.md) |
+| 新研究阶段 | [docs/development.md](docs/development.md#开展新研究阶段)、[research/README.md](research/README.md) |
+| 找某阶段的产物 | [docs/history.md](docs/history.md) |
+| 缓存缺失或路径报错 | [docs/data.md](docs/data.md)；`python3 tools/migrate_data.py` 预览，`python3 tools/cache_integrity.py` 核对 |
+
+## 命令速查
+
+```sh
+make test                                   # 单元测试（约 10 秒）
+make regress                                # 全量离线回归（约 15 秒）
+python3 tools/regress.py --only main        # 单项回归
+python3 main.py --offline --output results/run
+python3 -m battle_analysis.dungeon --output results/p13
+python3 -m battle_analysis.dungeon_cohort --output results/p14
+```
+
+输出目录必须是新目录或空目录。
