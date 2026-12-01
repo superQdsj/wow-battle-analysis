@@ -25,6 +25,9 @@ from battle_analysis.pipeline import write_json
 OUTPUT = Path(__file__).resolve().parent / 'mitigation-probe.json'
 PHASE12_PREFIX = 'results/phase12/cache/'
 REFS_PER_SIDE = 1
+# Phase 22 frozen snapshot preserved the pre-Phase-23 role label on 5277 for byte-identical regression;
+# current authoritative skill knowledge is in battle_analysis/skills.py and knowledge/dungeon-skills.json.
+PHASE22_ROLE_SNAPSHOT = {5277: '仅时间重叠'}
 
 
 def pull_refs():
@@ -112,7 +115,7 @@ def run():
         for row in rows:
             by_boss[str(row['encounterID'])].append(row['impliedReductionPct'])
         auras[str(aura)] = {
-            'label': config.auras[aura][0], 'role': config.auras[aura][1],
+            'label': config.auras[aura][0], 'role': PHASE22_ROLE_SNAPSHOT.get(aura, config.auras[aura][1]),
             'specs': sorted({row['spec'] for row in rows}), 'pairs': len(rows),
             'positivePairs': sum(value > 0 for value in values), 'medianPct': round(median(values), 2),
             'minPct': min(values), 'maxPct': max(values),

@@ -96,3 +96,24 @@ def hit_batches(hits, tolerance=80):
 def hit_amount(hit):
     """Damage that reached the player, absorbed or not."""
     return hit.get('amount', 0) + hit.get('absorbed', 0)
+
+
+def has_target_hp(event):
+    """Return True only when the event carries valid target hitPoints and maxHitPoints."""
+    expected_actor = 1 if event.get('sourceID') == event.get('targetID') else 2
+    max_hp = event.get('maxHitPoints')
+    return (
+        event.get('resourceActor') == expected_actor
+        and 'hitPoints' in event
+        and 'maxHitPoints' in event
+        and event['hitPoints'] is not None
+        and max_hp is not None
+        and max_hp > 0
+    )
+
+
+def is_lethal_damage(event):
+    """True when a damage event has overkill or drops valid target HP to 0 with positive damage."""
+    if (event.get('overkill') or 0) > 0:
+        return True
+    return has_target_hp(event) and event['hitPoints'] == 0 and (event.get('amount') or 0) > 0

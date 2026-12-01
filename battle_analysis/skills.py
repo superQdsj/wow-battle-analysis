@@ -17,7 +17,10 @@ AURAS = {
     118038: ('剑在人在','个人减伤'), 97463: ('集结呐喊','团队生命上限'),
     498: ('圣佑术','个人减伤'), 642: ('圣盾术','免疫'),
     108271: ('星界转移','个人减伤'), 381755: ('Primordial Bond','生命上限增益'),
-    1966: ('佯攻','个人减伤'), 31224: ('暗影斗篷','抗法术'), 5277: ('闪避','仅时间重叠'),
+    # 5277 Evasion: base attribute is physical dodge (0 dodges observed on non-melee boss abilities);
+    # Phase 20/22 observed conditional ~20% median magic AoE reduction in sampled pulls, but talent
+    # provenance (e.g. Elusiveness) is unconfirmed without CombatantInfo (ISS-010 / ISS-018).
+    1966: ('佯攻','个人减伤'), 31224: ('暗影斗篷','抗法术'), 5277: ('闪避','物理闪避／样本见条件减伤（来源待证实）'),
     386237: ('Fade to Nothing','天赋减伤'), 31884: ('复仇之怒','治疗爆发'),
     31821: ('光环掌握','团队技能，仅见施法者 Buff'), 6940: ('牺牲祝福','外部转伤'),
     432496: ('神圣壁垒','护盾 Buff'), 1307578: ('Soulcoil Barrier','护盾 Buff'),
@@ -34,6 +37,8 @@ CAST_TO_AURA = {
 }
 CAST_TO_HEAL = {49998:45470, 1295247:1295247, 19750:19750, 82326:82326,
                 85673:85673, 20473:25914}
+# 31616 Nature's Guardian is a passive reactive heal triggered only AFTER surviving a drop below 35% HP;
+# it cannot prevent a single-hit lethal strike exceeding max HP (ISS-007).
 RECOVERY = {45470:'灵界打击', 1295247:'治疗药水', 31616:'自然守护者', 202147:'复苏之风'}
 # Existing supporting records retained for coverage without guessing their exact trigger.
 SUPPORT = {195181,77535,207203,391519,391527,434034,379017,1295147,1287955,
@@ -56,8 +61,24 @@ HEALER_SPOTLIGHT_CASTS = {6940,432459,1291894,1254339,633,391528,740}
 # Emit these callouts for non-healers only when the cross-spec rules are enabled.
 SUPPORT_CASTS = {6940,432459}
 SPOTLIGHT_ABSORBS = {48707,432607,1307578,1255200,386208,235450,1309497,209388,229976,740}
-ABSORB_LABELS = {1309497:'延后结算'}
 DEFERRED_DAMAGE_EFFECTS = {1309786:1309497}
+# Percentage damage reductions logged by WoW Midnight as WCL ``absorbed`` events (not shield pools, ISS-012).
+PERCENT_DR_ABSORBS = frozenset({386208, 206967})
+DEFERRED_DAMAGE_ABSORBS = frozenset(DEFERRED_DAMAGE_EFFECTS.values())
+ABSORB_LABELS = {
+    1309497: '延后结算',
+    386208: '百分比减伤(日志记为吸收)',
+    206967: '百分比减伤(日志记为吸收)',
+}
+
+
+def absorb_kind(ability_id):
+    """Classify a WCL ``absorbed`` event as shield_absorb, percent_damage_reduction, or deferred_damage."""
+    if ability_id in PERCENT_DR_ABSORBS:
+        return 'percent_damage_reduction'
+    if ability_id in DEFERRED_DAMAGE_ABSORBS:
+        return 'deferred_damage'
+    return 'shield_absorb'
 
 CROSS_SPEC_AURAS = {
     31850: ('炽热防御者','个人减伤'), 389539: ('Sentinel','个人减伤／生命上限'),

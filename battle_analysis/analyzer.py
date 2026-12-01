@@ -6,8 +6,8 @@ are re-exported here for existing callers.
 """
 from collections import defaultdict
 from . import damage_done, responses, skills
-from .buffs import NOT_CONFIRMED, boundaries, buff_intervals, covers  # noqa: F401  (re-exported)
-from .events import Pull
+from .buffs import NOT_CONFIRMED, boundaries, buff_intervals, covers, covers_damage  # noqa: F401  (re-exported)
+from .events import Pull, is_lethal_damage
 from .mechanics import source_actors, targets_for
 
 def waves_from_events(casts, damage, window, tolerance):
@@ -159,8 +159,11 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
         match = closest_absorb(event, waves, rule['absorbMatchMs'])
         if match:
             wave, pulse, hit = match
-            wave['absorbs'].append({'pulse':pulse, 'event':event, 'hitRef':hit['ref'],
-                                    'deltaMs':event['timestamp']-hit['timestamp']})
+            row = {'pulse':pulse, 'event':event, 'hitRef':hit['ref'],
+                   'deltaMs':event['timestamp']-hit['timestamp']}
+            if not legacy:
+                row['absorbKind'] = skills.absorb_kind(event['abilityGameID'])
+            wave['absorbs'].append(row)
         else:
             unmatched_absorbs.append(event)
     active = buff_intervals(view.party_buffs(), skill_config.stack_auras)
@@ -194,7 +197,7 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
                     continue
                 states, mismatched = [], []
                 for i, e in player_hits:
-                    evidence = covers(interval, e)
+                    evidence = covers_damage(interval, e, lethal=is_lethal_damage(e))
                     if (evidence not in NOT_CONFIRMED
                             and skill_config.school_mismatch(interval['abilityID'], e['abilityGameID'], view.schools)):
                         mismatched.append({'pulse':i, 'evidence':evidence, 'hitRef':e['ref'],
@@ -277,13 +280,17 @@ def analyze(loaded, encounter_config, rule, *, baseline_streams=None, effect_cac
     if effect is not None:
         damage_done.enrich(results, meta, fight, pull, effect, effect_cache)
     unknown = audit_unknown(streams, party, names, baseline_streams, auras, cast_to_aura, cast_to_heal, support, mechanic_absorbs)
+    rules = {'castAbilityID':rule['castSpellIds'][0] if len(cast_ids)==1 else rule['castSpellIds'],
+             'damageAbilityID':rule['damageSpellIds'][0] if len(damage_ids)==1 else rule['damageSpellIds'],
+             'associationMs':rule['matchWindowMs'],'pulseSpreadMs':tolerance,
+             'reviewedAdditions':True,'absorbMatchMs':rule['absorbMatchMs']}
+    if not legacy:
+        rules['healWindowMs'] = [-10000, 5000]
+        rules['healWindowPolicy'] = 'unattributed_time_context_overlapping_across_mechanics'
     data = {'reportCode':meta['code'],'fightID':fight_id,'pull':pull,
             'bossActorID':next(iter(bosses)) if len(bosses)==1 else sorted(bosses),'party':party,
             'startReportMs':start,'durationMs':end-start,'logVersion':master['logVersion'],'gameVersion':master['gameVersion'],
-            'rules':{'castAbilityID':rule['castSpellIds'][0] if len(cast_ids)==1 else rule['castSpellIds'],
-                     'damageAbilityID':rule['damageSpellIds'][0] if len(damage_ids)==1 else rule['damageSpellIds'],
-                     'associationMs':rule['matchWindowMs'],'pulseSpreadMs':tolerance,
-                     'reviewedAdditions':True,'absorbMatchMs':rule['absorbMatchMs']},'rounds':results,
+            'rules':rules,'rounds':results,
             'unmatchedDamage':unmatched_damage,'unmatchedAbsorbs':unmatched_absorbs,'unknown':unknown}
     deferred = [event for event in streams['damage-taken']
                 if event['abilityGameID'] in skills.DEFERRED_DAMAGE_EFFECTS
@@ -365,19 +372,20 @@ def matrix(data, names, title, skill_config=skills.BASE):
             label = names.get(ability, str(ability)) if ability in auras or ability in support else f'待确认 {names.get(ability,ability)}'
             metric = skills.ABSORB_LABELS.get(ability, '实吸')
             parts.append(f'{label} {metric} {len(pulses)}/{total} · {amount:,}')
-        healed=defaultdict(int)
-        for row in player['heals']['during']:
-            event=row['event']
-            ability=event['abilityGameID']
-            if ability in recovery and (event['sourceID']==actor or ability==633):
-                healed[ability]+=event.get('amount',0)
-        parts.extend(f'{recovery[ability]} {amount:,}' for ability,amount in healed.items() if amount)
-        for phase, label in (('before','前'), ('after','后')):
-            for row in player['heals'][phase]:
-                event = row['event']
-                ability = event['abilityGameID']
-                if row['cast'] and ability != 45470 and ability in recovery and event['amount']:
-                    parts.append(f'{label}{recovery[ability]} {(event["timestamp"]-start)/1000:.3f}s · {event["amount"]:,}')
+        if first is not None:
+            healed=defaultdict(int)
+            for row in player['heals']['during']:
+                event=row['event']
+                ability=event['abilityGameID']
+                if ability in recovery and (event['sourceID']==actor or ability==633):
+                    healed[ability]+=event.get('amount',0)
+            parts.extend(f'{recovery[ability]} {amount:,}' for ability,amount in healed.items() if amount)
+            for phase, label in (('before','前'), ('after','后')):
+                for row in player['heals'][phase]:
+                    event = row['event']
+                    ability = event['abilityGameID']
+                    if row['cast'] and ability != 45470 and ability in recovery and event['amount']:
+                        parts.append(f'{label}{recovery[ability]} {(event["timestamp"]-start)/1000:.3f}s · {event["amount"]:,}')
         is_healer = party[actor]['spec'] in skills.HEALER_SPECS
         callouts = (skills.HEALER_SPOTLIGHT_CASTS if is_healer else skills.SUPPORT_CASTS) | skills.ADDITIONAL_SUPPORT_CASTS
         for cast in round_data['nearbyProtectionCasts']:
@@ -401,8 +409,10 @@ def matrix(data, names, title, skill_config=skills.BASE):
     header=['轮次·首至末段']+[f'{party[i]["spec"]} · {party[i]["name"]}' for i in ids]
     lines=[f'# {title} · {data["reportCode"]}（Fight {data["fightID"]}）','',
            '秒数以 Boss 开战为零点。“前／后”相对该玩家首笔记录，表中覆盖代表时序。',
-           '伤害窗回血以该轮首末正伤害为界。详见同目录 evidence.json。','',
-           '| '+' | '.join(header)+' |','| '+' | '.join(['---']*len(header))+' |']
+           '伤害窗回血以该轮首末正伤害为界。详见同目录 evidence.json。']
+    if 'mechanic' in data:
+        lines.append('注：evidence.json 的 heals 为 [-10s, +5s] 宽时序上下文窗，跨机制重叠且未去重；被动反应治疗（如自然守护者）仅在受击存活后触发，不能防止单发秒杀。')
+    lines.extend(['', '| '+' | '.join(header)+' |','| '+' | '.join(['---']*len(header))+' |'])
     for r in data['rounds']:
         label = f'{r["round"]} · {r["firstMs"]/1000:.3f}–{r["lastMs"]/1000:.3f}s' if r['firstMs'] is not None else f'{r["round"]} · 无匹配伤害'
         if 'targeting' in r:

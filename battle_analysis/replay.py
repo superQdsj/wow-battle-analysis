@@ -20,8 +20,8 @@ from itertools import combinations
 import json
 
 from battle_analysis import analyzer, mechanics, paths, skills, validator
-from battle_analysis.buffs import NOT_CONFIRMED, buff_intervals, covers, index_by
-from battle_analysis.events import Pull, by_field, hit_batches, select
+from battle_analysis.buffs import NOT_CONFIRMED, buff_intervals, covers_damage, index_by
+from battle_analysis.events import Pull, by_field, hit_batches, is_lethal_damage, select
 from battle_analysis.pipeline import write_json
 
 MECHANICS_PATH = paths.DUNGEON_MECHANICS
@@ -165,7 +165,7 @@ def allocation(loaded, results, cooldown_models, settings, config=skills.BASE):
                 for ref in row['hitRefs']:
                     hit = damage_index[ref]
                     for interval in intervals_by_target.get(hit['targetID'], ()):
-                        if (covers(interval, hit) in NOT_CONFIRMED
+                        if (covers_damage(interval, hit, lethal=is_lethal_damage(hit)) in NOT_CONFIRMED
                                 or config.school_mismatch(interval['abilityID'], hit['abilityGameID'], view.schools)):
                             continue
                         cast = analyzer.link_cast_to_interval(interval, by_actor, config.cast_to_aura, policy=config)

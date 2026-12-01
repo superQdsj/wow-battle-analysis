@@ -29,6 +29,8 @@ NO_REMOVAL_OBSERVED = 'no_removal_observed'
 OUTSIDE = 'outside'
 UNKNOWN = 'unknown'
 NOT_CONFIRMED = frozenset({OUTSIDE, UNKNOWN})
+DEATH_STRIP_BOUNDARY_MS = 10
+DEATH_STRIP_EVIDENCE = 'snapshot_and_death_strip_boundary'
 
 
 def buff_intervals(events, stack_auras=frozenset(), *, key=DEFAULT_KEY):
@@ -118,6 +120,14 @@ def snapshot_after_removal(interval, hit, grace_ms):
     end = interval['end']
     return (end is not None and snapshot_names(hit, interval['abilityID'])
             and 0 < hit['timestamp'] - end <= grace_ms)
+
+
+def covers_damage(interval, hit, *, lethal=False, death_grace_ms=DEATH_STRIP_BOUNDARY_MS):
+    """Classify a damage event against an interval, applying death-strip grace only to lethal hits."""
+    state = covers(interval, hit)
+    if state == OUTSIDE and lethal and snapshot_after_removal(interval, hit, death_grace_ms):
+        return DEATH_STRIP_EVIDENCE
+    return state
 
 
 def active_spans(intervals, *, window_end):

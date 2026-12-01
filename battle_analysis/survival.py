@@ -2,7 +2,7 @@
 from collections import defaultdict
 
 from . import analyzer, buffs, skills
-from .events import Pull
+from .events import Pull, has_target_hp, is_lethal_damage
 
 BATTLE_REZ_SPELLS = {
     61999: 'Raise Ally',
@@ -27,24 +27,10 @@ MISSING_DATA_NOTES = [
     'No WCL Debuffs stream cached; player debuff state is only partially observable via DamageTaken and Healing streams.',
 ]
 
-DEATH_STRIP_BOUNDARY_MS = 10
+DEATH_STRIP_BOUNDARY_MS = buffs.DEATH_STRIP_BOUNDARY_MS
 ABSORB_MATCH_WINDOW_MS = 50
 REZ_MATCH_WINDOW_MS = 30000
 CHEAT_DEATH_FOLLOWUP_LETHAL_MS = 10000
-
-
-def has_target_hp(event):
-    """Return True only when the event carries valid target hitPoints and maxHitPoints."""
-    expected_actor = 1 if event.get('sourceID') == event.get('targetID') else 2
-    max_hp = event.get('maxHitPoints')
-    return (
-        event.get('resourceActor') == expected_actor
-        and 'hitPoints' in event
-        and 'maxHitPoints' in event
-        and event['hitPoints'] is not None
-        and max_hp is not None
-        and max_hp > 0
-    )
 
 
 def _hp_pct(event):
@@ -69,10 +55,7 @@ def _mitigation_pct(hit):
     return None
 
 
-def _is_lethal_damage(event):
-    if (event.get('overkill') or 0) > 0:
-        return True
-    return has_target_hp(event) and event['hitPoints'] == 0 and (event.get('amount') or 0) > 0
+_is_lethal_damage = is_lethal_damage
 
 
 def _matching_absorbs(hit, healing_absorbs_by_target, tolerance_ms=ABSORB_MATCH_WINDOW_MS):
@@ -109,9 +92,7 @@ def _active_defensives_for_hit(hit, intervals_by_target, casts_by_source, party,
         aid = interval['abilityID']
         if aid not in watched:
             continue
-        cov = buffs.covers(interval, hit)
-        if cov == buffs.OUTSIDE and buffs.snapshot_after_removal(interval, hit, DEATH_STRIP_BOUNDARY_MS):
-            cov = 'snapshot_and_death_strip_boundary'
+        cov = buffs.covers_damage(interval, hit, lethal=is_lethal_damage(hit), death_grace_ms=DEATH_STRIP_BOUNDARY_MS)
         if cov in buffs.NOT_CONFIRMED or skill_config.school_mismatch(aid, hit['abilityGameID'], schools):
             continue
         cast = analyzer.link_cast_to_interval(interval, casts_by_source, skill_config.cast_to_aura, policy=skill_config)

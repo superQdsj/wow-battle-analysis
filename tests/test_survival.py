@@ -304,6 +304,27 @@ class SurvivalOfflineCacheIntegrationTests(unittest.TestCase):
         self.assertEqual(res['summary']['cheatDeathCount'], 0)
         self.assertEqual(res['events'], [])
 
+    def test_cheat_death_trigger_does_not_get_death_strip_grace(self):
+        loaded = make_loaded(
+            damage=[
+                ev(
+                    'dmg-purg', 149840, 'damage', 10, 1, 1,
+                    amount=973400, absorbed=1121193, mitigated=851297, unmitigatedAmount=2945890,
+                    hitPoints=1, maxHitPoints=1748665, resourceActor=2, buffs='1966.',
+                ),
+            ],
+            buffs=[
+                ev('buff-apply', 148000, 'applybuff', 1, 1, 1966),
+                ev('buff-remove', 149839, 'removebuff', 1, 1, 1966),
+            ],
+            healing=[
+                ev('abs-purg', 149840, 'absorbed', 1, 1, 114556, amount=542024, attackerID=10, extraAbilityGameID=1),
+            ],
+        )
+        res = survival.analyze_survival(loaded)
+        self.assertEqual(res['summary']['cheatDeathCount'], 1)
+        self.assertEqual(res['events'][0]['activeDefensives'], [])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -21,7 +21,8 @@ def guide_input(title, rule, statistics, anomalies, regression):
         f'# {title} · {rule["name"]} · +{statistics["selection"]["keyLevel"]} 攻略输入', '',
         '按轮写出可执行建议，并把实测事实、战术推断与操作建议分开。引用队号、轮次和原始证据；'
         '分母只涵盖有效样本与已观察伤害段。零伤害记录计入观察，缺段保留为未知。',
-        '闪避仅表示时间重叠。光环掌握的证据来自骑士自身 Buff 和团队伤害窗口。'
+        '闪避为物理闪避技能；样本对魔法 AoE 观测到条件性减伤（约 20% 中位，天赋来源缺 CombatantInfo 未证实），'
+        '不可当作无条件固定减伤或替代斗篷。光环掌握的证据来自骑士自身 Buff 和团队伤害窗口。'
         '饰品盾只统计指定技能的已匹配实吸，未知技能的实吸与技能分类分开记录。', '',
         f'机制施法 ID {rule["castSpellIds"]}，伤害 ID {rule["damageSpellIds"]}。'
         f'分段容差 {rule["pulseToleranceMs"]} ms，吸收匹配容差 {rule["absorbMatchMs"]} ms。', '',

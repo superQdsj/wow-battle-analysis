@@ -206,6 +206,14 @@ def run(output, *, effect_cache=None):
 
     cohort = {
         'bossNames': {str(bid): mechanics.encounter(encounters, bid)[1]['title'] for bid in catalog},
+        'dataScope': {
+            'excludesMeleeAutoAttacks': True,
+            'meleeNote': 'Only catalogued boss/add mechanics are analyzed (abilityGameID=1 melee auto-attacks are excluded; not a complete tank damage-taken or Blood Shield consumption model, ISS-015).',
+            'missingWclStreams': ['Interrupts', 'Dispels', 'Debuffs', 'CombatantInfo', 'Deaths'],
+            'missingStreamNote': 'Interrupt attribution, dispels, debuff/bleed removal, and talent provenance are not directly verifiable from cached streams (ISS-018).',
+            'healWindowPolicy': 'evidence.json heals use a [-10s, +5s] overlapping time-context window across mechanics and are not deduplicated (ISS-007).',
+            'rawDamageNote': 'rawDamage = amount + absorbed includes percentage DR logged as WCL absorbed events (386208, 206967); distinguish shield absorbs via absorbKind == shield_absorb (ISS-012).',
+        },
         'teams': [],
     }
     all_player_names = defaultdict(set)

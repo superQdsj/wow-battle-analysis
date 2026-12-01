@@ -356,5 +356,78 @@ class ReplayTests(unittest.TestCase):
         self.assertTrue(all(round_data['lifecycle']['completeness'] for round_data in evidence['rounds']))
 
 
+class Phase23CleanupTests(unittest.TestCase):
+    def test_covers_damage_applies_death_strip_grace_only_to_lethal_with_snapshot(self):
+        from battle_analysis.events import is_lethal_damage
+
+        known, = buffs.buff_intervals([ev(100, 'applybuff'), ev(500, 'removebuff')])
+        lethal_hit = hit(501, [AURA], amount=600000, overkill=30000, hitPoints=0, maxHitPoints=900000, resourceActor=2)
+        non_lethal_hit = hit(501, [AURA], amount=100000, overkill=0, hitPoints=500000, maxHitPoints=900000, resourceActor=2)
+        lethal_no_snap = hit(501, (), amount=600000, overkill=30000, hitPoints=0, maxHitPoints=900000, resourceActor=2)
+
+        self.assertTrue(is_lethal_damage(lethal_hit))
+        self.assertFalse(is_lethal_damage(non_lethal_hit))
+        self.assertEqual(buffs.covers_damage(known, lethal_hit, lethal=True), buffs.DEATH_STRIP_EVIDENCE)
+        self.assertEqual(buffs.covers_damage(known, non_lethal_hit, lethal=False), buffs.OUTSIDE)
+        self.assertEqual(buffs.covers_damage(known, lethal_no_snap, lethal=True), buffs.OUTSIDE)
+
+    def test_iss001_analyzer_and_survival_agree_on_team01_quaking_leap_death(self):
+        from battle_analysis import analyzer, mechanics
+
+        _, loaded = cohort_pull('team-01', 2143)
+        _, encounter = mechanics.encounter(mechanics.read_config(), 2143)
+        spec = next(spec for spec in replay.load_catalog()[2143] if spec['key'] == 'quake')
+        config = replay.skill_config(replay.load_settings())
+        evidence = analyzer.analyze(loaded, encounter, replay.engine_rule(spec, encounter), skill_config=config)
+        rogue_id = str(next(aid for aid, info in evidence['party'].items() if info['spec'] == 'Subtlety'))
+        incoming = {row['abilityID']: row['hitCoverage'] for row in evidence['rounds'][0]['players'][rogue_id]['incoming']}
+        self.assertEqual(incoming[1966][0]['evidence'], buffs.DEATH_STRIP_EVIDENCE)
+        self.assertEqual(incoming[157128][0]['evidence'], buffs.DEATH_STRIP_EVIDENCE)
+
+    def test_iss007_unhit_player_recovery_suppressed_in_matrix_and_rules_marked(self):
+        from battle_analysis import analyzer, mechanics
+
+        _, loaded = cohort_pull('team-01', 2140)
+        _, encounter = mechanics.encounter(mechanics.read_config(), 2140)
+        spec = next(spec for spec in replay.load_catalog()[2140] if spec['key'] == 'sever')
+        config = replay.skill_config(replay.load_settings())
+        evidence = analyzer.analyze(loaded, encounter, replay.engine_rule(spec, encounter), skill_config=config)
+        self.assertEqual(evidence['rules']['healWindowMs'], [-10000, 5000])
+        self.assertIn('overlapping_across_mechanics', evidence['rules']['healWindowPolicy'])
+        names = {row['gameID']: row['name'] for row in loaded[3]['abilities']}
+        rendered = analyzer.matrix(evidence, names, spec['name'], config)
+        table_lines = [line for line in rendered.splitlines() if line.startswith('|')]
+        self.assertTrue(all('自然守护者' not in line for line in table_lines))
+        self.assertIn('不能防止单发秒杀', rendered)
+
+    def test_iss010_evasion_knowledge_synced_with_provenance_boundary(self):
+        settings = replay.load_settings()
+        self.assertNotEqual(skills.BASE.auras[5277][1], '仅时间重叠')
+        note = settings['verifiedSkillNotes']['5277']
+        self.assertIn('20.0%', note['observedMitigation'])
+        self.assertIn('CombatantInfo', note['unconfirmedProvenance'])
+
+    def test_iss012_percent_dr_absorbs_classified_and_labeled(self):
+        from battle_analysis import analyzer, mechanics
+
+        self.assertEqual(skills.absorb_kind(386208), 'percent_damage_reduction')
+        self.assertEqual(skills.absorb_kind(206967), 'percent_damage_reduction')
+        self.assertEqual(skills.absorb_kind(1309497), 'deferred_damage')
+        self.assertEqual(skills.absorb_kind(48707), 'shield_absorb')
+
+        _, loaded = cohort_pull('team-01', 2140)
+        _, encounter = mechanics.encounter(mechanics.read_config(), 2140)
+        spec = next(spec for spec in replay.load_catalog()[2140] if spec['key'] == 'sever')
+        config = replay.skill_config(replay.load_settings())
+        evidence = analyzer.analyze(loaded, encounter, replay.engine_rule(spec, encounter), skill_config=config)
+        names = {row['gameID']: row['name'] for row in loaded[3]['abilities']}
+        rendered = analyzer.matrix(evidence, names, spec['name'], config)
+        self.assertIn('百分比减伤(日志记为吸收)', rendered)
+        self.assertNotIn('Defensive Stance 实吸', rendered)
+        absorbs = [row for r in evidence['rounds'] for p in r['players'].values() for row in p['absorbs']]
+        self.assertTrue(any(row['event']['abilityGameID'] == 386208 and row['absorbKind'] == 'percent_damage_reduction'
+                            for row in absorbs))
+
+
 if __name__ == '__main__':
     unittest.main()
