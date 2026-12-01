@@ -776,6 +776,1514 @@
         }
       },
       "knownTrashAbilities": {}
+    },
+    "2609": {
+      "name": "Melidrussa Chillworn",
+      "dungeon": "Ruby Life Pools",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/ruby-life-pools-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        188252
+      ],
+      "encounterAddNpcIds": [
+        189893
+      ],
+      "knownTrashNpcIds": [
+        187894,
+        187969,
+        188011,
+        188067
+      ],
+      "intermissionRules": {
+        "startAbility": "awaken_whelps",
+        "resumeAbilities": [
+          "frigid_shard",
+          "hailburst",
+          "chillstorm"
+        ]
+      },
+      "observationNotes": [
+        "The two intermissions begin at observed Awaken Whelps casts and end at the next Frigid Shard, Hailburst or Chillstorm. The pull logs do not expose the trigger or the exact shield-break time.",
+        "Frigid Shard is interruptible filler. Its cast-attempt intervals are reported separately from the Hailburst and Chillstorm cycle."
+      ],
+      "abilities": {
+        "frigid_shard": {
+          "canonicalName": "Frigid Shard",
+          "spellIds": [
+            372808
+          ],
+          "anchorSpellIds": [
+            372808
+          ],
+          "sourceNpcIds": [
+            188252
+          ],
+          "roles": {
+            "372808": "cast_and_damage"
+          },
+          "category": "tank_buster",
+          "wowheadUrl": "https://www.wowhead.com/spell=372808",
+          "summary": "Interruptible Physical hit on the current target.",
+          "scheduled": false
+        },
+        "hailburst": {
+          "canonicalName": "Hailburst",
+          "spellIds": [
+            396044
+          ],
+          "anchorSpellIds": [
+            396044
+          ],
+          "sourceNpcIds": [
+            188252
+          ],
+          "roles": {
+            "396044": "cast_and_damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=396044",
+          "summary": "A group-wide Frost pulse that launches Hailbombs."
+        },
+        "hailbombs": {
+          "canonicalName": "Hailbombs",
+          "spellIds": [
+            384024
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            188252
+          ],
+          "roles": {
+            "384024": "damage_and_debuff"
+          },
+          "category": "ground_hazard",
+          "wowheadUrl": "https://www.wowhead.com/spell=384024",
+          "summary": "The mines explode on contact and reduce haste."
+        },
+        "chillstorm": {
+          "canonicalName": "Chillstorm",
+          "spellIds": [
+            372851,
+            397077,
+            383925
+          ],
+          "anchorSpellIds": [
+            372851
+          ],
+          "sourceNpcIds": [
+            188252
+          ],
+          "roles": {
+            "372851": "cast",
+            "397077": "per_target_effect_cast_and_damage",
+            "383925": "damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=372851",
+          "summary": "A Frost storm pulls players in, ticks, then explodes."
+        },
+        "awaken_whelps": {
+          "canonicalName": "Awaken Whelps",
+          "spellIds": [
+            373046
+          ],
+          "anchorSpellIds": [
+            373046
+          ],
+          "sourceNpcIds": [
+            188252
+          ],
+          "roles": {
+            "373046": "cast"
+          },
+          "category": "intermission",
+          "wowheadUrl": "https://www.wowhead.com/spell=373046",
+          "summary": "Calls Infused Whelps into the fight.",
+          "scheduled": false,
+          "summonsNpcIds": [
+            189893
+          ]
+        },
+        "frost_overload": {
+          "canonicalName": "Frost Overload",
+          "spellIds": [
+            373680,
+            373688
+          ],
+          "anchorSpellIds": [
+            373680
+          ],
+          "sourceNpcIds": [
+            188252
+          ],
+          "roles": {
+            "373680": "channel",
+            "373688": "periodic_damage"
+          },
+          "category": "intermission",
+          "wowheadUrl": "https://www.wowhead.com/spell=373680",
+          "summary": "An Ice Bulwark protects the boss while escalating Frost damage pulses.",
+          "scheduled": false
+        },
+        "ice_bulwark": {
+          "canonicalName": "Ice Bulwark",
+          "spellIds": [
+            372988
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            188252
+          ],
+          "roles": {
+            "372988": "absorb_aura"
+          },
+          "category": "absorb",
+          "wowheadUrl": "https://www.wowhead.com/spell=372988",
+          "summary": "Absorbs 10% of the boss maximum health.",
+          "note": "The spell appears in master data only. Frost Overload provides indirect evidence."
+        },
+        "cold_claws": {
+          "canonicalName": "Cold Claws",
+          "spellIds": [
+            1305234
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            189893
+          ],
+          "roles": {
+            "1305234": "damage_and_debuff"
+          },
+          "category": "add_attack",
+          "wowheadUrl": "https://www.wowhead.com/spell=1305234",
+          "summary": "Infused Whelp attacks build stacks toward Frozen Solid."
+        }
+      },
+      "knownTrashAbilities": {
+        "1305225": {
+          "name": "Tectonic Strike",
+          "wowheadUrl": "https://www.wowhead.com/spell=1305225",
+          "role": "co_pulled_trash"
+        },
+        "1307205": {
+          "name": "Earthbound's Imprint",
+          "wowheadUrl": "https://www.wowhead.com/spell=1307205",
+          "role": "co_pulled_trash"
+        },
+        "372743": {
+          "name": "Ice Shield",
+          "wowheadUrl": "https://www.wowhead.com/spell=372743",
+          "role": "co_pulled_trash"
+        },
+        "371984": {
+          "name": "Frostbolt",
+          "wowheadUrl": "https://www.wowhead.com/spell=371984",
+          "role": "co_pulled_trash"
+        },
+        "1305234": {
+          "name": "Cold Claws",
+          "wowheadUrl": "https://www.wowhead.com/spell=1305234",
+          "role": "co_pulled_trash"
+        }
+      }
+    },
+    "2606": {
+      "name": "Kokia Blazehoof",
+      "dungeon": "Ruby Life Pools",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/ruby-life-pools-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        189232
+      ],
+      "encounterAddNpcIds": [
+        189886
+      ],
+      "knownTrashNpcIds": [
+        190206,
+        190205,
+        190207
+      ],
+      "playerEnvironmentSpellIds": [
+        388598
+      ],
+      "observationNotes": [
+        "Wowhead ties Ritual of Blazebinding to 100 energy. The logs establish cast cadence; the energy value is not captured.",
+        "The Firestorms cast Blaze Volley and Inferno. A Volley start without a completion has an unresolved outcome unless linked to an interrupt."
+      ],
+      "abilities": {
+        "ritual_of_blazebinding": {
+          "canonicalName": "Ritual of Blazebinding",
+          "spellIds": [
+            372863,
+            1309540
+          ],
+          "anchorSpellIds": [
+            372863
+          ],
+          "sourceNpcIds": [
+            189232
+          ],
+          "roles": {
+            "372863": "cast",
+            "1309540": "impact_damage"
+          },
+          "category": "add_summon",
+          "wowheadUrl": "https://www.wowhead.com/spell=372863",
+          "summary": "Summons a Blazebound Firestorm and damages nearby players.",
+          "summonsNpcIds": [
+            189886
+          ]
+        },
+        "molten_boulder": {
+          "canonicalName": "Molten Boulder",
+          "spellIds": [
+            372107
+          ],
+          "anchorSpellIds": [
+            372107
+          ],
+          "sourceNpcIds": [
+            189232
+          ],
+          "roles": {
+            "372107": "cast_and_damage"
+          },
+          "category": "projectile",
+          "wowheadUrl": "https://www.wowhead.com/spell=372107",
+          "summary": "A rolling boulder hits players and leaves Scorched Earth."
+        },
+        "searing_blows": {
+          "canonicalName": "Searing Blows",
+          "spellIds": [
+            372858,
+            372859
+          ],
+          "anchorSpellIds": [
+            372858
+          ],
+          "sourceNpcIds": [
+            189232
+          ],
+          "roles": {
+            "372858": "channel",
+            "372859": "strike_damage"
+          },
+          "category": "tank_buster",
+          "wowheadUrl": "https://www.wowhead.com/spell=372858",
+          "summary": "Four strikes apply Searing Wounds to the current target."
+        },
+        "searing_wounds": {
+          "canonicalName": "Searing Wounds",
+          "spellIds": [
+            372860
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            189232
+          ],
+          "roles": {
+            "372860": "periodic_damage"
+          },
+          "category": "dot",
+          "wowheadUrl": "https://www.wowhead.com/spell=372860",
+          "summary": "A stacking Fire damage effect from Searing Blows."
+        },
+        "scorched_earth": {
+          "canonicalName": "Scorched Earth",
+          "spellIds": [
+            372820
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            0,
+            189232,
+            189886
+          ],
+          "roles": {
+            "372820": "ground_damage"
+          },
+          "category": "ground_hazard",
+          "wowheadUrl": "https://www.wowhead.com/spell=372820",
+          "summary": "Ground fire left by Molten Boulder and Burnout."
+        },
+        "inferno": {
+          "canonicalName": "Inferno",
+          "spellIds": [
+            384823
+          ],
+          "anchorSpellIds": [
+            384823
+          ],
+          "sourceNpcIds": [
+            189886
+          ],
+          "roles": {
+            "384823": "cast_and_damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=384823",
+          "summary": "Group-wide Fire damage followed by a stacking DoT.",
+          "intervalByActor": true
+        },
+        "blaze_volley": {
+          "canonicalName": "Blaze Volley",
+          "spellIds": [
+            373017
+          ],
+          "anchorSpellIds": [
+            373017
+          ],
+          "sourceNpcIds": [
+            189886
+          ],
+          "roles": {
+            "373017": "cast_and_damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=373017",
+          "summary": "Interruptible group-wide Fire damage.",
+          "intervalByActor": true
+        },
+        "burnout": {
+          "canonicalName": "Burnout",
+          "spellIds": [
+            373087
+          ],
+          "anchorSpellIds": [
+            373087
+          ],
+          "sourceNpcIds": [
+            189886
+          ],
+          "roles": {
+            "373087": "cast_and_damage"
+          },
+          "category": "add_death",
+          "wowheadUrl": "https://www.wowhead.com/spell=373087",
+          "summary": "The dying Firestorm explodes and leaves Scorched Earth."
+        }
+      },
+      "knownTrashAbilities": {
+        "385536": {
+          "name": "Flaming Barrage",
+          "wowheadUrl": "https://www.wowhead.com/spell=385536",
+          "role": "co_pulled_trash"
+        },
+        "385567": {
+          "name": "Flaming Barrage",
+          "wowheadUrl": "https://www.wowhead.com/spell=385567",
+          "role": "co_pulled_trash"
+        },
+        "1305865": {
+          "name": "Flaming Barrage",
+          "wowheadUrl": "https://www.wowhead.com/spell=1305865",
+          "role": "co_pulled_trash"
+        },
+        "373972": {
+          "name": "Blaze of Glory",
+          "wowheadUrl": "https://www.wowhead.com/spell=373972",
+          "role": "co_pulled_trash"
+        },
+        "384194": {
+          "name": "Cinderbolt",
+          "wowheadUrl": "https://www.wowhead.com/spell=384194",
+          "role": "co_pulled_trash"
+        },
+        "373693": {
+          "name": "Living Bomb",
+          "wowheadUrl": "https://www.wowhead.com/spell=373693",
+          "role": "co_pulled_trash"
+        },
+        "1307372": {
+          "name": "Fiery Demise",
+          "wowheadUrl": "https://www.wowhead.com/spell=1307372",
+          "role": "co_pulled_trash"
+        }
+      }
+    },
+    "2623": {
+      "name": "Kyrakka and Erkhart Stormvein",
+      "dungeon": "Ruby Life Pools",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/ruby-life-pools-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        190484,
+        190485
+      ],
+      "encounterAddNpcIds": [],
+      "knownTrashNpcIds": [
+        197509
+      ],
+      "phaseRules": {
+        "openingNpcIds": [
+          190484,
+          190485
+        ],
+        "openingPhaseKey": "Airborne",
+        "transitions": [
+          {
+            "ability": "inferno_spit",
+            "phaseKey": "Grounded",
+            "anchorSpellId": 381605
+          }
+        ],
+        "persistentNpcIds": [
+          190485
+        ]
+      },
+      "analyzeBossesSeparately": true,
+      "observationNotes": [
+        "The first Inferno Spit (Grounded) cast is the observed P2 marker. The journal describes landing when either boss reaches 40% HP; this cache cannot verify that threshold or the precise landing time.",
+        "Erkhart casts in both phases. Stormslam timing drifts relative to Winds of Change and Interrupting Cloudburst.",
+        "Primal Thundercloud appears in non-boss pull metadata too and is classified as co-pulled trash. The relationship to the encounter is uncertain."
+      ],
+      "abilities": {
+        "roaring_firebreath": {
+          "canonicalName": "Roaring Firebreath",
+          "spellIds": [
+            381525
+          ],
+          "anchorSpellIds": [
+            381525
+          ],
+          "sourceNpcIds": [
+            190484
+          ],
+          "roles": {
+            "381525": "cast_and_damage"
+          },
+          "category": "frontal",
+          "wowheadUrl": "https://www.wowhead.com/spell=381525",
+          "summary": "A channel of frontal Fire damage."
+        },
+        "inferno_spit": {
+          "canonicalName": "Inferno Spit",
+          "spellIds": [
+            381602,
+            381605,
+            381862,
+            381864
+          ],
+          "anchorSpellIds": [
+            381602,
+            381605
+          ],
+          "sourceNpcIds": [
+            190484
+          ],
+          "roles": {
+            "381602": "airborne_cast",
+            "381605": "grounded_cast",
+            "381862": "periodic_damage",
+            "381864": "expiry_damage"
+          },
+          "category": "targeted_dot",
+          "wowheadUrl": "https://www.wowhead.com/spell=381602",
+          "summary": "Both phases use a targeted Fire DoT that explodes on expiry and leaves Flaming Embers."
+        },
+        "flaming_embers": {
+          "canonicalName": "Flaming Embers",
+          "spellIds": [
+            384773,
+            1312669
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            0,
+            190484
+          ],
+          "roles": {
+            "384773": "ground_damage",
+            "1312669": "ground_damage"
+          },
+          "category": "ground_hazard",
+          "wowheadUrl": "https://www.wowhead.com/spell=384773",
+          "summary": "Ground fire left when Inferno Spit expires."
+        },
+        "stormslam": {
+          "canonicalName": "Stormslam",
+          "spellIds": [
+            381512,
+            381513,
+            381514,
+            381515
+          ],
+          "anchorSpellIds": [
+            381512
+          ],
+          "sourceNpcIds": [
+            190485
+          ],
+          "roles": {
+            "381512": "cast_and_damage",
+            "381513": "damage",
+            "381514": "damage",
+            "381515": "damage"
+          },
+          "category": "tank_buster",
+          "wowheadUrl": "https://www.wowhead.com/spell=381512",
+          "summary": "Physical and Nature damage with a stacking Nature vulnerability.",
+          "scheduled": false
+        },
+        "winds_of_change": {
+          "canonicalName": "Winds of Change",
+          "spellIds": [
+            381517,
+            381518
+          ],
+          "anchorSpellIds": [
+            381517
+          ],
+          "sourceNpcIds": [
+            190485
+          ],
+          "roles": {
+            "381517": "cast",
+            "381518": "periodic_damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=381517",
+          "summary": "A hurricane pushes players and moves Flaming Embers."
+        },
+        "interrupting_cloudburst": {
+          "canonicalName": "Interrupting Cloudburst",
+          "spellIds": [
+            381516
+          ],
+          "anchorSpellIds": [
+            381516
+          ],
+          "sourceNpcIds": [
+            190485
+          ],
+          "roles": {
+            "381516": "cast_and_damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=381516",
+          "summary": "A group-wide hit that interrupts casting."
+        }
+      },
+      "knownTrashAbilities": {
+        "392399": {
+          "name": "Stormcloud Detonation",
+          "wowheadUrl": "https://www.wowhead.com/spell=392399",
+          "role": "co_pulled_trash"
+        }
+      }
+    },
+    "2124": {
+      "name": "Adderis and Aspix",
+      "dungeon": "Temple of Sethraliss",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/temple-of-sethraliss-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        262530,
+        262822
+      ],
+      "encounterAddNpcIds": [],
+      "knownTrashNpcIds": [
+        134600,
+        134602,
+        134616,
+        134990,
+        134991,
+        134617
+      ],
+      "phaseRules": {
+        "openingNpcIds": [
+          262530,
+          262822
+        ],
+        "openingPhaseKey": "Both bosses",
+        "transitions": [
+          {
+            "ability": "frenzy",
+            "phaseKey": "Frenzy",
+            "activeFromSource": true
+          }
+        ]
+      },
+      "analyzeBossesSeparately": true,
+      "observationNotes": [
+        "Storm Blessed is observed once per boss in every sample. The journal describes a transfer as the pair is injured; no HP threshold is visible here.",
+        "Frenzy is the observed post-partner-loss phase marker. The supplied streams do not contain an Adderis death event, so his exact death time is unavailable.",
+        "Aspix’s opening Gale Force and Tempest Winds cadence has missing cast positions. Gust is frequent filler and is still included in the per-boss intervals."
+      ],
+      "abilities": {
+        "thunder_and_lightning": {
+          "canonicalName": "Thunder and Lightning",
+          "spellIds": [
+            1288087,
+            1288092,
+            1314051
+          ],
+          "anchorSpellIds": [
+            1288087
+          ],
+          "sourceNpcIds": [
+            262530
+          ],
+          "roles": {
+            "1288087": "cast",
+            "1288092": "damage",
+            "1314051": "damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=1288087",
+          "summary": "Split Nature damage followed by a wider hit."
+        },
+        "overload": {
+          "canonicalName": "Overload",
+          "spellIds": [
+            1288428,
+            1308740
+          ],
+          "anchorSpellIds": [
+            1288428
+          ],
+          "sourceNpcIds": [
+            262530
+          ],
+          "roles": {
+            "1288428": "cast",
+            "1308740": "melee_bonus_damage"
+          },
+          "category": "self_buff",
+          "wowheadUrl": "https://www.wowhead.com/spell=1288428",
+          "summary": "Increases attack speed and adds Nature damage to melee."
+        },
+        "gust": {
+          "canonicalName": "Gust",
+          "spellIds": [
+            1288457
+          ],
+          "anchorSpellIds": [
+            1288457
+          ],
+          "sourceNpcIds": [
+            262822
+          ],
+          "roles": {
+            "1288457": "cast_and_damage"
+          },
+          "category": "targeted_dot",
+          "wowheadUrl": "https://www.wowhead.com/spell=1288457",
+          "summary": "Nature damage followed by a short DoT.",
+          "scheduled": false
+        },
+        "gale_force": {
+          "canonicalName": "Gale Force",
+          "spellIds": [
+            1289062,
+            1310712
+          ],
+          "anchorSpellIds": [
+            1289062
+          ],
+          "sourceNpcIds": [
+            262822
+          ],
+          "roles": {
+            "1289062": "cast",
+            "1310712": "damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=1289062",
+          "summary": "Nature damage that pushes players."
+        },
+        "tempest_winds": {
+          "canonicalName": "Tempest Winds",
+          "spellIds": [
+            1288864,
+            1311808
+          ],
+          "anchorSpellIds": [
+            1288864
+          ],
+          "sourceNpcIds": [
+            262822
+          ],
+          "roles": {
+            "1288864": "cast",
+            "1311808": "damage"
+          },
+          "category": "ground_hazard",
+          "wowheadUrl": "https://www.wowhead.com/spell=1288864",
+          "summary": "Leaves persistent silencing and pacifying tempest zones."
+        },
+        "storm_blessed": {
+          "canonicalName": "Storm Blessed",
+          "spellIds": [
+            1310311
+          ],
+          "anchorSpellIds": [
+            1310311
+          ],
+          "sourceNpcIds": [
+            262530,
+            262822
+          ],
+          "roles": {
+            "1310311": "cast"
+          },
+          "category": "conditional_buff",
+          "wowheadUrl": "https://www.wowhead.com/spell=1310311",
+          "summary": "A damage immunity blessing transfers as the pair is injured.",
+          "scheduled": false
+        },
+        "frenzy": {
+          "canonicalName": "Frenzy",
+          "spellIds": [
+            1292035
+          ],
+          "anchorSpellIds": [
+            1292035
+          ],
+          "sourceNpcIds": [
+            262530,
+            262822
+          ],
+          "roles": {
+            "1292035": "instant_cast"
+          },
+          "category": "phase_transition",
+          "wowheadUrl": "https://www.wowhead.com/spell=1292035",
+          "summary": "The survivor enters a frenzy after its partner dies.",
+          "scheduled": false
+        }
+      },
+      "knownTrashAbilities": {
+        "1291262": {
+          "name": "Lightning Bolt",
+          "wowheadUrl": "https://www.wowhead.com/spell=1291262",
+          "role": "co_pulled_trash"
+        },
+        "1292623": {
+          "name": "Sandburst Arrow",
+          "wowheadUrl": "https://www.wowhead.com/spell=1292623",
+          "role": "co_pulled_trash"
+        },
+        "1308113": {
+          "name": "Arrow Barrage",
+          "wowheadUrl": "https://www.wowhead.com/spell=1308113",
+          "role": "co_pulled_trash"
+        },
+        "1308116": {
+          "name": "Arrow Barrage",
+          "wowheadUrl": "https://www.wowhead.com/spell=1308116",
+          "role": "co_pulled_trash"
+        },
+        "1295610": {
+          "name": "Slither Strike",
+          "wowheadUrl": "https://www.wowhead.com/spell=1295610",
+          "role": "co_pulled_trash"
+        },
+        "1295635": {
+          "name": "Slither Strike",
+          "wowheadUrl": "https://www.wowhead.com/spell=1295635",
+          "role": "co_pulled_trash"
+        },
+        "1291399": {
+          "name": "Serrated Charge",
+          "wowheadUrl": "https://www.wowhead.com/spell=1291399",
+          "role": "co_pulled_trash"
+        },
+        "1291468": {
+          "name": "Sunder Slam",
+          "wowheadUrl": "https://www.wowhead.com/spell=1291468",
+          "role": "co_pulled_trash"
+        },
+        "265966": {
+          "name": "Ground Pound",
+          "wowheadUrl": "https://www.wowhead.com/spell=265966",
+          "role": "co_pulled_trash"
+        }
+      }
+    },
+    "2125": {
+      "name": "Merektha",
+      "dungeon": "Temple of Sethraliss",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/temple-of-sethraliss-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        133384
+      ],
+      "encounterAddNpcIds": [
+        263383,
+        134389,
+        134390,
+        134388,
+        134487
+      ],
+      "knownTrashNpcIds": [
+        264785
+      ],
+      "intermissionRules": {
+        "startAbility": "burrow",
+        "resumeAbilities": [
+          "lightning_bite"
+        ],
+        "includeStartInRotation": true
+      },
+      "observationNotes": [
+        "Burrow opens the intermission. The next Lightning Bite marks the observed return to combat; the actual re-entry trigger is not measured.",
+        "The cast rotation repeats within combat segments. Start-to-start elapsed time includes a variable Burrow and is not a fixed period.",
+        "Merektha’s unowned burrow actor (134487) emits Burrowquake and the Burrow hit. Burrowquake is observed directly during these windows."
+      ],
+      "abilities": {
+        "lightning_bite": {
+          "canonicalName": "Lightning Bite",
+          "spellIds": [
+            1290797,
+            1308838
+          ],
+          "anchorSpellIds": [
+            1290797
+          ],
+          "sourceNpcIds": [
+            133384
+          ],
+          "roles": {
+            "1290797": "cast_and_damage",
+            "1308838": "periodic_damage"
+          },
+          "category": "tank_buster",
+          "wowheadUrl": "https://www.wowhead.com/spell=1290797",
+          "summary": "Physical bite followed by Nature damage over time."
+        },
+        "a_knot_of_snakes": {
+          "canonicalName": "A Knot of Snakes",
+          "spellIds": [
+            1290031,
+            263958
+          ],
+          "anchorSpellIds": [
+            1290031
+          ],
+          "sourceNpcIds": [
+            133384,
+            134388
+          ],
+          "roles": {
+            "1290031": "cast",
+            "263958": "channel_effect_and_damage"
+          },
+          "category": "add_summon",
+          "wowheadUrl": "https://www.wowhead.com/spell=1290031",
+          "summary": "A knot of snakes restrains and suffocates a player.",
+          "summonsNpcIds": [
+            134388
+          ]
+        },
+        "thunder_spit": {
+          "canonicalName": "Thunder Spit",
+          "spellIds": [
+            1289602,
+            1298329
+          ],
+          "anchorSpellIds": [
+            1289602
+          ],
+          "sourceNpcIds": [
+            133384
+          ],
+          "roles": {
+            "1289602": "cast",
+            "1298329": "damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=1289602",
+          "summary": "Lightning strikes leave Lingering Storm areas."
+        },
+        "serpentstorm": {
+          "canonicalName": "Serpentstorm",
+          "spellIds": [
+            1293048
+          ],
+          "anchorSpellIds": [
+            1293048
+          ],
+          "sourceNpcIds": [
+            133384
+          ],
+          "roles": {
+            "1293048": "cast_and_damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=1293048",
+          "summary": "A knockback and recurring Nature damage across the room."
+        },
+        "hatch": {
+          "canonicalName": "Hatch",
+          "spellIds": [
+            1289205
+          ],
+          "anchorSpellIds": [
+            1289205
+          ],
+          "sourceNpcIds": [
+            133384
+          ],
+          "roles": {
+            "1289205": "cast"
+          },
+          "category": "add_summon",
+          "wowheadUrl": "https://www.wowhead.com/spell=1289205",
+          "summary": "Snakes emerge from eggs."
+        },
+        "burrow": {
+          "canonicalName": "Burrow",
+          "spellIds": [
+            264172,
+            264206
+          ],
+          "anchorSpellIds": [
+            264172
+          ],
+          "sourceNpcIds": [
+            133384,
+            134487
+          ],
+          "roles": {
+            "264172": "cast",
+            "264206": "damage_from_burrow_actor"
+          },
+          "category": "intermission",
+          "wowheadUrl": "https://www.wowhead.com/spell=264172",
+          "summary": "Merektha burrows and knocks up players in her path."
+        },
+        "burrowquake": {
+          "canonicalName": "Burrowquake",
+          "spellIds": [
+            1300227
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            134487
+          ],
+          "roles": {
+            "1300227": "periodic_damage"
+          },
+          "category": "intermission_damage",
+          "wowheadUrl": "https://www.wowhead.com/spell=1300227",
+          "summary": "The ground trembles and deals periodic group damage while Merektha burrows."
+        },
+        "lingering_storm": {
+          "canonicalName": "Lingering Storm",
+          "spellIds": [
+            1289589
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            133384,
+            134390
+          ],
+          "roles": {
+            "1289589": "effect_cast_and_damage"
+          },
+          "category": "ground_hazard",
+          "wowheadUrl": "https://www.wowhead.com/spell=1289589",
+          "summary": "A persistent damaging lightning area."
+        },
+        "poison_spit": {
+          "canonicalName": "Poison Spit",
+          "spellIds": [
+            267027
+          ],
+          "anchorSpellIds": [
+            267027
+          ],
+          "sourceNpcIds": [
+            134389
+          ],
+          "roles": {
+            "267027": "cast_and_damage"
+          },
+          "category": "add_attack",
+          "wowheadUrl": "https://www.wowhead.com/spell=267027",
+          "summary": "A Toxic Viper cast that deals periodic Nature damage.",
+          "intervalByActor": true
+        },
+        "storm_catalyst": {
+          "canonicalName": "Storm Catalyst",
+          "spellIds": [
+            1291622
+          ],
+          "anchorSpellIds": [
+            1291622
+          ],
+          "sourceNpcIds": [
+            134390
+          ],
+          "roles": {
+            "1291622": "cast"
+          },
+          "category": "add_attack",
+          "wowheadUrl": "https://www.wowhead.com/spell=1291622",
+          "summary": "Storm Serpent cast that leaves Lingering Storm.",
+          "intervalByActor": true
+        }
+      },
+      "knownTrashAbilities": {
+        "1291399": {
+          "name": "Serrated Charge",
+          "wowheadUrl": "https://www.wowhead.com/spell=1291399",
+          "role": "co_pulled_trash"
+        }
+      }
+    },
+    "2126": {
+      "name": "Galvazzt",
+      "dungeon": "Temple of Sethraliss",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/temple-of-sethraliss-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        263658
+      ],
+      "encounterAddNpcIds": [
+        135445
+      ],
+      "knownTrashNpcIds": [],
+      "observationNotes": [
+        "Lightning Spire (135445) is an unowned Pet actor. Galvanized damage provides positive evidence of beam interception.",
+        "The Season 2 journal calls the beam source Lightning Spire and its energy transfer Energize. Older descriptions use Energy Core and Galvanize.",
+        "The logs expose no boss energy, beam connections to the boss, Consume Charge or Capacitance. The journal describes how 100 energy would trigger Consume Charge."
+      ],
+      "abilities": {
+        "induction": {
+          "canonicalName": "Induction",
+          "spellIds": [
+            1290531,
+            1309525
+          ],
+          "anchorSpellIds": [
+            1290531
+          ],
+          "sourceNpcIds": [
+            263658
+          ],
+          "roles": {
+            "1290531": "cast_and_damage",
+            "1309525": "induction_script"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=1290531",
+          "summary": "A group-wide Nature pulse that leaves an Induction Field."
+        },
+        "galvanized": {
+          "canonicalName": "Galvanized",
+          "spellIds": [
+            266923
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            135445
+          ],
+          "roles": {
+            "266923": "beam_damage_and_debuff"
+          },
+          "category": "add_attack",
+          "wowheadUrl": "https://www.wowhead.com/spell=266923",
+          "summary": "A player intercepts the beam and takes Nature damage and increased Physical damage.",
+          "npcIds": [
+            135445
+          ]
+        },
+        "lightning_spire": {
+          "canonicalName": "Lightning Spire",
+          "spellIds": [
+            1291618
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            263658,
+            135445
+          ],
+          "roles": {
+            "1291618": "spawn_effect"
+          },
+          "category": "add_summon",
+          "wowheadUrl": "https://www.wowhead.com/spell=1291618",
+          "summary": "A lightning strike leaves a spire that attempts to energize Galvazzt.",
+          "note": "The actor is observable via Galvanized. The spawn spell and initial impact are absent."
+        },
+        "energize": {
+          "canonicalName": "Energize",
+          "spellIds": [
+            265973
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            263658,
+            135445
+          ],
+          "roles": {
+            "265973": "energy_transfer"
+          },
+          "category": "energy_gain",
+          "wowheadUrl": "https://www.wowhead.com/spell=265973",
+          "summary": "An unblocked Lightning Spire can add boss energy.",
+          "note": "Boss energy is unavailable in these caches."
+        },
+        "consume_charge": {
+          "canonicalName": "Consume Charge",
+          "spellIds": [
+            266512
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            263658
+          ],
+          "roles": {
+            "266512": "cast_and_damage"
+          },
+          "category": "energy_spender",
+          "wowheadUrl": "https://www.wowhead.com/spell=266512",
+          "summary": "At 100 energy, Galvazzt shocks the group and gains Capacitance.",
+          "note": "No sampled cast. The boss energy threshold cannot be tested with these logs."
+        },
+        "capacitance": {
+          "canonicalName": "Capacitance",
+          "spellIds": [
+            266511
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            263658
+          ],
+          "roles": {
+            "266511": "buff"
+          },
+          "category": "conditional_buff",
+          "wowheadUrl": "https://www.wowhead.com/spell=266511",
+          "summary": "A stacking damage buff granted by Consume Charge."
+        },
+        "induction_field": {
+          "canonicalName": "Induction Field",
+          "spellIds": [
+            1291815
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            0,
+            263658
+          ],
+          "roles": {
+            "1291815": "ground_damage"
+          },
+          "category": "ground_hazard",
+          "wowheadUrl": "https://www.wowhead.com/spell=1291815",
+          "summary": "The static field left by Induction deals periodic damage."
+        }
+      }
+    },
+    "2127": {
+      "name": "Avatar of Sethraliss",
+      "dungeon": "Temple of Sethraliss",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/temple-of-sethraliss-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        268522,
+        133392
+      ],
+      "encounterAddNpcIds": [
+        268344,
+        268427,
+        268491,
+        136250,
+        268729,
+        268364
+      ],
+      "knownTrashNpcIds": [],
+      "healingTargetNpcIds": [
+        133392
+      ],
+      "waveRules": {
+        "openingAbilities": [
+          "tainted_strike",
+          "defiling_taint",
+          "latent_hex"
+        ],
+        "groupWithinMs": 20000
+      },
+      "burstRules": {
+        "consume_lifeforce": 1000,
+        "fixate": 2000
+      },
+      "observationNotes": [
+        "The healing objective uses target snapshots from NPC 133392. NPC 268522 is the same-named Corruption source in these logs.",
+        "Wave starts are first-cast evidence. The final wave may be truncated by the kill, and recorded healing snapshots can stop before the completion event or reflect a changing maximum.",
+        "Consume Lifeforce and Fixate bursts group near-simultaneous observed rows. The cache does not expose the scripted wave trigger."
+      ],
+      "abilities": {
+        "corruption": {
+          "canonicalName": "Corruption",
+          "spellIds": [
+            1312214
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            268522
+          ],
+          "roles": {
+            "1312214": "periodic_damage"
+          },
+          "category": "dot",
+          "wowheadUrl": "https://www.wowhead.com/spell=1312214",
+          "summary": "Stacking Shadow damage that reduces healing done and increases Physical damage taken."
+        },
+        "consume_lifeforce": {
+          "canonicalName": "Consume Lifeforce",
+          "spellIds": [
+            1302897
+          ],
+          "anchorSpellIds": [
+            1302897
+          ],
+          "sourceNpcIds": [
+            133392
+          ],
+          "roles": {
+            "1302897": "applybuff"
+          },
+          "category": "encounter_heal",
+          "wowheadUrl": "https://www.wowhead.com/spell=1302897",
+          "summary": "A lifeforce effect heals the Avatar over time.",
+          "anchorEventType": "applybuff",
+          "scheduled": false
+        },
+        "consumed_lifeforce": {
+          "canonicalName": "Consumed Lifeforce",
+          "spellIds": [
+            1300907
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            268364
+          ],
+          "roles": {
+            "1300907": "buff_and_stacks"
+          },
+          "category": "encounter_heal",
+          "wowheadUrl": "https://www.wowhead.com/spell=1300907",
+          "summary": "Lifeforce actor aura associated with Consume Lifeforce."
+        },
+        "siphon_the_weak": {
+          "canonicalName": "Siphon the Weak",
+          "spellIds": [
+            1302296
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            133392
+          ],
+          "roles": {
+            "1302296": "buff"
+          },
+          "category": "encounter_heal",
+          "wowheadUrl": "https://www.wowhead.com/spell=1302296",
+          "summary": "Kills weakened Tormentors and heals the Avatar."
+        },
+        "defiling_taint": {
+          "canonicalName": "Defiling Taint",
+          "spellIds": [
+            1301199
+          ],
+          "anchorSpellIds": [
+            1301199
+          ],
+          "sourceNpcIds": [
+            268427
+          ],
+          "roles": {
+            "1301199": "cast_and_buff"
+          },
+          "category": "healing_block",
+          "wowheadUrl": "https://www.wowhead.com/spell=1301199",
+          "summary": "An Essence Defiler channels to prevent external healing."
+        },
+        "tainted_strike": {
+          "canonicalName": "Tainted Strike",
+          "spellIds": [
+            1300803,
+            1303446
+          ],
+          "anchorSpellIds": [
+            1300803
+          ],
+          "sourceNpcIds": [
+            268344
+          ],
+          "roles": {
+            "1300803": "cast_and_damage",
+            "1303446": "periodic_damage"
+          },
+          "category": "tank_buster",
+          "wowheadUrl": "https://www.wowhead.com/spell=1300803",
+          "summary": "A heavy Corrupted Guardian hit applies a stacking bleed.",
+          "intervalByActor": true
+        },
+        "vile_charge": {
+          "canonicalName": "Vile Charge",
+          "spellIds": [
+            1302616,
+            1302618
+          ],
+          "anchorSpellIds": [
+            1302616
+          ],
+          "sourceNpcIds": [
+            268344
+          ],
+          "roles": {
+            "1302616": "cast",
+            "1302618": "damage"
+          },
+          "category": "add_attack",
+          "wowheadUrl": "https://www.wowhead.com/spell=1302616",
+          "summary": "A Corrupted Guardian charges and applies a DoT.",
+          "intervalByActor": true
+        },
+        "unstable_corruption": {
+          "canonicalName": "Unstable Corruption",
+          "spellIds": [
+            1302761
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            268344
+          ],
+          "roles": {
+            "1302761": "damage"
+          },
+          "category": "add_death",
+          "wowheadUrl": "https://www.wowhead.com/spell=1302761",
+          "summary": "An explosion near a dying Guardian forms Corrupted Lifeforce."
+        },
+        "latent_hex": {
+          "canonicalName": "Latent Hex",
+          "spellIds": [
+            1302153,
+            1311964,
+            1311979,
+            1311981
+          ],
+          "anchorSpellIds": [
+            1302153
+          ],
+          "sourceNpcIds": [
+            268491,
+            136250
+          ],
+          "roles": {
+            "1302153": "cast",
+            "1311964": "damage",
+            "1311979": "damage",
+            "1311981": "damage_from_hex_actor"
+          },
+          "category": "targeted_dot",
+          "wowheadUrl": "https://www.wowhead.com/spell=1302153",
+          "summary": "A hex ticks, expires in an explosion and leaves Hex Muck.",
+          "intervalByActor": true
+        },
+        "hex_muck": {
+          "canonicalName": "Hex Muck",
+          "spellIds": [
+            1300684
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            268491,
+            136250
+          ],
+          "roles": {
+            "1300684": "ground_damage"
+          },
+          "category": "ground_hazard",
+          "wowheadUrl": "https://www.wowhead.com/spell=1300684",
+          "summary": "Transforming muck deals periodic damage."
+        },
+        "flame_shock": {
+          "canonicalName": "Flame Shock",
+          "spellIds": [
+            1302158
+          ],
+          "anchorSpellIds": [
+            1302158
+          ],
+          "sourceNpcIds": [
+            268491
+          ],
+          "roles": {
+            "1302158": "cast_and_damage"
+          },
+          "category": "targeted_dot",
+          "wowheadUrl": "https://www.wowhead.com/spell=1302158",
+          "summary": "A Fire hit followed by periodic damage.",
+          "intervalByActor": true
+        },
+        "fixate": {
+          "canonicalName": "Fixate",
+          "spellIds": [
+            1300704
+          ],
+          "anchorSpellIds": [
+            1300704
+          ],
+          "sourceNpcIds": [
+            268729
+          ],
+          "roles": {
+            "1300704": "cast"
+          },
+          "category": "add_attack",
+          "wowheadUrl": "https://www.wowhead.com/spell=1300704",
+          "summary": "A Tormentor fixates on a healer and reduces their healing."
+        },
+        "tormentor_melee": {
+          "canonicalName": "Tormentor Melee",
+          "spellIds": [
+            1317558
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            268729
+          ],
+          "roles": {
+            "1317558": "damage"
+          },
+          "category": "add_attack",
+          "wowheadUrl": "https://www.wowhead.com/spell=1317558",
+          "summary": "Spell-coded Tormentor melee damage."
+        },
+        "shadowlash": {
+          "canonicalName": "Shadowlash",
+          "spellIds": [
+            1300714
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            268729
+          ],
+          "roles": {
+            "1300714": "damage"
+          },
+          "category": "add_attack",
+          "wowheadUrl": "https://www.wowhead.com/spell=1300714",
+          "summary": "Tormentor attack described by the dungeon journal."
+        },
+        "corrupted_lifeforce": {
+          "canonicalName": "Corrupted Lifeforce",
+          "spellIds": [
+            1300871
+          ],
+          "anchorSpellIds": [],
+          "sourceNpcIds": [
+            268344,
+            268364
+          ],
+          "roles": {
+            "1300871": "corrupted_lifeforce"
+          },
+          "category": "encounter_heal",
+          "wowheadUrl": "https://www.wowhead.com/spell=1300871",
+          "summary": "Lifeforce left by Guardians can be cleansed to restore the Avatar."
+        }
+      }
     }
   }
 }

@@ -51,24 +51,27 @@ def _occurrences(events, mechanic, scheduled):
         candidates = pending[spell]
         candidates[:] = [cast for cast in candidates if stamp - cast['offsetMs'] <= cast_window]
         previous = _pending_cast(candidates, event.get('ownerMarker')) if kind in {'cast', 'interrupt'} else None
+        if previous is None and kind == 'cast' and event['sourceClass'] == 'boss' and len(candidates) == 1:
+            # A raid marker can change mid-cast. The unique start on the same
+            # boss actor and instance still corroborates the completion.
+            previous = candidates[0]
         if previous is not None:
             previous['endOffsetMs'] = stamp
             previous['status'] = 'interrupted' if kind == 'interrupt' else 'completed'
             previous['events'].append({**event, 'interruptLinkBasis': 'actor_instance'} if kind == 'interrupt' else event)
             candidates.remove(previous)
         elif kind in {preferred, fallback}:
-            instant = kind == 'cast'
+            status = {'begincast': 'unresolved', 'cast': 'cast_only'}.get(kind, 'event_only')
             current = {
                 'canonicalKey': mechanic['canonicalKey'], 'canonicalName': mechanic['canonicalName'],
-                'offsetMs': stamp, 'endOffsetMs': stamp if instant else None,
+                'offsetMs': stamp, 'endOffsetMs': None if kind == 'begincast' else stamp,
                 'sourceNpcGameId': event['sourceNpcGameId'], 'sourceId': event['ownerId'],
                 'sourceInstance': event['ownerInstance'], 'sourceClass': event['sourceClass'],
                 'anchorSpellId': spell, 'anchorEventType': kind, 'ref': event['ref'],
-                'status': 'cast_only' if instant else 'unresolved', 'scheduled': scheduled,
-                'events': [event],
+                'status': status, 'scheduled': scheduled, 'events': [event],
             }
             occurrences.append(current)
-            if not instant:
+            if kind == 'begincast':
                 candidates.append(current)
         else:
             continue
@@ -127,7 +130,7 @@ def _activity_segment(start, end, count):
 
 
 def segment_phases(occurrences, duration_ms, rules=None):
-    """Start a phase on each newly observed scheduled boss caster."""
+    """Use spell markers when configured, or the first scheduled cast of each boss."""
     rules = rules or {}
     first_casts = {}
     for cast in occurrences:
@@ -141,19 +144,30 @@ def segment_phases(occurrences, duration_ms, rules=None):
         opening = {npc for npc, cast in first_casts.items() if cast['offsetMs'] == first_offset}
     opening_cast = next((cast for npc, cast in first_casts.items() if npc in opening), None)
 
-    starts = [(0, opening, opening_cast)]
-    transitions = (cast for npc, cast in first_casts.items() if npc not in opening)
-    for stamp, casts in groupby(transitions, key=lambda cast: cast['offsetMs']):
-        newcomers = list(casts)
-        active = {cast['sourceNpcGameId'] for cast in newcomers} | (starts[-1][1] & persistent)
-        if stamp == starts[-1][0]:
-            starts[-1] = stamp, active | starts[-1][1], starts[-1][2] or newcomers[0]
-        else:
-            starts.append((stamp, active, newcomers[0]))
+    starts = [(0, opening, opening_cast, rules.get('openingPhaseKey'))]
+    if 'transitions' in rules:
+        for rule in rules['transitions']:
+            cast = next((cast for cast in occurrences if cast['canonicalKey'] == rule['ability']
+                         and ('anchorSpellId' not in rule or cast['anchorSpellId'] == rule['anchorSpellId'])
+                         and cast['offsetMs'] > starts[-1][0]), None)
+            if cast is None:
+                break
+            active = ({cast['sourceNpcGameId']} if rule.get('activeFromSource')
+                      else set(rule.get('activeNpcIds', starts[-1][1])))
+            starts.append((cast['offsetMs'], active, cast, rule['phaseKey']))
+    else:
+        transitions = (cast for npc, cast in first_casts.items() if npc not in opening)
+        for stamp, casts in groupby(transitions, key=lambda cast: cast['offsetMs']):
+            newcomers = list(casts)
+            active = {cast['sourceNpcGameId'] for cast in newcomers} | (starts[-1][1] & persistent)
+            if stamp == starts[-1][0]:
+                starts[-1] = stamp, active | starts[-1][1], starts[-1][2] or newcomers[0], None
+            else:
+                starts.append((stamp, active, newcomers[0], None))
 
     phases, previously_active = [], set()
     ends = [row[0] for row in starts[1:]] + [duration_ms]
-    for index, ((stamp, active, cast), end) in enumerate(zip(starts, ends), 1):
+    for index, ((stamp, active, cast, label), end) in enumerate(zip(starts, ends), 1):
         phases.append({
             'phaseIndex': index, 'startOffsetMs': stamp, 'endOffsetMs': end,
             'activeNpcGameIds': sorted(active), 'backgroundNpcGameIds': sorted(previously_active - active),
@@ -161,8 +175,76 @@ def segment_phases(occurrences, duration_ms, rules=None):
             'activationOffsetMs': cast['offsetMs'] if cast else None, 'activationRef': cast['ref'] if cast else None,
             'endReason': 'phase_transition' if index < len(starts) else 'pull_end',
         })
+        if label:
+            phases[-1]['phaseKey'] = label
         previously_active.update(active)
     return phases
+
+
+def segment_combat(occurrences, duration_ms, rule):
+    """Split on observed intermission markers and retain both boundary refs."""
+    combat, intermissions = [], []
+    start, start_ref = 0, None
+    pending = None
+    for cast in occurrences:
+        key, stamp = cast['canonicalKey'], cast['offsetMs']
+        if pending is not None and key in rule['resumeAbilities']:
+            pending.update(endOffsetMs=stamp, durationMs=stamp - pending['startOffsetMs'], resumeRef=cast['ref'])
+            start, start_ref = stamp, cast['ref']
+            pending = None
+        if pending is not None:
+            cast['intermissionIndex'] = len(intermissions)
+        elif key == rule['startAbility']:
+            combat.append({'segmentIndex': len(combat) + 1, 'startOffsetMs': start, 'endOffsetMs': stamp,
+                           'startRef': start_ref, 'endRef': cast['ref'], 'endReason': 'intermission'})
+            pending = {'startOffsetMs': stamp, 'startRef': cast['ref'], 'endOffsetMs': None, 'resumeRef': None}
+            intermissions.append(pending)
+            if rule.get('includeStartInRotation'):
+                cast['combatSegmentIndex'] = len(combat)
+            else:
+                cast['intermissionIndex'] = len(intermissions)
+        else:
+            cast['combatSegmentIndex'] = len(combat) + 1
+    if pending is None:
+        combat.append({'segmentIndex': len(combat) + 1, 'startOffsetMs': start, 'endOffsetMs': duration_ms,
+                       'startRef': start_ref, 'endRef': None, 'endReason': 'pull_end'})
+    return combat, intermissions
+
+
+def _group_markers(casts, window_ms):
+    groups = []
+    for cast in casts:
+        if not groups or cast['offsetMs'] - groups[-1][0]['offsetMs'] > window_ms:
+            groups.append([])
+        groups[-1].append(cast)
+    return groups
+
+
+def _wave_markers(occurrences, rules):
+    first = {}
+    for cast in occurrences:
+        if cast['canonicalKey'] in rules['openingAbilities']:
+            actor = cast['sourceId'], cast['sourceInstance']
+            first.setdefault(actor, cast)
+    groups = _group_markers(first.values(), rules['groupWithinMs'])
+    starts = [group[0]['offsetMs'] for group in groups]
+    counts = [Counter() for _ in groups]
+    for cast in occurrences:
+        index = bisect_right(starts, cast['offsetMs']) - 1
+        if index >= 0 and cast['sourceClass'] == 'encounter_add':
+            counts[index][cast['canonicalKey']] += 1
+    return [{'waveIndex': i, 'startOffsetMs': group[0]['offsetMs'], 'startRef': group[0]['ref'],
+             'firstCastMarkers': [_point(cast) for cast in group], 'addCastCounts': dict(count)}
+            for i, (group, count) in enumerate(zip(groups, counts), 1)]
+
+
+def _ability_bursts(occurrences, rules):
+    return {
+        key: [{'startOffsetMs': group[0]['offsetMs'], 'endOffsetMs': group[-1]['offsetMs'],
+               'eventCount': len(group), 'refs': [cast['ref'] for cast in group]}
+              for group in _group_markers((cast for cast in occurrences if cast['canonicalKey'] == key), window)]
+        for key, window in rules.items()
+    }
 
 
 def _link_marked_interrupts(occurrences, unanchored, abilities):
@@ -229,6 +311,9 @@ def reconstruct(sample, encounter):
         if mechanic.get('cyclePerturbation', False):
             for cast in casts:
                 cast['cyclePerturbation'] = True
+        if mechanic.get('intervalByActor', False):
+            for cast in casts:
+                cast['intervalByActor'] = True
         occurrences.extend(casts)
         unanchored.extend(effects)
 
@@ -259,6 +344,18 @@ def reconstruct(sample, encounter):
         'occurrences': occurrences, 'unanchoredEvents': unanchored,
         'activityGapMs': gap, 'activeNpcSegments': _active_segments(sample.activity, gap),
     }
+    if segment_rule := encounter.get('intermissionRules'):
+        timeline['combatSegments'], timeline['intermissions'] = segment_combat(occurrences, pull.duration, segment_rule)
+    if wave_rules := encounter.get('waveRules'):
+        timeline['waves'] = _wave_markers(occurrences, wave_rules)
+    if burst_rules := encounter.get('burstRules'):
+        timeline['abilityBursts'] = _ability_bursts(occurrences, burst_rules)
+    if encounter.get('healingTargetNpcIds'):
+        timeline['healthProgression'] = sample.health_snapshots
+    if encounter.get('analyzeBossesSeparately'):
+        timeline['analyzeBossesSeparately'] = True
+        if continuous := encounter.get('phaseRules', {}).get('persistentNpcIds'):
+            timeline['continuousBossNpcIds'] = continuous
     timeline['interruptSummary'] = summarize_interrupts([timeline])
     return timeline
 
@@ -327,11 +424,15 @@ def ability_intervals(sequences):
     result = []
     for key, records in sorted(by_key.items()):
         by_pull = defaultdict(list)
+        within_window = defaultdict(list)
         for pull_id, item in records:
             by_pull[pull_id].append(item)
+            actor = (item['sourceId'], item['sourceInstance']) if item.get('intervalByActor') else None
+            window = pull_id, item.get('combatSegmentIndex'), item.get('intermissionIndex'), actor
+            within_window[window].append(item)
         opening = _range([items[0]['offsetMs'] for items in by_pull.values()])
-        intervals = [_delta(pull_id, left, right)
-                     for pull_id, items in by_pull.items() for left, right in zip(items, items[1:])]
+        intervals = [_delta(window[0], left, right)
+                     for window, items in within_window.items() for left, right in zip(items, items[1:])]
         values = [item['intervalMs'] for item in intervals]
         interval_stats = _range(values)
         if interval_stats:
@@ -415,6 +516,17 @@ def _best_candidate(sequences):
             candidate = _candidate(sequences, width, prefix)
             if candidate is not None and (best is None or candidate[0] > best[0]):
                 best = candidate
+    if best is None:
+        return None
+    _, prefix, pattern, _, _, matched, _, _ = best
+    # A longer token pattern can average out timing jitter. If the shorter
+    # repeat itself passes the timing thresholds on those pulls, use it.
+    for width in range(2, len(pattern)):
+        if len(pattern) % width or pattern != pattern[:width] * (len(pattern) // width):
+            continue
+        shorter = _candidate(sequences, width, prefix)
+        if shorter is not None and shorter[2] == pattern[:width] and set(matched).issubset(shorter[5]):
+            return shorter
     return best
 
 
@@ -445,6 +557,8 @@ def _cycle_rows(timelines, sequences, prefix, pattern):
             if len(block) < width:
                 if timeline.get('endReason') == 'phase_transition':
                     status = 'phase_truncated'
+                elif timeline.get('endReason') == 'intermission':
+                    status = 'intermission_truncated'
                 else:
                     status = 'kill_truncated' if timeline['kill'] else 'pull_truncated'
             elif unmatched:
@@ -540,11 +654,11 @@ def _perturbations(encounter_sequences, sequences, detected):
     return result
 
 
-def _analyze_sequences(timelines, encounter_sequences, *, scheduled_intervals_only=False):
+def _analyze_sequences(timelines, encounter_sequences, *, scheduled_intervals_only=False, fit=True):
     sequences = {pull_id: [cast for cast in casts if cast['scheduled']]
                  for pull_id, casts in encounter_sequences.items()}
     durations = {timeline['pullId']: timeline['durationMs'] for timeline in timelines}
-    detected, instances, aligned = _fit_cycle(timelines, sequences)
+    detected, instances, aligned = _fit_cycle(timelines, sequences) if fit else (None, [], defaultdict(list))
     for pull_id, sequence in encounter_sequences.items():
         for item in sequence:
             if detected is None or not item['scheduled']:
@@ -575,12 +689,16 @@ def _phase_views(timelines):
                 indices[key] += 1
                 casts.append({**cast, 'occurrenceIndex': indices[key],
                               'pullOffsetMs': cast['offsetMs'], 'offsetMs': cast['phaseOffsetMs']})
-            signature = tuple(phase['activeNpcGameIds'])
+            signature = phase.get('phaseKey'), tuple(phase['activeNpcGameIds'])
             views[signature].append({
                 'pullId': timeline['pullId'], 'kill': timeline['kill'], 'occurrences': casts,
                 'durationMs': phase['endOffsetMs'] - phase['startOffsetMs'],
                 **phase,
             })
+            if timeline.get('analyzeBossesSeparately'):
+                views[signature][-1]['analyzeBossesSeparately'] = True
+            if 'combatSegments' in timeline:
+                views[signature][-1]['hasCombatSegments'] = True
     return sorted(views.values(), key=lambda group: (min(view['phaseIndex'] for view in group),
                                                       group[0]['activeNpcGameIds']))
 
@@ -608,13 +726,19 @@ def _analyze_phase(timelines):
         pull_id = timeline['pullId']
         active[pull_id] = [cast for cast in timeline['occurrences'] if cast['phaseRole'] != 'background']
         background[pull_id] = [cast for cast in timeline['occurrences'] if cast['phaseRole'] == 'background']
-    result = _analyze_sequences(timelines, active, scheduled_intervals_only=True)
+    result = _analyze_sequences(timelines, active, scheduled_intervals_only=True,
+                                fit=not any(timeline.get('hasCombatSegments') for timeline in timelines))
     # Keep active boss cadence distinct from conditional boss and add casts.
     result['supportAbilityIntervals'] = ability_intervals({
         pull_id: [cast for cast in sequence if not cast['scheduled']] for pull_id, sequence in active.items()
     })
     evidence_keys = ('pullId', 'phaseIndex', 'startOffsetMs', 'endOffsetMs', 'activationNpcGameId',
                      'activationOffsetMs', 'activationRef', 'backgroundNpcGameIds', 'endReason')
+    phase_key = timelines[0].get('phaseKey')
+    if phase_key:
+        result['phaseKey'] = phase_key
+    if any(timeline.get('analyzeBossesSeparately') for timeline in timelines):
+        result['byBoss'] = _analyze_bosses(timelines, active)
     return {
         'activeNpcGameIds': timelines[0]['activeNpcGameIds'],
         'startOffsetMs': _range([timeline['startOffsetMs'] for timeline in timelines]),
@@ -625,11 +749,97 @@ def _analyze_phase(timelines):
     }
 
 
+def _analyze_bosses(timelines, sequences, npc_filter=None):
+    npc_ids = {cast['sourceNpcGameId'] for casts in sequences.values()
+               for cast in casts if cast['sourceClass'] == 'boss' and cast['sourceNpcGameId'] is not None}
+    if npc_filter is not None:
+        npc_ids &= npc_filter
+    return [
+        {'npcGameId': npc, **_analyze_sequences(timelines, {
+            pull_id: [cast for cast in casts if cast['sourceClass'] == 'boss' and cast['sourceNpcGameId'] == npc]
+            for pull_id, casts in sequences.items()
+        })}
+        for npc in sorted(npc_ids)
+    ]
+
+
+def _combat_views(timelines):
+    groups = defaultdict(list)
+    for timeline in timelines:
+        sequences = defaultdict(list)
+        for cast in _encounter_casts(timeline):
+            if 'combatSegmentIndex' in cast:
+                sequences[cast['combatSegmentIndex']].append(cast)
+        for segment in timeline.get('combatSegments', ()):
+            index, start = segment['segmentIndex'], segment['startOffsetMs']
+            indices = Counter()
+            casts = []
+            for cast in sequences[index]:
+                key = cast['canonicalKey']
+                indices[key] += 1
+                casts.append({**cast, 'occurrenceIndex': indices[key], 'pullOffsetMs': cast['offsetMs'],
+                              'offsetMs': cast['offsetMs'] - start})
+            groups[index].append({**segment, 'pullId': timeline['pullId'], 'kill': timeline['kill'],
+                                  'durationMs': segment['endOffsetMs'] - start, 'occurrences': casts})
+    return groups
+
+
+def _reset_rotation(views):
+    """Detect a repeated cast template when the boundary cast ends each full rotation."""
+    full = [(view, [cast for cast in view['occurrences'] if cast['scheduled']]) for view in views
+            if view['endReason'] == 'intermission']
+    # A reset can occur at arbitrary positions in a fixed cadence. Only fit a
+    # full rotation when that boundary was itself part of the scheduled casts.
+    sequences = [tuple(_tokens(casts)) for view, casts in full if casts and casts[-1]['ref'] == view['endRef']]
+    if len(sequences) < 2:
+        return None
+    pattern, count = Counter(sequences).most_common(1)[0]
+    if len(set(pattern)) < 2 or count < 2 or count / len(full) < MIN_CYCLE_MATCH:
+        return None
+
+    slots = defaultdict(list)
+    matches = []
+    for view in views:
+        casts = [cast for cast in view['occurrences'] if cast['scheduled']]
+        tokens = tuple(_tokens(casts))
+        if not tokens or tokens != pattern[:len(tokens)]:
+            continue
+        complete = tokens == pattern and view['endReason'] == 'intermission'
+        if not complete and view['endReason'] != 'pull_end':
+            continue
+        matches.append({'pullId': view['pullId'], 'segmentIndex': view['segmentIndex'],
+                        'status': 'complete' if complete else 'pull_end',
+                        'startRef': casts[0]['ref'], 'endRef': casts[-1]['ref']})
+        for index, cast in enumerate(casts):
+            slots[index].append(_delta(view['pullId'], casts[0], cast))
+
+    names = {cast['canonicalKey']: cast['canonicalName'] for _, casts in full for cast in casts}
+    offsets = [{
+        'slotIndex': index, 'abilityKey': key, 'abilityName': names[key],
+        'offsetInCycleMs': _range([pair['intervalMs'] for pair in slots[index]]),
+        'supportCount': len(slots[index]), 'sampleEvidence': slots[index][:3],
+    } for index, key in enumerate(pattern)]
+    return {'pattern': list(pattern), 'completedSegments': count, 'totalIntermissionBoundaries': len(full),
+            'slots': offsets, 'matches': matches}
+
+
 def analyze(timelines):
     """Fit scheduled casts within phases and retain a single-phase summary."""
     phases = [_analyze_phase(group) for group in _phase_views(timelines)] if all(
         'phases' in timeline for timeline in timelines) else []
     single_phase = all(len(timeline.get('phases', ())) <= 1 for timeline in timelines)
+    combat = _combat_views(timelines)
     result = _analyze_sequences(timelines, {timeline['pullId']: _encounter_casts(timeline) if single_phase else []
-                                           for timeline in timelines})
+                                           for timeline in timelines}, fit=not combat)
+    if combat:
+        result['combatSegments'] = [
+            {'segmentIndex': index, **_analyze_sequences(views, {view['pullId']: view['occurrences'] for view in views},
+                                                        scheduled_intervals_only=True)}
+            for index, views in sorted(combat.items())
+        ]
+        result['resetRotation'] = _reset_rotation([view for views in combat.values() for view in views])
+    continuous = {npc for timeline in timelines for npc in timeline.get('continuousBossNpcIds', ())}
+    if continuous and any(timeline.get('analyzeBossesSeparately') for timeline in timelines):
+        result['byBoss'] = _analyze_bosses(timelines, {timeline['pullId']: _encounter_casts(timeline)
+                                                      for timeline in timelines}, continuous)
     return {**result, 'phases': phases}

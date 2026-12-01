@@ -1,6 +1,7 @@
 """Discover boss abilities and reconstruct cross-pull timelines from cached WCL events."""
 import argparse
 from collections import Counter
+from os import PathLike
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -136,6 +137,81 @@ def _render_analysis(lines, analysis, heading):
                            f"{row['observedPulls']}/{row['activePullsAtThatTime']}"))
 
 
+def _render_bosses(lines, rows, npc_names, heading):
+    for row in rows:
+        lines.extend(['', f"{heading} {npc_names[row['npcGameId']]} cadence", ''])
+        _render_cycle(lines, row['detectedCycle'])
+        lines.append('')
+        _render_intervals(lines, row['abilityIntervals'])
+
+
+def _render_combat_segments(lines, timelines, cycles):
+    lines.extend(['', '## Intermissions and combat resets', '',
+                  'The timeline uses the intermission cast and the first observed return cast as boundaries. '
+                  'Intervals compare casts within the same combat segment.', '',
+                  '| Pull | Intermission | Start (ms) | Resume (ms) | Duration (ms) |',
+                  '| --- | ---: | ---: | ---: | ---: |'])
+    for pull in timelines:
+        for index, segment in enumerate(pull.get('intermissions', ()), 1):
+            lines.append(_line(pull['pullId'], index, _number(segment['startOffsetMs']),
+                               _number(segment['endOffsetMs']) if segment['endOffsetMs'] is not None else '—',
+                               _number(segment['durationMs']) if 'durationMs' in segment else '—'))
+    if rotation := cycles['resetRotation']:
+        lines.extend(['', '### Repeated rotation through the intermission cast', '',
+                      f"{rotation['completedSegments']}/{rotation['totalIntermissionBoundaries']} "
+                      'observed intermission boundaries complete this cast sequence.', '',
+                      '| Slot | Ability | Into rotation, median (min–max) ms | Observed segments |',
+                      '| ---: | --- | ---: | ---: |'])
+        for slot in rotation['slots']:
+            lines.append(_line(slot['slotIndex'], slot['abilityName'], _ms(slot['offsetInCycleMs']), slot['supportCount']))
+    for segment in cycles['combatSegments']:
+        if rotation and not segment['detectedCycle']:
+            continue
+        lines.extend(['', f"### Combat segment {segment['segmentIndex']}", ''])
+        _render_cycle(lines, segment['detectedCycle'])
+        if segment['abilityIntervals']:
+            lines.append('')
+            _render_intervals(lines, segment['abilityIntervals'])
+
+
+def _render_health_and_waves(lines, timelines):
+    lines.extend(['', '## Add waves and healing progression', '',
+                  'Wave starts use the first qualifying cast from a new add instance. '
+                  'Each health sample is a target resource snapshot from a healing event.', '',
+                  '| Pull | Wave starts (ms) | Healing snapshots | First HP | Last HP |',
+                  '| --- | --- | ---: | ---: | ---: |'])
+    for pull in timelines:
+        points = pull.get('healthProgression', [])
+        waves = ', '.join(_number(wave['startOffsetMs']) for wave in pull.get('waves', ()))
+        lines.append(_line(pull['pullId'], waves or '—', len(points),
+                           f"{points[0]['healthPercent']}%" if points else '—',
+                           f"{points[-1]['healthPercent']}%" if points else '—'))
+    lines.extend(['', '| Pull | Offset (ms) | HP sample |', '| --- | ---: | ---: |'])
+    for pull in timelines:
+        points = pull.get('healthProgression', [])
+        indices = sorted({round(i * (len(points) - 1) / 4) for i in range(5)}) if points else []
+        for index in indices:
+            point = points[index]
+            lines.append(_line(pull['pullId'], _number(point['offsetMs']),
+                               f"{point['healthPercent']}% ({_number(point['hitPoints'])}/{_number(point['maxHitPoints'])})"))
+    if any(pull.get('waves') for pull in timelines):
+        lines.extend(['', '| Pull | Wave | Opening evidence | Add casts through next wave |', '| --- | ---: | --- | --- |'])
+        for pull in timelines:
+            names = {cast['canonicalKey']: cast['canonicalName'] for cast in pull['occurrences']}
+            for wave in pull.get('waves', ()):
+                markers = ', '.join(cast['canonicalName'] for cast in wave['firstCastMarkers'])
+                casts = _count_events({names.get(key, key): count for key, count in wave['addCastCounts'].items()})
+                lines.append(_line(pull['pullId'], wave['waveIndex'], markers, casts))
+    if any(pull.get('abilityBursts') for pull in timelines):
+        lines.extend(['', '| Pull | Ability | Burst starts (ms) | Events per burst |', '| --- | --- | --- | --- |'])
+        for pull in timelines:
+            names = {cast['canonicalKey']: cast['canonicalName'] for cast in pull['occurrences']}
+            for ability, groups in pull.get('abilityBursts', {}).items():
+                lines.append(_line(pull['pullId'], names.get(ability, ability),
+                                   ', '.join(_number(group['startOffsetMs']) for group in groups),
+                                   ', '.join(_number(group['eventCount']) for group in groups)))
+
+
 def render_report(discovery, crosswalk, timelines, cycles):
     title = discovery['encounterName']
     pulls = discovery['totalPulls']
@@ -185,10 +261,13 @@ def render_report(discovery, crosswalk, timelines, cycles):
 
     _render_interrupts(lines, discovery, timelines)
     phases = cycles['phases']
+    npc_names = {npc['npcGameId']: npc['name'] for npc in discovery['npcs']}
     if len(phases) > 1:
-        npc_names = {npc['npcGameId']: npc['name'] for npc in discovery['npcs']}
         for index, phase in enumerate(phases, 1):
             names = " + ".join(npc_names.get(npc, str(npc)) for npc in phase['activeNpcGameIds'])
+            label = phase.get('phaseKey')
+            if label:
+                names = f"{label} ({names})" if names else label
             lines.extend([
                 '', f'## Phase {index} — {names}' if names else f'## Phase {index}', '',
                 f"Observed in {phase['totalPulls']}/{pulls} pulls. "
@@ -196,9 +275,22 @@ def render_report(discovery, crosswalk, timelines, cycles):
                 "The tables below use milliseconds from the phase start.",
             ])
             _render_analysis(lines, phase, '###')
+            _render_bosses(lines, phase.get('byBoss', ()), npc_names, '###')
     else:
         _render_analysis(lines, phases[0] if phases else cycles, '##')
+    _render_bosses(lines, cycles.get('byBoss', ()), npc_names, '##')
+    if cycles.get('combatSegments'):
+        _render_combat_segments(lines, timelines, cycles)
+    if any('waves' in pull or 'healthProgression' in pull for pull in timelines):
+        _render_health_and_waves(lines, timelines)
 
+    phase_description = (
+        '- Phase boundaries follow the configured spell markers. Each marker is an observed cast; the '
+        'underlying trigger can require separate evidence.'
+        if any(phase.get('phaseKey') for phase in phases) else
+        '- Phase boundaries follow the first scheduled cast of a newly active boss. Opening groups and persistent '
+        'bosses can be declared in encounter knowledge. Prior boss casts after a transition are treated as background.'
+    )
     lines.extend([
         '',
         '## Evidence and interpretation',
@@ -210,14 +302,16 @@ def render_report(discovery, crosswalk, timelines, cycles):
         '- Effect linking uses the most recent matching cast on the same actor instance within a bounded window. '
         'NPC activity intervals describe observed casts, damage and interrupts. Gaps can reflect either inactivity '
         'or missing event coverage.',
-        '- Phase boundaries follow the first scheduled cast of a newly active boss. Opening groups and persistent '
-        'bosses can be declared in encounter knowledge. Prior boss casts after a transition are treated as background.',
+        phase_description,
         '- Cycle inference compares ordered cast positions across pulls. A missing or extra cast can shift subsequent '
         'positions. A partial cycle can end at a phase transition or the end of the pull.',
         '- Interrupts link to a cast start using its actor, instance and spell. A matching raid marker can corroborate '
         'a unique link when WCL uses different actor identities for the cast and interrupt.',
         '',
     ])
+    lines.extend(f'- {note}' for note in discovery.get('observationNotes', ()))
+    if discovery.get('observationNotes'):
+        lines.append('')
     return '\n'.join(lines)
 
 
@@ -226,14 +320,19 @@ def run(encounter_id, output, *, cache=None, pulls=None, knowledge=paths.BOSS_AB
     output = paths.resolve(output).resolve()
     if output.exists():
         raise ValueError(f'Output already exists: {output}')
-    cache = paths.wcl_cache() if cache is None else paths.resolve(cache)
+    if cache is None:
+        caches = [paths.wcl_cache()]
+    else:
+        roots = [cache] if isinstance(cache, (str, PathLike)) else cache
+        caches = [paths.resolve(root) for root in roots]
     book = boss_discovery.load_knowledge(knowledge)
     encounter = book['encounters'].get(str(encounter_id), {})
-    directories = boss_discovery.pull_directories(encounter_id, cache) if pulls is None else list(pulls)
+    directories = ([directory for root in caches for directory in boss_discovery.pull_directories(encounter_id, root)]
+                   if pulls is None else list(pulls))
     supplementary = list(supplementary_dirs)
     if include_supplementary:
         supplementary.extend(directories)
-        supplementary.extend(path for path in (cache/'supplementary').glob('*') if path.is_dir())
+        supplementary.extend(path for root in caches for path in (root/'supplementary').glob('*') if path.is_dir())
     samples = boss_discovery.load_pulls(encounter_id, directories, encounter, supplementary_dirs=supplementary)
     discovery, crosswalk = boss_discovery.summarize(samples, encounter)
     timelines = [boss_cycles.reconstruct(sample, encounter) for sample in samples]
@@ -249,6 +348,8 @@ def run(encounter_id, output, *, cache=None, pulls=None, knowledge=paths.BOSS_AB
         **metadata, 'season': book.get('season') if encounter else None, 'journalUrl': encounter.get('journalUrl'),
         'rawDirectories': dict(sorted(raw_directories.items())), 'interruptSummary': interrupts, **discovery,
     }
+    if encounter.get('observationNotes'):
+        discovery['observationNotes'] = encounter['observationNotes']
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as staging:
         destination = Path(staging)/'analysis'
@@ -265,7 +366,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--encounter', type=int, required=True, help='WCL encounter ID')
     parser.add_argument('--output', required=True, help='new directory for analysis files')
-    parser.add_argument('--cache', help='WCL cache root (defaults to data/wcl)')
+    parser.add_argument('--cache', action='append', help='WCL cache root, repeatable (defaults to data/wcl)')
     parser.add_argument('--pulls', nargs='+', help='explicit raw pull directories')
     parser.add_argument('--knowledge', default=paths.BOSS_ABILITIES, help='versioned encounter knowledge JSON')
     parser.add_argument('--include-supplementary', action='store_true', help='look for debuff and interrupt pages')

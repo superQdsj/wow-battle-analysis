@@ -109,6 +109,61 @@ class CycleTests(unittest.TestCase):
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_enemy_pet_sources_and_friendly_owner_filter(self):
+        pull = _synthetic_pull({'damage-taken': [
+            _event(2000, 'damage', 4, 13),
+            _event(3000, 'damage', 6, 13),
+            _event(4000, 'damage', 7, 13),
+        ]}, enemy_ids=(2, 7), bosses=(2,))
+        for actor, owner in {4: None, 6: 2, 7: 1}.items():
+            pull.actors[actor].update(type='Pet', petOwner=owner)
+
+        sample = boss_discovery.discover_pull(pull, paths.resolve('pet-evidence'),
+                                              {'encounterAddNpcIds': [40, 60]})
+        self.assertEqual({event['sourceNpcGameId'] for event in sample.spell_events}, {40, 60})
+        self.assertEqual({actor: unit['classification'] for actor, unit in sample.npcs.items()},
+                         {2: 'boss', 4: 'encounter_add', 6: 'encounter_add'})
+        self.assertEqual(sample.player_excluded['damage'], 1)
+
+    def test_healing_progression_uses_target_resource_evidence(self):
+        pull = _synthetic_pull({'healing': [
+            _event(2000, 'heal', 1, 14, target=2, resourceActor=2, hitPoints=25, maxHitPoints=100),
+            _event(3000, 'heal', 1, 14, target=2, resourceActor=1, hitPoints=900, maxHitPoints=1000),
+            _event(4000, 'heal', 1, 14, target=3, resourceActor=2, hitPoints=60, maxHitPoints=100),
+            _event(5000, 'heal', 1, 14, target=2, resourceActor=2, hitPoints=75, maxHitPoints=100),
+            _event(9000, 'heal', 2, 14, target=2, resourceActor=1, hitPoints=120, maxHitPoints=120),
+        ]}, bosses=(2,))
+        config = {'healingTargetNpcIds': [20]}
+        sample = boss_discovery.discover_pull(pull, paths.resolve('healing-objective'), config)
+        timeline = boss_cycles.reconstruct(sample, config)
+        self.assertEqual([(point['offsetMs'], point['healthPercent'], point['maxHitPoints'])
+                          for point in timeline['healthProgression']], [(1000, 25, 100), (4000, 75, 100), (8000, 100, 120)])
+        self.assertEqual(timeline['healthProgression'][-1]['ref'], f'healing-objective/healing-01.json#{EVENT_ROOT}4')
+
+    def test_intermission_splits_repeating_cast_intervals(self):
+        timeline = _sequence('split', 'ababxababx', [1000, 3000, 11000, 13000, 17000, 46000, 48000, 56000, 58000, 63000])
+        for cast in timeline['occurrences']:
+            if cast['canonicalKey'] == 'x':
+                cast['scheduled'] = False
+        segments, windows = boss_cycles.segment_combat(timeline['occurrences'], timeline['durationMs'],
+                                                       {'startAbility': 'x', 'resumeAbilities': ['a']})
+        timeline['combatSegments'] = segments
+        result = boss_cycles.analyze([timeline])
+        self.assertEqual([row['detectedCycle']['pattern'] for row in result['combatSegments']], [['a', 'b']] * 2)
+        self.assertEqual([row['intervalMs']['median'] for row in result['abilityIntervals'] if row['abilityKey'] != 'x'],
+                         [10000, 10000])
+        self.assertEqual((windows[0]['durationMs'], windows[1]['endOffsetMs']), (29000, None))
+        self.assertEqual(windows[0]['resumeRef'], timeline['occurrences'][5]['ref'])
+
+    def test_boss_raid_marker_change_preserves_unique_cast_start(self):
+        pull = _synthetic_pull({'casts-enemies': [
+            _event(2000, 'begincast', 2, 13, sourceInstance=1, sourceMarker=6),
+            _event(5000, 'cast', 2, 13, sourceInstance=1, sourceMarker=7),
+        ]}, bosses=(2,))
+        sample = boss_discovery.discover_pull(pull, paths.resolve('marker-change'), {})
+        cast, = boss_cycles.reconstruct(sample, {})['occurrences']
+        self.assertEqual((cast['offsetMs'], cast['endOffsetMs'], cast['status']), (1000, 4000, 'completed'))
+
     def test_zero_config_discovery_and_event_linking(self):
         pull = _synthetic_pull({
             'casts-enemies': [
@@ -491,3 +546,155 @@ class KingsRestIntegrationTests(unittest.TestCase):
                     self.assertIn(f'{encounter}-interrupts/', event['ref'])
                 report = (self.output/f'boss-{encounter}'/'report.md').read_text()
                 self.assertIn(f'{count} link to cast starts', report)
+
+
+RESEARCH_CACHE = paths.wcl_cache()/'research-v1'
+
+
+# These integration cases are registered only when the optional research bundle is installed.
+if RESEARCH_CACHE.is_dir():
+    class ResearchCacheIntegrationTests(unittest.TestCase):
+        @classmethod
+        def setUpClass(cls):
+            temporary = TemporaryDirectory()
+            cls.addClassCleanup(temporary.cleanup)
+            cls.output = paths.resolve(temporary.name)
+            cls.documents = {}
+            ruby = RESEARCH_CACHE/'ruby-life-pools'
+            temple = RESEARCH_CACHE/'temple-of-sethraliss'
+            main_cache = paths.wcl_cache()
+            caches = {
+                2609: ruby, 2606: ruby, 2623: ruby, 2124: temple, 2125: temple, 2126: temple, 2127: temple,
+                2139: [main_cache, RESEARCH_CACHE/'kings-rest-extra-2139', main_cache],
+            }
+            for encounter, cache in caches.items():
+                output = cls.output/f'boss-{encounter}'
+                boss_timeline.run(encounter, output, cache=cache, include_supplementary=True)
+                cls.documents[encounter] = {
+                    name: json.loads((output/f'{name}.json').read_bytes())
+                    for name in ('discovery', 'wowhead-crosswalk', 'timelines', 'cycles')
+                }
+
+        def test_research_pull_counts_and_crosswalk_coverage(self):
+            for encounter, pulls, matches, absent in (
+                (2609, 5, 7, 1), (2606, 5, 8, 0), (2623, 5, 6, 0), (2124, 4, 7, 0),
+                (2125, 4, 10, 0), (2126, 4, 2, 5), (2127, 4, 13, 2),
+            ):
+                with self.subTest(encounter=encounter):
+                    data = self.documents[encounter]
+                    timelines = data['timelines']['pulls']
+                    self.assertEqual(len(timelines), pulls)
+                    self.assertTrue(all(pull['kill'] and pull['keystoneLevel'] == 24 for pull in timelines))
+                    crosswalk = data['wowhead-crosswalk']['abilities']
+                    statuses = Counter(row['status'] for row in crosswalk)
+                    self.assertEqual(statuses['matched_observed'], matches)
+                    self.assertEqual(statuses['not_observed_in_sample'], absent)
+                    known_trash = [row for row in crosswalk if row['status'] == 'unmapped_discovered']
+                    self.assertTrue(all(row['reason'] == 'Known co-pulled trash ability.' for row in known_trash))
+                    self.assertTrue(all(row['wowheadUrl'] for row in crosswalk))
+
+        def test_multi_cache_golden_serpent_preserves_cycle_and_supplementary(self):
+            data = self.documents[2139]
+            pulls = data['timelines']['pulls']
+            self.assertEqual(len(pulls), 25)
+            self.assertEqual(len({pull['pullId'] for pull in pulls}), 25)
+            self.assertEqual(sum('kings-rest-extra-2139' in pull['rawDir'] for pull in pulls), 5)
+            self.assertEqual(sum(bool(pull['supplementaryDirs']) for pull in pulls), 2)
+            cycle = data['cycles']['detectedCycle']
+            self.assertEqual((cycle['cycleLengthCasts'], cycle['pullsMatched'], cycle['matchRate']), (7, 25, 1))
+            self.assertAlmostEqual(cycle['periodMs']['median'], 65000, delta=100)
+
+        def test_kokia_fixed_cycle_and_firestorm_intervals(self):
+            cycles = self.documents[2606]['cycles']
+            cycle = cycles['detectedCycle']
+            self.assertEqual(cycle['pattern'],
+                             ['ritual_of_blazebinding', 'molten_boulder', 'searing_blows', 'molten_boulder'])
+            self.assertEqual(cycle['pullsMatched'], 5)
+            self.assertAlmostEqual(cycle['periodMs']['median'], 40200, delta=200)
+            support = {row['abilityKey']: row for row in cycles['phases'][0]['supportAbilityIntervals']}
+            self.assertEqual(set(support), {'inferno', 'blaze_volley', 'burnout'})
+            self.assertAlmostEqual(support['inferno']['intervalMs']['median'], 14000, delta=1000)
+
+        def test_melidrussa_resets_and_merektha_repeats_after_burrow(self):
+            for encounter in (2609, 2125):
+                with self.subTest(encounter=encounter):
+                    data = self.documents[encounter]
+                    for pull in data['timelines']['pulls']:
+                        self.assertEqual(len(pull['intermissions']), 2)
+                        self.assertEqual(len(pull['combatSegments']), 3)
+                        self.assertTrue(all(window['resumeRef'] is not None for window in pull['intermissions']))
+                    self.assertIsNone(data['cycles']['detectedCycle'])
+            cycles = self.documents[2609]['cycles']
+            for segment in cycles['combatSegments']:
+                cycle = segment['detectedCycle']
+                self.assertEqual(cycle['pattern'], ['hailburst', 'chillstorm'])
+                self.assertAlmostEqual(cycle['periodMs']['median'], 24300, delta=100)
+            cycles = self.documents[2125]['cycles']
+            rotation = cycles['resetRotation']
+            self.assertEqual(rotation['pattern'], ['lightning_bite', 'a_knot_of_snakes', 'thunder_spit',
+                                                  'serpentstorm', 'hatch', 'burrow'])
+            self.assertEqual(Counter(match['status'] for match in rotation['matches']),
+                             {'complete': 8, 'pull_end': 4})
+            self.assertAlmostEqual(rotation['slots'][-1]['offsetInCycleMs']['median'], 44000, delta=100)
+            for pull in self.documents[2125]['timelines']['pulls']:
+                self.assertTrue(all(51000 <= window['durationMs'] <= 63000 for window in pull['intermissions']))
+
+        def test_dual_boss_transitions_and_independent_cycles(self):
+            kyrakka = self.documents[2623]
+            airborne, grounded = kyrakka['cycles']['phases']
+            self.assertEqual(airborne['activeNpcGameIds'], grounded['activeNpcGameIds'])
+            self.assertEqual([phase['phaseKey'] for phase in (airborne, grounded)], ['Airborne', 'Grounded'])
+            for phase, period in ((airborne, 22700), (grounded, 17000)):
+                self.assertAlmostEqual(phase['byBoss'][0]['detectedCycle']['periodMs']['median'], period, delta=250)
+            continuous, = kyrakka['cycles']['byBoss']
+            self.assertEqual(continuous['npcGameId'], 190485)
+            cloudburst = next(row for row in continuous['abilityIntervals']
+                              if row['abilityKey'] == 'interrupting_cloudburst')
+            self.assertAlmostEqual(cloudburst['intervalMs']['median'], 25500, delta=100)
+            for pull in kyrakka['timelines']['pulls']:
+                marker = pull['phases'][1]['activationRef']
+                cast = next(cast for cast in pull['occurrences'] if cast['ref'] == marker)
+                self.assertEqual((cast['anchorSpellId'], cast['phaseOffsetMs']), (381605, 0))
+            adderis = self.documents[2124]
+            opening, frenzy = adderis['cycles']['phases']
+            self.assertEqual(frenzy['activeNpcGameIds'], [262822])
+            self.assertEqual({row['npcGameId'] for row in opening['byBoss']}, {262530, 262822})
+            self.assertEqual(opening['byBoss'][0]['detectedCycle']['pattern'], ['thunder_and_lightning', 'overload'])
+            self.assertEqual(frenzy['detectedCycle']['pattern'], ['gale_force', 'tempest_winds'])
+            for pull in adderis['timelines']['pulls']:
+                self.assertEqual(sum(cast['canonicalKey'] == 'storm_blessed' for cast in pull['occurrences']), 2)
+
+        def test_galvazzt_fixed_induction_and_spire_beam_evidence(self):
+            data = self.documents[2126]
+            induction, = data['cycles']['phases'][0]['abilityIntervals']
+            self.assertEqual(induction['abilityKey'], 'induction')
+            self.assertAlmostEqual(induction['intervalMs']['median'], 23100, delta=100)
+            crosswalk = {row['canonicalKey']: row for row in data['wowhead-crosswalk']['abilities']}
+            self.assertEqual(crosswalk['galvanized']['sourceNpcGameIds'], [135445])
+            self.assertEqual(crosswalk['galvanized']['eventTypeCounts'], {'damage': 1890})
+            self.assertEqual(crosswalk['consume_charge']['status'], 'not_observed_in_sample')
+
+        def test_avatar_waves_and_observed_hp_trace(self):
+            data = self.documents[2127]
+            pulls = data['timelines']['pulls']
+            self.assertEqual(Counter(len(pull['waves']) for pull in pulls), {2: 1, 3: 3})
+            for pull in pulls:
+                self.assertEqual([wave['waveIndex'] for wave in pull['waves']], list(range(1, len(pull['waves']) + 1)))
+                self.assertTrue({'tainted_strike', 'defiling_taint', 'latent_hex'} <= pull['waves'][0]['addCastCounts'].keys())
+                self.assertEqual([burst['eventCount'] for burst in pull['abilityBursts']['fixate']], [6] * 6)
+                self.assertEqual([burst['eventCount'] for burst in pull['abilityBursts']['consume_lifeforce']], [3, 3])
+                health = pull['healthProgression']
+                self.assertEqual({point['targetNpcGameId'] for point in health}, {133392})
+                self.assertAlmostEqual(health[0]['healthPercent'], 25, delta=1)
+                self.assertTrue(92 <= health[-1]['healthPercent'] < 100)
+                prefix, pointer = health[-1]['ref'].split('#')
+                path = paths.resolve(pull['rawDir'])/prefix.split('/')[-1]
+                self.assertTrue(path.name.startswith('healing-'))
+                node = json.loads(path.read_bytes())
+                for part in pointer.strip('/').split('/'):
+                    node = node[int(part)] if isinstance(node, list) else node[part]
+                self.assertEqual((node['hitPoints'], node['maxHitPoints']),
+                                 (health[-1]['hitPoints'], health[-1]['maxHitPoints']))
+            report = (self.output/'boss-2127'/'report.md').read_text()
+            self.assertIn('Add waves and healing progression', report)
+            self.assertIn('99.58%', report)

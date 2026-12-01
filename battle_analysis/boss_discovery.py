@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
 from . import collector, paths
-from .events import Pull
+from .events import Pull, has_target_hp
 
 PULL_DIRECTORY = re.compile(r'(?P<code>[^-]+)-(?P<fight>\d+)-(?P<encounter>\d+)-(?P<pull>\d+|auto)$')
 SUPPLEMENTARY_DIRECTORY = re.compile(
@@ -13,6 +13,7 @@ SUPPLEMENTARY_DIRECTORY = re.compile(
 )
 SUPPLEMENTARY_STREAMS = ('debuffs', 'interrupts')
 ACTIVITY_TYPES = {'begincast', 'cast', 'damage', 'interrupt'}
+MELEE_SPELLS = {1, -8}  # Both IDs are used for WCL melee damage.
 PLAYER_ENVIRONMENT_SPELLS = {145629}  # Anti-Magic Zone
 REF_LIMIT = 3
 
@@ -26,6 +27,10 @@ def load_knowledge(path=paths.BOSS_ABILITIES):
 
 def pull_directories(encounter_id, cache):
     return sorted(path for path in paths.resolve(cache).glob(f'*-{encounter_id}-*') if path.is_dir())
+
+
+def _is_friendly_actor(pull, identifier):
+    return identifier in pull.party or pull.actors.get(identifier, {}).get('petOwner') in pull.party
 
 
 def _read_pull(directory, encounter_id):
@@ -132,7 +137,7 @@ def _npc_candidates(pull, raw_dir, rows):
     units = {}
     for i, npc in enumerate(pull.pull.get('enemyNPCs') or []):
         actor = pull.actors.get(npc['id'], {})
-        if npc['id'] == -1 or not npc['gameID']:
+        if npc['id'] == -1 or not npc['gameID'] or _is_friendly_actor(pull, npc['id']):
             continue
         ref = f'{raw_dir}/fights.json#{root}/fights/{fight_index}/dungeonPulls/{pull_index}/enemyNPCs/{i}'
         units[npc['id']] = {**npc, 'name': actor.get('name', str(npc['gameID'])),
@@ -142,13 +147,13 @@ def _npc_candidates(pull, raw_dir, rows):
         for field in ('sourceID', 'targetID'):
             identifier = event.get(field)
             actor = pull.actors.get(identifier, {})
-            if (identifier in units or identifier in pull.party or not identifier or identifier < 0
-                    or actor.get('petOwner') or actor.get('gameID') == 0
+            if (identifier in units or _is_friendly_actor(pull, identifier) or not identifier or identifier < 0
+                    or actor.get('gameID') == 0
                     or event.get('sourceIsFriendly' if field == 'sourceID' else 'targetIsFriendly') is True):
                 continue
             enemy_source = field == 'sourceID' and (stem == 'casts-enemies' or event.get('sourceIsFriendly') is False)
             enemy_target = field == 'targetID' and event.get('targetIsFriendly') is False
-            if actor.get('type') in {'NPC', 'Boss'} or (not actor and (enemy_source or enemy_target)):
+            if actor.get('type') in {'NPC', 'Boss', 'Pet'} or (not actor and (enemy_source or enemy_target)):
                 units[identifier] = {'id': identifier, 'gameID': actor.get('gameID'),
                                      'name': actor.get('name', f'Actor {identifier}'),
                                      'subType': actor.get('subType'), 'inEnemyNPCs': False, 'ref': event['ref']}
@@ -171,7 +176,7 @@ def _classify(pull, units, rows, encounter):
                 first_seen.setdefault(identifier, event)
         if source in units and event['type'] in ACTIVITY_TYPES:
             activity[source].append(event)
-            if event['type'] in {'begincast', 'cast'} and event.get('abilityGameID') != 1:
+            if event['type'] in {'begincast', 'cast'} and event.get('abilityGameID') not in MELEE_SPELLS:
                 casts[source] += 1
         if event['type'] == 'summon' and target in units:
             summoned[target] = event
@@ -195,7 +200,10 @@ def _classify(pull, units, rows, encounter):
         event = first_seen.get(identifier)
         if identifier not in classes:
             summon = summoned.get(identifier)
-            if summon and summon.get('sourceID') in summon_sources:
+            owner = pull.actors.get(identifier, {}).get('petOwner')
+            if classes.get(owner, (None,))[0] == 'co_pulled_trash':
+                classes[identifier] = 'co_pulled_trash', 'trash_owner'
+            elif summon and summon.get('sourceID') in summon_sources:
                 classes[identifier] = 'encounter_add', 'boss_summon'
                 event = summon
             elif event and first_boss_cast is not None and event['timestamp'] > max(pull.start + 10000, first_boss_cast):
@@ -224,6 +232,7 @@ class PullDiscovery:
     player_excluded: Counter = field(default_factory=Counter)
     player_refs: list = field(default_factory=list)
     player_environment_events: list = field(default_factory=list)
+    health_snapshots: list = field(default_factory=list)
 
     @property
     def pull_id(self):
@@ -241,12 +250,24 @@ def discover_pull(pull, directory, encounter, supplementary=()):
         supplementary_paths[stem].add(paths.display(directory_path))
     result = PullDiscovery(paths.display(directory), pull, units,
                            {stem: sorted(values) for stem, values in sorted(supplementary_paths.items())})
-    for _, event in rows:
+    health_targets = set(encounter.get('healingTargetNpcIds', []))
+    for stem, event in rows:
         kind = event['type']
+        if health_targets and stem == 'healing' and kind == 'heal' and has_target_hp(event):
+            target = event.get('targetID')
+            npc_id = pull.actors.get(target, {}).get('gameID')
+            if npc_id in health_targets:
+                hp, maximum = event['hitPoints'], event['maxHitPoints']
+                result.health_snapshots.append({
+                    'offsetMs': pull.offset(event['timestamp']), 'targetId': target, 'targetNpcGameId': npc_id,
+                    'targetInstance': event.get('targetInstance'), 'hitPoints': hp, 'maxHitPoints': maximum,
+                    'healthPercent': round(100 * hp / maximum, 2), 'ref': event['ref'],
+                })
         source = event.get('sourceID')
         npc = units.get(source)
+        friendly = _is_friendly_actor(pull, source)
         environment = source == -1 or (source in pull.actors and pull.actors[source].get('gameID') == 0
-                                        and source not in pull.party)
+                                        and not friendly)
         spell = event.get('abilityGameID')
         owner_instance = event.get('sourceInstance')
         owner_marker = event.get('sourceMarker')
@@ -264,8 +285,7 @@ def discover_pull(pull, directory, encounter, supplementary=()):
         elif environment and spell not in player_environment:
             classification, npc_id, owner = 'environment', 0, source
         else:
-            actor = pull.actors.get(source, {})
-            if environment or source in pull.party or actor.get('type') == 'Player' or actor.get('petOwner'):
+            if environment or friendly:
                 result.player_excluded[kind] += 1
                 if len(result.player_refs) < REF_LIMIT:
                     result.player_refs.append(event['ref'])
@@ -282,7 +302,7 @@ def discover_pull(pull, directory, encounter, supplementary=()):
             observation['ownerMarker'] = owner_marker
         if npc is not None and kind in ACTIVITY_TYPES:
             result.activity.append(observation)
-        if spell == 1:
+        if spell in MELEE_SPELLS:
             result.melee[classification] += 1
             if len(result.melee_refs) < REF_LIMIT:
                 result.melee_refs.append(event['ref'])
@@ -415,11 +435,14 @@ def summarize(pulls, encounter):
         spell_id = spell['abilityGameID']
         unmatched = [row for row in spells[spell_id] if row[1]['ref'] not in mapped_refs]
         if unmatched:
+            trash = known_trash.get(str(spell_id))
             crosswalk.append({
                 'canonicalKey': None, 'canonicalName': spell['name'], 'spellIds': [spell_id],
                 'observedSpellIds': [spell_id], 'status': 'unmapped_discovered', **spell,
                 **_spell_stats(unmatched, total),
-                'reason': ('Known co-pulled trash ability.' if str(spell_id) in known_trash
+                'reason': ('Known co-pulled trash ability.' if trash is not None
                            else 'Observed spell has no encounter journal mapping.'),
             })
+            if trash and trash.get('wowheadUrl'):
+                crosswalk[-1]['wowheadUrl'] = trash['wowheadUrl']
     return discovery, crosswalk
