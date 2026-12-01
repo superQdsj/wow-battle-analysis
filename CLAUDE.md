@@ -4,7 +4,7 @@
 
 1. 生产代码位于 `battle_analysis/`，命令入口为 `main.py`、`python3 -m battle_analysis.dungeon` 和 `python3 -m battle_analysis.dungeon_cohort`。
 2. 所有路径经 `battle_analysis/paths.py` 解析。原始缓存默认在 `data/`，worktree 可设置 `WOW_DATA_ROOT=<主工作区>/data` 共用缓存。分析只读缓存，迁移使用 `tools/migrate_data.py`。运行结果写入 `results/` 或临时目录。
-3. 默认零 WCL 请求。使用现有缓存和 `--offline`，补采前先征得同意并记录请求与响应。
+3. 优先复用 `data/` 中的本地缓存和 `--offline`；需要补采时可直接发起 WCL v2 API 请求，但受限于 v2 rate limit，务必精简查询、避免重复拉取，并落盘缓存与记录请求响应。
 4. 保持 `knowledge/phase9-baseline.json`、现有 `cohorts/` 清单和 `data/experiments/` 对照产物冻结。清单里的旧路径由 `paths.resolve` 映射。
 5. 结论应能追溯到原始事件的 `文件#JSON Pointer`，并区分现场观察、条件推算与未知。未观察到施法时，技能可用性仍可能未知。
 6. 改动前后跑回归，交付前运行 `make accept`。任何跳过都算验收失败。预期有结果差异时先逐项核对，再更新回归指纹。
