@@ -36,10 +36,3 @@ env/
 # Legacy cache locations from before Phase 21 (tools/migrate_data.py moves them into data/)
 /raw/
 .wcl-cache/
-
-# Generated outputs kept next to archived phase code
-archive/**/evidence.json
-archive/**/raw/
-archive/phase09/comparison.json
-archive/phase09/rankings/
-archive/early/*.json

@@ -2,7 +2,7 @@
 
 The attribution tables (auras, cast-to-aura and cast-to-heal links, recovery and
 support IDs) are combined into one immutable ``SkillConfig``. ``BASE`` is the
-configuration of ``main.py`` and the research reproductions; pipelines that use
+configuration of ``main.py``. Pipelines that use
 reviewed additions build their own with ``BASE.extend(...)`` (the dungeon
 pipelines read theirs from ``knowledge/dungeon-skills.json``). Nothing in this
 module is mutated at run time.
@@ -209,6 +209,6 @@ BASE = SkillConfig(
     cast_link_ms=CAST_LINK_MS,
     any_source_auras=ANY_SOURCE_AURAS,
 )
-# Read-only views of BASE under the historical names (aggregator, skill_review, Phase 18 scripts).
+# Read-only views of BASE used by the aggregator and skill review.
 AURAS, CAST_TO_AURA, CAST_TO_HEAL, RECOVERY = BASE.auras, BASE.cast_to_aura, BASE.cast_to_heal, BASE.recovery
 SUPPORT = BASE.support

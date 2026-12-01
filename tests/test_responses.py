@@ -35,10 +35,7 @@ def replay_five_pulls(output):
         destination.mkdir(parents=True)
         with (patch.object(replay, 'read_json', scoped_json),
               patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('Offline only'))):
-            if name == 'phase13':
-                run(destination, write_guide=False)
-            else:
-                run(destination)
+            run(destination)
 
 
 def event(ref, timestamp, kind, source, target, ability, **fields):

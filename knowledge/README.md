@@ -5,7 +5,7 @@
 | 文件 | 内容 | 读取方 |
 | --- | --- | --- |
 | `encounters.json` | 各 Boss 机制：来源 NPC、施法与伤害 ID、匹配窗口、分段与吸收容差、期望段数、榜单 ID | `mechanics`（所有流水线） |
-| `dungeon-mechanics.json` | 诸王之眠四 Boss 机制目录与分角色攻略提示 | `dungeon`、`dungeon_cohort` |
+| `dungeon-mechanics.json` | 诸王之眠四 Boss 机制目录 | `dungeon`、`dungeon_cohort` |
 | `dungeon-skills.json` | 技能审核结论、名义冷却、知识来源、已核实技能口径边界（`verifiedSkillNotes`） | `dungeon`、`dungeon_cohort` |
 | `skill-reviews.json` | `main.py` 技能审核原文（状态、备注、来源事件） | `skill_review` |
 | `phase9-baseline.json` | Phase 9 十场冻结指纹（逐场、逐轮、逐次施法），不随新口径更新 | `validator` |

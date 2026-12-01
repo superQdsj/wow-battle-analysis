@@ -142,12 +142,12 @@ def replay_cohort(output, cache):
             return samples
         return read_json(path)
 
-    for phase, run, kwargs in (('phase13', p13.run, {'write_guide': False}), ('phase14', p14.run, {})):
+    for phase, run in (('phase13', p13.run), ('phase14', p14.run)):
         destination = output / phase
         destination.mkdir(parents=True)
         with (patch.object(replay, 'read_json', scoped_json),
               patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('Offline replay'))):
-            run(destination, effect_cache=cache, **kwargs)
+            run(destination, effect_cache=cache)
 
 
 class DamageDoneReplayTests(unittest.TestCase):

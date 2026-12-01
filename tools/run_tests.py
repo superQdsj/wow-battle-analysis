@@ -1,4 +1,4 @@
-"""Run the unit and research test suites and report skipped tests.
+"""Run the analysis test suite and report skipped tests.
 
 Data-dependent tests skip when the offline caches are absent, and unittest
 still exits 0. ``--strict`` turns any skip into a failure for acceptance runs.
@@ -11,7 +11,6 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RESEARCH_TESTS = ['research.phase20.test_phase20']
 
 
 def main():
@@ -20,10 +19,7 @@ def main():
     parser.add_argument('-v', '--verbose', action='store_true')
     options = parser.parse_args()
     sys.path.insert(0, str(ROOT))
-    loader = unittest.TestLoader()
-    # Same discovery as `python3 -m unittest discover -s tests`, plus research suites by module name.
-    suite = unittest.TestSuite([loader.discover(str(ROOT/'tests')),
-                                *(loader.loadTestsFromName(name) for name in RESEARCH_TESTS)])
+    suite = unittest.defaultTestLoader.discover(str(ROOT/'tests'))
     result = unittest.TextTestRunner(verbosity=2 if options.verbose else 1).run(suite)
     for test, reason in result.skipped:
         print(f'skipped: {test.id()}: {reason}')

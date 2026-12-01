@@ -19,9 +19,7 @@ battle_analysis/skills.py       可选：responses（响应候选）、lifecycle
         aggregator 汇总    四 Boss × 全机制         五队 × 四 Boss
         validator 冻结回归 allocation 资源竞争      + survival 生存
         skill_review 队列  transition Boss 间用技   + cooldown 冷却可用性
-        guide_input.md     guide-input.md           cohort-summary.json
-                               ▼
-                 AI 攻略生成 → 独立审核 / 盲测（guides/、research/）
+        statistics.json    dungeon-input.json      cohort-summary.json
 ```
 
 每条证据都带 `文件名#JSON Pointer` 形式的 `ref`，以对应原始缓存目录为基准。`validator.verify_references` 在写出前逐条回查原始页，引用不能解析即失败。
@@ -47,7 +45,6 @@ battle_analysis/skills.py       可选：responses（响应候选）、lifecycle
 | `cohort` | 冻结清单读取、榜单发现、阵容校验 |
 | `skill_review` | 从机制附近事件生成技能审核候选与队列 |
 | `validator` | 引用回查、伤害对账、Phase 9 冻结指纹比对 |
-| `guide_input` | 渲染可直接交给 AI 的攻略输入 Markdown |
 | `pipeline` | `main.py` 的编排：采集 → 分析 → 校验 → 写出 |
 | `dungeon` | 四 Boss 全机制流水线（原 `phase13/run.py`，经 `replay` 执行逐 Boss 重放） |
 | `dungeon_cohort` | 五队完整通关汇总（原 `phase14/analyze_cohort.py`，经 `replay` 执行逐 Boss 重放） |
@@ -56,16 +53,14 @@ battle_analysis/skills.py       可选：responses（响应候选）、lifecycle
 
 | 能力 | 模块 / 入口 | 知识输入 | 真实调用方 | 证据性质 |
 | --- | --- | --- | --- | --- |
-| 机制分段、伤害/吸收对账与 Buff 覆盖（含观测边界与派系校验） | `analyzer.analyze`、`buffs`、`events` | `knowledge/encounters.json`、`knowledge/dungeon-*.json`、`skills.SkillConfig` | `pipeline`、`dungeon`、`dungeon_cohort`、`research/phase22/issue_evidence.py` | 现场观察（带原始 `ref`） |
-| 多跳伤害生命周期与击杀截断识别 | `analyzer.round_lifecycle` | `knowledge/dungeon-mechanics.json`（`lifecycle` 配置） | `replay`（`dungeon`/`dungeon_cohort`）、`research/phase22/issue_evidence.py` | 现场观察 + 击杀前应出跳数对照 |
-| 独立于伤害覆盖的响应施法候选 | `responses.analyze` | `knowledge/dungeon-mechanics.json`（`responseAnalysis`） | `replay`、`research/phase16/drain_fluids/run.py`、`research/phase22/issue_evidence.py` | 现场观察（记录时点与目标，不直接断定取消） |
-| DamageDone 返伤正向证据 | `damage_done` | `knowledge/dungeon-mechanics.json` | `replay`、`research/phase19/verify_spell_reflection.py` | 现场观察 |
-| 致死、免死与战复生存分析 | `survival.analyze_survival` | `skills.SkillConfig` | `dungeon_cohort`、`research/phase18/` | 现场观察 |
-| 固定间隔冷却可用性评估 | `cooldown` | `knowledge/dungeon-skills.json`（名义冷却） | `replay.allocation`、`dungeon_cohort`、`research/phase19/` | 区分观察、条件推算与未知 |
+| 机制分段、伤害/吸收对账与 Buff 覆盖（含观测边界与派系校验） | `analyzer.analyze`、`buffs`、`events` | `knowledge/encounters.json`、`knowledge/dungeon-*.json`、`skills.SkillConfig` | `pipeline`、`dungeon`、`dungeon_cohort` | 现场观察（带原始 `ref`） |
+| 多跳伤害生命周期与击杀截断识别 | `analyzer.round_lifecycle` | `knowledge/dungeon-mechanics.json`（`expectedDamageOffsetsMs` 配置） | `replay`（`dungeon`/`dungeon_cohort`） | 现场观察 + 击杀前应出跳数对照 |
+| 独立于伤害覆盖的响应施法候选 | `responses.analyze` | `knowledge/dungeon-mechanics.json`（`responseAnalysis`） | `replay` | 现场观察（记录时点与目标，不直接断定取消） |
+| DamageDone 返伤正向证据 | `damage_done` | `knowledge/dungeon-mechanics.json` | `replay` | 现场观察 |
+| 致死、免死与战复生存分析 | `survival.analyze_survival` | `skills.SkillConfig` | `dungeon_cohort` | 现场观察 |
+| 固定间隔冷却可用性评估 | `cooldown` | `knowledge/dungeon-skills.json`（名义冷却） | `replay.allocation`、`dungeon_cohort` | 区分观察、条件推算与未知 |
 | 逐 Boss 重放与技能资源竞争分配 | `replay.replay_boss`、`replay.allocation` | `knowledge/dungeon-mechanics.json`、`knowledge/dungeon-skills.json` | `dungeon`、`dungeon_cohort` | 现场观察 + 条件推算 |
-| Buff 组合实际减伤反推 | `mitigation` | 调用方分层与 `knowledge/dungeon-skills.json#/mitigationProbe` | `research/phase20/run_analysis.py`、`research/phase22/mitigation_probe.py` | 条件推算（假设未标注修正量在配对组间一致） |
-
-> 仍留在 `research/phase20/` 未进入正式引擎的专职分析：敏锐盗贼技能序列/槽位比较、嗜血与爆发窗口对齐（仅单一专精调用方，不满足 Phase 22 双调用方提取规则）。
+| Buff 组合实际减伤反推 | `mitigation` | 调用方提供伤害记录和 Buff 区间 | 独立计算 API | 条件推算（假设未标注修正量在配对组间一致） |
 
 ## 统计口径（main.py）
 
@@ -78,7 +73,6 @@ battle_analysis/skills.py       可选：responses（响应候选）、lifecycle
 
 | 文件 | 内容 |
 | --- | --- |
-| `guide-input.md` | 可直接交给 AI 的攻略资料：逐轮时钟、覆盖、施法分布与骑士排班 |
 | `statistics.json` | 逐场、逐轮统计，逐次施法、Buff 证据与分布 |
 | `team-*/matrix.md`、`team-*/evidence.json` | 全队矩阵及逐条证据 |
 | `sample-index.json` | 队号、战斗、Boss 尝试、原始缓存目录与分析文件 |
@@ -95,14 +89,13 @@ battle_analysis/skills.py       可选：responses（响应候选）、lifecycle
 - **通用治疗因果归因引擎（ISS-007）**：`evidence.json` 中的 `heals` 仅为 `[-10s, +5s]` 宽时序上下文窗，跨机制重叠且未去重；不得跨机制相加计触发。
 - **完整血 DK / 坦克承伤与耗盾模型（ISS-015）**：生产流水线聚焦目录机制，排除 `abilityGameID=1` 近战平砍，未提取符能与骨盾层数；不得将目录机制统计表述为完整坦克承伤或血盾消耗。
 - **缺失 WCL API 事件流（ISS-018）**：缓存不含 `Interrupts`、`Dispels`、`Debuffs`、`CombatantInfo`、`Deaths`，不得将未经验证的打断归属、驱散、Debuff/流血清除或天赋来源当作事实。
-- **副本机制目录完整覆盖（ISS-009）**与 **80ms / 100ms 容差统一（ISS-019）**：机制目录按未来攻略产品需求维护；分段与吸收匹配容差保持现有口径。
+- **副本机制目录覆盖范围（ISS-009）**与 **80ms / 100ms 容差统一（ISS-019）**：分析范围由机制目录配置决定；分段与吸收匹配容差保持现有口径。
 - **全队跨 Boss 转场缓存（ISS-021）**：除 `team-01` 外暂不补采 `team-02..05` 转场窗口。
 
 ## 已知技术债
 
-- `aggregator`、`cohort`、`guide_input` 中仍有针对黄金巨蛇、神圣骑士与敏锐盗贼的专用规则（保持不动以维护 Phase 9 基线）。
+- `aggregator` 和 `cohort` 中仍有针对黄金巨蛇、神圣骑士与敏锐盗贼的专用规则（保持不动以维护 Phase 9 基线）。
 - `skills.py` 中的基础技能表（`BASE` 常量字典）仍以 Python 常量定义，尚未整体迁入 `knowledge/` JSON（Phase 22 已将原运行时 `.update()` 的 Phase 13 补充项、分配规则与派系限制迁入 `knowledge/dungeon-skills.json`）。
-- `buffs.buff_intervals(..., key=('targetID', 'abilityGameID'))` 合并来源模式在多来源同种 Buff 重叠时会在首个 `removebuff` 处提前截断区间（保留仅用于 Phase 20 兼容；通用调用方应使用默认的 `DEFAULT_KEY`）。
+- `buffs.buff_intervals(..., key=('targetID', 'abilityGameID'))` 合并来源模式在多来源同种 Buff 重叠时会在首个 `removebuff` 处提前截断区间，通用调用方应使用默认的 `DEFAULT_KEY`。
 - ISS-019 容差口径（Spit Gold、Arc Lightning、Hunting Leap 的 80ms vs 100ms 分段差异）已量化，Phase 23 决定保持现有口径、延期处理。
 - 原始缓存不含 debuff 事件流，依赖 debuff 的核验（如达萨 BoP 是否清除流血）受数据范围限制无法直接证明。
-- Phase 17/18 研究脚本仍采用就地写回模式，尚未改造为 `--output` 接入 `tools/regress.py`。

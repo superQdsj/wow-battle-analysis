@@ -299,7 +299,7 @@
     "inheritedSchoolAbilities": [
       6940
     ],
-    "schoolNote": "schoolLimits：光环只对所列 WCL 伤害学派位掩码（1 物理）构成覆盖，学派不符的命中记入 schoolMismatch、不计覆盖（Phase 22，ISS-005）。依据：+24 队列 13 个保护祝福区间内，物理命中（Heavy Slams、Barrel Through、Seriously Sharp Seashell、Impaling Spear、Quaking Leap）amount 全为 0，魔法命中（Spit Gold、Serpentine Gust、Gilded Destruction、Arc Lightning）均有实际伤害，见 research/phase22/issue-evidence.json 与 research/phase22/progress.md。inheritedSchoolAbilities：牺牲祝福转移伤害在主数据中记为神圣学派，实际学派随原伤害，不按学派判断。"
+    "schoolNote": "schoolLimits：光环只对所列 WCL 伤害学派位掩码（1 物理）构成覆盖，学派不符的命中记入 schoolMismatch、不计覆盖（Phase 22，ISS-005）。依据：+24 队列 13 个保护祝福区间内，物理命中（Heavy Slams、Barrel Through、Seriously Sharp Seashell、Impaling Spear、Quaking Leap）amount 全为 0，魔法命中（Spit Gold、Serpentine Gust、Gilded Destruction、Arc Lightning）均有实际伤害，见 Git 历史 6cda03b:research/phase22/issue-evidence.json 与 6cda03b:research/phase22/progress.md。inheritedSchoolAbilities：牺牲祝福转移伤害在主数据中记为神圣学派，实际学派随原伤害，不按学派判断。"
   },
   "allocation": {
     "note": "replay.allocation 的专精规则，原硬编码于 phase13/run.py 与 dungeon.allocation（Phase 22 移入）。extraWatchedCasts：除施法到光环映射与名义冷却外额外纳入时间轴的施法（猩红之瓶、圣疗术）；healerTimingOnlyAuras：只见施法者自身 Buff 的团队技能，仅作时间关联（光环掌握、复仇之怒、万灵之召、宁静）；healerSpecs：名义冷却 use=healer 适用的专精。",
@@ -317,20 +317,6 @@
       "Holy"
     ]
   },
-  "mitigationProbe": {
-    "note": "Phase 22 减伤反推探针（research/phase22/mitigation_probe.py）的知识输入。mechanics：按 Boss 列出参与反推的机制键（dungeon-mechanics.json），均为全队魔法伤害；partyWideCasterAuras：WCL 只在施法者身上记录 Buff 的团队减伤（光环掌握，见 Phase 20 盲测），按任一目标的区间计入每名玩家。",
-    "mechanics": {
-      "2139": [
-        "gust"
-      ],
-      "2143": [
-        "gilded"
-      ]
-    },
-    "partyWideCasterAuras": [
-      31821
-    ]
-  },
   "verifiedSkillNotes": {
     "1022": {
       "name": "保护祝福 (Blessing of Protection)",
@@ -345,8 +331,8 @@
       "observedMitigation": "在 Phase 20（35/35 配对，含黄金巨蛇留出集 6/6，总中位 20.0%，区间 9.48%–31.69%）与 Phase 22（mitigation-probe.json，24/24 配对，中位 20.0%，区间 9.97%–33.04%）的 Serpentine Gust (2139) 与 Gilded Destruction (2143) 魔法 AoE 样本中，观测到条件性减伤。不得将特定样本观测到的约 20% 中位直接定义为无条件固定减伤。",
       "unconfirmedProvenance": "具体减伤天赋来源（疑似通用天赋 Elusiveness）因缺少 CombatantInfo 尚未证实（ISS-018）。",
       "sources": [
-        "research/phase20/report.md",
-        "research/phase22/mitigation-probe.json"
+        "6cda03b:research/phase20/report.md",
+        "6cda03b:research/phase22/mitigation-probe.json"
       ]
     },
     "31616": {

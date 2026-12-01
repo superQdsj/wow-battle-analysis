@@ -4,7 +4,6 @@ from pathlib import Path
 
 from . import aggregator, analyzer, cohort, mechanics, paths, skill_review, validator
 from .collector import PullSelectionError, WCL, cached_sample
-from .guide_input import guide_input
 
 ROOT = paths.REPO_ROOT
 FROZEN = paths.GOLDEN_SERPENT_COHORT
@@ -150,7 +149,6 @@ def process(options, destination):
     if len(samples) != options.samples:
         raise ValueError(f'Only {len(samples)} of {options.samples} eligible samples found')
 
-    regression = None
     if frozen:
         old_rates, old_timing = aggregator.aggregate(legacy_samples)
         current_rates, current_timing = aggregator.aggregate(regression_samples)
@@ -174,5 +172,3 @@ def process(options, destination):
     write_json(destination/'statistics.json', stats)
     write_json(destination/'skill-review.json', skill_review.build_queue(queued, reviews))
     write_json(destination/'anomalies.json', {'validation':checks, 'anomalies':anomalies})
-    (destination/'guide-input.md').write_text(guide_input(encounter['title'], rule, stats, anomalies, regression),
-                                              encoding='utf-8')

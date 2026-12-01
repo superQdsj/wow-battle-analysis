@@ -134,4 +134,3 @@ class FrozenCohortTests(unittest.TestCase):
             self.assertEqual(candidate['status'], 'observed_only')
             self.assertEqual(candidate['signalCounts']['matched_mechanic_absorb'], 10)
             self.assertEqual(len(list(output.glob('team-*/matrix.md'))), 10)
-            self.assertTrue((output/'guide-input.md').is_file())

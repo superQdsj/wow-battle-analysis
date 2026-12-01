@@ -1,7 +1,6 @@
 {
  "dungeon": {
-  "dungeon-input.json": "bebb48163fe100f581aa24c146cf2db6226ee30aeefaf8e26981e197b1e26f80",
-  "guide-input.md": "a2825a05a235b9e29cc6b2d8cff28481d15def1fb4a4533360124cc08c60b159",
+  "dungeon-input.json": "fed836185b3b4d0efb053c611ecf6154116e8bb63f0902e387d271c5242a4748",
   "plus22-between-2139-2142.json": "9f7a75ae0775319624bae706f34d73f562e2cce7e96582e57c1b1d3e43c5be6d",
   "plus22-between-2140-2143.json": "4f102d710c0cb0ac1c07abbc4e5e139462add5b7387f9892101e3c8696bbe801",
   "plus22-between-2142-2140.json": "07a562a2d2576f3173910fb776f4a7f91fab34460287a4936892d8e5ef265669",
@@ -569,7 +568,6 @@
  },
  "main": {
   "anomalies.json": "1d112a3a9838486a60f8f7568091dafbe2e24f9ac2a235deffeb93130bae8514",
-  "guide-input.md": "f4af23b9c6dfd98f159b2bd252f140f79e3ad1b55d2fa11d8d3ba9a09b44c8ab",
   "regression.json": "358cc4524f07df86a620b96c0ab9ea9b22fa2111a1492f98e6114b38a2093f73",
   "sample-index.json": "79f8912a8f4bf670256914ede1e542d582037fa78e1d4dbec94d4eb9daef610d",
   "skill-review.json": "69daaba6dc1e6f4479aa802e369b6b00973c4d502e2d1b553397e70826440b8f",

@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: test regress accept migrate-preview cache-check clean
+.PHONY: test regress accept migrate-preview clean
 
 # Development: missing caches skip tests and checks, and are reported.
 test:
@@ -16,9 +16,6 @@ accept:
 
 migrate-preview:
 	$(PYTHON) tools/migrate_data.py
-
-cache-check:
-	$(PYTHON) tools/cache_integrity.py
 
 clean:
 	find . -name __pycache__ -type d -prune -not -path './data/*' -exec rm -rf {} +

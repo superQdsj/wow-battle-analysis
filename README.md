@@ -1,49 +1,55 @@
 # WoW 战斗分析
 
-从 Warcraft Logs（WCL v2）真实高层大秘境日志中，按机制逐轮重建伤害、减伤、治疗与技能使用，输出带原始事件引用的结构化证据，再交给 AI 生成并审核职业攻略。当前样本为诸王之眠（Kings' Rest）+22/+24。
+从 Warcraft Logs（WCL v2）的原始事件重建大秘境战斗，计算机制伤害、吸收、Buff 覆盖、技能使用与冷却，并输出可回查原始事件的证据。内置样本为诸王之眠 +22 / +24。
 
-需要 Python 3.10 或更新版本，无第三方依赖。
+需要 Python 3.10 或更新版本，仅使用标准库。离线分析读取 `data/` 或 `WOW_DATA_ROOT` 指定的缓存，见 [数据目录与缓存](docs/data.md)。
 
-## 快速开始
+## 跑一次，先看什么
+
+第一次运行可以从单机制分析开始。它读取十场 +24 黄金巨蛇的离线日志。
 
 ```sh
-make test       # 单元测试（含 Phase 20 研究测试），汇报跳过数
-make regress    # 全量离线回归：缓存指纹 + 三条生产流水线 + 研究复现，汇报跳过数
-make accept     # 验收：上面两项的严格模式，任何跳过都算失败
+python3 main.py --offline --output results/run
 ```
 
-依赖数据的测试和检查需要本地原始缓存（`data/`，不入库，见 [docs/data.md](docs/data.md)）。缺缓存时开发模式会跳过并汇报，退出码仍为 0，**这不算通过全量回归**；合并前用 `make accept`。从 Phase 20 或更早的工作区升级时，先执行 `python3 tools/migrate_data.py --apply`。
+打开 `results/run/team-01/matrix.md`，可以直接看第一队每轮的伤害与技能覆盖。要看十队整体，打开 `results/run/statistics.json`，从 `byRound` 查逐轮统计，从 `timingByRole` 查施法时点分布。
 
-## 三条生产流水线
-
-| 命令 | 用途 | 主要产物 |
+| 想回答的问题 | 命令 | 先打开的主结果 |
 | --- | --- | --- |
-| `python3 main.py --offline --output results/run` | 单 Boss 单机制队列分析（默认：+24 黄金巨蛇 Serpentine Gust 十场冻结队列），含 Phase 9 冻结回归 | `guide-input.md`、`statistics.json`、`team-*/matrix.md`、`regression.json` |
-| `python3 -m battle_analysis.dungeon --output results/p13` | 四 Boss 全机制重放（+22/+24 两场），技能审核与资源竞争 | `dungeon-input.json`、`guide-input.md`、各 Boss `allocation.json` |
-| `python3 -m battle_analysis.dungeon_cohort --output results/p14` | 五场 +24 完整通关的队列汇总（含响应、生命周期、生存、名义冷却分配） | `cohort-summary.json`、各队各 Boss 证据 |
+| 同一机制在多场战斗中怎么打？ | `python3 main.py --offline --output results/run` | `results/run/statistics.json` 中的 `byRound` 和 `timingByRole` |
+| 两场诸王之眠的四个 Boss 分别发生了什么？ | `python3 -m battle_analysis.dungeon --output results/pilot` | `results/pilot/dungeon-input.json` 中的 `samples`，展开每场的 `bosses` 和 `betweenBosses` |
+| 五场 +24 中，各队在哪些机制受伤、交技能或触发免死？ | `python3 -m battle_analysis.dungeon_cohort --output results/cohort` | `results/cohort/cohort-summary.json` 中的 `teams`，展开每队的 `bosses`，查看 `mechanics` 和 `survivalSummary` |
 
-`main.py --help` 列出采集选项（`--discover`、`--manifest`、`--skill-reviews` 等）。统计口径见 [docs/architecture.md](docs/architecture.md)。
+每次使用新的输出目录。各入口支持 `--help`。
+
+### 从汇总追到原始事件
+
+单机制明细位于 `team-*/`。两条副本流水线按 `<样本>/<Boss ID>/<机制键>/` 保存机制明细，Boss 级文件位于上一级目录。
+
+| 文件 | 什么时候打开 |
+| --- | --- |
+| `matrix.md` | 想直接阅读一场战斗中某个机制的逐轮明细 |
+| `evidence.json` | 想核对一次命中、吸收或施法。事件的 `ref` 指向原始缓存页及页内位置 |
+| `observations.json` | 想查看副本里某个机制的施法、起手和命中计数。仅做事件计数的机制也会输出此文件 |
+| `allocation.json` | 想查同一 Boss 的窗口重叠、技能共享或冷却提示 |
+| `survival.json` | 想查致死、免死与战复的逐事件明细，由队列入口输出 |
+| `anomalies.json` | 想检查未能归到机制的伤害、未匹配的吸收等异常 |
+
+单机制入口还会输出 `sample-index.json`，用来定位每队的原始缓存和证据。`skill-review.json`、`skill-audit.json` 用于技能审核，冻结单机制样本还会生成 `regression.json` 用于基线校验。
 
 ## 目录
 
-| 目录 | 内容 | 维护方式 |
-| --- | --- | --- |
-| [`battle_analysis/`](battle_analysis) | 生产代码：采集、分析、聚合、校验、流水线 | 正式维护，改动须过回归 |
-| [`knowledge/`](knowledge) | 机制配置、技能审核、冻结基线、数据布局表 | 正式维护，变更即改变分析结论 |
-| [`cohorts/`](cohorts) | 样本清单（报告、战斗、缓存位置） | 冻结；新增队列另建文件 |
-| [`guides/`](guides) | 攻略产物，每篇标注状态（Experimental / Audited / Published / Deprecated） | 目前没有 Published；`phase14/` 为 Deprecated（`DO_NOT_USE`），见 [guides/README.md](guides/README.md#状态) |
-| [`research/`](research) | 各阶段研究：任务、实验脚本、证据、报告、盲测 | Phase 16、19、20 可复现；其余为快照 |
-| [`archive/`](archive) | Phase 1–9 早期脚本与可视化 | 冻结，不再运行 |
-| [`tools/`](tools) | 数据迁移、缓存指纹、全量回归 | 正式维护 |
-| [`tests/`](tests) | 单元与离线集成测试；`tests/golden/` 为流水线输出指纹 | 正式维护 |
-| [`docs/`](docs) | 架构、数据、开发约定、阶段历史 | 随改动更新 |
-| `data/`、`results/` | 原始缓存与派生输入 / 可重建输出 | 不入库 |
+- [battle_analysis/](battle_analysis) 包含事件采集、计算、聚合和证据校验。
+- [knowledge/](knowledge) 和 [cohorts/](cohorts) 提供机制与技能配置、样本清单及冻结基线。
+- [tests/](tests) 和 [tools/](tools) 提供测试、离线回归与缓存迁移。
+- 本地 `data/` 保存输入，`results/` 保存生成产物。两个目录均由 Git 忽略。
 
-## 文档
+## 验证
 
-- [docs/architecture.md](docs/architecture.md)：模块职责、数据流、证据与统计口径
-- [docs/data.md](docs/data.md)：数据根目录、路径解析、迁移
-- [docs/development.md](docs/development.md)：测试与回归、修改配置、开展新研究阶段
-- [docs/history.md](docs/history.md)：Phase 1–23 演进与各阶段产物位置
-- [docs/phase15-issue-tracker.md](docs/phase15-issue-tracker.md)：Phase 15 审查问题收口状态（`FIXED` / `SUPERSEDED` / `DEFERRED` / `DO_NOT_USE`）
-- [CLAUDE.md](CLAUDE.md)：给 AI Agent 的工作约定
+```sh
+make test       # 单元与集成测试
+make regress    # 三条分析流水线的离线输出回归
+make accept     # 严格执行两项检查，任何跳过都算失败
+```
+
+计算口径见 [架构](docs/architecture.md)，配置修改与回归说明见 [开发约定](docs/development.md)。

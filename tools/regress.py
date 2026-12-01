@@ -3,9 +3,7 @@
 Each check runs offline against the data root and writes only into a temporary
 directory. Pipeline outputs are compared file by file with the SHA-256
 fingerprints in tests/golden/pipelines.json, after replacing the absolute repo
-and data roots with placeholders. Research reproductions are compared byte for
-byte with their tracked or frozen reference files, which are never written;
-their hashes are checked again afterwards.
+and data roots with placeholders.
 
     python3 tools/regress.py                  # development: missing inputs are skipped and reported
     python3 tools/regress.py --strict         # acceptance: any skipped check fails the run
@@ -27,30 +25,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from battle_analysis import paths  # noqa: E402
-from tools.cache_integrity import default_archive, fingerprint  # noqa: E402
 
 GOLDEN = ROOT/'tests'/'golden'/'pipelines.json'
-CACHE_FINGERPRINT = {'jsonFiles': 410, 'sha256': '1621cb469bb3e26a4a79392ff34b055c7b2c88ccf8a8ae10188d021d7c462553'}
 
 PIPELINES = {
     'main': [sys.executable, 'main.py', '--offline', '--output', '{out}/run'],
     'dungeon': [sys.executable, '-m', 'battle_analysis.dungeon', '--output', '{out}/run'],
     'dungeon_cohort': [sys.executable, '-m', 'battle_analysis.dungeon_cohort', '--output', '{out}/run'],
-}
-# Research reproductions: (command writing {out}/result.json, reference compared against).
-RESEARCH = {
-    'phase16_drain_fluids': ([sys.executable, '-m', 'research.phase16.drain_fluids.run', '--output', '{out}/result.json'],
-                             'data/experiments/drain-fluids/candidates.json'),
-    'phase19_experiment': ([sys.executable, '-m', 'research.phase19.experiment', '--output', '{out}/result.json'],
-                           'research/phase19/experiment.json'),
-    'phase19_guide_input': ([sys.executable, '-m', 'research.phase19.build_guide_input', '--output', '{out}/result.json'],
-                            'research/phase19/guide-input.json'),
-    'phase20_evidence': ([sys.executable, '-m', 'research.phase20.run_analysis', '--output', '{out}/result.json'],
-                         'research/phase20/evidence.json'),
-    'phase22_mitigation_probe': ([sys.executable, '-m', 'research.phase22.mitigation_probe', '--output', '{out}/result.json'],
-                                 'research/phase22/mitigation-probe.json'),
-    'phase22_issue_evidence': ([sys.executable, '-m', 'research.phase22.issue_evidence', '--output', '{out}/result.json'],
-                               'research/phase22/issue-evidence.json'),
 }
 
 
@@ -71,24 +52,15 @@ def legacy_dirs(prefix):
 
 def requirements(name):
     """Directories and files a check reads; a missing one skips the check."""
-    golden = pull_dirs(paths.GOLDEN_SERPENT_COHORT)
-    cohort = pull_dirs(paths.KINGS_REST_COHORT)
-    needs = {
-        'cache': [paths.resolve(entry['canonical']) for entry in read(paths.DATA_LAYOUT)['entries']],
-        'main': golden,
-        'dungeon': [*pull_dirs(paths.KINGS_REST_PILOT), *legacy_dirs('results/phase13/cache/plus'),
-                    paths.derived_data('phase12-cold')],
-        'dungeon_cohort': cohort,
-        'phase16_drain_fluids': [*cohort, paths.derived_data('phase14-replay')],
-        'phase19_experiment': [*cohort, paths.supplementary_cache()/'plus24-between-2140-2143'],
-        'phase19_guide_input': [],
-        'phase20_evidence': [*golden, *cohort, *legacy_dirs('results/phase12/cache/')],
-        'phase22_mitigation_probe': [*golden, *cohort, *pull_dirs(paths.KINGS_REST_PILOT),
-                                     *legacy_dirs('results/phase12/cache/')],
-        'phase22_issue_evidence': [*cohort, *pull_dirs(paths.KINGS_REST_PILOT)],
+    manifest = {
+        'main': paths.GOLDEN_SERPENT_COHORT,
+        'dungeon': paths.KINGS_REST_PILOT,
+        'dungeon_cohort': paths.KINGS_REST_COHORT,
     }[name]
-    if name in RESEARCH:
-        needs = [*needs, paths.resolve(RESEARCH[name][1])]
+    needs = pull_dirs(manifest)
+    if name == 'dungeon':
+        needs.extend(legacy_dirs('results/phase13/cache/plus'))
+        needs.append(paths.derived_data('phase12-cold'))
     return [path for path in needs if not path.exists()
             or (path.parent == paths.wcl_cache() and not path.name.startswith('rankings-')
                 and not (path/'fights.json').is_file())]
@@ -130,26 +102,8 @@ def check_pipeline(name, golden, update):
     return ('ok', []) if actual == golden.get(name) else ('FAIL', compare(golden.get(name, {}), actual))
 
 
-def check_research(name):
-    command, reference = RESEARCH[name]
-    reference = paths.resolve(reference)
-    expected = reference.read_bytes()
-    with TemporaryDirectory() as directory:
-        run(command, directory)
-        result = (Path(directory)/'result.json').read_bytes()
-    if reference.read_bytes() != expected:
-        return 'FAIL', [f'reference was modified during the check: {paths.display(reference)}']
-    return ('ok', []) if result == expected else ('FAIL', [f'differs from {paths.display(reference)}'])
-
-
-def check_cache():
-    result = fingerprint(default_archive())
-    actual = {key: result[key] for key in CACHE_FINGERPRINT}
-    return ('ok', []) if actual == CACHE_FINGERPRINT else ('FAIL', [f'{actual} != {CACHE_FINGERPRINT}'])
-
-
 def main():
-    checks = ['cache', *PIPELINES, *RESEARCH]
+    checks = list(PIPELINES)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--only', nargs='+', choices=checks, help='run only these checks')
     parser.add_argument('--strict', action='store_true', help='fail when any check is skipped (acceptance mode)')
@@ -164,12 +118,7 @@ def main():
             status, details = 'skipped', [f'missing input: {paths.display(path)}' for path in missing]
         else:
             try:
-                if name == 'cache':
-                    status, details = check_cache()
-                elif name in PIPELINES:
-                    status, details = check_pipeline(name, golden, options.update_golden)
-                else:
-                    status, details = check_research(name)
+                status, details = check_pipeline(name, golden, options.update_golden)
             except subprocess.CalledProcessError as error:
                 status, details = 'FAIL', (error.stderr or '').strip().splitlines()[-3:]
         counts[status] += 1
