@@ -342,7 +342,7 @@
       "name": "闪避 (Evasion)",
       "issue": "ISS-010",
       "baseProperty": "物理闪避技能；在全部 4 Boss 非平砍机制技能上观测为 0 闪避（hitType=1），不能替代暗影斗篷或佯攻。",
-      "observedMitigation": "在 Phase 20（35/35 配对 + 黄金巨蛇留出集 6/6，中位 20.0%，区间 9.48%–31.69%）与 Phase 22（mitigation-probe.json，24/24 配对，中位 20.0%，区间 9.97%–33.04%）的 Serpentine Gust (2139) 与 Gilded Destruction (2143) 魔法 AoE 样本中，观测到条件性减伤。不得将特定样本观测到的约 20% 中位直接定义为无条件固定减伤。",
+      "observedMitigation": "在 Phase 20（35/35 配对，含黄金巨蛇留出集 6/6，总中位 20.0%，区间 9.48%–31.69%）与 Phase 22（mitigation-probe.json，24/24 配对，中位 20.0%，区间 9.97%–33.04%）的 Serpentine Gust (2139) 与 Gilded Destruction (2143) 魔法 AoE 样本中，观测到条件性减伤。不得将特定样本观测到的约 20% 中位直接定义为无条件固定减伤。",
       "unconfirmedProvenance": "具体减伤天赋来源（疑似通用天赋 Elusiveness）因缺少 CombatantInfo 尚未证实（ISS-018）。",
       "sources": [
         "research/phase20/report.md",

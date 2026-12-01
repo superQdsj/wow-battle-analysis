@@ -20,7 +20,7 @@ make accept     # 验收：上面两项的严格模式，任何跳过都算失�
 | --- | --- | --- |
 | `python3 main.py --offline --output results/run` | 单 Boss 单机制队列分析（默认：+24 黄金巨蛇 Serpentine Gust 十场冻结队列），含 Phase 9 冻结回归 | `guide-input.md`、`statistics.json`、`team-*/matrix.md`、`regression.json` |
 | `python3 -m battle_analysis.dungeon --output results/p13` | 四 Boss 全机制重放（+22/+24 两场），技能审核与资源竞争 | `dungeon-input.json`、`guide-input.md`、各 Boss `allocation.json` |
-| `python3 -m battle_analysis.dungeon_cohort --output results/p14` | 五场 +24 完整通关的队列汇总（含响应、生命周期、生存、冷却分析） | `cohort-summary.json`、各队各 Boss 证据 |
+| `python3 -m battle_analysis.dungeon_cohort --output results/p14` | 五场 +24 完整通关的队列汇总（含响应、生命周期、生存、名义冷却分配） | `cohort-summary.json`、各队各 Boss 证据 |
 
 `main.py --help` 列出采集选项（`--discover`、`--manifest`、`--skill-reviews` 等）。统计口径见 [docs/architecture.md](docs/architecture.md)。
 

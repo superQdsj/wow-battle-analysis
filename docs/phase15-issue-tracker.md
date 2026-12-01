@@ -57,7 +57,7 @@
 | **ISS-014** | 达萨 4 vs 5 轮 Gilded 分水岭归因错误、血 DK 每轮 AMS 不可执行、矮人石像形态清 Maul 遗漏 | **`DEFERRED`；历史攻略 `DO_NOT_USE`** | • 暂不开发 P1 压血转阶段与石像形态清流血引擎识别；`dungeon-skills.json` `65116` 保持 `observed` |
 | **ISS-015** | 血 DK 结构性数据错误：排除平砍（`abilityGameID=1`）与平砍耗盾、Blade 招架少算、灵打宽窗重复、壁垒直施/弹射未分 | **`DEFERRED`；历史攻略 `DO_NOT_USE`** | • 暂不开发完整血 DK / 坦克承伤与耗盾模型；已在 `cohort-summary.json` `dataScope` 与 `docs/architecture.md` 明确排除平砍、不得将目录机制数据描述为完整坦克承伤统计 |
 | **ISS-016** | `role-comparison.md` 将 4 类缓存已有数据误判为“不可见” | **`DEFERRED`；历史攻略 `DO_NOT_USE`** | • 第 4 类（实际减伤率反推）已由 Phase 20/22 `mitigation.py` 补齐；其余 3 类（符能/骨盾、`(x,y)` 坐标、防姿全程覆盖率）暂不开发引擎提取；`role-comparison.md` 已隔离为 `DO_NOT_USE` |
-| **ISS-017** | 动态/天赋依赖型冷却被当作固定排班周期，未注明天赋前提 | **`SUPERSEDED`；历史攻略 `DO_NOT_USE`** | • **Phase 19**：`battle_analysis/cooldown.py` 已区分观察、条件推算与未知，不再将施法间隔等同于真实冷却<br>• **证据边界**：天赋前提缺 `CombatantInfo` 无法验证（`ISS-018`）；历史攻略 `DO_NOT_USE` |
+| **ISS-017** | 动态/天赋依赖型冷却被当作固定排班周期，未注明天赋前提 | **`SUPERSEDED`；历史攻略 `DO_NOT_USE`** | • **Phase 19**：`battle_analysis/cooldown.py` 已区分观察、条件推算与未知，不再将施法间隔等同于真实冷却<br>• **证据边界**：`cooldown.py` 目前为独立模块（供 Phase 19 脚本调用），尚未接入 `dungeon` / `dungeon_cohort`（二者 `allocation.json` 仍输出基于固定 `nominalMs` 的名义冷却 `nominalReuseRisks`）；且天赋前提缺 `CombatantInfo` 无法验证（`ISS-018`）；历史攻略 `DO_NOT_USE` |
 | **ISS-018** | 缺失 WCL API 事件流（`Interrupts`、`Dispels`、`Debuffs`、`CombatantInfo`、`Deaths`） | **`DEFERRED`；历史攻略 `DO_NOT_USE`** | • 暂不补采 WCL API 事件流；已在 `cohort-summary.json` `dataScope`、`survival.py`、`docs/architecture.md`、`knowledge/dungeon-skills.json` 明示缺失流边界，不得将未经验证的打断、驱散、免疫/清流血、天赋因果当作事实 |
 
 ---
