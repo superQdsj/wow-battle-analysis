@@ -44,6 +44,10 @@ python3 main.py --offline --output results/run
 - [tests/](tests) 和 [tools/](tools) 提供测试、离线回归与缓存迁移。
 - 本地 `data/` 保存输入，`results/` 保存生成产物。两个目录均由 Git 忽略。
 
+## WCL API 密钥
+
+在线采集默认使用 **WCL v2 API**，凭证存放在项目根目录的 `.env`（已被 `.gitignore` 忽略，含 `WCL_CLIENT_ID`、`WCL_CLIENT_SECRET`，以及作为临时备用的 `WCL_V1_API_KEY`）。代码不会自动读取 `.env`，发起在线请求前需先将其导入环境变量（例如 `set -a; source .env; set +a`）。
+
 ## 验证
 
 ```sh
