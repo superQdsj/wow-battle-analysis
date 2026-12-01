@@ -27,6 +27,7 @@
 | 改机制或技能配置 | [knowledge/README.md](knowledge/README.md)、[docs/development.md](docs/development.md#修改知识配置) |
 | 理解分析逻辑与统计口径 | [docs/architecture.md](docs/architecture.md) |
 | 新研究阶段 | [docs/development.md](docs/development.md#开展新研究阶段)、[research/README.md](research/README.md) |
+| 生成或审核攻略 | [guides/README.md](guides/README.md#攻略提炼与审核原则) |
 | 找某阶段的产物 | [docs/history.md](docs/history.md) |
 | 查 Phase 15 审查问题状态与能力边界 | [docs/phase15-issue-tracker.md](docs/phase15-issue-tracker.md) |
 | 缓存缺失或路径报错 | [docs/data.md](docs/data.md)；`python3 tools/migrate_data.py` 预览，`python3 tools/cache_integrity.py` 核对 |
