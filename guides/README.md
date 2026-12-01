@@ -16,7 +16,7 @@
 | 攻略 | 状态 | 备注 |
 | --- | --- | --- |
 | [phase10/holy-paladin.md](phase10/holy-paladin.md)、[phase10/subtlety-rogue.md](phase10/subtlety-rogue.md) | Audited | +24 黄金巨蛇。Phase 10 独立审核后修订（[review.md](phase10/review.md)）；依据 Phase 9 冻结队列，未纳入 Phase 15 审计。`input.md` 是生成输入 |
-| [phase14/](phase14)（五职业个人攻略、五人协同、角色对比） | Audited（存在未关闭的阻断问题） | Phase 15 审计登记 23 项问题，18 项阻断发布（P0 9 项），每篇受 7–14 项影响；攻略此后未修订。问题清单：[issue-register.json](../research/phase15/audit/issue-register.json)（其中 `phase14/*.md` 即本目录 `phase14/`） |
+| [phase14/](phase14)（五职业个人攻略、五人协同、角色对比） | Deprecated（历史研究产物 / DO_NOT_USE） | Phase 15 审计登记 23 项问题（含 18 项历史发布阻断）。本目录保留为历史研究产物，**不计划重写**，**不得作为当前可信攻略、事实来源或下游生成可信输入**；历史发布阻断仅限制对 `guides/phase14/` 结论的采信，**不阻断项目继续正常开发**。当前状态：[phase15-issue-tracker.md](../docs/phase15-issue-tracker.md)；历史快照：[issue-register.json](../research/phase15/audit/issue-register.json) |
 | [phase20/advanced-subtlety-rogue.md](phase20/advanced-subtlety-rogue.md) | Experimental | 黄金巨蛇 8 场留出集验证；其余三 Boss 各 5 场仅来自探索集。研究记录在 `research/phase20/` |
 
-目前没有 Published 或 Deprecated 的攻略。
+目前没有 Published 攻略；`phase14/` 已标记为 Deprecated（历史研究产物 / DO_NOT_USE）。

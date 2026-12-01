@@ -13,6 +13,7 @@
 | [phase19](phase19) | 可复现 | `python3 -m research.phase19.experiment`、`verify_spell_reflection`、`build_guide_input`；见下方说明 |
 | [phase20](phase20) | 可复现 | `python3 -m research.phase20.run_analysis [--output FILE]`（默认覆盖本目录 `evidence.json`）；`python3 -m unittest research/phase20/test_phase20.py` |
 | [phase22](phase22) | 可复现 | 引擎能力统一与沉淀：`mitigation_probe.py`（减伤反推双调用方验证，输出 `mitigation-probe.json`）、`issue_evidence.py`（Phase 15 ISS-002/003/005/019 结构化证据，输出 `issue-evidence.json`）、`progress.md`（进度、golden 变更汇总与问题解决度说明） |
+| [phase23](phase23) | 收尾记录 | Phase 15 审查收尾与最小纠错：`progress.md`（四项核实修复、历史攻略隔离与 `docs/phase15-issue-tracker.md` 收口记录） |
 
 可复现阶段由 `make regress` 持续核对（Phase 16、19、20、22）。Phase 18 需手动重跑核对。
 

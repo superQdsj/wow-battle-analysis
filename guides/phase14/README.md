@@ -1,4 +1,4 @@
-> **状态：Audited（存在未关闭的阻断问题）**。Phase 15 审计的问题清单覆盖本组攻略，本文未据此修订。详见 [攻略状态](../README.md#状态)。
+> **状态：Deprecated（历史研究产物 / DO_NOT_USE）**。本目录内全部 6 份攻略及 [role-comparison.md](role-comparison.md) 均为 Phase 14 历史研究产物，包含 Phase 15 审计指出的已知错误，**不计划重写、不得作为当前可信攻略、事实来源或下游生成可信输入**。当前问题处置状态见 [docs/phase15-issue-tracker.md](../../docs/phase15-issue-tracker.md)，攻略状态总表见 [guides/README.md](../README.md#状态)。
 
 # 第十四阶段：诸王之眠 +24 完整副本实战攻略验证
 
