@@ -1,7 +1,10 @@
 """Reconstruct cast occurrences and compare their timing across cached pulls."""
 from bisect import bisect_right
 from collections import Counter, defaultdict
+from itertools import groupby
 from statistics import median, pstdev, quantiles
+
+from .boss_discovery import matches_ability_source
 
 DEFAULT_CAST_WINDOW_MS = 15000
 DEFAULT_EFFECT_WINDOW_MS = 15000
@@ -14,6 +17,21 @@ def _event_order(event):
     return event['offsetMs'], order.get(event['type'], 3), event['ref']
 
 
+def _is_npc_interrupt(event):
+    return (event['type'] == 'interrupt' and event.get('extraAbilityGameID') == event['spellId']
+            and event.get('targetID') == event['ownerId'])
+
+
+def _pending_cast(candidates, marker):
+    # WCL can collapse simultaneous creatures into the same actor instance.
+    # Prefer an exact marker pairing when the log distinguishes them.
+    for cast in reversed(candidates):
+        if marker is not None and cast['events'][0].get('ownerMarker') == marker:
+            return cast
+    return next((cast for cast in reversed(candidates)
+                 if marker is None or cast['events'][0].get('ownerMarker') is None), None)
+
+
 def _occurrences(events, mechanic, scheduled):
     """Pair begins with exact spell completions and interruptions on one actor instance."""
     occurrences, linked = [], set()
@@ -22,18 +40,22 @@ def _occurrences(events, mechanic, scheduled):
     fallback = mechanic.get('fallbackEventType', 'cast')
     cast_window = mechanic.get('castWindowMs', DEFAULT_CAST_WINDOW_MS)
     effect_window = mechanic.get('effectWindowMs', DEFAULT_EFFECT_WINDOW_MS)
-    current = None
+    pending = defaultdict(list)
 
     for event in events:
         kind, stamp, spell = event['type'], event['offsetMs'], event['spellId']
-        if spell not in anchor_ids or kind not in {preferred, fallback, 'interrupt'}:
+        if spell not in anchor_ids or kind not in {preferred, fallback, 'cast', 'interrupt'}:
             continue
-        pending = (current is not None and current['endOffsetMs'] is None
-                   and current['anchorSpellId'] == spell and stamp <= current['offsetMs'] + cast_window)
-        if pending and kind in {'cast', 'interrupt'}:
-            current['endOffsetMs'] = stamp
-            current['status'] = 'interrupted' if kind == 'interrupt' else 'completed'
-            current['events'].append(event)
+        if kind == 'interrupt' and not _is_npc_interrupt(event):
+            continue
+        candidates = pending[spell]
+        candidates[:] = [cast for cast in candidates if stamp - cast['offsetMs'] <= cast_window]
+        previous = _pending_cast(candidates, event.get('ownerMarker')) if kind in {'cast', 'interrupt'} else None
+        if previous is not None:
+            previous['endOffsetMs'] = stamp
+            previous['status'] = 'interrupted' if kind == 'interrupt' else 'completed'
+            previous['events'].append({**event, 'interruptLinkBasis': 'actor_instance'} if kind == 'interrupt' else event)
+            candidates.remove(previous)
         elif kind in {preferred, fallback}:
             instant = kind == 'cast'
             current = {
@@ -46,6 +68,8 @@ def _occurrences(events, mechanic, scheduled):
                 'events': [event],
             }
             occurrences.append(current)
+            if not instant:
+                candidates.append(current)
         else:
             continue
         linked.add(event['ref'])
@@ -102,21 +126,88 @@ def _activity_segment(start, end, count):
     }
 
 
+def segment_phases(occurrences, duration_ms, rules=None):
+    """Start a phase on each newly observed scheduled boss caster."""
+    rules = rules or {}
+    first_casts = {}
+    for cast in occurrences:
+        npc = cast.get('sourceNpcGameId')
+        if cast['scheduled'] and npc is not None:
+            first_casts.setdefault(npc, cast)
+    opening = set(rules.get('openingNpcIds', [])) & first_casts.keys()
+    persistent = set(rules.get('persistentNpcIds', []))
+    if not opening and first_casts:
+        first_offset = next(iter(first_casts.values()))['offsetMs']
+        opening = {npc for npc, cast in first_casts.items() if cast['offsetMs'] == first_offset}
+    opening_cast = next((cast for npc, cast in first_casts.items() if npc in opening), None)
+
+    starts = [(0, opening, opening_cast)]
+    transitions = (cast for npc, cast in first_casts.items() if npc not in opening)
+    for stamp, casts in groupby(transitions, key=lambda cast: cast['offsetMs']):
+        newcomers = list(casts)
+        active = {cast['sourceNpcGameId'] for cast in newcomers} | (starts[-1][1] & persistent)
+        if stamp == starts[-1][0]:
+            starts[-1] = stamp, active | starts[-1][1], starts[-1][2] or newcomers[0]
+        else:
+            starts.append((stamp, active, newcomers[0]))
+
+    phases, previously_active = [], set()
+    ends = [row[0] for row in starts[1:]] + [duration_ms]
+    for index, ((stamp, active, cast), end) in enumerate(zip(starts, ends), 1):
+        phases.append({
+            'phaseIndex': index, 'startOffsetMs': stamp, 'endOffsetMs': end,
+            'activeNpcGameIds': sorted(active), 'backgroundNpcGameIds': sorted(previously_active - active),
+            'activationNpcGameId': cast['sourceNpcGameId'] if cast else None,
+            'activationOffsetMs': cast['offsetMs'] if cast else None, 'activationRef': cast['ref'] if cast else None,
+            'endReason': 'phase_transition' if index < len(starts) else 'pull_end',
+        })
+        previously_active.update(active)
+    return phases
+
+
+def _link_marked_interrupts(occurrences, unanchored, abilities):
+    """Recover uniquely corroborated links when WCL changes the unit's actor ID."""
+    unresolved = defaultdict(list)
+    for cast in occurrences:
+        marker = cast['events'][0].get('ownerMarker')
+        if cast['status'] == 'unresolved' and marker is not None and cast['sourceNpcGameId'] is not None:
+            unresolved[cast['sourceNpcGameId'], cast['anchorSpellId'], marker].append(cast)
+    remaining = []
+    for event in sorted(unanchored, key=_event_order):
+        key = event['sourceNpcGameId'], event['spellId'], event.get('ownerMarker')
+        if _is_npc_interrupt(event) and key in unresolved:
+            stamp = event['offsetMs']
+            window = abilities.get(event['canonicalKey'], {}).get('castWindowMs', DEFAULT_CAST_WINDOW_MS)
+            matches = [cast for cast in unresolved[key]
+                       if 0 <= stamp - cast['offsetMs'] <= window
+                       and (cast['sourceId'], cast['sourceInstance']) != (event['ownerId'], event['ownerInstance'])]
+            if len(matches) == 1:
+                cast, = matches
+                cast.update(endOffsetMs=stamp, status='interrupted')
+                cast['events'].append({**event, 'interruptLinkBasis': 'npc_and_marker'})
+                cast['events'].sort(key=_event_order)
+                unresolved[key].remove(cast)
+                continue
+        remaining.append(event)
+    return remaining
+
+
 def reconstruct(sample, encounter):
     """Group explicit journal aliases, or equal spell names from the same NPC."""
-    known = {
-        spell: {**ability, 'canonicalKey': key}
-        for key, ability in encounter.get('abilities', {}).items() for spell in ability['spellIds']
-    }
+    known = defaultdict(list)
+    abilities = encounter.get('abilities', {})
+    for key, ability in abilities.items():
+        for spell in ability['spellIds']:
+            known[spell].append({**ability, 'canonicalKey': key})
     ignored = set(encounter.get('cycleExcludedAbilities', []))
     grouped, mechanics = defaultdict(list), {}
     for event in sample.spell_events:
         spell = event['spellId']
-        mechanic = known.get(spell)
+        mechanic = next((ability for ability in known[spell] if matches_ability_source(event, ability)), None)
         if mechanic is None:
             name = sample.pull.names.get(spell, str(spell))
             npc = event['sourceNpcGameId']
-            owner_key = npc if npc is not None else sample.npcs[event['ownerId']]['name']
+            owner_key = npc if npc is not None else sample.npcs.get(event['ownerId'], {}).get('name', event['ownerId'])
             mechanic = {'canonicalKey': f'npc:{owner_key}:{name.casefold()}', 'canonicalName': name}
         key = mechanic['canonicalKey'], event['ownerId'], event['ownerInstance']
         grouped[key].append(event)
@@ -135,9 +226,13 @@ def reconstruct(sample, encounter):
         scheduled = (events[0]['sourceClass'] == 'boss' and mechanic.get('scheduled', True)
                      and mechanic['canonicalKey'] not in ignored)
         casts, effects = _occurrences(events, mechanic, scheduled)
+        if mechanic.get('cyclePerturbation', False):
+            for cast in casts:
+                cast['cyclePerturbation'] = True
         occurrences.extend(casts)
         unanchored.extend(effects)
 
+    unanchored = _link_marked_interrupts(occurrences, unanchored, abilities)
     occurrences.sort(key=lambda item: (item['offsetMs'], item['canonicalKey'], item['ref']))
     indices = Counter()
     for item in occurrences:
@@ -147,15 +242,53 @@ def reconstruct(sample, encounter):
 
     pull = sample.pull
     gap = encounter.get('activityGapMs', DEFAULT_ACTIVITY_GAP_MS)
-    return {
+    phases = segment_phases(occurrences, pull.duration, encounter.get('phaseRules'))
+    starts = [phase['startOffsetMs'] for phase in phases]
+    for cast in occurrences:
+        phase = phases[bisect_right(starts, cast['offsetMs']) - 1]
+        background = cast['sourceClass'] == 'boss' and cast['sourceNpcGameId'] in phase['backgroundNpcGameIds']
+        cast.update(phaseIndex=phase['phaseIndex'], phaseOffsetMs=cast['offsetMs'] - phase['startOffsetMs'],
+                    phaseRole='background' if background else cast['sourceClass'])
+    timeline = {
         'pullId': sample.pull_id, 'rawDir': sample.raw_dir, 'reportCode': pull.meta['code'],
         'fightId': pull.fight['id'], 'dungeonPullId': pull.pull['id'],
         'startTime': pull.start, 'endTime': pull.end, 'durationMs': pull.duration,
         'kill': pull.pull['kill'], 'keystoneLevel': pull.fight.get('keystoneLevel'),
         'npcs': list(sample.npcs.values()), 'supplementaryDirs': sample.supplementary,
-        'occurrences': occurrences, 'unanchoredEvents': sorted(unanchored, key=_event_order),
+        'phases': phases,
+        'occurrences': occurrences, 'unanchoredEvents': unanchored,
         'activityGapMs': gap, 'activeNpcSegments': _active_segments(sample.activity, gap),
     }
+    timeline['interruptSummary'] = summarize_interrupts([timeline])
+    return timeline
+
+
+def summarize_interrupts(timelines):
+    """Count observed enemy-cast interrupts and retain evidence for the links."""
+    by_spell = {}
+
+    def count(event, cast_ref=None):
+        spell = event['spellId']
+        row = by_spell.setdefault(spell, {
+            'spellId': spell, 'observedCount': 0, 'linkedCount': 0, 'unlinkedCount': 0, 'sampleEvidence': [],
+        })
+        row['observedCount'] += 1
+        row['linkedCount' if cast_ref is not None else 'unlinkedCount'] += 1
+        if len(row['sampleEvidence']) < 3:
+            row['sampleEvidence'].append({'interruptRef': event['ref'], 'castRef': cast_ref,
+                                          'linkBasis': event.get('interruptLinkBasis')})
+
+    for timeline in timelines:
+        for cast in timeline['occurrences']:
+            for event in cast['events']:
+                if _is_npc_interrupt(event):
+                    count(event, cast['ref'])
+        for event in timeline['unanchoredEvents']:
+            if _is_npc_interrupt(event):
+                count(event)
+    return {**{key: sum(row[key] for row in by_spell.values())
+               for key in ('observedCount', 'linkedCount', 'unlinkedCount')},
+            'bySpell': [by_spell[spell] for spell in sorted(by_spell)]}
 
 
 def _range(values):
@@ -163,7 +296,8 @@ def _range(values):
 
 
 def _point(item):
-    return {key: item[key] for key in ('canonicalKey', 'canonicalName', 'offsetMs', 'ref', 'occurrenceIndex')}
+    return {key: item[key] for key in ('canonicalKey', 'canonicalName', 'offsetMs', 'ref', 'occurrenceIndex',
+                                      'pullOffsetMs') if key in item}
 
 
 def _delta(pull_id, left, right):
@@ -309,7 +443,10 @@ def _cycle_rows(timelines, sequences, prefix, pattern):
                     slots[slot].append((pull_id, item, block[0]))
             status = 'complete'
             if len(block) < width:
-                status = 'kill_truncated' if timeline['kill'] else 'pull_truncated'
+                if timeline.get('endReason') == 'phase_transition':
+                    status = 'phase_truncated'
+                else:
+                    status = 'kill_truncated' if timeline['kill'] else 'pull_truncated'
             elif unmatched:
                 status = 'sequence_mismatch'
             cycles.append({
@@ -348,37 +485,151 @@ def _aligned_rows(aligned, durations):
     return sorted(rows, key=lambda row: (row['offsetMs']['median'], row['alignment'], row['abilityKey']))
 
 
-def analyze(timelines):
-    """Compare scheduled casts across pulls and retain the raw evidence for each fit."""
-    sequences = {timeline['pullId']: [cast for cast in timeline['occurrences'] if cast['scheduled']]
-                 for timeline in timelines}
-    encounter_sequences = {
-        timeline['pullId']: [cast for cast in timeline['occurrences']
-                             if cast['sourceClass'] in {'boss', 'encounter_add'}]
-        for timeline in timelines
-    }
-    durations = {timeline['pullId']: timeline['durationMs'] for timeline in timelines}
+def _fit_cycle(timelines, sequences):
     candidate = _best_candidate(sequences)
-    detected = None
-    instances = []
-    if candidate:
-        _, prefix, pattern, match_rate, consistency, matched, eligible, period_pairs = candidate
-        slots, instances, aligned = _cycle_rows(timelines, sequences, prefix, pattern)
-        deltas = [pair['intervalMs'] for pair in period_pairs]
-        detected = {
-            'pattern': pattern, 'cycleLengthCasts': len(pattern), 'openingPrefixCasts': prefix,
-            'periodMs': {**_range(deltas), 'std': pstdev(deltas), 'count': len(deltas)},
-            'matchRate': match_rate, 'periodConsistency': consistency,
-            'pullsMatched': len(matched), 'pullsWithTwoCycles': len(eligible), 'totalPulls': len(sequences),
-            'matchedPullIds': matched, 'slots': slots, 'periodEvidence': period_pairs,
-        }
-    else:
-        aligned = defaultdict(list)
+    if candidate is None:
+        return None, [], defaultdict(list)
+    _, prefix, pattern, match_rate, consistency, matched, eligible, period_pairs = candidate
+    slots, instances, aligned = _cycle_rows(timelines, sequences, prefix, pattern)
+    deltas = [pair['intervalMs'] for pair in period_pairs]
+    detected = {
+        'pattern': pattern, 'cycleLengthCasts': len(pattern), 'openingPrefixCasts': prefix,
+        'periodMs': {**_range(deltas), 'std': pstdev(deltas), 'count': len(deltas)},
+        'matchRate': match_rate, 'periodConsistency': consistency,
+        'pullsMatched': len(matched), 'pullsWithTwoCycles': len(eligible), 'totalPulls': len(sequences),
+        'matchedPullIds': matched, 'slots': slots, 'periodEvidence': period_pairs,
+    }
+    return detected, instances, aligned
+
+
+def _perturbations(encounter_sequences, sequences, detected):
+    """Compare same-slot repeats crossing a conditional cast with other repeats."""
+    events = {pull_id: [cast for cast in casts if cast.get('cyclePerturbation')]
+              for pull_id, casts in encounter_sequences.items()}
+    if not any(events.values()):
+        return []
+    usual, affected = defaultdict(list), defaultdict(list)
+    if detected:
+        pattern, prefix = detected['pattern'], detected['openingPrefixCasts']
+        width = len(pattern)
+        for pull_id, sequence in sequences.items():
+            tail = sequence[prefix:]
+            for index, (left, right) in enumerate(zip(tail, tail[width:])):
+                slot = index % width
+                if left['canonicalKey'] != pattern[slot] or right['canonicalKey'] != pattern[slot]:
+                    continue
+                interval = _delta(pull_id, left, right)
+                between = [event for event in events[pull_id] if left['offsetMs'] < event['offsetMs'] < right['offsetMs']]
+                if between:
+                    for event in between:
+                        affected[event['ref']].append((slot, interval))
+                else:
+                    usual[slot].append(interval['intervalMs'])
+
+    typical = {slot: median(intervals) for slot, intervals in usual.items()}
+    result = []
+    for pull_id, casts in events.items():
+        for cast in casts:
+            evidence = [
+                {**interval, 'slotIndex': slot, 'usualIntervalMs': typical[slot],
+                 'driftMs': interval['intervalMs'] - typical[slot]}
+                for slot, interval in affected[cast['ref']] if slot in typical
+            ]
+            result.append({'pullId': pull_id, **_point(cast),
+                           'driftMs': _range([pair['driftMs'] for pair in evidence]), 'intervalEvidence': evidence})
+    return result
+
+
+def _analyze_sequences(timelines, encounter_sequences, *, scheduled_intervals_only=False):
+    sequences = {pull_id: [cast for cast in casts if cast['scheduled']]
+                 for pull_id, casts in encounter_sequences.items()}
+    durations = {timeline['pullId']: timeline['durationMs'] for timeline in timelines}
+    detected, instances, aligned = _fit_cycle(timelines, sequences)
     for pull_id, sequence in encounter_sequences.items():
         for item in sequence:
-            if candidate is None or not item['scheduled']:
+            if detected is None or not item['scheduled']:
                 aligned[('ability', item['occurrenceIndex'], item['canonicalKey'])].append((pull_id, item))
     return {
         'totalPulls': len(sequences), 'detectedCycle': detected, 'cycleInstances': instances,
-        'abilityIntervals': ability_intervals(encounter_sequences), 'alignedTimeline': _aligned_rows(aligned, durations),
+        'abilityIntervals': ability_intervals(sequences if scheduled_intervals_only else encounter_sequences),
+        'alignedTimeline': _aligned_rows(aligned, durations),
+        'perturbations': _perturbations(encounter_sequences, sequences, detected),
     }
+
+
+def _encounter_casts(timeline):
+    return [cast for cast in timeline['occurrences'] if cast['sourceClass'] in {'boss', 'encounter_add'}]
+
+
+def _phase_views(timelines):
+    views = defaultdict(list)
+    for timeline in timelines:
+        occurrences = defaultdict(list)
+        for cast in _encounter_casts(timeline):
+            occurrences[cast['phaseIndex']].append(cast)
+        for phase in timeline['phases']:
+            indices = Counter()
+            casts = []
+            for cast in occurrences[phase['phaseIndex']]:
+                key = cast['canonicalKey']
+                indices[key] += 1
+                casts.append({**cast, 'occurrenceIndex': indices[key],
+                              'pullOffsetMs': cast['offsetMs'], 'offsetMs': cast['phaseOffsetMs']})
+            signature = tuple(phase['activeNpcGameIds'])
+            views[signature].append({
+                'pullId': timeline['pullId'], 'kill': timeline['kill'], 'occurrences': casts,
+                'durationMs': phase['endOffsetMs'] - phase['startOffsetMs'],
+                **phase,
+            })
+    return sorted(views.values(), key=lambda group: (min(view['phaseIndex'] for view in group),
+                                                      group[0]['activeNpcGameIds']))
+
+
+def _background_cycle(timelines, sequences):
+    # A background loop can start on different slots after the phase changes.
+    # Align to a common observed opener while retaining all casts for intervals.
+    scheduled = {pull_id: [cast for cast in sequence if cast['scheduled']]
+                 for pull_id, sequence in sequences.items()}
+    openers = Counter(sequence[0]['canonicalKey'] for sequence in scheduled.values() if sequence)
+    if not openers:
+        return None
+    first = openers.most_common(1)[0][0]
+    aligned = {
+        pull_id: sequence[next((i for i, cast in enumerate(sequence) if cast['canonicalKey'] == first), len(sequence)):]
+        for pull_id, sequence in scheduled.items()
+    }
+    detected, _, _ = _fit_cycle(timelines, aligned)
+    return detected
+
+
+def _analyze_phase(timelines):
+    active, background = {}, {}
+    for timeline in timelines:
+        pull_id = timeline['pullId']
+        active[pull_id] = [cast for cast in timeline['occurrences'] if cast['phaseRole'] != 'background']
+        background[pull_id] = [cast for cast in timeline['occurrences'] if cast['phaseRole'] == 'background']
+    result = _analyze_sequences(timelines, active, scheduled_intervals_only=True)
+    # Keep active boss cadence distinct from conditional boss and add casts.
+    result['supportAbilityIntervals'] = ability_intervals({
+        pull_id: [cast for cast in sequence if not cast['scheduled']] for pull_id, sequence in active.items()
+    })
+    evidence_keys = ('pullId', 'phaseIndex', 'startOffsetMs', 'endOffsetMs', 'activationNpcGameId',
+                     'activationOffsetMs', 'activationRef', 'backgroundNpcGameIds', 'endReason')
+    return {
+        'activeNpcGameIds': timelines[0]['activeNpcGameIds'],
+        'startOffsetMs': _range([timeline['startOffsetMs'] for timeline in timelines]),
+        'phaseEvidence': [{key: timeline[key] for key in evidence_keys} for timeline in timelines],
+        **result,
+        'backgroundAbilityIntervals': ability_intervals(background),
+        'backgroundCycle': _background_cycle(timelines, background),
+    }
+
+
+def analyze(timelines):
+    """Fit scheduled casts within phases and retain a single-phase summary."""
+    phases = [_analyze_phase(group) for group in _phase_views(timelines)] if all(
+        'phases' in timeline for timeline in timelines) else []
+    single_phase = all(len(timeline.get('phases', ())) <= 1 for timeline in timelines)
+    result = _analyze_sequences(timelines, {timeline['pullId']: _encounter_casts(timeline) if single_phase else []
+                                           for timeline in timelines})
+    return {**result, 'phases': phases}

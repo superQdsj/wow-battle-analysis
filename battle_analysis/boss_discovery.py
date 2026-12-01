@@ -8,7 +8,9 @@ from . import collector, paths
 from .events import Pull
 
 PULL_DIRECTORY = re.compile(r'(?P<code>[^-]+)-(?P<fight>\d+)-(?P<encounter>\d+)-(?P<pull>\d+|auto)$')
-SUPPLEMENTARY_DIRECTORY = re.compile(r'([^-]+)-\d+-\d+-(?:debuffs|interrupts)(?:-|$)')
+SUPPLEMENTARY_DIRECTORY = re.compile(
+    r'(?:(?P<code>[^-]+)-\d+|plus\d+)-(?P<encounter>\d+)-(?:debuffs|interrupts)(?:-|$)'
+)
 SUPPLEMENTARY_STREAMS = ('debuffs', 'interrupts')
 ACTIVITY_TYPES = {'begincast', 'cast', 'damage', 'interrupt'}
 PLAYER_ENVIRONMENT_SPELLS = {145629}  # Anti-Magic Zone
@@ -49,13 +51,16 @@ def _pilot_report_codes():
     return {row['id']: row['code'] for row in json.loads(paths.KINGS_REST_PILOT.read_bytes())}
 
 
-def _supplementary_matches(pulls, directories):
+def _supplementary_matches(pulls, directories, encounter_id=None):
     """Match one optional stream to a pull before resolving report-local actor IDs."""
     matches = defaultdict(list)
     pilot_codes = _pilot_report_codes()
     codes = {pull.meta['code'] for pull in pulls.values()}
     code_by_dir = {raw: pull.meta['code'] for raw, pull in pulls.items()}
     for directory in directories:
+        named_report = SUPPLEMENTARY_DIRECTORY.match(directory.name)
+        if named_report and encounter_id is not None and int(named_report['encounter']) != encounter_id:
+            continue
         for stem in SUPPLEMENTARY_STREAMS:
             pages = sorted(directory.glob(f'{stem}-*.json'))
             if not pages:
@@ -65,9 +70,8 @@ def _supplementary_matches(pulls, directories):
             reported_codes = {report['code'] for report in reports if report.get('code')}
             if len(reported_codes) > 1:
                 raise ValueError(f'Supplementary pages contain multiple reports: {directory}')
-            named_report = SUPPLEMENTARY_DIRECTORY.match(directory.name)
             hint = (code_by_dir.get(directory) or pilot_codes.get(prefix)
-                    or (named_report[1] if named_report else None) or (prefix if prefix in codes else None))
+                    or (named_report['code'] if named_report else None) or (prefix if prefix in codes else None))
             code = next(iter(reported_codes), hint)
             rows = [row for report in reports for row in report['events']['data']]
             if not rows:
@@ -107,7 +111,7 @@ def _qualified_rows(pull, directory, supplementary):
         counts = Counter()
         for event in events:
             row = {**event, 'ref': f"{raw.name}/{event['ref']}"}
-            if stem not in {'casts-friendlies', 'casts-enemies'}:
+            if event['type'] == 'interrupt' or stem not in {'casts-friendlies', 'casts-enemies'}:
                 signature = tuple(sorted((key, value) for key, value in event.items() if key != 'ref'))
                 try:
                     counts[signature] += 1
@@ -245,11 +249,14 @@ def discover_pull(pull, directory, encounter, supplementary=()):
                                         and source not in pull.party)
         spell = event.get('abilityGameID')
         owner_instance = event.get('sourceInstance')
+        owner_marker = event.get('sourceMarker')
         # A friendly interrupt also provides evidence for the enemy spell it stopped.
-        if kind == 'interrupt' and event.get('targetID') in units and event.get('extraAbilityGameID'):
+        interrupted = kind == 'interrupt' and event.get('targetID') in units and event.get('extraAbilityGameID')
+        if interrupted:
             npc = units[event['targetID']]
             spell = event['extraAbilityGameID']
             owner_instance = event.get('targetInstance')
+            owner_marker = event.get('targetMarker')
         if npc is not None:
             classification, npc_id, owner = npc['classification'], npc['gameID'], npc['id']
             if owner_instance is None and npc.get('minimumInstanceID') == npc.get('maximumInstanceID'):
@@ -271,6 +278,8 @@ def discover_pull(pull, directory, encounter, supplementary=()):
                                                     'extraAbilityGameID') if key in event}
         observation.update(offsetMs=pull.offset(event['timestamp']), spellId=spell, ownerId=owner,
                            ownerInstance=owner_instance, sourceNpcGameId=npc_id, sourceClass=classification)
+        if owner_marker is not None:
+            observation['ownerMarker'] = owner_marker
         if npc is not None and kind in ACTIVITY_TYPES:
             result.activity.append(observation)
         if spell == 1:
@@ -293,7 +302,7 @@ def load_pulls(encounter_id, directories, encounter, *, supplementary_dirs=()):
     supplementary = sorted({paths.resolve(directory).resolve() for directory in supplementary_dirs})
     if len({directory.name for directory in set(directories + supplementary)}) != len(set(directories + supplementary)):
         raise ValueError('Raw cache directories must have unique names for evidence refs')
-    matches = _supplementary_matches(pulls, supplementary) if supplementary else {}
+    matches = _supplementary_matches(pulls, supplementary, encounter_id) if supplementary else {}
     return [discover_pull(pull, raw, encounter, matches.get(raw, ())) for raw, pull in pulls.items()]
 
 
@@ -317,6 +326,13 @@ def _spell_stats(observations, total_pulls):
         'lastOffsetMsRange': [min(last), max(last)] if last else None,
         'sampleRefsByEventType': dict(sorted(refs.items())),
     }
+
+
+def matches_ability_source(event, ability):
+    sources = ability.get('sourceNpcIds')
+    role = ability.get('sourceRole')
+    return ((sources is None or event['sourceNpcGameId'] in sources)
+            and (role is None or event['sourceClass'] == role))
 
 
 def summarize(pulls, encounter):
@@ -367,38 +383,42 @@ def summarize(pulls, encounter):
                            ]},
     }
 
-    crosswalk, mapped = [], set()
+    crosswalk, mapped_refs = [], set()
     for key, ability in encounter.get('abilities', {}).items():
         ids = ability['spellIds']
-        mapped.update(ids)
         npcs = set(ability.get('npcIds', []))
         records = [(pull_id, npc) for (game_id, _, _), values in creatures.items() if game_id in npcs
                    for pull_id, npc in values if npc['inEnemyNPCs']]
-        observations = [row for spell in ids for row in spells[spell]]
-        if npcs:
-            observations.extend(row for spell, values in spells.items() if spell not in ids
+        observations = [row for spell in ids for row in spells[spell] if matches_ability_source(row[1], ability)]
+        if not ids and npcs:
+            observations.extend(row for values in spells.values()
                                 for row in values if row[1]['sourceNpcGameId'] in npcs)
+        mapped_refs.update(event['ref'] for _, event in observations)
         if observations:
             status, reason = 'matched_observed', 'Matched enemy or environment event evidence.'
         elif records:
             status, reason = 'matched_unit_only', 'Present in enemyNPCs metadata with no outgoing spell events.'
         else:
             status = 'not_observed_in_sample'
-            reason = ability.get('note', 'No matching events or encounter unit metadata in the sampled caches.')
+            reason = 'No matching events or encounter unit metadata in the sampled caches.'
+        reason = f"{reason} {ability['note']}" if ability.get('note') else reason
         stats = _spell_stats(observations, total)
         if not observations:
             stats['pullsObserved'] = len({pull_id for pull_id, _ in records})
         crosswalk.append({
             'canonicalKey': key, **ability, 'status': status, 'reason': reason,
             'observedSpellIds': sorted({event['spellId'] for _, event in observations}),
-            **stats, 'unitSampleRefs': [npc['ref'] for _, npc in records[:REF_LIMIT]],
+            **stats, 'unitPullsObserved': len({pull_id for pull_id, _ in records}),
+            'unitSampleRefs': [npc['ref'] for _, npc in records[:REF_LIMIT]],
         })
     for spell in spell_rows:
         spell_id = spell['abilityGameID']
-        if spell_id not in mapped:
+        unmatched = [row for row in spells[spell_id] if row[1]['ref'] not in mapped_refs]
+        if unmatched:
             crosswalk.append({
                 'canonicalKey': None, 'canonicalName': spell['name'], 'spellIds': [spell_id],
                 'observedSpellIds': [spell_id], 'status': 'unmapped_discovered', **spell,
+                **_spell_stats(unmatched, total),
                 'reason': ('Known co-pulled trash ability.' if str(spell_id) in known_trash
                            else 'Observed spell has no encounter journal mapping.'),
             })

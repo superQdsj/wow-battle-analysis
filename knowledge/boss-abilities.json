@@ -128,6 +128,654 @@
           "sourceNpcGameId": 133935
         }
       }
+    },
+    "2142": {
+      "name": "Mchimba the Embalmer",
+      "dungeon": "Kings' Rest",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/kings-rest-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        134993
+      ],
+      "encounterAddNpcIds": [
+        273050,
+        137969
+      ],
+      "knownTrashNpcIds": [
+        137989
+      ],
+      "abilities": {
+        "drain_fluids": {
+          "canonicalName": "Drain Fluids",
+          "spellIds": [
+            267618
+          ],
+          "anchorSpellIds": [
+            267618
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "scheduled": true,
+          "category": "targeted_dot",
+          "sourceNpcIds": [
+            134993
+          ],
+          "summary": "Explosive Acids can occur during the cast. Desiccation is applied when it finishes.",
+          "wowheadUrl": "https://www.wowhead.com/spell=267618"
+        },
+        "explosive_acids": {
+          "canonicalName": "Explosive Acids",
+          "spellIds": [
+            1312143
+          ],
+          "anchorSpellIds": [],
+          "scheduled": false,
+          "category": "avoid_aoe",
+          "sourceNpcIds": [
+            134993
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=1312143"
+        },
+        "desiccation": {
+          "canonicalName": "Desiccation",
+          "spellIds": [
+            267626
+          ],
+          "anchorSpellIds": [],
+          "scheduled": false,
+          "category": "heal_check_debuff",
+          "sourceNpcIds": [
+            0
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=267626"
+        },
+        "burn_corruption": {
+          "canonicalName": "Burn Corruption",
+          "spellIds": [
+            267639
+          ],
+          "anchorSpellIds": [
+            267639
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "scheduled": true,
+          "category": "targeted_aoe",
+          "sourceNpcIds": [
+            134993
+          ],
+          "summary": "Leaves Burning Ground.",
+          "wowheadUrl": "https://www.wowhead.com/spell=267639"
+        },
+        "burning_ground": {
+          "canonicalName": "Burning Ground",
+          "spellIds": [
+            267874
+          ],
+          "anchorSpellIds": [],
+          "scheduled": false,
+          "category": "ground_hazard",
+          "sourceNpcIds": [
+            134993
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=267874"
+        },
+        "awakening_slam": {
+          "canonicalName": "Awakening Slam",
+          "spellIds": [
+            1312146
+          ],
+          "anchorSpellIds": [
+            1312146
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "scheduled": true,
+          "category": "group_aoe_summon",
+          "sourceNpcIds": [
+            134993
+          ],
+          "summonsNpcIds": [
+            273050
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=1312146"
+        },
+        "entomb": {
+          "canonicalName": "Entomb",
+          "spellIds": [
+            267702
+          ],
+          "anchorSpellIds": [
+            267702
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "scheduled": true,
+          "category": "control_isolation",
+          "sourceNpcIds": [
+            134993
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=267702"
+        },
+        "open_coffin": {
+          "canonicalName": "Open Coffin",
+          "spellIds": [
+            271290
+          ],
+          "anchorSpellIds": [
+            271290
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "scheduled": false,
+          "category": "fail_ritual",
+          "sourceNpcIds": [
+            134993
+          ],
+          "cyclePerturbation": true,
+          "summary": "Conditional ritual when the Entomb coffin remains closed.",
+          "wowheadUrl": "https://www.wowhead.com/spell=271290"
+        },
+        "command_constructs": {
+          "canonicalName": "Command Constructs",
+          "spellIds": [
+            1312848
+          ],
+          "anchorSpellIds": [
+            1312848
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "scheduled": false,
+          "category": "conditional_opener",
+          "sourceNpcIds": [
+            134993
+          ],
+          "summary": "Observed when an Interment Construct was present.",
+          "wowheadUrl": "https://www.wowhead.com/spell=1312848"
+        },
+        "wretched_discharge": {
+          "canonicalName": "Wretched Discharge",
+          "spellIds": [
+            267763
+          ],
+          "anchorSpellIds": [
+            267763
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "scheduled": false,
+          "category": "interrupt_add",
+          "sourceNpcIds": [
+            273050
+          ],
+          "sourceRole": "encounter_add",
+          "castWindowMs": 4200,
+          "wowheadUrl": "https://www.wowhead.com/spell=267763"
+        },
+        "struggle": {
+          "canonicalName": "Struggle",
+          "spellIds": [],
+          "anchorSpellIds": [],
+          "category": "player_interaction",
+          "expectedObservation": "not_observed_in_sample",
+          "note": "Player-side extra action inside Entomb. The sampled enemy cast and damage streams show no event.",
+          "wowheadUrl": "https://www.wowhead.com/guide/midnight/kings-rest-dungeon-overview-mythic-plus"
+        }
+      },
+      "knownTrashAbilities": {
+        "1298104": {
+          "name": "Putrid Seekers",
+          "sourceNpcGameId": 137989
+        }
+      }
+    },
+    "2140": {
+      "name": "The Council of Tribes",
+      "dungeon": "Kings' Rest",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/kings-rest-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        269811,
+        269808,
+        269810
+      ],
+      "encounterAddNpcIds": [
+        135761,
+        135764,
+        135765
+      ],
+      "knownTrashNpcIds": [
+        135167,
+        135192,
+        135231,
+        135239,
+        135204
+      ],
+      "abilities": {
+        "whirling_axes": {
+          "canonicalName": "Whirling Axes",
+          "spellIds": [
+            266206,
+            266191
+          ],
+          "anchorSpellIds": [
+            266206
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "avoid_projectile",
+          "sourceNpcIds": [
+            269811
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=266206"
+        },
+        "severing_axe": {
+          "canonicalName": "Severing Axe",
+          "spellIds": [
+            266231
+          ],
+          "anchorSpellIds": [
+            266231
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "targeted_bleed",
+          "sourceNpcIds": [
+            269811
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=266231"
+        },
+        "barrel_through": {
+          "canonicalName": "Barrel Through",
+          "spellIds": [
+            266951,
+            267494,
+            1310761
+          ],
+          "anchorSpellIds": [
+            266951
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "group_soak",
+          "sourceNpcIds": [
+            269808
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=266951"
+        },
+        "debilitating_backhand": {
+          "canonicalName": "Debilitating Backhand",
+          "spellIds": [
+            266237
+          ],
+          "anchorSpellIds": [
+            266237
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "tank_buster",
+          "sourceNpcIds": [
+            269808
+          ],
+          "summary": "Applies Shattered Defenses.",
+          "wowheadUrl": "https://www.wowhead.com/spell=266237"
+        },
+        "shattered_defenses": {
+          "canonicalName": "Shattered Defenses",
+          "spellIds": [
+            266238
+          ],
+          "anchorSpellIds": [],
+          "scheduled": false,
+          "category": "tank_vulnerability_debuff",
+          "sourceNpcIds": [
+            0
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=266238"
+        },
+        "arc_lightning": {
+          "canonicalName": "Arc Lightning",
+          "spellIds": [
+            1305810
+          ],
+          "anchorSpellIds": [
+            1305810
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "group_chain",
+          "sourceNpcIds": [
+            269810
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=1305810"
+        },
+        "poison_nova": {
+          "canonicalName": "Poison Nova",
+          "spellIds": [
+            267273
+          ],
+          "anchorSpellIds": [
+            267273
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "interrupt_boss",
+          "sourceNpcIds": [
+            269810
+          ],
+          "castWindowMs": 4200,
+          "wowheadUrl": "https://www.wowhead.com/spell=267273"
+        },
+        "call_of_the_elements": {
+          "canonicalName": "Call of the Elements",
+          "spellIds": [
+            267060
+          ],
+          "anchorSpellIds": [
+            267060
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "add_summon",
+          "sourceNpcIds": [
+            269810
+          ],
+          "summonsNpcIds": [
+            135761,
+            135764,
+            135765
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=267060"
+        },
+        "explode": {
+          "canonicalName": "Explode",
+          "spellIds": [
+            267077
+          ],
+          "anchorSpellIds": [
+            267077
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "scheduled": false,
+          "category": "add_kill_check",
+          "sourceNpcIds": [
+            135764
+          ],
+          "sourceRole": "encounter_add",
+          "wowheadUrl": "https://www.wowhead.com/spell=267077"
+        },
+        "disruption": {
+          "canonicalName": "Disruption",
+          "spellIds": [
+            267257
+          ],
+          "anchorSpellIds": [
+            267257
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "scheduled": false,
+          "category": "add_interrupt_aura",
+          "sourceNpcIds": [
+            135761
+          ],
+          "sourceRole": "encounter_add",
+          "wowheadUrl": "https://www.wowhead.com/spell=267257"
+        },
+        "torrent": {
+          "canonicalName": "Torrent",
+          "spellIds": [
+            267105
+          ],
+          "anchorSpellIds": [
+            267105
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "scheduled": false,
+          "category": "add_damage",
+          "sourceNpcIds": [
+            135765
+          ],
+          "npcIds": [
+            135765
+          ],
+          "sourceRole": "encounter_add",
+          "expectedObservation": "conditional_or_unit_only",
+          "wowheadUrl": "https://www.wowhead.com/spell=267105"
+        }
+      },
+      "knownTrashAbilities": {
+        "270482": {
+          "name": "Violent Lunge",
+          "sourceNpcGameId": 135167
+        },
+        "270485": {
+          "name": "Violent Lunge",
+          "sourceNpcGameId": 135167
+        },
+        "1301851": {
+          "name": "Bloodthirsty Axe",
+          "sourceNpcGameId": 135167
+        },
+        "270500": {
+          "name": "Hunting Leap",
+          "sourceNpcGameId": 135192
+        },
+        "270502": {
+          "name": "Hunting Leap",
+          "sourceNpcGameId": 135192
+        },
+        "270503": {
+          "name": "Hunting Leap",
+          "sourceNpcGameId": 135192
+        },
+        "270514": {
+          "name": "Seismic Upheaval",
+          "sourceNpcGameId": 135231
+        },
+        "1302028": {
+          "name": "Soul Crush",
+          "sourceNpcGameId": 135231
+        },
+        "270497": {
+          "name": "Healing Tide Totem",
+          "sourceNpcGameId": 135239
+        },
+        "270499": {
+          "name": "Frost Shock",
+          "sourceNpcGameId": 135239
+        }
+      }
+    },
+    "2143": {
+      "name": "King Dazar",
+      "dungeon": "Kings' Rest",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/kings-rest-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        136160,
+        136984,
+        136976
+      ],
+      "encounterAddNpcIds": [],
+      "knownTrashNpcIds": [
+        135204
+      ],
+      "phaseRules": {
+        "openingNpcIds": [
+          136160,
+          136984
+        ],
+        "persistentNpcIds": [
+          136160
+        ]
+      },
+      "abilities": {
+        "blade_combo": {
+          "canonicalName": "Blade Combo",
+          "spellIds": [
+            268586,
+            268587,
+            268589,
+            268590,
+            268591
+          ],
+          "anchorSpellIds": [
+            268586
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "tank_buster",
+          "sourceNpcIds": [
+            136160
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=268586"
+        },
+        "aerial_smash": {
+          "canonicalName": "Aerial Smash",
+          "spellIds": [
+            1303105,
+            1303115
+          ],
+          "anchorSpellIds": [
+            1303105
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "targeted_aoe",
+          "sourceNpcIds": [
+            136160
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=1303105"
+        },
+        "gilded_destruction": {
+          "canonicalName": "Gilded Destruction",
+          "spellIds": [
+            1303267
+          ],
+          "anchorSpellIds": [
+            1303267
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "group_aoe_dot",
+          "sourceNpcIds": [
+            136160
+          ],
+          "summary": "Envelops Dazar in Searing Gold.",
+          "wowheadUrl": "https://www.wowhead.com/spell=1303267"
+        },
+        "searing_gold": {
+          "canonicalName": "Searing Gold",
+          "spellIds": [
+            1303374
+          ],
+          "anchorSpellIds": [],
+          "scheduled": false,
+          "category": "avoid_frontal",
+          "sourceNpcIds": [
+            136160
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=1303374"
+        },
+        "impaling_spear": {
+          "canonicalName": "Impaling Spear",
+          "spellIds": [
+            1302945,
+            268796
+          ],
+          "anchorSpellIds": [],
+          "scheduled": false,
+          "category": "room_hazard",
+          "sourceNpcIds": [
+            136160,
+            0
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=1302945"
+        },
+        "hunting_leap": {
+          "canonicalName": "Hunting Leap",
+          "spellIds": [
+            269231,
+            269232,
+            269230,
+            1303039
+          ],
+          "anchorSpellIds": [
+            269232
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "targeted_leap_dot",
+          "sourceNpcIds": [
+            136984
+          ],
+          "note": "WCL records 269231 as an instant cast before the 269232 cast start.",
+          "wowheadUrl": "https://www.wowhead.com/spell=269231"
+        },
+        "deathly_roar": {
+          "canonicalName": "Deathly Roar",
+          "spellIds": [
+            269369
+          ],
+          "anchorSpellIds": [
+            269369
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "interrupt_boss",
+          "sourceNpcIds": [
+            136984
+          ],
+          "castWindowMs": 4200,
+          "wowheadUrl": "https://www.wowhead.com/spell=269369"
+        },
+        "quaking_leap": {
+          "canonicalName": "Quaking Leap",
+          "spellIds": [
+            1303324,
+            1303326,
+            1303327
+          ],
+          "anchorSpellIds": [
+            1303324
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "targeted_aoe",
+          "sourceNpcIds": [
+            136976
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=1303324"
+        },
+        "savage_maul": {
+          "canonicalName": "Savage Maul",
+          "spellIds": [
+            1303488,
+            1303490
+          ],
+          "anchorSpellIds": [
+            1303488
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": null,
+          "category": "tank_buster_bleed",
+          "sourceNpcIds": [
+            136976
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=1303488"
+        },
+        "eternal_bond": {
+          "canonicalName": "Eternal Bond",
+          "spellIds": [],
+          "anchorSpellIds": [],
+          "category": "passive_link",
+          "expectedObservation": "not_observed_in_sample",
+          "note": "Passive shared-damage link between Dazar and T’zala. The sampled primary streams show no direct event.",
+          "wowheadUrl": "https://www.wowhead.com/guide/midnight/kings-rest-dungeon-overview-mythic-plus"
+        }
+      },
+      "knownTrashAbilities": {}
     }
   }
 }
