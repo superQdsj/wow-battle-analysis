@@ -1,0 +1,2907 @@
+{
+  "schemaVersion": 1,
+  "season": "Midnight Season 2",
+  "categories": [
+    "personal_defensive",
+    "healer_cd",
+    "external",
+    "trinket",
+    "consumable",
+    "racial"
+  ],
+  "detectionModes": {
+    "cast_or_aura": "cast or aura counts as use",
+    "aura_only": "no WCL cast; use aura apply events",
+    "aura_or_heal": "proc; aura or heal",
+    "cast_or_heal": "instant heal, no aura",
+    "cast_or_absorb": "cast with absorb events only",
+    "passive_reactive": "passive reactive, never an intentional decision (isPassive=true)"
+  },
+  "specRoles": {
+    "Warrior:Arms": "dps",
+    "Rogue:Subtlety": "dps",
+    "Rogue:Assassination": "dps",
+    "Rogue:Outlaw": "dps",
+    "Shaman:Elemental": "dps",
+    "Mage:Arcane": "dps",
+    "Paladin:Retribution": "dps",
+    "DeathKnight:Frost": "dps",
+    "Druid:Feral": "dps",
+    "DemonHunter:Devourer": "dps",
+    "Hunter:Survival": "dps",
+    "Hunter:BeastMastery": "dps",
+    "Paladin:Holy": "healer",
+    "Druid:Restoration": "healer",
+    "Shaman:Restoration": "healer",
+    "Monk:Mistweaver": "healer",
+    "Evoker:Preservation": "healer",
+    "DeathKnight:Blood": "tank",
+    "Paladin:Protection": "tank",
+    "Druid:Guardian": "tank",
+    "Monk:Brewmaster": "tank",
+    "Warrior:Protection": "tank"
+  },
+  "skills": [
+    {
+      "key": "anti_magic_shell",
+      "name": "Anti-Magic Shell",
+      "nameZh": "反魔法护罩",
+      "category": "personal_defensive",
+      "subCategory": "magic_absorb",
+      "classes": [
+        "DeathKnight"
+      ],
+      "specs": [
+        "DeathKnight:Frost"
+      ],
+      "castSpellIds": [
+        48707
+      ],
+      "auraSpellIds": [
+        48707
+      ],
+      "absorbSpellIds": [
+        48707
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 60000,
+      "durationMs": 5000,
+      "targetPolicy": "self",
+      "schoolLimitMask": 126,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=48707",
+      "notes": "30% max HP magic absorb."
+    },
+    {
+      "key": "icebound_fortitude",
+      "name": "Icebound Fortitude",
+      "nameZh": "冰封之韧",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "DeathKnight"
+      ],
+      "specs": [
+        "DeathKnight:Frost"
+      ],
+      "castSpellIds": [
+        48792
+      ],
+      "auraSpellIds": [
+        48792
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 8000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=48792",
+      "notes": "30% DR + stun immunity."
+    },
+    {
+      "key": "lichborne",
+      "name": "Lichborne",
+      "nameZh": "巫妖之躯",
+      "category": "personal_defensive",
+      "subCategory": "immunity_utility",
+      "classes": [
+        "DeathKnight"
+      ],
+      "specs": [
+        "DeathKnight:Frost"
+      ],
+      "castSpellIds": [
+        49039
+      ],
+      "auraSpellIds": [
+        49039
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 10000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=49039",
+      "notes": "+Leech and CC immunity; existing skills.py treats as time-overlap only, not a DR."
+    },
+    {
+      "key": "death_pact",
+      "name": "Death Pact",
+      "nameZh": "死亡契约",
+      "category": "personal_defensive",
+      "subCategory": "self_heal",
+      "classes": [
+        "DeathKnight"
+      ],
+      "specs": [
+        "DeathKnight:Frost"
+      ],
+      "castSpellIds": [
+        48743
+      ],
+      "auraSpellIds": [],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        48743
+      ],
+      "detectionMode": "cast_or_heal",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 48743,
+          "dst": 48743,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=48743",
+      "notes": "Instant 50% max HP heal."
+    },
+    {
+      "key": "death_strike",
+      "name": "Death Strike",
+      "nameZh": "灵界打击",
+      "category": "personal_defensive",
+      "subCategory": "self_heal",
+      "classes": [
+        "DeathKnight"
+      ],
+      "specs": [
+        "DeathKnight:Frost"
+      ],
+      "castSpellIds": [
+        49998
+      ],
+      "auraSpellIds": [],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        45470
+      ],
+      "detectionMode": "cast_or_heal",
+      "isPassive": false,
+      "nominalCooldownMs": null,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 49998,
+          "dst": 45470,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=49998",
+      "notes": "RP-gated reactive self-heal; heal ID differs from cast."
+    },
+    {
+      "key": "anti_magic_zone",
+      "name": "Anti-Magic Zone",
+      "nameZh": "反魔法领域",
+      "category": "personal_defensive",
+      "subCategory": "team_dr",
+      "classes": [
+        "DeathKnight"
+      ],
+      "specs": [
+        "DeathKnight:Frost"
+      ],
+      "castSpellIds": [
+        51052
+      ],
+      "auraSpellIds": [
+        145629
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 240000,
+      "durationMs": 6000,
+      "targetPolicy": "party",
+      "schoolLimitMask": 126,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 51052,
+          "dst": 145629,
+          "kind": "cast_to_aura"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=51052",
+      "notes": "15% party magic DR. Aura 145629 often has sourceID=-1 (anySourceAuras)."
+    },
+    {
+      "key": "will_of_the_necropolis",
+      "name": "Will of the Necropolis",
+      "nameZh": "大墓地的意志",
+      "category": "personal_defensive",
+      "subCategory": "passive_dr",
+      "classes": [
+        "DeathKnight"
+      ],
+      "specs": [
+        "DeathKnight:Frost"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [],
+      "absorbSpellIds": [
+        206967
+      ],
+      "healSpellIds": [],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": null,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": true,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=206967",
+      "notes": "20% DR below 30% HP logged as WCL absorbed (percent DR, not a shield pool, ISS-012)."
+    },
+    {
+      "key": "blood_draw",
+      "name": "Blood Draw",
+      "nameZh": "血液吸取",
+      "category": "personal_defensive",
+      "subCategory": "passive_proc",
+      "classes": [
+        "DeathKnight"
+      ],
+      "specs": [
+        "DeathKnight:Frost"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [
+        454871
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        374606
+      ],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": null,
+      "durationMs": 8000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=454871",
+      "notes": "<30% HP proc: 10% DR + drain heal."
+    },
+    {
+      "key": "blur",
+      "name": "Blur",
+      "nameZh": "疾影",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "DemonHunter"
+      ],
+      "specs": [
+        "DemonHunter:Devourer"
+      ],
+      "castSpellIds": [
+        198589
+      ],
+      "auraSpellIds": [
+        212800
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 60000,
+      "durationMs": 10000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 198589,
+          "dst": 212800,
+          "kind": "cast_to_aura"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=198589",
+      "notes": "25% DR."
+    },
+    {
+      "key": "darkness",
+      "name": "Darkness",
+      "nameZh": "黑暗",
+      "category": "personal_defensive",
+      "subCategory": "team_dr",
+      "classes": [
+        "DemonHunter"
+      ],
+      "specs": [
+        "DemonHunter:Devourer"
+      ],
+      "castSpellIds": [
+        196718
+      ],
+      "auraSpellIds": [],
+      "absorbSpellIds": [
+        209426
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_absorb",
+      "isPassive": false,
+      "nominalCooldownMs": 300000,
+      "durationMs": 8000,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 196718,
+          "dst": 209426,
+          "kind": "cast_to_absorb"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=196718",
+      "notes": "Avoid chance logged as absorbed event 209426; no aura observed."
+    },
+    {
+      "key": "first_in_last_out",
+      "name": "First In, Last Out",
+      "nameZh": "先入后出",
+      "category": "personal_defensive",
+      "subCategory": "passive_absorb",
+      "classes": [
+        "DemonHunter"
+      ],
+      "specs": [
+        "DemonHunter:Devourer"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [
+        1266619
+      ],
+      "absorbSpellIds": [
+        1266619
+      ],
+      "healSpellIds": [],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": null,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=1266619",
+      "notes": "Midnight S2: decaying 6% max HP shield on Shift."
+    },
+    {
+      "key": "soul_immolation",
+      "name": "Soul Immolation",
+      "nameZh": "灵魂献祭",
+      "category": "personal_defensive",
+      "subCategory": "self_heal",
+      "classes": [
+        "DemonHunter"
+      ],
+      "specs": [
+        "DemonHunter:Devourer"
+      ],
+      "castSpellIds": [
+        1241937
+      ],
+      "auraSpellIds": [
+        1241937
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        1241937
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 30000,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=1241937",
+      "notes": "Midnight S2 hybrid resource generator + 24% max HP self-heal (30s CD / 2 charges via talent 1246555; generates 30 Fury and 3 Soul Fragments over 5s, frequently pressed rotationally for DPS).",
+      "offensiveLeaning": true
+    },
+    {
+      "key": "barkskin",
+      "name": "Barkskin",
+      "nameZh": "树皮术",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "Druid"
+      ],
+      "specs": [
+        "Druid:Feral",
+        "Druid:Restoration"
+      ],
+      "castSpellIds": [
+        22812
+      ],
+      "auraSpellIds": [
+        22812
+      ],
+      "absorbSpellIds": [
+        385787
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 60000,
+      "durationMs": 8000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=22812",
+      "notes": "20% DR; Feral Matted Fur shield 385787 (15s)."
+    },
+    {
+      "key": "survival_instincts",
+      "name": "Survival Instincts",
+      "nameZh": "生存本能",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "Druid"
+      ],
+      "specs": [
+        "Druid:Feral"
+      ],
+      "castSpellIds": [
+        61336
+      ],
+      "auraSpellIds": [
+        61336
+      ],
+      "absorbSpellIds": [
+        385787
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 180000,
+      "durationMs": 6000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=61336",
+      "notes": "50% DR (+Matted Fur shield)."
+    },
+    {
+      "key": "bear_form",
+      "name": "Bear Form",
+      "nameZh": "熊形态",
+      "category": "personal_defensive",
+      "subCategory": "form",
+      "classes": [
+        "Druid"
+      ],
+      "specs": [
+        "Druid:Feral",
+        "Druid:Restoration"
+      ],
+      "castSpellIds": [
+        5487
+      ],
+      "auraSpellIds": [
+        5487,
+        393903
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 0,
+      "durationMs": 4000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=5487",
+      "notes": "Armor/Stamina form; 393903 Ursine Vigor 4s. Form state, not a discrete DR decision."
+    },
+    {
+      "key": "frenzied_regeneration",
+      "name": "Frenzied Regeneration",
+      "nameZh": "狂暴回复",
+      "category": "personal_defensive",
+      "subCategory": "self_heal",
+      "classes": [
+        "Druid"
+      ],
+      "specs": [
+        "Druid:Feral",
+        "Druid:Restoration"
+      ],
+      "castSpellIds": [
+        22842
+      ],
+      "auraSpellIds": [
+        22842
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        22842
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 36000,
+      "durationMs": 3000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=22842",
+      "notes": "24% max HP over 3s in Bear Form."
+    },
+    {
+      "key": "aessinas_renewal",
+      "name": "Aessina's Renewal",
+      "nameZh": "艾辛娜的复兴",
+      "category": "personal_defensive",
+      "subCategory": "passive_heal",
+      "classes": [
+        "Druid"
+      ],
+      "specs": [
+        "Druid:Feral",
+        "Druid:Restoration"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        474683
+      ],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": null,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=474683",
+      "notes": "Hit >12% max HP → instant 10% heal."
+    },
+    {
+      "key": "obsidian_scales",
+      "name": "Obsidian Scales",
+      "nameZh": "黑曜鳞片",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "Evoker"
+      ],
+      "specs": [
+        "Evoker:Preservation"
+      ],
+      "castSpellIds": [
+        363916
+      ],
+      "auraSpellIds": [
+        363916,
+        374349
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        374349
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 90000,
+      "durationMs": 12000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=363916",
+      "notes": "30% DR; Renewing Blaze 374349; may also be applied to allies (a=11)."
+    },
+    {
+      "key": "survival_of_the_fittest",
+      "name": "Survival of the Fittest",
+      "nameZh": "生存专家",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "Hunter"
+      ],
+      "specs": [
+        "Hunter:Survival"
+      ],
+      "castSpellIds": [
+        264735
+      ],
+      "auraSpellIds": [
+        264735
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 90000,
+      "durationMs": 6000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=264735",
+      "notes": "30% DR."
+    },
+    {
+      "key": "aspect_of_the_turtle",
+      "name": "Aspect of the Turtle",
+      "nameZh": "灵龟守护",
+      "category": "personal_defensive",
+      "subCategory": "immunity",
+      "classes": [
+        "Hunter"
+      ],
+      "specs": [
+        "Hunter:Survival"
+      ],
+      "castSpellIds": [
+        186265
+      ],
+      "auraSpellIds": [
+        186265
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 180000,
+      "durationMs": 8000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=186265",
+      "notes": "Deflect + 30% DR, cannot attack."
+    },
+    {
+      "key": "exhilaration",
+      "name": "Exhilaration",
+      "nameZh": "振奋",
+      "category": "personal_defensive",
+      "subCategory": "self_heal",
+      "classes": [
+        "Hunter"
+      ],
+      "specs": [
+        "Hunter:Survival"
+      ],
+      "castSpellIds": [
+        109304
+      ],
+      "auraSpellIds": [
+        385540
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        109304,
+        385540
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 8000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 109304,
+          "dst": 385540,
+          "kind": "cast_to_aura"
+        },
+        {
+          "src": 109304,
+          "dst": 109304,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=109304",
+      "notes": "30% instant heal + 12% HoT 385540."
+    },
+    {
+      "key": "dont_look_back",
+      "name": "Don't Look Back",
+      "nameZh": "莫回头",
+      "category": "personal_defensive",
+      "subCategory": "passive_absorb",
+      "classes": [
+        "Hunter"
+      ],
+      "specs": [
+        "Hunter:Survival"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [
+        451447
+      ],
+      "absorbSpellIds": [
+        451447
+      ],
+      "healSpellIds": [],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": null,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=451447",
+      "notes": "10% max HP absorb on Sentinel's Mark consume."
+    },
+    {
+      "key": "prismatic_barrier",
+      "name": "Prismatic Barrier",
+      "nameZh": "棱光屏障",
+      "category": "personal_defensive",
+      "subCategory": "magic_absorb",
+      "classes": [
+        "Mage"
+      ],
+      "specs": [
+        "Mage:Arcane"
+      ],
+      "castSpellIds": [
+        235450
+      ],
+      "auraSpellIds": [
+        235450,
+        449336
+      ],
+      "absorbSpellIds": [
+        235450
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 30000,
+      "durationMs": 60000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=235450",
+      "notes": "30% max HP absorb + magic DR; 449336 Merely a Setback lingers 8s."
+    },
+    {
+      "key": "mirror_image",
+      "name": "Mirror Image",
+      "nameZh": "镜像",
+      "category": "personal_defensive",
+      "subCategory": "stagger",
+      "classes": [
+        "Mage"
+      ],
+      "specs": [
+        "Mage:Arcane"
+      ],
+      "castSpellIds": [
+        55342
+      ],
+      "auraSpellIds": [
+        55342,
+        1309793
+      ],
+      "absorbSpellIds": [
+        1309497
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 15000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=55342",
+      "notes": "Midnight S2: 1309497 staggers (deferred damage, not a shield) 10% passively, 30% during Mirror Image. Existing skills.py: 55342 time-overlap only."
+    },
+    {
+      "key": "alter_time",
+      "name": "Alter Time",
+      "nameZh": "操控时间",
+      "category": "personal_defensive",
+      "subCategory": "hp_snapshot",
+      "classes": [
+        "Mage"
+      ],
+      "specs": [
+        "Mage:Arcane"
+      ],
+      "castSpellIds": [
+        342245,
+        342247
+      ],
+      "auraSpellIds": [
+        342246
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        1219545
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 60000,
+      "durationMs": 10000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 342245,
+          "dst": 342246,
+          "kind": "cast_to_aura"
+        },
+        {
+          "src": 342247,
+          "dst": 1219545,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=342245",
+      "notes": "Snapshots and reverts HP; 1219545 heal on recast/expiry."
+    },
+    {
+      "key": "ice_cold",
+      "name": "Ice Cold",
+      "nameZh": "寒冰之寒",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "Mage"
+      ],
+      "specs": [
+        "Mage:Arcane"
+      ],
+      "castSpellIds": [
+        414658
+      ],
+      "auraSpellIds": [
+        414658
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 240000,
+      "durationMs": 6000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=414658",
+      "notes": "70% DR, off-GCD."
+    },
+    {
+      "key": "greater_invisibility",
+      "name": "Greater Invisibility",
+      "nameZh": "强化隐形术",
+      "category": "personal_defensive",
+      "subCategory": "untargetable",
+      "classes": [
+        "Mage"
+      ],
+      "specs": [
+        "Mage:Arcane"
+      ],
+      "castSpellIds": [
+        110959,
+        110960
+      ],
+      "auraSpellIds": [
+        110960
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 20000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 110959,
+          "dst": 110960,
+          "kind": "cast_to_aura"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=110959",
+      "notes": "Untargetable/threat drop + DR."
+    },
+    {
+      "key": "fortifying_brew",
+      "name": "Fortifying Brew",
+      "nameZh": "壮胆酒",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "Monk"
+      ],
+      "specs": [
+        "Monk:Mistweaver"
+      ],
+      "castSpellIds": [
+        115203
+      ],
+      "auraSpellIds": [
+        120954
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 360000,
+      "durationMs": 15000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 115203,
+          "dst": 120954,
+          "kind": "cast_to_aura"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=115203",
+      "notes": "Max HP + DR. Cast 115203 → aura 120954."
+    },
+    {
+      "key": "healing_elixir",
+      "name": "Healing Elixir",
+      "nameZh": "治疗灵药",
+      "category": "personal_defensive",
+      "subCategory": "passive_heal",
+      "classes": [
+        "Monk"
+      ],
+      "specs": [
+        "Monk:Mistweaver"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [
+        427296
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        428439
+      ],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": 30000,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=427296",
+      "notes": "Auto-procs <40% HP for 15% max HP."
+    },
+    {
+      "key": "yulons_grace",
+      "name": "Yu'lon's Grace",
+      "nameZh": "玉珑的恩惠",
+      "category": "personal_defensive",
+      "subCategory": "passive_absorb",
+      "classes": [
+        "Monk"
+      ],
+      "specs": [
+        "Monk:Mistweaver"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [
+        414143
+      ],
+      "absorbSpellIds": [
+        414143
+      ],
+      "healSpellIds": [],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": null,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=414143",
+      "notes": "Rolling magic absorb shield."
+    },
+    {
+      "key": "divine_protection",
+      "name": "Divine Protection",
+      "nameZh": "圣佑术",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "Paladin"
+      ],
+      "specs": [
+        "Paladin:Holy"
+      ],
+      "castSpellIds": [
+        498
+      ],
+      "auraSpellIds": [
+        498
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 60000,
+      "durationMs": 8000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=498",
+      "notes": "20% DR, usable while stunned."
+    },
+    {
+      "key": "divine_protection_ret",
+      "name": "Divine Protection (Retribution)",
+      "nameZh": "圣佑术（惩戒）",
+      "category": "personal_defensive",
+      "subCategory": "active_dr_absorb",
+      "classes": [
+        "Paladin"
+      ],
+      "specs": [
+        "Paladin:Retribution"
+      ],
+      "castSpellIds": [
+        403876
+      ],
+      "auraSpellIds": [
+        403876,
+        184662
+      ],
+      "absorbSpellIds": [
+        184662
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 60000,
+      "durationMs": 10000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 403876,
+          "dst": 184662,
+          "kind": "cast_to_aura"
+        },
+        {
+          "src": 403876,
+          "dst": 184662,
+          "kind": "cast_to_absorb"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=403876",
+      "notes": "Midnight S2: cast 403876 auto-triggers Shield of Vengeance 184662 (30% max HP absorb); 24/24 linkage."
+    },
+    {
+      "key": "divine_shield",
+      "name": "Divine Shield",
+      "nameZh": "圣盾术",
+      "category": "personal_defensive",
+      "subCategory": "immunity",
+      "classes": [
+        "Paladin"
+      ],
+      "specs": [
+        "Paladin:Holy",
+        "Paladin:Retribution"
+      ],
+      "castSpellIds": [
+        642
+      ],
+      "auraSpellIds": [
+        642
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 300000,
+      "durationMs": 8000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=642",
+      "notes": "Full damage and debuff immunity. 642 heal event observed (*) is incidental."
+    },
+    {
+      "key": "feint",
+      "name": "Feint",
+      "nameZh": "佯攻",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "Rogue"
+      ],
+      "specs": [
+        "Rogue:Subtlety",
+        "Rogue:Assassination",
+        "Rogue:Outlaw"
+      ],
+      "castSpellIds": [
+        1966
+      ],
+      "auraSpellIds": [
+        1966
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 15000,
+      "durationMs": 6000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=1966",
+      "notes": "40% AoE DR; charges/talents affect availability."
+    },
+    {
+      "key": "cloak_of_shadows",
+      "name": "Cloak of Shadows",
+      "nameZh": "暗影斗篷",
+      "category": "personal_defensive",
+      "subCategory": "magic_immunity",
+      "classes": [
+        "Rogue"
+      ],
+      "specs": [
+        "Rogue:Subtlety",
+        "Rogue:Assassination",
+        "Rogue:Outlaw"
+      ],
+      "castSpellIds": [
+        31224
+      ],
+      "auraSpellIds": [
+        31224
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 5000,
+      "targetPolicy": "self",
+      "schoolLimitMask": 126,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=31224",
+      "notes": "Magic immunity + debuff dispel; effective only vs magic damage."
+    },
+    {
+      "key": "evasion",
+      "name": "Evasion",
+      "nameZh": "闪避",
+      "category": "personal_defensive",
+      "subCategory": "physical_dodge",
+      "classes": [
+        "Rogue"
+      ],
+      "specs": [
+        "Rogue:Subtlety",
+        "Rogue:Assassination",
+        "Rogue:Outlaw"
+      ],
+      "castSpellIds": [
+        5277
+      ],
+      "auraSpellIds": [
+        5277
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 10000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=5277",
+      "notes": "Base property is physical dodge (0 dodges on non-melee boss abilities). Conditional ~20% median magic AoE reduction seen in samples (ISS-010); talent provenance unconfirmed (ISS-018). schoolLimitMask left null because it is not a clean school limit."
+    },
+    {
+      "key": "crimson_vial",
+      "name": "Crimson Vial",
+      "nameZh": "猩红之瓶",
+      "category": "personal_defensive",
+      "subCategory": "self_heal",
+      "classes": [
+        "Rogue"
+      ],
+      "specs": [
+        "Rogue:Subtlety",
+        "Rogue:Assassination",
+        "Rogue:Outlaw"
+      ],
+      "castSpellIds": [
+        185311
+      ],
+      "auraSpellIds": [
+        185311
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        185311
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 30000,
+      "durationMs": 4000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 185311,
+          "dst": 185311,
+          "kind": "cast_to_aura"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=185311",
+      "notes": "20% max HP over 4s. Active schedulable self-heal."
+    },
+    {
+      "key": "danger_sense",
+      "name": "Danger Sense",
+      "nameZh": "危险感知",
+      "category": "personal_defensive",
+      "subCategory": "passive_dr",
+      "classes": [
+        "Rogue"
+      ],
+      "specs": [
+        "Rogue:Subtlety",
+        "Rogue:Assassination",
+        "Rogue:Outlaw"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [],
+      "absorbSpellIds": [
+        1267220
+      ],
+      "healSpellIds": [],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": null,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=1267220",
+      "notes": "20% proc chance to reduce damage by 20%, logged as absorbed."
+    },
+    {
+      "key": "astral_shift",
+      "name": "Astral Shift",
+      "nameZh": "星界转移",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "Shaman"
+      ],
+      "specs": [
+        "Shaman:Elemental",
+        "Shaman:Restoration"
+      ],
+      "castSpellIds": [
+        108271
+      ],
+      "auraSpellIds": [
+        108271
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 12000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=108271",
+      "notes": "40% DR."
+    },
+    {
+      "key": "earth_elemental",
+      "name": "Earth Elemental",
+      "nameZh": "土元素",
+      "category": "personal_defensive",
+      "subCategory": "max_hp",
+      "classes": [
+        "Shaman"
+      ],
+      "specs": [
+        "Shaman:Elemental",
+        "Shaman:Restoration"
+      ],
+      "castSpellIds": [
+        198103
+      ],
+      "auraSpellIds": [
+        381755
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 180000,
+      "durationMs": 30000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 198103,
+          "dst": 381755,
+          "kind": "cast_to_aura"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=198103",
+      "notes": "Primordial Bond +max HP."
+    },
+    {
+      "key": "natures_guardian",
+      "name": "Nature's Guardian",
+      "nameZh": "自然守护者",
+      "category": "personal_defensive",
+      "subCategory": "passive_heal",
+      "classes": [
+        "Shaman"
+      ],
+      "specs": [
+        "Shaman:Elemental",
+        "Shaman:Restoration"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        31616
+      ],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": null,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=31616",
+      "notes": "Reactive 40% max HP heal after dropping <35% HP and surviving; cannot prevent a one-shot (ISS-007)."
+    },
+    {
+      "key": "wind_barrier",
+      "name": "Wind Barrier",
+      "nameZh": "风之屏障",
+      "category": "personal_defensive",
+      "subCategory": "passive_absorb",
+      "classes": [
+        "Shaman"
+      ],
+      "specs": [
+        "Shaman:Restoration"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [
+        457387
+      ],
+      "absorbSpellIds": [
+        457387
+      ],
+      "healSpellIds": [],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": 30000,
+      "durationMs": 30000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=457387",
+      "notes": "Totem grants 6% max HP absorb every 30s."
+    },
+    {
+      "key": "spell_reflection",
+      "name": "Spell Reflection",
+      "nameZh": "法术反射",
+      "category": "personal_defensive",
+      "subCategory": "magic_reflect",
+      "classes": [
+        "Warrior"
+      ],
+      "specs": [
+        "Warrior:Arms"
+      ],
+      "castSpellIds": [
+        23920
+      ],
+      "auraSpellIds": [
+        23920
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 25000,
+      "durationMs": 5000,
+      "targetPolicy": "self",
+      "schoolLimitMask": 126,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=23920",
+      "notes": "Reflects first spell + magic DR."
+    },
+    {
+      "key": "die_by_the_sword",
+      "name": "Die by the Sword",
+      "nameZh": "剑在人在",
+      "category": "personal_defensive",
+      "subCategory": "active_dr",
+      "classes": [
+        "Warrior"
+      ],
+      "specs": [
+        "Warrior:Arms"
+      ],
+      "castSpellIds": [
+        118038
+      ],
+      "auraSpellIds": [
+        118038
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 8000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=118038",
+      "notes": "100% parry + 30% DR."
+    },
+    {
+      "key": "rallying_cry",
+      "name": "Rallying Cry",
+      "nameZh": "集结呐喊",
+      "category": "personal_defensive",
+      "subCategory": "team_max_hp",
+      "classes": [
+        "Warrior"
+      ],
+      "specs": [
+        "Warrior:Arms"
+      ],
+      "castSpellIds": [
+        97462
+      ],
+      "auraSpellIds": [
+        97463
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 180000,
+      "durationMs": 10000,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 97462,
+          "dst": 97463,
+          "kind": "cast_to_aura"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=97462",
+      "notes": "+10% temp max HP to party."
+    },
+    {
+      "key": "defensive_stance",
+      "name": "Defensive Stance",
+      "nameZh": "防御姿态",
+      "category": "personal_defensive",
+      "subCategory": "percent_dr_stance",
+      "classes": [
+        "Warrior"
+      ],
+      "specs": [
+        "Warrior:Arms"
+      ],
+      "castSpellIds": [
+        386208
+      ],
+      "auraSpellIds": [
+        386208
+      ],
+      "absorbSpellIds": [
+        386208
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 3000,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": true,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=386208",
+      "notes": "15% DR toggle logged as WCL absorbed (percent DR, not a shield pool, ISS-012). Cooldown is toggle lockout."
+    },
+    {
+      "key": "impending_victory",
+      "name": "Impending Victory",
+      "nameZh": "乘胜追击",
+      "category": "personal_defensive",
+      "subCategory": "self_heal",
+      "classes": [
+        "Warrior"
+      ],
+      "specs": [
+        "Warrior:Arms"
+      ],
+      "castSpellIds": [
+        202168
+      ],
+      "auraSpellIds": [],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        202166
+      ],
+      "detectionMode": "cast_or_heal",
+      "isPassive": false,
+      "nominalCooldownMs": 25000,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 202168,
+          "dst": 202166,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=202168",
+      "notes": "Instant 30% max HP heal."
+    },
+    {
+      "key": "second_wind",
+      "name": "Second Wind",
+      "nameZh": "复苏之风",
+      "category": "personal_defensive",
+      "subCategory": "passive_heal",
+      "classes": [
+        "Warrior"
+      ],
+      "specs": [
+        "Warrior:Arms"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        202147,
+        458245
+      ],
+      "detectionMode": "passive_reactive",
+      "isPassive": true,
+      "nominalCooldownMs": null,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=202147",
+      "notes": "Reactive regen <35% HP (458245) / out of damage (202147)."
+    },
+    {
+      "key": "convoke_the_spirits",
+      "name": "Convoke the Spirits",
+      "nameZh": "万灵之召",
+      "category": "healer_cd",
+      "subCategory": "throughput",
+      "classes": [
+        "Druid"
+      ],
+      "specs": [
+        "Druid:Restoration"
+      ],
+      "castSpellIds": [
+        391528
+      ],
+      "auraSpellIds": [
+        391528
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 4000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=391528",
+      "notes": "Channel burst; heal IDs are procs. Timing-only aura (healerTimingOnlyAuras)."
+    },
+    {
+      "key": "tranquility",
+      "name": "Tranquility",
+      "nameZh": "宁静",
+      "category": "healer_cd",
+      "subCategory": "throughput",
+      "classes": [
+        "Druid"
+      ],
+      "specs": [
+        "Druid:Restoration"
+      ],
+      "castSpellIds": [
+        740
+      ],
+      "auraSpellIds": [
+        740
+      ],
+      "absorbSpellIds": [
+        740
+      ],
+      "healSpellIds": [
+        157982
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 180000,
+      "durationMs": 6000,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=740",
+      "notes": "Party AoE heal + self absorb while channeling; 157982 has multiple sources."
+    },
+    {
+      "key": "zephyr",
+      "name": "Zephyr",
+      "nameZh": "微风",
+      "category": "healer_cd",
+      "subCategory": "team_dr",
+      "classes": [
+        "Evoker"
+      ],
+      "specs": [
+        "Evoker:Preservation"
+      ],
+      "castSpellIds": [
+        374227
+      ],
+      "auraSpellIds": [
+        374227
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 8000,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=374227",
+      "notes": "20% AoE DR for caster + 4 allies."
+    },
+    {
+      "key": "stasis",
+      "name": "Stasis",
+      "nameZh": "停滞",
+      "category": "healer_cd",
+      "subCategory": "throughput",
+      "classes": [
+        "Evoker"
+      ],
+      "specs": [
+        "Evoker:Preservation"
+      ],
+      "castSpellIds": [
+        370537
+      ],
+      "auraSpellIds": [
+        370537,
+        370562
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 90000,
+      "durationMs": 30000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=370537",
+      "notes": "Stores and unleashes 3 helpful spells."
+    },
+    {
+      "key": "rewind",
+      "name": "Rewind",
+      "nameZh": "回溯",
+      "category": "healer_cd",
+      "subCategory": "team_heal",
+      "classes": [
+        "Evoker"
+      ],
+      "specs": [
+        "Evoker:Preservation"
+      ],
+      "castSpellIds": [
+        363534
+      ],
+      "auraSpellIds": [
+        363534
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        363534
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 240000,
+      "durationMs": 5000,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=363534",
+      "notes": "Rewinds 30% party damage taken in last 5s."
+    },
+    {
+      "key": "temporal_anomaly",
+      "name": "Temporal Anomaly",
+      "nameZh": "时间异常",
+      "category": "healer_cd",
+      "subCategory": "team_absorb",
+      "classes": [
+        "Evoker"
+      ],
+      "specs": [
+        "Evoker:Preservation"
+      ],
+      "castSpellIds": [
+        373861
+      ],
+      "auraSpellIds": [
+        373862
+      ],
+      "absorbSpellIds": [
+        373862
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 15000,
+      "durationMs": null,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 373861,
+          "dst": 373862,
+          "kind": "cast_to_aura"
+        },
+        {
+          "src": 373861,
+          "dst": 373862,
+          "kind": "cast_to_absorb"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=373861",
+      "notes": "Party-wide directional absorb orb; rotational, not a major CD."
+    },
+    {
+      "key": "invoke_chi_ji",
+      "name": "Invoke Chi-Ji, the Red Crane",
+      "nameZh": "朱鹤",
+      "category": "healer_cd",
+      "subCategory": "throughput",
+      "classes": [
+        "Monk"
+      ],
+      "specs": [
+        "Monk:Mistweaver"
+      ],
+      "castSpellIds": [
+        325197
+      ],
+      "auraSpellIds": [],
+      "absorbSpellIds": [
+        406220,
+        1260681
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_absorb",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 25000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=325197",
+      "notes": "Throughput CD + Chi Cocoon shields; Gust heals untracked."
+    },
+    {
+      "key": "celestial_conduit",
+      "name": "Celestial Conduit",
+      "nameZh": "天神御身",
+      "category": "healer_cd",
+      "subCategory": "team_heal",
+      "classes": [
+        "Monk"
+      ],
+      "specs": [
+        "Monk:Mistweaver"
+      ],
+      "castSpellIds": [
+        443028,
+        443591
+      ],
+      "auraSpellIds": [
+        443028,
+        448508
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        443039,
+        443028
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 90000,
+      "durationMs": 4000,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=443028",
+      "notes": "Party AoE heal; 448508 Jade Sanctuary 15% self-DR + 10% HP heal."
+    },
+    {
+      "key": "revival",
+      "name": "Revival",
+      "nameZh": "还魂术",
+      "category": "healer_cd",
+      "subCategory": "team_heal",
+      "classes": [
+        "Monk"
+      ],
+      "specs": [
+        "Monk:Mistweaver"
+      ],
+      "castSpellIds": [
+        115310
+      ],
+      "auraSpellIds": [],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        115310
+      ],
+      "detectionMode": "cast_or_heal",
+      "isPassive": false,
+      "nominalCooldownMs": 180000,
+      "durationMs": null,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 115310,
+          "dst": 115310,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=115310",
+      "notes": "Instant party heal + mass dispel."
+    },
+    {
+      "key": "avenging_wrath",
+      "name": "Avenging Wrath",
+      "nameZh": "复仇之怒",
+      "category": "healer_cd",
+      "subCategory": "throughput",
+      "classes": [
+        "Paladin"
+      ],
+      "specs": [
+        "Paladin:Holy"
+      ],
+      "castSpellIds": [
+        31884
+      ],
+      "auraSpellIds": [
+        31884
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 20000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=31884",
+      "notes": "Throughput CD; timing-only aura (healerTimingOnlyAuras)."
+    },
+    {
+      "key": "aura_mastery",
+      "name": "Aura Mastery",
+      "nameZh": "光环掌握",
+      "category": "healer_cd",
+      "subCategory": "team_dr",
+      "classes": [
+        "Paladin"
+      ],
+      "specs": [
+        "Paladin:Holy"
+      ],
+      "castSpellIds": [
+        31821
+      ],
+      "auraSpellIds": [
+        31821,
+        211210
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 180000,
+      "durationMs": 8000,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=31821",
+      "notes": "12% Devotion Aura DR (+10% healing received via 211210). Only caster buff visible; timing-only."
+    },
+    {
+      "key": "holy_bulwark",
+      "name": "Holy Bulwark",
+      "nameZh": "神圣壁垒",
+      "category": "healer_cd",
+      "subCategory": "team_absorb",
+      "classes": [
+        "Paladin"
+      ],
+      "specs": [
+        "Paladin:Holy"
+      ],
+      "castSpellIds": [
+        432459
+      ],
+      "auraSpellIds": [
+        432496
+      ],
+      "absorbSpellIds": [
+        432607,
+        1239002
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 60000,
+      "durationMs": 20000,
+      "targetPolicy": "ally_or_self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 432459,
+          "dst": 432496,
+          "kind": "cast_to_aura"
+        },
+        {
+          "src": 432459,
+          "dst": 432607,
+          "kind": "cast_to_absorb"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=432459",
+      "notes": "2 charges; 15% max HP initial + 2%/2s rolling absorb. Also usable as external."
+    },
+    {
+      "key": "healing_tide_totem",
+      "name": "Healing Tide Totem",
+      "nameZh": "治疗之潮图腾",
+      "category": "healer_cd",
+      "subCategory": "team_heal",
+      "classes": [
+        "Shaman"
+      ],
+      "specs": [
+        "Shaman:Restoration"
+      ],
+      "castSpellIds": [
+        108280
+      ],
+      "auraSpellIds": [
+        108280
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        114942
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 180000,
+      "durationMs": 10000,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 108280,
+          "dst": 114942,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=108280",
+      "notes": "5-pulse party heal."
+    },
+    {
+      "key": "spirit_link_totem",
+      "name": "Spirit Link Totem",
+      "nameZh": "灵魂链接图腾",
+      "category": "healer_cd",
+      "subCategory": "team_dr",
+      "classes": [
+        "Shaman"
+      ],
+      "specs": [
+        "Shaman:Restoration"
+      ],
+      "castSpellIds": [
+        98008
+      ],
+      "auraSpellIds": [
+        325174
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        98021
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 180000,
+      "durationMs": 6000,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 98008,
+          "dst": 325174,
+          "kind": "cast_to_aura"
+        },
+        {
+          "src": 98008,
+          "dst": 98021,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=98008",
+      "notes": "10% party DR + HP redistribution."
+    },
+    {
+      "key": "ascendance",
+      "name": "Ascendance",
+      "nameZh": "升腾",
+      "category": "healer_cd",
+      "subCategory": "throughput",
+      "classes": [
+        "Shaman"
+      ],
+      "specs": [
+        "Shaman:Restoration"
+      ],
+      "castSpellIds": [
+        114052
+      ],
+      "auraSpellIds": [
+        114052
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 180000,
+      "durationMs": 15000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=114052",
+      "notes": "Burst AoE heal."
+    },
+    {
+      "key": "ironbark",
+      "name": "Ironbark",
+      "nameZh": "铁木树皮",
+      "category": "external",
+      "subCategory": "external_dr",
+      "classes": [
+        "Druid"
+      ],
+      "specs": [
+        "Druid:Restoration"
+      ],
+      "castSpellIds": [
+        102342
+      ],
+      "auraSpellIds": [
+        102342
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 90000,
+      "durationMs": 12000,
+      "targetPolicy": "ally",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=102342",
+      "notes": "20% DR on ally."
+    },
+    {
+      "key": "time_dilation",
+      "name": "Time Dilation",
+      "nameZh": "时间膨胀",
+      "category": "external",
+      "subCategory": "external_stagger",
+      "classes": [
+        "Evoker"
+      ],
+      "specs": [
+        "Evoker:Preservation"
+      ],
+      "castSpellIds": [
+        357170
+      ],
+      "auraSpellIds": [
+        357170
+      ],
+      "absorbSpellIds": [
+        357170
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 60000,
+      "durationMs": 8000,
+      "targetPolicy": "ally",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=357170",
+      "notes": "Staggers 50% of ally damage over 8s."
+    },
+    {
+      "key": "life_cocoon",
+      "name": "Life Cocoon",
+      "nameZh": "生命茧",
+      "category": "external",
+      "subCategory": "external_absorb",
+      "classes": [
+        "Monk"
+      ],
+      "specs": [
+        "Monk:Mistweaver"
+      ],
+      "castSpellIds": [
+        116849
+      ],
+      "auraSpellIds": [
+        116849
+      ],
+      "absorbSpellIds": [
+        116849
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 12000,
+      "targetPolicy": "ally",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=116849",
+      "notes": "Large external absorb."
+    },
+    {
+      "key": "blessing_of_sacrifice",
+      "name": "Blessing of Sacrifice",
+      "nameZh": "牺牲祝福",
+      "category": "external",
+      "subCategory": "external_dr",
+      "classes": [
+        "Paladin"
+      ],
+      "specs": [
+        "Paladin:Holy",
+        "Paladin:Retribution"
+      ],
+      "castSpellIds": [
+        6940
+      ],
+      "auraSpellIds": [
+        6940
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 12000,
+      "targetPolicy": "ally",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=6940",
+      "notes": "30% DR on ally; redirected damage inherits original school (inheritedSchoolAbilities=[6940]); shares one caster resource across targets."
+    },
+    {
+      "key": "lay_on_hands",
+      "name": "Lay on Hands",
+      "nameZh": "圣疗术",
+      "category": "external",
+      "subCategory": "external_heal",
+      "classes": [
+        "Paladin"
+      ],
+      "specs": [
+        "Paladin:Holy",
+        "Paladin:Retribution"
+      ],
+      "castSpellIds": [
+        633
+      ],
+      "auraSpellIds": [],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        633
+      ],
+      "detectionMode": "cast_or_heal",
+      "isPassive": false,
+      "nominalCooldownMs": 600000,
+      "durationMs": null,
+      "targetPolicy": "ally_or_self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 633,
+          "dst": 633,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=633",
+      "notes": "Heals caster max HP; ally and self casts. Requires heal target (HEAL_CASTS_REQUIRE_TARGET)."
+    },
+    {
+      "key": "blessing_of_protection",
+      "name": "Blessing of Protection",
+      "nameZh": "保护祝福",
+      "category": "external",
+      "subCategory": "external_immunity",
+      "classes": [
+        "Paladin"
+      ],
+      "specs": [
+        "Paladin:Holy",
+        "Paladin:Retribution"
+      ],
+      "castSpellIds": [
+        1022
+      ],
+      "auraSpellIds": [
+        1022
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 300000,
+      "durationMs": 10000,
+      "targetPolicy": "ally_or_self",
+      "schoolLimitMask": 1,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=1022",
+      "notes": "Physical immunity only (schoolLimits=1, ISS-005): no cover vs magic hits."
+    },
+    {
+      "key": "blessing_of_freedom",
+      "name": "Blessing of Freedom",
+      "nameZh": "自由祝福",
+      "category": "external",
+      "subCategory": "utility",
+      "classes": [
+        "Paladin"
+      ],
+      "specs": [
+        "Paladin:Holy",
+        "Paladin:Retribution"
+      ],
+      "castSpellIds": [
+        1044
+      ],
+      "auraSpellIds": [
+        1044,
+        394454
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 25000,
+      "durationMs": 8000,
+      "targetPolicy": "ally_or_self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=1044",
+      "notes": "Movement/snare immunity; utility, not damage mitigation."
+    },
+    {
+      "key": "earth_shield",
+      "name": "Earth Shield",
+      "nameZh": "大地之盾",
+      "category": "external",
+      "subCategory": "external_heal",
+      "classes": [
+        "Shaman"
+      ],
+      "specs": [
+        "Shaman:Restoration",
+        "Shaman:Elemental"
+      ],
+      "castSpellIds": [
+        974
+      ],
+      "auraSpellIds": [
+        974
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        379
+      ],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 3000,
+      "durationMs": null,
+      "targetPolicy": "ally",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=974",
+      "notes": "+20% healing taken + reactive heal 379 on hit (9 charges); sustained buff."
+    },
+    {
+      "key": "intervene",
+      "name": "Intervene",
+      "nameZh": "援护",
+      "category": "external",
+      "subCategory": "external_redirect",
+      "classes": [
+        "Warrior"
+      ],
+      "specs": [
+        "Warrior:Arms"
+      ],
+      "castSpellIds": [
+        3411
+      ],
+      "auraSpellIds": [
+        147833
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 30000,
+      "durationMs": 6000,
+      "targetPolicy": "ally",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 3411,
+          "dst": 147833,
+          "kind": "cast_to_aura"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=3411",
+      "notes": "Intercepts melee/ranged attacks on ally. Cast 3411 → aura 147833."
+    },
+    {
+      "key": "soulcoiler_ritual_vessel",
+      "name": "Soulcoiler Ritual Vessel",
+      "nameZh": "Soulcoiler Ritual Vessel",
+      "category": "trinket",
+      "subCategory": "item_team_absorb",
+      "classes": [
+        "Druid",
+        "Evoker",
+        "Monk",
+        "Paladin",
+        "Shaman"
+      ],
+      "specs": [
+        "Paladin:Holy",
+        "Druid:Restoration",
+        "Shaman:Restoration",
+        "Monk:Mistweaver",
+        "Evoker:Preservation"
+      ],
+      "castSpellIds": [
+        1291894
+      ],
+      "auraSpellIds": [
+        1307578
+      ],
+      "absorbSpellIds": [
+        1307578
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 20000,
+      "targetPolicy": "party",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 1291894,
+          "dst": 1307578,
+          "kind": "cast_to_aura"
+        },
+        {
+          "src": 1291894,
+          "dst": 1307578,
+          "kind": "cast_to_absorb"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=1291894",
+      "notes": "Soulcoil Barrier: 50% DR barrier for 5 allies up to cap; 59/59 cast→aura. Aura applies up to 2200 ms after cast (castLinkMs)."
+    },
+    {
+      "key": "unstable_felheart_crystal",
+      "name": "Unstable Felheart Crystal",
+      "nameZh": "Unstable Felheart Crystal",
+      "category": "trinket",
+      "subCategory": "item_external_absorb",
+      "classes": [
+        "Druid",
+        "Monk",
+        "Paladin",
+        "Shaman"
+      ],
+      "specs": [
+        "Druid:Restoration",
+        "Shaman:Restoration",
+        "Monk:Mistweaver",
+        "Paladin:Holy"
+      ],
+      "castSpellIds": [
+        1254339
+      ],
+      "auraSpellIds": [
+        1255200
+      ],
+      "absorbSpellIds": [
+        1255200
+      ],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 90000,
+      "durationMs": 10000,
+      "targetPolicy": "ally",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 1254339,
+          "dst": 1255200,
+          "kind": "cast_to_aura"
+        },
+        {
+          "src": 1254339,
+          "dst": 1255200,
+          "kind": "cast_to_absorb"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=1254339",
+      "notes": "Targeted absorb shield on ally; 26/26 aura, 25/26 absorb."
+    },
+    {
+      "key": "preternatural_antivenom",
+      "name": "Preternatural Antivenom",
+      "nameZh": "Preternatural Antivenom",
+      "category": "trinket",
+      "subCategory": "item_proc_heal",
+      "classes": [
+        "Evoker",
+        "Paladin",
+        "Shaman"
+      ],
+      "specs": [
+        "Paladin:Holy",
+        "Shaman:Restoration",
+        "Evoker:Preservation"
+      ],
+      "castSpellIds": [],
+      "auraSpellIds": [
+        1305846
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        1305921
+      ],
+      "detectionMode": "aura_or_heal",
+      "isPassive": true,
+      "nominalCooldownMs": null,
+      "durationMs": 30000,
+      "targetPolicy": "ally",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 1305846,
+          "dst": 1305921,
+          "kind": "aura_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=1305846",
+      "notes": "Proc: heals ally for 75% of damage taken up to cap; 30s. Not an intentional cooldown decision."
+    },
+    {
+      "key": "silvermoon_health_potion",
+      "name": "Concentrated Silvermoon Health Potion",
+      "nameZh": "浓缩银月治疗药水",
+      "category": "consumable",
+      "subCategory": "potion_heal",
+      "classes": [
+        "DeathKnight",
+        "DemonHunter",
+        "Druid",
+        "Evoker",
+        "Hunter",
+        "Mage",
+        "Monk",
+        "Paladin",
+        "Rogue",
+        "Shaman",
+        "Warrior"
+      ],
+      "specs": [
+        "Warrior:Arms",
+        "Rogue:Subtlety",
+        "Rogue:Assassination",
+        "Rogue:Outlaw",
+        "Shaman:Elemental",
+        "Mage:Arcane",
+        "Paladin:Retribution",
+        "DeathKnight:Frost",
+        "Druid:Feral",
+        "DemonHunter:Devourer",
+        "Hunter:Survival",
+        "Paladin:Holy",
+        "Druid:Restoration",
+        "Shaman:Restoration",
+        "Monk:Mistweaver",
+        "Evoker:Preservation"
+      ],
+      "castSpellIds": [
+        1295247
+      ],
+      "auraSpellIds": [],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        1295247
+      ],
+      "detectionMode": "cast_or_heal",
+      "isPassive": false,
+      "nominalCooldownMs": 300000,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 1295247,
+          "dst": 1295247,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=1295247",
+      "notes": "Midnight S2; 47/47 cast→heal."
+    },
+    {
+      "key": "liquid_luster",
+      "name": "Liquid Luster",
+      "nameZh": "Liquid Luster",
+      "category": "consumable",
+      "subCategory": "potion_buff",
+      "classes": [
+        "DeathKnight",
+        "DemonHunter",
+        "Druid",
+        "Evoker",
+        "Hunter",
+        "Mage",
+        "Monk",
+        "Paladin",
+        "Rogue",
+        "Shaman",
+        "Warrior"
+      ],
+      "specs": [
+        "Warrior:Arms",
+        "Rogue:Subtlety",
+        "Rogue:Assassination",
+        "Rogue:Outlaw",
+        "Shaman:Elemental",
+        "Mage:Arcane",
+        "Paladin:Retribution",
+        "DeathKnight:Frost",
+        "Druid:Feral",
+        "DemonHunter:Devourer",
+        "Hunter:Survival",
+        "Paladin:Holy",
+        "Druid:Restoration",
+        "Shaman:Restoration",
+        "Monk:Mistweaver",
+        "Evoker:Preservation"
+      ],
+      "castSpellIds": [
+        1295132
+      ],
+      "auraSpellIds": [
+        1295132,
+        1295147
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 300000,
+      "durationMs": 30000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 1295132,
+          "dst": 1295147,
+          "kind": "cast_to_aura"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=1295132",
+      "notes": "Stacking Versatility combat potion (Lustrous Gleam 1295147); offensive-leaning, review before counting as defensive."
+    },
+    {
+      "key": "healthstone",
+      "name": "Healthstone",
+      "nameZh": "治疗石",
+      "category": "consumable",
+      "subCategory": "item_heal",
+      "classes": [],
+      "specs": [],
+      "castSpellIds": [
+        6262
+      ],
+      "auraSpellIds": [],
+      "absorbSpellIds": [],
+      "healSpellIds": [
+        6262
+      ],
+      "detectionMode": "cast_or_heal",
+      "isPassive": false,
+      "nominalCooldownMs": 60000,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 6262,
+          "dst": 6262,
+          "kind": "cast_to_heal"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=6262",
+      "notes": "Not observed: 0 Warlocks in 74 pulls. Specs empty because it is class-agnostic."
+    },
+    {
+      "key": "stoneform",
+      "name": "Stoneform",
+      "nameZh": "石像形态",
+      "category": "racial",
+      "subCategory": "racial_dr",
+      "classes": [],
+      "specs": [],
+      "castSpellIds": [],
+      "auraSpellIds": [
+        65116
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "aura_only",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 8000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=65116",
+      "notes": "RACIAL (Dwarf): 0 WCL casts of 20594/65116 vs 104 applybuff of 65116 across 74 pulls; detect by buffs only; never infer use counts from casts. Nominal cast ID 20594 is not logged.",
+      "nominalCastSpellId": 20594
+    },
+    {
+      "key": "shadowmeld",
+      "name": "Shadowmeld",
+      "nameZh": "影遁",
+      "category": "racial",
+      "subCategory": "racial_avoid",
+      "classes": [
+        "Druid",
+        "Warrior"
+      ],
+      "specs": [
+        "Druid:Feral",
+        "Druid:Restoration",
+        "Warrior:Arms"
+      ],
+      "castSpellIds": [
+        58984
+      ],
+      "auraSpellIds": [
+        58984
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": null,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [],
+      "wowheadUrl": "https://www.wowhead.com/spell=58984",
+      "notes": "Night Elf. Duration until moved. Dodge targeted boss casts."
+    },
+    {
+      "key": "fireblood",
+      "name": "Fireblood",
+      "nameZh": "火血",
+      "category": "racial",
+      "subCategory": "racial_dispel",
+      "classes": [],
+      "specs": [],
+      "castSpellIds": [
+        265221
+      ],
+      "auraSpellIds": [
+        273104
+      ],
+      "absorbSpellIds": [],
+      "healSpellIds": [],
+      "detectionMode": "cast_or_aura",
+      "isPassive": false,
+      "nominalCooldownMs": 120000,
+      "durationMs": 8000,
+      "targetPolicy": "self",
+      "schoolLimitMask": null,
+      "percentDrAsAbsorb": false,
+      "crossIdLinks": [
+        {
+          "src": 265221,
+          "dst": 273104,
+          "kind": "cast_to_aura"
+        }
+      ],
+      "wowheadUrl": "https://www.wowhead.com/spell=265221",
+      "notes": "Dark Iron Dwarf. Not observed in 74 pulls."
+    }
+  ]
+}
