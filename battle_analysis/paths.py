@@ -26,6 +26,7 @@ SKILL_REVIEWS = KNOWLEDGE/'skill-reviews.json'
 PHASE9_BASELINE = KNOWLEDGE/'phase9-baseline.json'
 DUNGEON_MECHANICS = KNOWLEDGE/'dungeon-mechanics.json'
 DUNGEON_SKILLS = KNOWLEDGE/'dungeon-skills.json'
+BOSS_ABILITIES = KNOWLEDGE/'boss-abilities.json'
 
 # Tracked sample manifests.
 GOLDEN_SERPENT_COHORT = COHORTS/'golden-serpent-plus24.json'

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "season": "Midnight Season 2",
+  "encounters": {
+    "2139": {
+      "name": "The Golden Serpent",
+      "dungeon": "Kings' Rest",
+      "journalUrl": "https://www.wowhead.com/guide/midnight/kings-rest-dungeon-overview-mythic-plus",
+      "bossNpcIds": [
+        135322
+      ],
+      "encounterAddNpcIds": [
+        135406
+      ],
+      "knownTrashNpcIds": [
+        133935
+      ],
+      "abilities": {
+        "spit_gold": {
+          "canonicalName": "Spit Gold",
+          "spellIds": [
+            265773,
+            1306736,
+            1312104
+          ],
+          "anchorSpellIds": [
+            265773
+          ],
+          "anchorEventType": "begincast",
+          "fallbackEventType": "cast",
+          "roles": {
+            "265773": "cast_and_impact_damage_and_debuff",
+            "1306736": "telegraph_cast_and_debuff",
+            "1312104": "dot_damage"
+          },
+          "category": "targeted_dot",
+          "wowheadUrl": "https://www.wowhead.com/spell=265773/spit-gold",
+          "summary": "The boss spits gold at random players, dealing Fire damage within 5 yards of impact. Afflicted players take Fire damage every 2 seconds for 6 seconds and leave a pool of Molten Gold when the effect ends."
+        },
+        "molten_gold": {
+          "canonicalName": "Molten Gold",
+          "spellIds": [
+            265914
+          ],
+          "anchorSpellIds": [],
+          "category": "ground_hazard",
+          "sourceType": "environment",
+          "wowheadUrl": "https://www.wowhead.com/spell=265914/molten-gold",
+          "summary": "The pools deal Fire damage each second to players who touch them."
+        },
+        "tail_thrash": {
+          "canonicalName": "Tail Thrash",
+          "spellIds": [
+            265910
+          ],
+          "anchorSpellIds": [
+            265910
+          ],
+          "anchorEventType": "begincast",
+          "category": "tank_buster",
+          "wowheadUrl": "https://www.wowhead.com/spell=265910/tail-thrash",
+          "summary": "A heavy Physical strike on the current target."
+        },
+        "serpentine_gust": {
+          "canonicalName": "Serpentine Gust",
+          "spellIds": [
+            1311987,
+            1311988
+          ],
+          "anchorSpellIds": [
+            1311987
+          ],
+          "anchorEventType": "begincast",
+          "roles": {
+            "1311987": "cast",
+            "1311988": "channel_tick_damage"
+          },
+          "category": "group_aoe",
+          "wowheadUrl": "https://www.wowhead.com/spell=1311987/serpentine-gust",
+          "summary": "For 5 seconds the gust deals Nature damage to the group each second and pushes players back."
+        },
+        "lucres_call": {
+          "canonicalName": "Lucre's Call",
+          "spellIds": [
+            265923
+          ],
+          "anchorSpellIds": [
+            265923
+          ],
+          "anchorEventType": "begincast",
+          "category": "add_summon",
+          "summonsNpcIds": [
+            135406
+          ],
+          "wowheadUrl": "https://www.wowhead.com/spell=265923/lucres-call",
+          "summary": "Animates the pools of Molten Gold."
+        },
+        "animated_gold": {
+          "canonicalName": "Animated Gold",
+          "spellIds": [],
+          "npcIds": [
+            135406
+          ],
+          "category": "add",
+          "expectedObservation": "unit_metadata_only",
+          "wowheadUrl": "https://www.wowhead.com/npc=135406/animated-gold",
+          "summary": "The adds move toward the boss. Killing an add turns it back into a pool."
+        },
+        "luster": {
+          "canonicalName": "Luster",
+          "spellIds": [
+            265991
+          ],
+          "anchorSpellIds": [],
+          "category": "fail_buff",
+          "expectedObservation": "not_triggered_on_clean_kill",
+          "wowheadUrl": "https://www.wowhead.com/spell=265991/luster",
+          "note": "Granted to boss only if an Animated Gold reaches The Golden Serpent; not triggered in clean +22/+24 kills."
+        }
+      },
+      "knownTrashAbilities": {
+        "270003": {
+          "name": "Suppression Slam",
+          "sourceNpcGameId": 133935
+        },
+        "1310755": {
+          "name": "Heavy Slams",
+          "sourceNpcGameId": 133935
+        }
+      }
+    }
+  }
+}
