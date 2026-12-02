@@ -38,12 +38,6 @@ class Pull:
     def casts_by_source(self):
         return by_field(self.player_casts(), 'sourceID')
 
-    def party_buffs(self):
-        return [event for event in self.streams['buffs'] if event['targetID'] in self.party]
-
-    def spec_of(self, actor_id):
-        return self.party[actor_id]['spec'] if actor_id in self.party else None
-
 
 def party(fight, actors):
     """Friendly players with their spec, in fight order. ``actors`` is keyed by actor ID."""
@@ -62,40 +56,11 @@ def schools(master):
     return found
 
 
-def select(stream, kind, sources, abilities, targets=None):
-    """Events of one type from ``sources`` with ``abilities``, optionally onto ``targets``."""
-    return [row for row in stream if row['type'] == kind and row['sourceID'] in sources
-            and row['abilityGameID'] in abilities and (targets is None or row['targetID'] in targets)]
-
-
 def by_field(events, name):
     grouped = defaultdict(list)
     for event in events:
         grouped[event[name]].append(event)
     return grouped
-
-
-def hit_batches(hits, tolerance=80):
-    """Observed timestamp batches per (source, ability), anchored at each batch's first hit.
-
-    These are batches, not mechanic pulses: a DoT's ticks form batches too.
-    """
-    groups = []
-    last = {}
-    for hit in hits:
-        key = hit['sourceID'], hit['abilityGameID']
-        group = last.get(key)
-        if group is None or hit['timestamp'] - group[0]['timestamp'] > tolerance:
-            group = []
-            groups.append(group)
-            last[key] = group
-        group.append(hit)
-    return groups
-
-
-def hit_amount(hit):
-    """Damage that reached the player, absorbed or not."""
-    return hit.get('amount', 0) + hit.get('absorbed', 0)
 
 
 def has_target_hp(event):
@@ -110,10 +75,3 @@ def has_target_hp(event):
         and max_hp is not None
         and max_hp > 0
     )
-
-
-def is_lethal_damage(event):
-    """True when a damage event has overkill or drops valid target HP to 0 with positive damage."""
-    if (event.get('overkill') or 0) > 0:
-        return True
-    return has_target_hp(event) and event['hitPoints'] == 0 and (event.get('amount') or 0) > 0

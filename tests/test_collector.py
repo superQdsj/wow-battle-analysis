@@ -3,25 +3,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from battle_analysis.analyzer import closest_absorb, waves_from_events
 from battle_analysis.collector import STREAMS, WCL, cached_sample, choose_pull
 from battle_analysis import paths
-
-
-class MechanicWindowTests(unittest.TestCase):
-    def test_grouping_and_absorption_use_inclusive_independent_windows(self):
-        casts = [{'sourceID': 1, 'timestamp': 0}]
-        first = {'sourceID': 1, 'targetID': 2, 'abilityGameID': 4, 'timestamp': 100}
-        second = {**first, 'targetID': 3, 'timestamp': 200}
-        absorb = {'attackerID': 1, 'targetID': 3, 'extraAbilityGameID': 4, 'timestamp': 300}
-        old, _ = waves_from_events(casts, [first, second], [0, 1000], 80)
-        new, _ = waves_from_events(casts, [first, second], [0, 1000], 100)
-        self.assertEqual(len(old[0]['pulses']), 2)
-        self.assertEqual(len(new[0]['pulses']), 1)
-        self.assertIsNone(closest_absorb(absorb, new, 99))
-        self.assertEqual(closest_absorb(absorb, new, 100), (new[0], 1, second))
-        ambiguous, _ = waves_from_events(casts, [first, second, {**second, 'timestamp': 201}], [0, 1000], 100)
-        self.assertIsNone(closest_absorb(absorb, ambiguous, 100))
 
 
 class FixtureWCL(WCL):

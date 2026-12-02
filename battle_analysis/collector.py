@@ -138,11 +138,6 @@ def choose_pull(report, fight_id, pull_id, encounter_id):
     return fight, choices[0]
 
 
-RANKINGS = '''query($encounter:Int!,$page:Int!){worldData{encounter(id:$encounter){
-    id name fightRankings(page:$page)
-}}}'''
-
-
 class WCL:
     def __init__(self):
         self.token = None
@@ -191,27 +186,6 @@ class WCL:
                 cursor, page = next_cursor, page+1
         if len(revisions) != 1:
             raise ValueError(f'Report changed during collection: {revisions}')
-
-    def ranking_page(self, encounter_id, number, cache):
-        path = cache/f'rankings-{encounter_id}'/f'page-{number:04}.json'
-        if path.is_file():
-            rankings = json.loads(path.read_bytes())
-        else:
-            data, _ = self.query(RANKINGS, {'encounter':encounter_id,'page':number})
-            encounter = data['worldData']['encounter']
-            if not encounter or encounter['id'] != encounter_id:
-                raise ValueError(f'WCL did not return ranking encounter {encounter_id}')
-            rankings = encounter['fightRankings']
-            if rankings['page'] != number:
-                raise ValueError(f'WCL returned the wrong rankings page for {number}')
-            path.parent.mkdir(parents=True, exist_ok=True)
-            with TemporaryDirectory(dir=path.parent) as staging:
-                pending = Path(staging)/path.name
-                pending.write_text(json.dumps(rankings, ensure_ascii=False))
-                pending.replace(path)
-        if rankings['page'] != number:
-            raise ValueError(f'Wrong rankings page in cache: {path}')
-        return rankings
 
 
 def request_bytes(request):

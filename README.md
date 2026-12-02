@@ -15,7 +15,7 @@
 
 ## 目录
 
-- [battle_analysis/](battle_analysis) 包含通用生产流水线（`boss_discovery`、`boss_cycles`、`boss_timeline`、`defensive_strategy`）、底层事件与缓存底座（`paths`、`collector`、`events`、`buffs`、`skills`、`validator`），以及可复用的微观分析库（`analyzer`、`survival`、`mitigation`、`responses`、`damage_done`、`cooldown`）。
+- [battle_analysis/](battle_analysis) 包含通用生产流水线（`boss_discovery`、`boss_cycles`、`boss_timeline`、`defensive_strategy`），以及底层事件与缓存底座（`paths`、`collector`、`events`、`buffs`、`skills`）。旧流水线保存在 tag `legacy-dungeon-pipelines`。
 - [knowledge/](knowledge) 提供多副本 Boss 机制对照目录（`boss-abilities.json`）与多专精防御技能目录（`defensive-skills.json`）。
 - [tests/](tests) 和 [tools/](tools) 提供单元/集成测试、离线回归与缓存迁移工具。
 - 本地 `data/` 保存原始输入缓存，`results/` 保存生成产物，均由 Git 忽略。

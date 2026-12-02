@@ -21,7 +21,7 @@ make accept    # 两者的 --strict：任何跳过都算失败，合并前必须
 | --- | --- | --- |
 | 新增或修正 Boss 机制与 Wowhead 对照（多副本通用） | `knowledge/boss-abilities.json` | 补/跑 `test_boss_cycles.py` 与 `make accept` |
 | 新增或修正各专精 6 大口径防御技能目录 | `knowledge/defensive-skills.json` | 补/跑 `test_defensive_strategy.py` 与 `make accept` |
-| 基础技能归因规则（`SkillConfig` / `BASE`） | `battle_analysis/skills.py` | 补单元测试并跑 `make accept` |
+| 跨技能证据口径（施法关联时限、吸收分类） | `battle_analysis/skills.py` | 补单元测试并跑 `make accept` |
 
 配置写入有证据或经 Wowhead 核验的结论。证据不足的技能保留观察标签，不推断未观测的使用次数、天赋来源或效果。
 

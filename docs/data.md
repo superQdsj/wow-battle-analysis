@@ -11,12 +11,12 @@ data/                                   (git 忽略；WOW_DATA_ROOT 可覆盖)
 │   │   ├── fights.json  master-data.json
 │   │   └── casts-friendlies-01.json  casts-enemies-NN.json  damage-taken-NN.json  buffs-NN.json  healing-NN.json
 │   ├── research-v1/                    扩展调研副本的分区缓存（如 ruby-life-pools、temple-of-sethraliss 等）
-│   ├── rankings-<rankingEncounterId>/page-NNNN.json
+│   ├── rankings-<rankingEncounterId>/page-NNNN.json   历史排行榜分页缓存（当前代码不读取）
 │   ├── supplementary/                  可选补充事件页（debuffs / interrupts / Boss 间施法窗）
-│   └── damage-done/                    按需补采的 DamageDone 窗口（--damage-done-cache 默认值）
-├── experiments/                        独立补采的请求/响应对与实验对照产物（供单元测试核验）
+│   └── damage-done/                    旧 damage_done 模块补采的 DamageDone 窗口（历史缓存）
+├── experiments/                        独立补采的请求/响应对与实验对照产物（历史，当前代码不读取）
 │   ├── arc-lightning-*/                Arc Lightning 返伤请求与核对
-│   └── drain-fluids/candidates.json    Drain Fluids 响应对照（tests/test_responses 读取）
+│   └── drain-fluids/candidates.json    Drain Fluids 响应对照
 ├── derived/                            历史派生数据归档
 ├── attic/                              迁移时发现的逐字节重复目录，保留备查
 └── MIGRATION.json                      迁移日志（tools/migrate_data.py --revert 使用）

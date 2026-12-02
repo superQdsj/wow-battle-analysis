@@ -1,21 +1,13 @@
-"""Shared engine modules: skill configuration, Buff intervals, pull view, page reading, analyzer semantics."""
+"""Shared engine modules: absorb classification, Buff intervals, pull view, page reading."""
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from battle_analysis import analyzer, buffs, paths, skills, validator
+from battle_analysis import buffs, paths, skills
 from battle_analysis.collector import EVIDENCE_ROOT, read_sample, read_window_pages
-from battle_analysis.events import Pull, hit_batches, select
-from tests.fixtures import (
-    kr_pull_dir,
-    load_kr_pull,
-    rule_barrel,
-    rule_gilded,
-    rule_gust,
-    rule_quake,
-    rule_sever,
-)
+from battle_analysis.events import Pull
+from tests.fixtures import kr_pull_dir, load_kr_pull
 
 # Arbitrary IDs: the generic modules must work for any class, boss or spell.
 AURA, OTHER, PLAYER, HEALER, BOSS, SPELL = 990001, 990002, 11, 12, 50, 990003
@@ -35,107 +27,12 @@ def cohort_pull(team, boss):
     return load_kr_pull(team, boss)
 
 
-def bop_config():
-    return skills.BASE.extend(
-        auras={1022: ('保护祝福', '外部物理免疫')},
-        cast_to_aura={1022: 1022},
-        school_limits={1022: 1},
-    )
-
-
-class SkillConfigTests(unittest.TestCase):
-    def test_base_tables_are_read_only(self):
-        with self.assertRaises(TypeError):
-            skills.AURAS[AURA] = ('x', 'y')
-        with self.assertRaises(TypeError):
-            skills.BASE.cast_to_aura[AURA] = AURA
-        with self.assertRaises(AttributeError):
-            skills.SUPPORT.add(AURA)
-        with self.assertRaises(Exception):
-            skills.BASE.auras = {}
-
-    def test_extend_returns_a_new_config(self):
-        extended = skills.BASE.extend(auras={AURA: ('测试', '个人减伤')}, cast_to_aura={SPELL: AURA}, support={OTHER})
-        self.assertIn(AURA, extended.auras)
-        self.assertIn(OTHER, extended.watched_auras)
-        self.assertNotIn(AURA, skills.BASE.auras)
-        self.assertNotIn(SPELL, skills.BASE.cast_to_aura)
-        self.assertNotIn(OTHER, skills.BASE.support)
-        self.assertEqual(list(extended.auras)[:len(skills.BASE.auras)], list(skills.BASE.auras))
-
-    def test_cast_link_policy_extend_from_json_and_linking(self):
-        from battle_analysis import analyzer
-        from collections import defaultdict
-
-        extended = skills.BASE.extend(cast_to_aura={SPELL: AURA, OTHER: OTHER},
-                                      cast_link_ms={AURA: 1500}, any_source_auras={OTHER})
-        self.assertEqual(extended.cast_link_ms[AURA], 1500)
-        self.assertIn(OTHER, extended.any_source_auras)
-        self.assertNotIn(AURA, skills.BASE.cast_link_ms)
-        self.assertNotIn(OTHER, skills.BASE.any_source_auras)
-
-        from_json = skills.SkillConfig.from_json(
-            skills.BASE, {'castToAura': {str(SPELL): AURA, str(OTHER): OTHER},
-                          'castLinkMs': {str(AURA): 1500}, 'anySourceAuras': [OTHER]})
-        self.assertEqual(from_json.cast_link_ms[AURA], 1500)
-        self.assertIn(OTHER, from_json.any_source_auras)
-
-        cast_slow = {'timestamp': 1000, 'sourceID': HEALER, 'abilityGameID': SPELL, 'ref': 'c1'}
-        cast_env = {'timestamp': 2000, 'sourceID': HEALER, 'abilityGameID': OTHER, 'ref': 'c2'}
-        by_source = defaultdict(list, {HEALER: [cast_slow, cast_env]})
-        interval_slow = {'abilityID': AURA, 'sourceID': HEALER, 'start': 2200}  # 1200 ms after cast (> default 500)
-        interval_env = {'abilityID': OTHER, 'sourceID': -1, 'start': 2100}      # environment source (-1)
-
-        self.assertIsNone(analyzer.link_cast_to_interval(interval_slow, by_source, from_json.cast_to_aura))
-        self.assertEqual(analyzer.link_cast_to_interval(interval_slow, by_source, from_json.cast_to_aura,
-                                                        policy=from_json), cast_slow)
-        self.assertIsNone(analyzer.link_cast_to_interval(interval_env, by_source, from_json.cast_to_aura))
-        self.assertEqual(analyzer.link_cast_to_interval(interval_env, by_source, from_json.cast_to_aura,
-                                                        policy=from_json), cast_env)
-
-
-class SchoolLimitTests(unittest.TestCase):
-    PHYSICAL, FIRE, TRANSFER = 1, 4, 990010
-
-    def config(self):
-        return skills.BASE.extend(auras={AURA: ('测试', '物理免疫')}, school_limits={AURA: self.PHYSICAL},
-                                  inherited_school_abilities={self.TRANSFER})
-
-    def test_mismatch_rules(self):
-        config = self.config()
-        schools = {SPELL: self.FIRE, OTHER: self.PHYSICAL | self.FIRE, self.TRANSFER: 2}
-        self.assertTrue(config.school_mismatch(AURA, SPELL, schools))
-        self.assertFalse(config.school_mismatch(AURA, OTHER, schools))          # shares the physical bit
-        self.assertFalse(config.school_mismatch(AURA, self.TRANSFER, schools))  # school inherited from the source
-        self.assertFalse(config.school_mismatch(AURA, 990099, schools))         # school unknown
-        self.assertFalse(config.school_mismatch(OTHER, SPELL, schools))         # aura not school-limited
-        self.assertFalse(skills.BASE.school_mismatch(AURA, SPELL, schools))
-
-    def test_blessing_of_protection_on_magic_hits_is_not_coverage(self):
-        """team-02 Golden Serpent: BoP at 6.42 s covers physical Heavy Slams, not Gust or Spit Gold (ISS-005)."""
-        _, loaded = cohort_pull('team-02', 2139)
-        encounter = {'title': '黄金巨蛇'}
-        config = bop_config()
-        view = Pull(loaded)
-        spit_rule = analyzer.validate_rule({
-            'name': 'Spit Gold',
-            'sourceNpcGameIds': [135322],
-            'castSpellIds': [265773],
-            'damageSpellIds': [1312104, 265773],
-            'matchWindowMs': [-50, 6500],
-            'pulseToleranceMs': 80,
-            'absorbMatchMs': 80,
-            'targetPolicy': 'group',
-        })
-        for rule in (rule_gust(), spit_rule):
-            evidence = analyzer.analyze(loaded, encounter, rule, skill_config=config)
-            first = evidence['rounds'][0]['players']
-            target = next(pid for pid, player in first.items()
-                          if any(row['abilityID'] == 1022 for row in player.get('schoolMismatch', [])))
-            self.assertFalse(any(row['abilityID'] == 1022 for row in first[target]['incoming']))
-            mismatch = next(row for row in first[target]['schoolMismatch'] if row['abilityID'] == 1022)
-            self.assertTrue(all(not hit['hitSchool'] & 1 for hit in mismatch['hits']))
-            validator.verify_references(mismatch, view.streams)
+class AbsorbKindTests(unittest.TestCase):
+    def test_iss012_percent_dr_absorbs_classified(self):
+        self.assertEqual(skills.absorb_kind(386208), 'percent_damage_reduction')
+        self.assertEqual(skills.absorb_kind(206967), 'percent_damage_reduction')
+        self.assertEqual(skills.absorb_kind(1309497), 'deferred_damage')
+        self.assertEqual(skills.absorb_kind(48707), 'shield_absorb')
 
 
 class BuffIntervalTests(unittest.TestCase):
@@ -160,9 +57,6 @@ class BuffIntervalTests(unittest.TestCase):
         self.assertEqual(buffs.covers(known, hit(100)), 'unknown')
         self.assertEqual(buffs.covers(unknown_start, hit(200)), 'unknown')
         self.assertEqual(buffs.covers(unknown_start, hit(200, [AURA])), 'snapshot_only')
-        self.assertTrue(buffs.snapshot_after_removal(known, hit(503, [AURA]), 5))
-        self.assertFalse(buffs.snapshot_after_removal(known, hit(503), 5))
-        self.assertFalse(buffs.snapshot_after_removal(known, hit(510, [AURA]), 5))
 
     def test_stack_events_only_for_stack_auras(self):
         events = [ev(100, 'applybuffstack'), ev(200, 'removebuff')]
@@ -214,12 +108,11 @@ class BuffIntervalTests(unittest.TestCase):
     def test_real_pull_intervals_resolve_and_partition_events(self):
         _, loaded = cohort_pull('team-01', 2143)
         view = Pull(loaded)
-        rows = view.party_buffs()
-        intervals = buffs.buff_intervals(rows, skills.BASE.stack_auras)
-        validator.verify_references(intervals, view.streams)
+        rows = [event for event in view.streams['buffs'] if event['targetID'] in view.party]
+        intervals = buffs.buff_intervals(rows)
         counted = sum(len(interval['events']) for interval in intervals)
         kept = [row for row in rows if row['type'] in buffs.AURA_EVENTS
-                or (row['type'] in buffs.STACK_EVENTS and row['abilityGameID'] in skills.BASE.stack_auras)]
+                ]
         self.assertEqual(counted, len(kept))
         states = {(state['start'], state['end']) for state in map(buffs.boundaries, intervals)}
         # Real logs contain every boundary state: prepull auras and auras alive at the kill.
@@ -228,48 +121,6 @@ class BuffIntervalTests(unittest.TestCase):
         for interval in intervals:
             if interval['start'] is not None and interval['end'] is not None:
                 self.assertLessEqual(interval['start'], interval['end'])
-
-
-class BoundaryOutputTests(unittest.TestCase):
-    def test_engine_coverage_states_its_boundaries(self):
-        _, loaded = cohort_pull('team-01', 2143)
-        evidence = analyzer.analyze(loaded, {'title': 'King Dazar'}, rule_gilded())
-        seen = set()
-        for round_data in evidence['rounds']:
-            for player in round_data['players'].values():
-                for entry in player['incoming'] + player['uncertainAuras']:
-                    boundary = entry['boundary']
-                    seen.add((boundary['start'], boundary['end']))
-                    if 'start' in entry:
-                        self.assertEqual(entry['start'] is None, boundary['start'] == buffs.ACTIVE_BEFORE_OBSERVATION)
-                        self.assertEqual(entry['end'] is None, boundary['end'] == buffs.NO_REMOVAL_OBSERVED)
-        self.assertIn((buffs.APPLIED, buffs.REMOVED), seen)
-        self.assertGreater(len(seen), 1)
-
-    def test_legacy_output_has_no_boundary(self):
-        _, loaded = cohort_pull('team-01', 2139)
-        evidence = analyzer.analyze(loaded, {'title': '黄金巨蛇', 'legacyOutput': True}, rule_gust())
-        entries = [entry for r in evidence['rounds'] for p in r['players'].values() for entry in p['incoming']]
-        self.assertTrue(entries)
-        self.assertTrue(all('boundary' not in entry for entry in entries))
-
-
-class BarrelResponseTests(unittest.TestCase):
-    def test_zero_hit_barrel_rounds_keep_drop_threat_casts(self):
-        """ISS-003: the response module records Vanish/Shadowmeld in zero-hit Barrel Through windows."""
-        encounter = {'title': 'The Council of Tribes'}
-        rule = rule_barrel()
-        expected = {('team-01', 7): 58984, ('team-02', 8): 1856}
-        for team in ('team-01', 'team-02'):
-            _, loaded = cohort_pull(team, 2140)
-            evidence = analyzer.analyze(loaded, encounter, rule)
-            for round_data in evidence['rounds']:
-                spells = {row['playerCast']['abilityGameID'] for row in round_data['responseAnalysis']['candidates']}
-                if (team, round_data['round']) in expected:
-                    self.assertEqual(round_data['pulseCount'], 0)
-                    self.assertIn(expected[team, round_data['round']], spells)
-                elif round_data['pulseCount']:
-                    self.assertFalse(spells & {1856, 58984})
 
 
 class PullViewTests(unittest.TestCase):
@@ -282,13 +133,6 @@ class PullViewTests(unittest.TestCase):
         self.assertEqual(view.duration, pull['endTime'] - pull['startTime'])
         self.assertEqual(view.offset(None), None)
         self.assertTrue(all(cast['sourceID'] in view.party for cast in view.player_casts()))
-        boss = {actor['id'] for actor in pull['enemyNPCs']}
-        hits = select(streams['damage-taken'], 'damage', boss, {1311988}, view.party)
-        self.assertTrue(hits)
-        batches = hit_batches(hits, 80)
-        self.assertEqual(sum(map(len, batches)), len(hits))
-        for batch in batches:
-            self.assertLessEqual(batch[-1]['timestamp'] - batch[0]['timestamp'], 80)
 
 
 class WindowPageTests(unittest.TestCase):
@@ -316,7 +160,7 @@ class WindowPageTests(unittest.TestCase):
 
     def test_real_transition_cache(self):
         sample, loaded = cohort_pull('team-01', 2143)
-        directory = paths.supplementary_cache() / 'plus24-between-2140-2143'
+        directory = paths.data_path('wcl', 'supplementary', 'plus24-between-2140-2143')
         if not directory.is_dir():
             self.skipTest('Requires the Council → Dazar transition cache')
         _, council = read_sample(kr_pull_dir(sample, 2140), sample, 2140)[1:3]
@@ -326,62 +170,6 @@ class WindowPageTests(unittest.TestCase):
         self.assertTrue(events)
         self.assertEqual(revision, meta['revision'])
         self.assertTrue(all(council['endTime'] <= event['timestamp'] <= dazar['startTime'] for event in events))
-
-
-class Phase23CleanupTests(unittest.TestCase):
-    def test_covers_damage_applies_death_strip_grace_only_to_lethal_with_snapshot(self):
-        from battle_analysis.events import is_lethal_damage
-
-        known, = buffs.buff_intervals([ev(100, 'applybuff'), ev(500, 'removebuff')])
-        lethal_hit = hit(501, [AURA], amount=600000, overkill=30000, hitPoints=0, maxHitPoints=900000, resourceActor=2)
-        non_lethal_hit = hit(501, [AURA], amount=100000, overkill=0, hitPoints=500000, maxHitPoints=900000, resourceActor=2)
-        lethal_no_snap = hit(501, (), amount=600000, overkill=30000, hitPoints=0, maxHitPoints=900000, resourceActor=2)
-
-        self.assertTrue(is_lethal_damage(lethal_hit))
-        self.assertFalse(is_lethal_damage(non_lethal_hit))
-        self.assertEqual(buffs.covers_damage(known, lethal_hit, lethal=True), buffs.DEATH_STRIP_EVIDENCE)
-        self.assertEqual(buffs.covers_damage(known, non_lethal_hit, lethal=False), buffs.OUTSIDE)
-        self.assertEqual(buffs.covers_damage(known, lethal_no_snap, lethal=True), buffs.OUTSIDE)
-
-    def test_iss001_analyzer_and_survival_agree_on_team01_quaking_leap_death(self):
-        _, loaded = cohort_pull('team-01', 2143)
-        evidence = analyzer.analyze(loaded, {'title': 'King Dazar'}, rule_quake(), skill_config=skills.BASE)
-        rogue_id = str(next(aid for aid, info in evidence['party'].items() if info['spec'] == 'Subtlety'))
-        incoming = {row['abilityID']: row['hitCoverage'] for row in evidence['rounds'][0]['players'][rogue_id]['incoming']}
-        self.assertEqual(incoming[1966][0]['evidence'], buffs.DEATH_STRIP_EVIDENCE)
-        self.assertEqual(incoming[157128][0]['evidence'], buffs.DEATH_STRIP_EVIDENCE)
-
-    def test_iss007_unhit_player_recovery_suppressed_in_matrix_and_rules_marked(self):
-        _, loaded = cohort_pull('team-01', 2140)
-        rule = rule_sever()
-        evidence = analyzer.analyze(loaded, {'title': 'The Council of Tribes'}, rule, skill_config=skills.BASE)
-        self.assertEqual(evidence['rules']['healWindowMs'], [-10000, 5000])
-        self.assertIn('overlapping_across_mechanics', evidence['rules']['healWindowPolicy'])
-        names = {row['gameID']: row['name'] for row in loaded[3]['abilities']}
-        rendered = analyzer.matrix(evidence, names, rule['name'], skills.BASE)
-        table_lines = [line for line in rendered.splitlines() if line.startswith('|')]
-        self.assertTrue(all('自然守护者' not in line for line in table_lines))
-        self.assertIn('不能防止单发秒杀', rendered)
-
-    def test_iss010_evasion_base_label_preserves_provenance_boundary(self):
-        self.assertNotEqual(skills.BASE.auras[5277][1], '仅时间重叠')
-
-    def test_iss012_percent_dr_absorbs_classified_and_labeled(self):
-        self.assertEqual(skills.absorb_kind(386208), 'percent_damage_reduction')
-        self.assertEqual(skills.absorb_kind(206967), 'percent_damage_reduction')
-        self.assertEqual(skills.absorb_kind(1309497), 'deferred_damage')
-        self.assertEqual(skills.absorb_kind(48707), 'shield_absorb')
-
-        _, loaded = cohort_pull('team-01', 2140)
-        rule = rule_sever()
-        evidence = analyzer.analyze(loaded, {'title': 'The Council of Tribes'}, rule, skill_config=skills.BASE)
-        names = {row['gameID']: row['name'] for row in loaded[3]['abilities']}
-        rendered = analyzer.matrix(evidence, names, rule['name'], skills.BASE)
-        self.assertIn('百分比减伤(日志记为吸收)', rendered)
-        self.assertNotIn('Defensive Stance 实吸', rendered)
-        absorbs = [row for r in evidence['rounds'] for p in r['players'].values() for row in p['absorbs']]
-        self.assertTrue(any(row['event']['abilityGameID'] == 386208 and row['absorbKind'] == 'percent_damage_reduction'
-                            for row in absorbs))
 
 
 if __name__ == '__main__':

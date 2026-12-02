@@ -311,12 +311,6 @@ def _cycle_layout(cycles, timelines=None):
     return refs, periods, slot_offsets, 'phase'
 
 
-def slot_index_map(cycles, timelines=None):
-    """``{pullId: {occurrence ref: (cycleIndex, slotIndex) | None for opening}}`` and cycle periods/slots."""
-    refs, periods, slot_offsets, _ = _cycle_layout(cycles, timelines)
-    return refs, periods, slot_offsets
-
-
 def build_boss(timeline, damage_events, party_ids, slots, multi_phase, *, segment_scope='phase'):
     """Occurrence records of one pull: window, slot position and the hits on party players."""
     occurrences = []

@@ -16,7 +16,6 @@ from pathlib import Path, PurePosixPath
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 KNOWLEDGE = REPO_ROOT/'knowledge'
-RESULTS = REPO_ROOT/'results'
 DATA_LAYOUT = KNOWLEDGE/'data-layout.json'
 
 # Tracked knowledge configuration.
@@ -40,23 +39,8 @@ def data_path(*parts):
 
 
 def wcl_cache():
-    """Collector cache: ``<code>-<fight>-<encounter>-<pull|auto>/`` and ``rankings-*/``."""
+    """Collector cache: ``<code>-<fight>-<encounter>-<pull|auto>/``."""
     return data_path('wcl')
-
-
-def supplementary_cache():
-    """Report-level event pages outside a boss pull (Phase 13 transitions)."""
-    return data_path('wcl', 'supplementary')
-
-
-def experiments_data():
-    """Imported WCL request/response pairs and independent experiment artifacts."""
-    return data_path('experiments')
-
-
-def derived_data(name):
-    """Outputs of earlier runs that later pipelines read as inputs."""
-    return data_path('derived', name)
 
 
 @lru_cache(maxsize=1)
