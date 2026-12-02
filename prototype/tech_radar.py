@@ -140,14 +140,6 @@ def zh_spec(spec_key: str) -> str:
     return SPEC_ZH.get(spec_key, spec_key)
 
 
-def pressure_tier_from_hp(min_hp_med: float) -> str:
-    if min_hp_med <= 10.0:
-        return "极高压"
-    if min_hp_med <= 20.0:
-        return "高压"
-    return "常规压力"
-
-
 def scan_all_bosses() -> dict[str, Any]:
     kb = load_json(ROOT / "knowledge" / "boss-abilities.json")["encounters"]
     def_events_all = load_json(ROOT / "results" / "defensives-all11-reviewed" / "events.json")["events"]
@@ -241,7 +233,6 @@ def scan_all_bosses() -> dict[str, Any]:
         pull_cache = []
         ab_all_hits: dict[str, list[int]] = defaultdict(list)
         cast_party_hits: dict[tuple[int, str], list[int]] = defaultdict(list)
-        phase_min_hp: dict[int, list[float]] = defaultdict(list)
 
         for p in pulls:
             pid = p["pullId"]
@@ -251,9 +242,6 @@ def scan_all_bosses() -> dict[str, Any]:
             md = load_json(raw_dir / "master-data.json")
             actors = {a["id"]: a for a in md["data"]["reportData"]["report"]["masterData"]["actors"]}
             spec_map = actor_spec_by_pull.get(pid, {})
-
-            def is_non_tank(aid: int) -> bool:
-                return aid in spec_map and spec_map[aid][1] in ("dps", "healer")
 
             casts_f = []
             for fp in sorted(raw_dir.glob("casts-friendlies-*.json")):
@@ -266,7 +254,6 @@ def scan_all_bosses() -> dict[str, Any]:
                 dmg_taken.extend(load_json(fp)["data"]["reportData"]["report"]["events"]["data"])
 
             dmg_rows = []
-            pull_ph_hp: dict[int, list[float]] = defaultdict(list)
             for ev in dmg_taken:
                 if ev.get("type") != "damage":
                     continue
@@ -278,16 +265,6 @@ def scan_all_bosses() -> dict[str, Any]:
                 amt = ev.get("amount", 0)
                 absb = ev.get("absorbed", 0)
                 dmg_rows.append((off_s, ev.get("targetID"), sid, ab_k, amt, absb))
-                if is_non_tank(ev.get("targetID")) and ev.get("maxHitPoints") and amt > 0:
-                    hp_pct = ev.get("hitPoints", ev["maxHitPoints"]) / ev["maxHitPoints"] * 100.0
-                    # Exclude exact 0% death frames from typical phase pressure baseline
-                    if hp_pct > 0:
-                        ph = phase_of(phases, off_s * 1000.0)
-                        pull_ph_hp[ph].append(hp_pct)
-
-            for ph, hps in pull_ph_hp.items():
-                if hps:
-                    phase_min_hp[ph].append(min(hps))
 
             boss_occs = []
             for occ in p.get("occurrences", []):
@@ -546,7 +523,7 @@ def scan_all_bosses() -> dict[str, Any]:
                 }
             )
 
-        # Hard-soak findings with discrete intensity tier
+        # Hard-soak findings (factual skill clusters without heuristic pressure labels)
         hard_soak_findings = []
         for (ph, ab_k), sk_cnt in sorted(
             hard_soak_by_ab.items(), key=lambda kv: -sum(kv[1].values())
@@ -555,7 +532,6 @@ def scan_all_bosses() -> dict[str, Any]:
             avg_per_pull = total_uses / len(pulls)
             if total_uses < max(3, len(pulls)):
                 continue
-            intensity = "核心高压" if avg_per_pull >= 6.0 else "常规高压"
             ab_zh, ab_en, ab_sid = resolve_ability(ab_k)
             hard_soak_findings.append(
                 {
@@ -564,7 +540,6 @@ def scan_all_bosses() -> dict[str, Any]:
                     "abilityName": ab_en,
                     "abilityNameZh": ab_zh,
                     "abilitySpellId": ab_sid,
-                    "intensity": intensity,
                     "totalHardSoakUses": total_uses,
                     "avgPerPull": round(avg_per_pull, 1),
                     "topSkills": [
@@ -668,16 +643,6 @@ def scan_all_bosses() -> dict[str, Any]:
                 "encounterName": enc_name,
                 "encounterNameZh": enc_name_zh,
                 "pullCount": len(pulls),
-                "phaseMinHpMedian": {
-                    str(ph): round(median(vals), 1)
-                    for ph, vals in sorted(phase_min_hp.items())
-                    if vals
-                },
-                "phasePressureTier": {
-                    str(ph): pressure_tier_from_hp(median(vals))
-                    for ph, vals in sorted(phase_min_hp.items())
-                    if vals
-                },
                 "bypassFindings": bypass_findings,
                 "hardSoakFindings": hard_soak_findings[:5],
                 "phaseShifts": phase_shifts,
@@ -692,13 +657,11 @@ def scan_all_bosses() -> dict[str, Any]:
 def render_boss_section_md(b: dict[str, Any]) -> list[str]:
     """Render one Boss into clean zero-number semantic markdown with Spell ID anchors."""
     lines: list[str] = []
-    all_phases = set(int(k) for k in b["phasePressureTier"])
-    all_phases.update(f["phase"] for f in b["bypassFindings"] if f["tier"] in ("主流", "常见"))
+    all_phases = {f["phase"] for f in b["bypassFindings"] if f["tier"] in ("主流", "常见")}
     all_phases.update(h["phase"] for h in b["hardSoakFindings"])
     multi_phase = len(all_phases) > 1
 
-    ph_str = " / ".join(f"P{ph} {tier}" for ph, tier in b["phasePressureTier"].items())
-    lines.append(f"### {b['encounterNameZh']}（ID:{b['encounterId']} · {ph_str}）")
+    lines.append(f"### {b['encounterNameZh']}（ID:{b['encounterId']}）")
     lines.append("")
 
     # Bypass clues (only 主流 / 常见, zero raw stats!)
@@ -727,7 +690,7 @@ def render_boss_section_md(b: dict[str, Any]) -> list[str]:
     lines.append("")
 
     # Hard-soak waves (zero raw counts!)
-    lines.append("**硬吃高压波次**")
+    lines.append("**主要硬吃波次**")
     if b["hardSoakFindings"]:
         for h in b["hardSoakFindings"][:4]:
             ph_prefix = f"P{h['phase']} " if multi_phase else ""
@@ -739,7 +702,7 @@ def render_boss_section_md(b: dict[str, Any]) -> list[str]:
             ]
             ext_note = f"｜外置倾斜：{'、'.join(ext_list)}" if ext_list else ""
             lines.append(
-                f"- `[{h['intensity']}]` {ph_prefix}「{ab_ref}」：主交 {sks}{ext_note}"
+                f"- {ph_prefix}「{ab_ref}」：主交 {sks}{ext_note}"
             )
     else:
         lines.append("- 无明显扎堆硬吃波次")
@@ -805,7 +768,7 @@ def query_radar(data: dict[str, Any], term: str) -> str:
     for b in data["bosses"]:
         boss_tag = f"{b['dungeon']} · {b['encounterNameZh']} ({b['encounterId']})"
         boss_lines: list[str] = []
-        multi_phase = len(set(int(k) for k in b["phasePressureTier"]) | {f["phase"] for f in b["bypassFindings"]} | {h["phase"] for h in b["hardSoakFindings"]}) > 1
+        multi_phase = len({f["phase"] for f in b["bypassFindings"]} | {h["phase"] for h in b["hardSoakFindings"]}) > 1
 
         seen = set()
         for f in b["bypassFindings"]:
@@ -838,7 +801,7 @@ def query_radar(data: dict[str, Any], term: str) -> str:
                 ph_prefix = f"P{h['phase']} " if multi_phase else ""
                 a_ref = spell_anchor(h["abilityNameZh"], h.get("abilitySpellId"))
                 sks = "、".join(spell_anchor(s["nameZh"], s.get("spellId")) for s in h["topSkills"][:4])
-                boss_lines.append(f"  - `[硬吃/{h['intensity']}]` {ph_prefix}「{a_ref}」：主交 {sks}")
+                boss_lines.append(f"  - `[硬吃]` {ph_prefix}「{a_ref}」：主交 {sks}")
 
         for c in b["coCastCombos"]:
             if (
