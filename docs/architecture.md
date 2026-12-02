@@ -18,7 +18,13 @@ WCL v2 API ──collector──▶ data/wcl/<pull>/（五类事件流分页 + f
   knowledge/defensive-skills.json
     └─▶ defensive_strategy
           (summary/events/report)
+                        │
+  prototype/（读 results/boss-* 与 results/defensives）
+    ├─▶ tech_radar             技能门道雷达
+    └─▶ build_playbook_cards   单 Boss 卡片与 Boss × 专精写作线索
 ```
+
+整条链路由 `make blueprint` 重建，见 [README](../README.md)。
 
 每条证据都带 `文件名#JSON Pointer`（或 `<拉怪目录>/<文件>#JSON Pointer`）形式的 `ref`，原始缓存严格只读。
 
@@ -43,9 +49,14 @@ WCL v2 API ──collector──▶ data/wcl/<pull>/（五类事件流分页 + f
 | `boss_timeline` | Boss 机制发现与循环识别 CLI（支持多 `--cache` 合并与 `--include-supplementary`） |
 | `defensive_strategy` | 多专精 6 大口径防御提取（个人减伤/治疗大招/外部减伤/饰品/消耗品/种族技能）、百分比减伤吸收分离、`schoolMismatch`、Boss 循环槽位对齐与冷却周期匹配 CLI |
 
-### 3. 已移除的旧分析
+### 3. 攻略原型（`prototype/`）
 
-旧的单机制、副本与队列流水线，以及微观分析库（`analyzer`、`survival`、`mitigation`、`responses`、`damage_done`、`cooldown`、`validator`）已从主线移除，保存在 tag `legacy-dungeon-pipelines`（旧流水线）和其后的提交历史中。需要致死、免死、战复等分析时，应接入 `defensive_strategy`，不要恢复旧入口。
+| 脚本 | 职责 |
+| --- | --- |
+| `tech_radar.py` | 从逃课/规避技与硬吃/抬血技倒推各 Boss 的高层门道，支持按技能或专精反查 |
+| `build_playbook_cards.py` | 每个 Boss 一份精简 JSON 卡片，并可按 Boss × 专精现切写作线索 |
+
+旧的单机制、副本与队列分析已移除（tag `legacy-dungeon-pipelines`）。需要致死、免死、战复等分析时，应接入 `defensive_strategy`，不要恢复旧入口。
 
 ## 证据口径与能力边界
 

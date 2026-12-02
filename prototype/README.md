@@ -20,6 +20,8 @@
 
 ## 复现门道雷达、单 Boss 卡片与写作切片
 
+两个脚本读取 `results/boss-*` 与 `results/defensives`。从头重建整条链路用 `make blueprint`（见 [README](../README.md)）。
+
 ```sh
 python3 prototype/tech_radar.py                 # 扫描 11 Boss -> results/tech-radar/（全中文 + spell:ID）
 python3 prototype/tech_radar.py --query 23920   # 按 Spell ID / 中文名 / 英文名 / 专精反查全副本用法

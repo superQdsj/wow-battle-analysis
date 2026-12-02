@@ -10,7 +10,7 @@ data/                                   (git 忽略；WOW_DATA_ROOT 可覆盖)
 │   ├── <code>-<fight>-<encounter>-<pull|auto>/
 │   │   ├── fights.json  master-data.json
 │   │   └── casts-friendlies-01.json  casts-enemies-NN.json  damage-taken-NN.json  buffs-NN.json  healing-NN.json
-│   ├── research-v1/                    扩展调研副本的分区缓存（如 ruby-life-pools、temple-of-sethraliss 等）
+│   ├── research-v1/                    红玉新生法池、塞塔里斯神庙与额外 2139 拉怪的缓存（make blueprint 读取）
 │   ├── rankings-<rankingEncounterId>/page-NNNN.json   历史排行榜分页缓存（当前代码不读取）
 │   ├── supplementary/                  可选补充事件页（debuffs / interrupts / Boss 间施法窗）
 │   └── damage-done/                    旧 damage_done 模块补采的 DamageDone 窗口（历史缓存）

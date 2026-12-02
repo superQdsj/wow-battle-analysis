@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "results" / "tech-radar"
 
 BOSS_DIRS = [
-    ("诸王之眠", "results/boss-2139-all25"),
+    ("诸王之眠", "results/boss-2139"),
     ("诸王之眠", "results/boss-2142"),
     ("诸王之眠", "results/boss-2140"),
     ("诸王之眠", "results/boss-2143"),
@@ -142,8 +142,8 @@ def zh_spec(spec_key: str) -> str:
 
 def scan_all_bosses() -> dict[str, Any]:
     kb = load_json(ROOT / "knowledge" / "boss-abilities.json")["encounters"]
-    def_events_all = load_json(ROOT / "results" / "defensives-all11-reviewed" / "events.json")["events"]
-    def_summary = load_json(ROOT / "results" / "defensives-all11-reviewed" / "summary.json")
+    def_events_all = load_json(ROOT / "results" / "defensives" / "events.json")["events"]
+    def_summary = load_json(ROOT / "results" / "defensives" / "summary.json")
     def_skills_kb = {
         s["key"]: s
         for s in load_json(ROOT / "knowledge" / "defensive-skills.json")["skills"]

@@ -39,7 +39,7 @@ PLAYBOOK_DIR = ROOT / "results" / "playbook"
 RADAR_JSON = ROOT / "results" / "tech-radar" / "tech-radar-11bosses.json"
 
 BOSS_META: list[dict[str, Any]] = [
-    {"encounterId": 2139, "dungeonSlug": "kings-rest", "bossSlug": "golden-serpent", "bossDir": "results/boss-2139-all25"},
+    {"encounterId": 2139, "dungeonSlug": "kings-rest", "bossSlug": "golden-serpent", "bossDir": "results/boss-2139"},
     {"encounterId": 2142, "dungeonSlug": "kings-rest", "bossSlug": "mchimba", "bossDir": "results/boss-2142"},
     {"encounterId": 2140, "dungeonSlug": "kings-rest", "bossSlug": "council-of-tribes", "bossDir": "results/boss-2140"},
     {"encounterId": 2143, "dungeonSlug": "kings-rest", "bossSlug": "king-dazar", "bossDir": "results/boss-2143"},
@@ -173,10 +173,10 @@ def build_all_cards() -> list[tuple[Path, dict[str, Any]]]:
     def_skill_cat = {k: s.get("category", "") for k, s in def_skills_kb.items()}
     def_skill_subcat = {k: s.get("subCategory", "") for k, s in def_skills_kb.items()}
 
-    def_summary = load_json(ROOT / "results" / "defensives-all11-reviewed" / "summary.json")
+    def_summary = load_json(ROOT / "results" / "defensives" / "summary.json")
     def_enc_map = {e["encounterId"]: e for e in def_summary["encounters"]}
 
-    def_events_all = load_json(ROOT / "results" / "defensives-all11-reviewed" / "events.json")["events"]
+    def_events_all = load_json(ROOT / "results" / "defensives" / "events.json")["events"]
     actor_spec_by_pull: dict[str, dict[int, str]] = defaultdict(dict)
     for e in def_events_all:
         c = e["caster"]
