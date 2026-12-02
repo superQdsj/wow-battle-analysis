@@ -1,13 +1,13 @@
-"""Full offline regression: replay every maintained pipeline and compare outputs.
+"""Full offline regression: replay the maintained generic pipelines and compare outputs.
 
-Each check runs offline against the data root and writes only into a temporary
+Each check runs offline against ``data/wcl`` and writes only into a temporary
 directory. Pipeline outputs are compared file by file with the SHA-256
-fingerprints in tests/golden/pipelines.json, after replacing the absolute repo
-and data roots with placeholders.
+fingerprints in ``tests/golden/pipelines.json``, after replacing the temporary
+output root, data root and repo root with placeholders.
 
     python3 tools/regress.py                  # development: missing inputs are skipped and reported
     python3 tools/regress.py --strict         # acceptance: any skipped check fails the run
-    python3 tools/regress.py --only main dungeon
+    python3 tools/regress.py --only boss_timeline_2139
     python3 tools/regress.py --update-golden  # accept current pipeline outputs
 
 Exit status: 0 when nothing failed (and, with --strict, nothing was skipped);
@@ -24,14 +24,36 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from battle_analysis import paths  # noqa: E402
+from battle_analysis import boss_discovery, paths  # noqa: E402
 
 GOLDEN = ROOT/'tests'/'golden'/'pipelines.json'
 
-PIPELINES = {
-    'main': [sys.executable, 'main.py', '--offline', '--output', '{out}/run'],
-    'dungeon': [sys.executable, '-m', 'battle_analysis.dungeon', '--output', '{out}/run'],
-    'dungeon_cohort': [sys.executable, '-m', 'battle_analysis.dungeon_cohort', '--output', '{out}/run'],
+CHECKS = {
+    'boss_timeline_2139': {
+        'encounters': (2139,),
+        'commands': [
+            [sys.executable, '-m', 'battle_analysis.boss_timeline',
+             '--encounter', '2139', '--cache', '{wcl}', '--include-supplementary', '--output', '{out}/run'],
+        ],
+    },
+    'boss_timeline_2140': {
+        'encounters': (2140,),
+        'commands': [
+            [sys.executable, '-m', 'battle_analysis.boss_timeline',
+             '--encounter', '2140', '--cache', '{wcl}', '--include-supplementary', '--output', '{out}/run'],
+        ],
+    },
+    'defensive_strategy': {
+        'encounters': (2139, 2140),
+        'commands': [
+            [sys.executable, '-m', 'battle_analysis.boss_timeline',
+             '--encounter', '2139', '--cache', '{wcl}', '--include-supplementary', '--output', '{out}/boss-2139'],
+            [sys.executable, '-m', 'battle_analysis.boss_timeline',
+             '--encounter', '2140', '--cache', '{wcl}', '--include-supplementary', '--output', '{out}/boss-2140'],
+            [sys.executable, '-m', 'battle_analysis.defensive_strategy',
+             '--boss-dir', '{out}/boss-2139', '{out}/boss-2140', '--output', '{out}/run'],
+        ],
+    },
 }
 
 
@@ -39,48 +61,39 @@ def read(path):
     return json.loads(Path(path).read_bytes())
 
 
-def pull_dirs(manifest):
-    rows = read(manifest)
-    references = [row['raw'] for row in rows if 'raw' in row]
-    references += [ref for row in rows for ref in row.get('pulls', {}).values()]
-    return [paths.resolve(ref) for ref in references]
-
-
-def legacy_dirs(prefix):
-    return [paths.resolve(ref) for ref in paths.legacy_layout() if ref.startswith(prefix)]
-
-
 def requirements(name):
-    """Directories and files a check reads; a missing one skips the check."""
-    manifest = {
-        'main': paths.GOLDEN_SERPENT_COHORT,
-        'dungeon': paths.KINGS_REST_PILOT,
-        'dungeon_cohort': paths.KINGS_REST_COHORT,
-    }[name]
-    needs = pull_dirs(manifest)
-    if name == 'dungeon':
-        needs.extend(legacy_dirs('results/phase13/cache/plus'))
-        needs.append(paths.derived_data('phase12-cold'))
-    return [path for path in needs if not path.exists()
-            or (path.parent == paths.wcl_cache() and not path.name.startswith('rankings-')
-                and not (path/'fights.json').is_file())]
+    """Encounters that must have cached pulls under data/wcl; missing ones skip the check."""
+    wcl = paths.wcl_cache()
+    if not wcl.is_dir():
+        return [paths.display(wcl)]
+    missing = []
+    for encounter_id in CHECKS[name]['encounters']:
+        if not boss_discovery.pull_directories(encounter_id, wcl):
+            missing.append(f'{paths.display(wcl)}/*-{encounter_id}-*')
+    return missing
 
 
-def normalized(path):
+def normalized(path, out_root):
     data = path.read_bytes()
-    for root, token in ((paths.data_root(), b'<DATA>'), (paths.REPO_ROOT, b'<REPO>')):
+    for root, token in (
+        (Path(out_root).resolve(), b'<OUT>'),
+        (Path(out_root), b'<OUT>'),
+        (paths.data_root(), b'<DATA>'),
+        (paths.REPO_ROOT, b'<REPO>'),
+    ):
         data = data.replace(str(root).encode(), token)
     return hashlib.sha256(data).hexdigest()
 
 
-def tree(directory):
-    return {path.relative_to(directory).as_posix(): normalized(path)
+def tree(directory, out_root):
+    return {path.relative_to(directory).as_posix(): normalized(path, out_root)
             for path in sorted(directory.rglob('*')) if path.is_file()}
 
 
-def run(command, out):
-    subprocess.run([part.format(out=out) for part in command], cwd=ROOT, check=True,
-                   capture_output=True, text=True)
+def run(command, out_root):
+    wcl = str(paths.wcl_cache())
+    subprocess.run([part.format(out=out_root, wcl=wcl) for part in command],
+                   cwd=ROOT, check=True, capture_output=True, text=True)
 
 
 def compare(expected, actual):
@@ -94,8 +107,9 @@ def compare(expected, actual):
 
 def check_pipeline(name, golden, update):
     with TemporaryDirectory() as directory:
-        run(PIPELINES[name], directory)
-        actual = tree(Path(directory)/'run')
+        for command in CHECKS[name]['commands']:
+            run(command, directory)
+        actual = tree(Path(directory)/'run', directory)
     if update:
         golden[name] = actual
         return 'updated', []
@@ -103,7 +117,7 @@ def check_pipeline(name, golden, update):
 
 
 def main():
-    checks = list(PIPELINES)
+    checks = list(CHECKS)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--only', nargs='+', choices=checks, help='run only these checks')
     parser.add_argument('--strict', action='store_true', help='fail when any check is skipped (acceptance mode)')
@@ -111,11 +125,13 @@ def main():
                         help='rewrite tests/golden/pipelines.json from the current pipeline outputs')
     options = parser.parse_args()
     golden = read(GOLDEN) if GOLDEN.is_file() else {}
+    if options.update_golden and not options.only:
+        golden = {}
     counts = {'ok': 0, 'updated': 0, 'skipped': 0, 'FAIL': 0}
     for name in options.only or checks:
         missing = requirements(name)
         if missing:
-            status, details = 'skipped', [f'missing input: {paths.display(path)}' for path in missing]
+            status, details = 'skipped', [f'missing input: {item}' for item in missing]
         else:
             try:
                 status, details = check_pipeline(name, golden, options.update_golden)

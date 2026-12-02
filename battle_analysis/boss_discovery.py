@@ -50,16 +50,17 @@ def _read_pull(directory, encounter_id):
     return Pull(collector.read_sample(directory, sample, encounter_id))
 
 
-def _pilot_report_codes():
-    # The older supplementary pages record fight IDs and timestamps but omit
-    # the report code. The pilot manifest identifies their sample labels.
-    return {row['id']: row['code'] for row in json.loads(paths.KINGS_REST_PILOT.read_bytes())}
+# Older supplementary exports record fight IDs and timestamps but omit the report code.
+LEGACY_SUPPLEMENTARY_CODES = {
+    'plus24': '1fPnAdcbGTBJk28C',
+    'plus22': 'm4xcJpVKkYvfwbrZ',
+}
 
 
 def _supplementary_matches(pulls, directories, encounter_id=None):
     """Match one optional stream to a pull before resolving report-local actor IDs."""
     matches = defaultdict(list)
-    pilot_codes = _pilot_report_codes()
+    pilot_codes = LEGACY_SUPPLEMENTARY_CODES
     codes = {pull.meta['code'] for pull in pulls.values()}
     code_by_dir = {raw: pull.meta['code'] for raw, pull in pulls.items()}
     for directory in directories:

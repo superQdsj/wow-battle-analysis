@@ -1,19 +1,5 @@
-"""Verify event provenance, accounting and the frozen phase-nine comparison."""
+"""Verify event provenance and accounting against raw WCL streams."""
 from collections import Counter
-from hashlib import sha256
-import json
-
-from .paths import PHASE9_BASELINE
-
-
-def canonical(data):
-    # Normalize integer object keys in exactly the same way as the written JSON.
-    return json.loads(json.dumps(data, ensure_ascii=False))
-
-
-def digest(data):
-    body = json.dumps(canonical(data), sort_keys=True, separators=(',', ':'), ensure_ascii=False)
-    return sha256(body.encode()).hexdigest()
 
 
 def verify_references(documents, streams):
@@ -46,16 +32,6 @@ def verify_references(documents, streams):
     return len(refs)
 
 
-def verify_review_sources(reviews, metadata, fight, streams):
-    index = {event['ref']:event for events in streams.values() for event in events}
-    for aid, record in reviews.items():
-        for source in record['sources']:
-            if (source['code'], source['fight']) != (metadata['code'], fight['id']):
-                continue
-            if index.get(source['ref'], {}).get('abilityGameID') != aid:
-                raise ValueError(f"Invalid review source for {aid}: {source['ref']}")
-
-
 def verify_accounting(evidence, streams, rule):
     boss_ids = evidence['bossActorID']
     bosses = {boss_ids} if isinstance(boss_ids, int) else set(boss_ids)
@@ -79,42 +55,3 @@ def verify_accounting(evidence, streams, rule):
         if Counter(e['ref'] for e in actual) != Counter(e['ref'] for e in raw):
             raise ValueError(f'Dropped or duplicated {name}')
     return {'rounds':len(waves), 'damageRecords':len(hits), 'matchedAbsorbs':len(absorbs)}
-
-
-def comparison(samples, rates, timing):
-    return {'samples':samples, 'byRound':rates, 'timing':timing}
-
-
-def baseline_hashes(document):
-    return {
-        'samples':{str(sample['team']):digest(sample) for sample in document['samples']},
-        'byRound':digest(document['byRound']),
-        'timing':digest(document['timing']),
-    }
-
-
-def differences(old, new, path=''):
-    if old == new:
-        return []
-    if isinstance(old, dict) and isinstance(new, dict):
-        fields = sorted(old.keys() | new.keys())
-        return [change for field in fields
-                for change in differences(old.get(field), new.get(field),
-                                          path+'/'+field.replace('~', '~0').replace('/', '~1'))]
-    if isinstance(old, list) and isinstance(new, list) and len(old) == len(new):
-        return [change for i, (before, after) in enumerate(zip(old, new))
-                for change in differences(before, after, f'{path}/{i}')]
-    return [{'path':path, 'phase9':old, 'current':new}]
-
-
-def regression(legacy, current, metrics):
-    expected = json.loads(PHASE9_BASELINE.read_bytes())
-    if baseline_hashes(legacy) != expected:
-        mismatched = differences(expected, baseline_hashes(legacy))
-        raise ValueError(f'80 ms replay diverged from phase nine: {mismatched}')
-    changes = differences(canonical(legacy), canonical(current))
-    return {'baselineVerified':True,
-            'scope':'Frozen phase-nine samples, per-round aggregates and per-cast timing',
-            'changeReason':'Damage grouping and absorb association switched independently from 80 ms to 100 ms.',
-            'changedRounds':metrics, 'changes':changes,
-            'additionalOutputs':['cast timing roles and distributions', 'skill review queue', 'anomaly report']}

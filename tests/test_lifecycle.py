@@ -1,8 +1,7 @@
 import unittest
 
-from battle_analysis import analyzer, mechanics, validator
-from battle_analysis.collector import read_sample
-from battle_analysis import dungeon as p13, paths, replay
+from battle_analysis import analyzer, validator
+from tests.fixtures import load_kr_pull, rule_gilded
 
 
 
@@ -51,7 +50,7 @@ def base_rule(**overrides):
         'expectedDamageOffsetsMs': [0, 1000, 2000, 3000, 4000],
     }
     rule.update(overrides)
-    return mechanics.select_mechanic({'mechanics': [rule]}, rule['name'])
+    return analyzer.validate_rule(rule)
 
 
 class MechanicsValidationTests(unittest.TestCase):
@@ -198,7 +197,7 @@ class LifecycleAndHitSummaryTests(unittest.TestCase):
             'damageSpellIds': [101], 'matchWindowMs': [-50, 5200],
             'pulseToleranceMs': 80, 'absorbMatchMs': 80, 'targetPolicy': 'group',
         }
-        rule_no_offsets = mechanics.select_mechanic({'mechanics': [rule_no_offsets]}, 'no-offsets')
+        rule_no_offsets = analyzer.validate_rule(rule_no_offsets)
         lc = analyzer.analyze(loaded, {}, rule_no_offsets)['rounds'][0]['lifecycle']
         self.assertIsNone(lc['expectedPulses'])
         self.assertIsNone(lc['expectedPulsesBeforeBossEnd'])
@@ -244,21 +243,11 @@ class LifecycleAndHitSummaryTests(unittest.TestCase):
 class DazarGildedOfflineRegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.samples = {s['id']: s for s in replay.read_json(paths.KINGS_REST_COHORT)}
-        cls.spec = next(
-            spec for spec in replay.read_json(replay.MECHANICS_PATH)['2143']
-            if spec['key'] == 'gilded'
-        )
-        config = mechanics.read_config()
-        _, cls.encounter = mechanics.encounter(config, 2143)
-        cls.rule = replay.engine_rule(cls.spec, cls.encounter)
+        cls.encounter = {'title': 'King Dazar'}
+        cls.rule = rule_gilded()
 
     def analyze_team(self, team_id):
-        sample = self.samples[team_id]
-        path = paths.resolve(sample['pulls']['2143'])
-        if not (path / 'fights.json').is_file():
-            self.skipTest(f'Cached raw pull missing: {path}')
-        loaded = read_sample(path, sample, 2143)
+        _, loaded = load_kr_pull(team_id, 2143)
         evidence = analyzer.analyze(loaded, self.encounter, self.rule)
         validator.verify_accounting(evidence, loaded[-1], self.rule)
         validator.verify_references(evidence, loaded[-1])

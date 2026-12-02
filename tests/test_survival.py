@@ -1,8 +1,8 @@
 import json
 import unittest
 
-from battle_analysis import paths, survival, validator
-from battle_analysis.collector import read_sample
+from battle_analysis import survival, validator
+from tests.fixtures import load_kr_pull
 
 
 
@@ -240,17 +240,8 @@ class SurvivalSyntheticTests(unittest.TestCase):
 
 
 class SurvivalOfflineCacheIntegrationTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        samples = json.loads((paths.KINGS_REST_COHORT).read_bytes())
-        cls.samples = {s['id']: s for s in samples}
-
     def _load(self, team_id, boss_id):
-        sample = self.samples[team_id]
-        path = paths.resolve(sample['pulls'][str(boss_id)])
-        if not (path / 'fights.json').is_file():
-            self.skipTest(f'Requires the offline cache {path}')
-        return read_sample(path, sample, boss_id)
+        return load_kr_pull(team_id, boss_id)[1]
 
     def test_team02_council_2140_lethal_and_purgatory(self):
         loaded = self._load('team-02', 2140)

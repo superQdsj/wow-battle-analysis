@@ -1,11 +1,9 @@
 """Reviewed player spell rules and evidence policies.
 
 The attribution tables (auras, cast-to-aura and cast-to-heal links, recovery and
-support IDs) are combined into one immutable ``SkillConfig``. ``BASE`` is the
-configuration of ``main.py``. Pipelines that use
-reviewed additions build their own with ``BASE.extend(...)`` (the dungeon
-pipelines read theirs from ``knowledge/dungeon-skills.json``). Nothing in this
-module is mutated at run time.
+support IDs) are combined into one immutable ``SkillConfig`` (``BASE``). Callers
+needing extra rules construct a derived config with ``BASE.extend(...)`` or
+``SkillConfig.from_json(...)``. Nothing in this module is mutated at run time.
 """
 from dataclasses import dataclass, field
 from types import MappingProxyType
@@ -209,6 +207,6 @@ BASE = SkillConfig(
     cast_link_ms=CAST_LINK_MS,
     any_source_auras=ANY_SOURCE_AURAS,
 )
-# Read-only views of BASE used by the aggregator and skill review.
+# Read-only views of BASE for callers that inspect base spell sets directly.
 AURAS, CAST_TO_AURA, CAST_TO_HEAL, RECOVERY = BASE.auras, BASE.cast_to_aura, BASE.cast_to_heal, BASE.recovery
 SUPPORT = BASE.support

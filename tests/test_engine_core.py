@@ -1,12 +1,21 @@
-"""Phase 22 shared engine modules: skill configuration, Buff intervals, pull view, page reading, replay."""
+"""Shared engine modules: skill configuration, Buff intervals, pull view, page reading, analyzer semantics."""
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from battle_analysis import buffs, paths, replay, skills, validator
+from battle_analysis import analyzer, buffs, paths, skills, validator
 from battle_analysis.collector import EVIDENCE_ROOT, read_sample, read_window_pages
 from battle_analysis.events import Pull, hit_batches, select
+from tests.fixtures import (
+    kr_pull_dir,
+    load_kr_pull,
+    rule_barrel,
+    rule_gilded,
+    rule_gust,
+    rule_quake,
+    rule_sever,
+)
 
 # Arbitrary IDs: the generic modules must work for any class, boss or spell.
 AURA, OTHER, PLAYER, HEALER, BOSS, SPELL = 990001, 990002, 11, 12, 50, 990003
@@ -23,11 +32,15 @@ def hit(timestamp, buff_ids=(), **fields):
 
 
 def cohort_pull(team, boss):
-    sample = next(row for row in json.loads(paths.KINGS_REST_COHORT.read_bytes()) if row['id'] == team)
-    directory = paths.resolve(sample['pulls'][str(boss)])
-    if not (directory / 'fights.json').is_file():
-        raise unittest.SkipTest(f'Requires the cached {team}/{boss} pull')
-    return sample, read_sample(directory, sample, boss)
+    return load_kr_pull(team, boss)
+
+
+def bop_config():
+    return skills.BASE.extend(
+        auras={1022: ('保护祝福', '外部物理免疫')},
+        cast_to_aura={1022: 1022},
+        school_limits={1022: 1},
+    )
 
 
 class SkillConfigTests(unittest.TestCase):
@@ -49,16 +62,6 @@ class SkillConfigTests(unittest.TestCase):
         self.assertNotIn(SPELL, skills.BASE.cast_to_aura)
         self.assertNotIn(OTHER, skills.BASE.support)
         self.assertEqual(list(extended.auras)[:len(skills.BASE.auras)], list(skills.BASE.auras))
-
-    def test_dungeon_additions_come_from_knowledge(self):
-        settings = replay.load_settings()
-        config = replay.skill_config(settings)
-        additions = settings['attributionAdditions']
-        for aid, (label, role) in additions['auras'].items():
-            self.assertEqual(config.auras[int(aid)], (label, role))
-            self.assertNotIn(int(aid), skills.BASE.auras)
-        self.assertEqual(config.recovery.keys() - skills.BASE.recovery.keys(),
-                         {int(aid) for aid in additions['recovery']})
 
     def test_cast_link_policy_extend_from_json_and_linking(self):
         from battle_analysis import analyzer
@@ -110,14 +113,22 @@ class SchoolLimitTests(unittest.TestCase):
 
     def test_blessing_of_protection_on_magic_hits_is_not_coverage(self):
         """team-02 Golden Serpent: BoP at 6.42 s covers physical Heavy Slams, not Gust or Spit Gold (ISS-005)."""
-        sample, loaded = cohort_pull('team-02', 2139)
-        from battle_analysis import analyzer, mechanics
-        _, encounter = mechanics.encounter(mechanics.read_config(), 2139)
-        config = replay.skill_config(replay.load_settings())
+        _, loaded = cohort_pull('team-02', 2139)
+        encounter = {'title': '黄金巨蛇'}
+        config = bop_config()
         view = Pull(loaded)
-        for key in ('gust', 'spit'):
-            spec = next(spec for spec in replay.load_catalog()[2139] if spec['key'] == key)
-            evidence = analyzer.analyze(loaded, encounter, replay.engine_rule(spec, encounter), skill_config=config)
+        spit_rule = analyzer.validate_rule({
+            'name': 'Spit Gold',
+            'sourceNpcGameIds': [135322],
+            'castSpellIds': [265773],
+            'damageSpellIds': [1312104, 265773],
+            'matchWindowMs': [-50, 6500],
+            'pulseToleranceMs': 80,
+            'absorbMatchMs': 80,
+            'targetPolicy': 'group',
+        })
+        for rule in (rule_gust(), spit_rule):
+            evidence = analyzer.analyze(loaded, encounter, rule, skill_config=config)
             first = evidence['rounds'][0]['players']
             target = next(pid for pid, player in first.items()
                           if any(row['abilityID'] == 1022 for row in player.get('schoolMismatch', [])))
@@ -125,12 +136,6 @@ class SchoolLimitTests(unittest.TestCase):
             mismatch = next(row for row in first[target]['schoolMismatch'] if row['abilityID'] == 1022)
             self.assertTrue(all(not hit['hitSchool'] & 1 for hit in mismatch['hits']))
             validator.verify_references(mismatch, view.streams)
-        with TemporaryDirectory() as name:
-            guardian = [spec for spec in replay.load_catalog()[2139] if spec['key'] == 'guardian']
-            _, allocation, _ = replay.replay_boss(loaded, encounter, guardian, Path(name),
-                                                  settings=replay.load_settings(), config=config)
-        bop = next(row for row in allocation['casts'] if row['skillID'] == 1022)
-        self.assertEqual({link['mechanic'] for link in bop['links']}, {'guardian'})
 
 
 class BuffIntervalTests(unittest.TestCase):
@@ -227,11 +232,8 @@ class BuffIntervalTests(unittest.TestCase):
 
 class BoundaryOutputTests(unittest.TestCase):
     def test_engine_coverage_states_its_boundaries(self):
-        sample, loaded = cohort_pull('team-01', 2143)
-        from battle_analysis import analyzer, mechanics
-        _, encounter = mechanics.encounter(mechanics.read_config(), 2143)
-        spec = next(spec for spec in replay.load_catalog()[2143] if spec['key'] == 'gilded')
-        evidence = analyzer.analyze(loaded, encounter, replay.engine_rule(spec, encounter))
+        _, loaded = cohort_pull('team-01', 2143)
+        evidence = analyzer.analyze(loaded, {'title': 'King Dazar'}, rule_gilded())
         seen = set()
         for round_data in evidence['rounds']:
             for player in round_data['players'].values():
@@ -245,14 +247,8 @@ class BoundaryOutputTests(unittest.TestCase):
         self.assertGreater(len(seen), 1)
 
     def test_legacy_output_has_no_boundary(self):
-        sample = json.loads(paths.GOLDEN_SERPENT_COHORT.read_bytes())[0]
-        directory = paths.resolve(sample['raw'])
-        if not (directory / 'fights.json').is_file():
-            self.skipTest('Requires the Phase 9 cohort cache')
-        from battle_analysis import analyzer, mechanics
-        _, encounter = mechanics.encounter(mechanics.read_config(), 2139)
-        evidence = analyzer.analyze(read_sample(directory, sample, 2139), encounter,
-                                    mechanics.select_mechanic(encounter, 'Serpentine Gust'))
+        _, loaded = cohort_pull('team-01', 2139)
+        evidence = analyzer.analyze(loaded, {'title': '黄金巨蛇', 'legacyOutput': True}, rule_gust())
         entries = [entry for r in evidence['rounds'] for p in r['players'].values() for entry in p['incoming']]
         self.assertTrue(entries)
         self.assertTrue(all('boundary' not in entry for entry in entries))
@@ -261,10 +257,8 @@ class BoundaryOutputTests(unittest.TestCase):
 class BarrelResponseTests(unittest.TestCase):
     def test_zero_hit_barrel_rounds_keep_drop_threat_casts(self):
         """ISS-003: the response module records Vanish/Shadowmeld in zero-hit Barrel Through windows."""
-        from battle_analysis import analyzer, mechanics
-        _, encounter = mechanics.encounter(mechanics.read_config(), 2140)
-        spec = next(spec for spec in replay.load_catalog()[2140] if spec['key'] == 'barrel')
-        rule = replay.engine_rule(spec, encounter)
+        encounter = {'title': 'The Council of Tribes'}
+        rule = rule_barrel()
         expected = {('team-01', 7): 58984, ('team-02', 8): 1856}
         for team in ('team-01', 'team-02'):
             _, loaded = cohort_pull(team, 2140)
@@ -325,35 +319,13 @@ class WindowPageTests(unittest.TestCase):
         directory = paths.supplementary_cache() / 'plus24-between-2140-2143'
         if not directory.is_dir():
             self.skipTest('Requires the Council → Dazar transition cache')
-        _, council = read_sample(paths.resolve(sample['pulls']['2140']), sample, 2140)[1:3]
+        _, council = read_sample(kr_pull_dir(sample, 2140), sample, 2140)[1:3]
         meta, fight, dazar = loaded[:3]
         events, revision = read_window_pages(directory, 'casts-friendlies', fight['id'],
                                              council['endTime'], dazar['startTime'], revision=meta['revision'])
         self.assertTrue(events)
         self.assertEqual(revision, meta['revision'])
         self.assertTrue(all(council['endTime'] <= event['timestamp'] <= dazar['startTime'] for event in events))
-
-
-class ReplayTests(unittest.TestCase):
-    def test_replay_uses_explicit_config_and_leaves_skills_untouched(self):
-        sample, loaded = cohort_pull('team-04', 2143)
-        before = (dict(skills.BASE.auras), dict(skills.BASE.cast_to_aura), dict(skills.BASE.recovery))
-        settings = replay.load_settings()
-        config = replay.skill_config(settings)
-        from battle_analysis import mechanics
-        _, encounter = mechanics.encounter(mechanics.read_config(), 2143)
-        specs = [spec for spec in replay.load_catalog()[2143] if spec['key'] == 'gilded']
-        with TemporaryDirectory() as name:
-            results, allocation, issues = replay.replay_boss(loaded, encounter, specs, Path(name),
-                                                            settings=settings, config=config)
-            self.assertTrue((Path(name) / 'allocation.json').is_file())
-            self.assertTrue((Path(name) / 'gilded' / 'evidence.json').is_file())
-        self.assertEqual(before, (dict(skills.BASE.auras), dict(skills.BASE.cast_to_aura), dict(skills.BASE.recovery)))
-        # The reviewed Blessing of Protection addition is visible only through this config.
-        self.assertTrue(any(row['skillID'] == 1022 for row in allocation['casts']))
-        self.assertIn('association', issues)
-        _, evidence = results[0]
-        self.assertTrue(all(round_data['lifecycle']['completeness'] for round_data in evidence['rounds']))
 
 
 class Phase23CleanupTests(unittest.TestCase):
@@ -372,56 +344,39 @@ class Phase23CleanupTests(unittest.TestCase):
         self.assertEqual(buffs.covers_damage(known, lethal_no_snap, lethal=True), buffs.OUTSIDE)
 
     def test_iss001_analyzer_and_survival_agree_on_team01_quaking_leap_death(self):
-        from battle_analysis import analyzer, mechanics
-
         _, loaded = cohort_pull('team-01', 2143)
-        _, encounter = mechanics.encounter(mechanics.read_config(), 2143)
-        spec = next(spec for spec in replay.load_catalog()[2143] if spec['key'] == 'quake')
-        config = replay.skill_config(replay.load_settings())
-        evidence = analyzer.analyze(loaded, encounter, replay.engine_rule(spec, encounter), skill_config=config)
+        evidence = analyzer.analyze(loaded, {'title': 'King Dazar'}, rule_quake(), skill_config=skills.BASE)
         rogue_id = str(next(aid for aid, info in evidence['party'].items() if info['spec'] == 'Subtlety'))
         incoming = {row['abilityID']: row['hitCoverage'] for row in evidence['rounds'][0]['players'][rogue_id]['incoming']}
         self.assertEqual(incoming[1966][0]['evidence'], buffs.DEATH_STRIP_EVIDENCE)
         self.assertEqual(incoming[157128][0]['evidence'], buffs.DEATH_STRIP_EVIDENCE)
 
     def test_iss007_unhit_player_recovery_suppressed_in_matrix_and_rules_marked(self):
-        from battle_analysis import analyzer, mechanics
-
         _, loaded = cohort_pull('team-01', 2140)
-        _, encounter = mechanics.encounter(mechanics.read_config(), 2140)
-        spec = next(spec for spec in replay.load_catalog()[2140] if spec['key'] == 'sever')
-        config = replay.skill_config(replay.load_settings())
-        evidence = analyzer.analyze(loaded, encounter, replay.engine_rule(spec, encounter), skill_config=config)
+        rule = rule_sever()
+        evidence = analyzer.analyze(loaded, {'title': 'The Council of Tribes'}, rule, skill_config=skills.BASE)
         self.assertEqual(evidence['rules']['healWindowMs'], [-10000, 5000])
         self.assertIn('overlapping_across_mechanics', evidence['rules']['healWindowPolicy'])
         names = {row['gameID']: row['name'] for row in loaded[3]['abilities']}
-        rendered = analyzer.matrix(evidence, names, spec['name'], config)
+        rendered = analyzer.matrix(evidence, names, rule['name'], skills.BASE)
         table_lines = [line for line in rendered.splitlines() if line.startswith('|')]
         self.assertTrue(all('自然守护者' not in line for line in table_lines))
         self.assertIn('不能防止单发秒杀', rendered)
 
-    def test_iss010_evasion_knowledge_synced_with_provenance_boundary(self):
-        settings = replay.load_settings()
+    def test_iss010_evasion_base_label_preserves_provenance_boundary(self):
         self.assertNotEqual(skills.BASE.auras[5277][1], '仅时间重叠')
-        note = settings['verifiedSkillNotes']['5277']
-        self.assertIn('20.0%', note['observedMitigation'])
-        self.assertIn('CombatantInfo', note['unconfirmedProvenance'])
 
     def test_iss012_percent_dr_absorbs_classified_and_labeled(self):
-        from battle_analysis import analyzer, mechanics
-
         self.assertEqual(skills.absorb_kind(386208), 'percent_damage_reduction')
         self.assertEqual(skills.absorb_kind(206967), 'percent_damage_reduction')
         self.assertEqual(skills.absorb_kind(1309497), 'deferred_damage')
         self.assertEqual(skills.absorb_kind(48707), 'shield_absorb')
 
         _, loaded = cohort_pull('team-01', 2140)
-        _, encounter = mechanics.encounter(mechanics.read_config(), 2140)
-        spec = next(spec for spec in replay.load_catalog()[2140] if spec['key'] == 'sever')
-        config = replay.skill_config(replay.load_settings())
-        evidence = analyzer.analyze(loaded, encounter, replay.engine_rule(spec, encounter), skill_config=config)
+        rule = rule_sever()
+        evidence = analyzer.analyze(loaded, {'title': 'The Council of Tribes'}, rule, skill_config=skills.BASE)
         names = {row['gameID']: row['name'] for row in loaded[3]['abilities']}
-        rendered = analyzer.matrix(evidence, names, spec['name'], config)
+        rendered = analyzer.matrix(evidence, names, rule['name'], skills.BASE)
         self.assertIn('百分比减伤(日志记为吸收)', rendered)
         self.assertNotIn('Defensive Stance 实吸', rendered)
         absorbs = [row for r in evidence['rounds'] for p in r['players'].values() for row in p['absorbs']]

@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from . import boss_cycles, boss_discovery, paths
-from .pipeline import write_json
+from .paths import write_json
 
 
 def _number(value):

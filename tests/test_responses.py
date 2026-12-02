@@ -1,41 +1,9 @@
-import json
-from pathlib import Path
-from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
 
-from battle_analysis import analyzer, mechanics, skills, validator
-from battle_analysis.collector import read_sample
-from battle_analysis import dungeon as p13, paths, replay
-from battle_analysis import dungeon_cohort as p14
+from battle_analysis import analyzer, paths, validator
+from tests.fixtures import KR_PLUS24_SAMPLES, kr_pull_dir, load_kr_pull, read_json, rule_drain
 
 EXPERIMENT = paths.experiments_data() / 'drain-fluids/candidates.json'
-
-
-def drain_config():
-    return next(spec for spec in replay.read_json(replay.MECHANICS_PATH)['2142']
-                if spec['key'] == 'drain')
-
-
-def replay_five_pulls(output):
-    """Run both production serializers against just the Phase 16 cohort."""
-    read_json = replay.read_json
-    samples = read_json(paths.KINGS_REST_COHORT)
-    spec = drain_config()
-
-    def scoped_json(path):
-        if path == replay.MECHANICS_PATH:
-            return {'2142': [spec]}
-        if path == p13.SAMPLES_PATH:
-            return samples
-        return read_json(path)
-
-    for name, run in (('phase13', p13.run), ('phase14', p14.run)):
-        destination = output / name
-        destination.mkdir(parents=True)
-        with (patch.object(replay, 'read_json', scoped_json),
-              patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('Offline only'))):
-            run(destination)
 
 
 def event(ref, timestamp, kind, source, target, ability, **fields):
@@ -78,7 +46,7 @@ class ResponseTests(unittest.TestCase):
         if lookback is not None:
             rule['responseAnalysis']['preCastLookbackMs'] = lookback
         loaded = ({'code': 'fixture'}, fight, pull, master, streams)
-        rule = mechanics.select_mechanic({'mechanics': [rule]})
+        rule = analyzer.validate_rule(rule)
         evidence = analyzer.analyze(loaded, {}, rule)
         validator.verify_accounting(evidence, streams, rule)
         validator.verify_references(evidence, streams)
@@ -190,72 +158,56 @@ class ResponseTests(unittest.TestCase):
 
 
 class CachedResponseTests(unittest.TestCase):
-    def test_experiment_parity_and_final_outputs(self):
-        samples = replay.read_json(paths.KINGS_REST_COHORT)
+    def test_experiment_parity_with_analyzer_output(self):
         if not EXPERIMENT.is_file() or not all(
-            (paths.resolve(sample['pulls']['2142']) / 'fights.json').is_file() for sample in samples
+            (kr_pull_dir(sample, 2142) / 'fights.json').is_file() for sample in KR_PLUS24_SAMPLES
         ):
             self.skipTest('Requires the five offline caches and the independent experiment artifact')
-        original = replay.read_json(EXPERIMENT)
-        _, encounter = mechanics.encounter(mechanics.read_config(), 2142)
-        rule = replay.engine_rule(drain_config(), encounter)
+        original = read_json(EXPERIMENT)
+        encounter = {'title': 'Mchimba the Embalmer'}
+        rule = rule_drain()
         self.assertEqual(rule['damageSpellIds'], [267618])
         rounds = candidates = damage_count = 0
         clipped = []
-        with TemporaryDirectory() as directory:
-            output = Path(directory)
-            replay_five_pulls(output)
-            phase13 = replay.read_json(output / 'phase13/dungeon-input.json')['samples']
-            phase14 = replay.read_json(output / 'phase14/cohort-summary.json')['teams']
-            self.assertFalse((output / 'phase13/guide-input.md').exists())
-            for sample, old, p13_team, p14_team in zip(samples, original['teams'], phase13, phase14, strict=True):
-                with self.subTest(team=sample['id']):
-                    self.assertEqual(sample['id'], old['team'])
-                    p13_mech = p13_team['bosses']['2142']['mechanics']['drain']
-                    p14_mech = p14_team['bosses']['2142']['mechanics']['drain']
-                    folder = Path(sample['id']) / '2142/drain'
-                    p13_obs = replay.read_json(output / 'phase13' / folder / 'observations.json')
-                    p14_evidence = replay.read_json(output / 'phase14' / folder / 'evidence.json')
-                    self.assertEqual(p13_mech['responseRounds'], p13_obs['responseRounds'])
-                    self.assertEqual(p13_mech['hitCount'], p14_mech['hitCount'])
-                    self.assertEqual(p13_mech['damageByID'], {'267618': p14_mech['hitCount']})
-                    damage_count += p14_mech['hitCount']
+        for sample, old in zip(KR_PLUS24_SAMPLES, original['teams'], strict=True):
+            with self.subTest(team=sample['id']):
+                self.assertEqual(sample['id'], old['team'])
+                _, loaded = load_kr_pull(sample['id'], 2142)
+                evidence = analyzer.analyze(loaded, encounter, rule)
+                validator.verify_accounting(evidence, loaded[-1], rule)
+                validator.verify_references(evidence, loaded[-1])
 
-                    loaded = read_sample(paths.resolve(sample['pulls']['2142']), sample, 2142)
-                    disabled = {key: value for key, value in rule.items() if key != 'responseAnalysis'}
-                    if 'expectedDamageOffsetsMs' in rule.get('responseAnalysis', {}):
-                        disabled['expectedDamageOffsetsMs'] = rule['responseAnalysis']['expectedDamageOffsetsMs']
-                    current = analyzer.analyze(loaded, encounter, rule)
-                    current['mechanic'] = disabled
-                    for wave in current['rounds']:
-                        wave.pop('responseAnalysis')
-                    self.assertEqual(current, analyzer.analyze(loaded, encounter, disabled))
+                disabled = {key: value for key, value in rule.items() if key != 'responseAnalysis'}
+                if 'expectedDamageOffsetsMs' in rule.get('responseAnalysis', {}):
+                    disabled['expectedDamageOffsetsMs'] = rule['responseAnalysis']['expectedDamageOffsetsMs']
+                stripped = analyzer.analyze(loaded, encounter, rule)
+                stripped['mechanic'] = disabled
+                for wave in stripped['rounds']:
+                    wave.pop('responseAnalysis')
+                self.assertEqual(stripped, analyzer.analyze(loaded, encounter, disabled))
 
-                    for expected, row13, row14, evidence in zip(old['windows'], p13_mech['responseRounds'],
-                                                                p14_mech['rounds'], p14_evidence['rounds'],
-                                                                strict=True):
-                        actual = row14['responseAnalysis']
-                        rounds += 1
-                        candidates += len(actual['candidates'])
-                        self.assertEqual(row13, {'round': expected['round'], **actual})
-                        self.assertEqual(actual, evidence['responseAnalysis'])
-                        self.assertEqual(actual['bossBeginCastRef'], expected['beginCast']['ref'])
-                        self.assertEqual(actual['bossCastRef'], expected['cast']['ref'])
-                        for key in ('startReportMs', 'endReportMs', 'truncatedByBossEndMs'):
-                            self.assertEqual(actual[key], expected[key])
-                        self.assertEqual(actual['damageRefs'], [hit['ref'] for hit in expected['damageEvents']])
-                        if actual['singleTickTruncatedByBossDeath']:
-                            clipped.append((sample['id'], row14['round'], actual['expectedDamageOffsetsAfterBossEndMs']))
-                        for old_cast, new_cast in zip(expected['candidates'], actual['candidates'], strict=True):
-                            for key in ('player', 'playerCast', 'msFromBossStart', 'msToBossEnd',
-                                        'msToDungeonFightEnd', 'nearBossEnd', 'bossCastTargetRefs',
-                                        'damageCounts', 'classification', 'healthAndHealing'):
-                                self.assertEqual(new_cast[key], old_cast[key])
-                            self.assertEqual(new_cast['msFromMechanicCompletion'], old_cast['msFromDrainCompletion'])
-                            self.assertEqual(new_cast['playerDamageRefs'], old_cast['playerDrainEventRefs'])
-                            self.assertEqual(new_cast['otherDamageTargetIDs'], old_cast['otherDrainTargetIDs'])
-                            self.assertEqual((new_cast['targetEvidence'], old_cast['targetEvidence']),
-                                             ('damage_event', '267618_damage_event'))
+                for expected, wave in zip(old['windows'], evidence['rounds'], strict=True):
+                    actual = wave['responseAnalysis']
+                    rounds += 1
+                    candidates += len(actual['candidates'])
+                    damage_count += sum(len(pulse['hits']) for pulse in wave['pulses'])
+                    self.assertEqual(actual['bossBeginCastRef'], expected['beginCast']['ref'])
+                    self.assertEqual(actual['bossCastRef'], expected['cast']['ref'])
+                    for key in ('startReportMs', 'endReportMs', 'truncatedByBossEndMs'):
+                        self.assertEqual(actual[key], expected[key])
+                    self.assertEqual(actual['damageRefs'], [hit['ref'] for hit in expected['damageEvents']])
+                    if actual['singleTickTruncatedByBossDeath']:
+                        clipped.append((sample['id'], wave['round'], actual['expectedDamageOffsetsAfterBossEndMs']))
+                    for old_cast, new_cast in zip(expected['candidates'], actual['candidates'], strict=True):
+                        for key in ('player', 'playerCast', 'msFromBossStart', 'msToBossEnd',
+                                    'msToDungeonFightEnd', 'nearBossEnd', 'bossCastTargetRefs',
+                                    'damageCounts', 'classification', 'healthAndHealing'):
+                            self.assertEqual(new_cast[key], old_cast[key])
+                        self.assertEqual(new_cast['msFromMechanicCompletion'], old_cast['msFromDrainCompletion'])
+                        self.assertEqual(new_cast['playerDamageRefs'], old_cast['playerDrainEventRefs'])
+                        self.assertEqual(new_cast['otherDamageTargetIDs'], old_cast['otherDrainTargetIDs'])
+                        self.assertEqual((new_cast['targetEvidence'], old_cast['targetEvidence']),
+                                         ('damage_event', '267618_damage_event'))
         self.assertEqual((rounds, candidates, damage_count), (37, 12, 109))
         self.assertEqual(clipped, [('team-03', 8, [2000, 4000, 6000])])
 

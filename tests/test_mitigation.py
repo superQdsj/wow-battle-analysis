@@ -2,9 +2,9 @@
 import json
 import unittest
 
-from battle_analysis import buffs, mitigation, paths, skills
-from battle_analysis.collector import read_sample
+from battle_analysis import buffs, mitigation, skills
 from battle_analysis.events import Pull
+from tests.fixtures import KR_PLUS24_SAMPLES, load_kr_pull
 
 
 def hit(timestamp, unmitigated, taken, absorbed=0, hit_type=1):
@@ -70,12 +70,10 @@ class RealLogTests(unittest.TestCase):
 
     def estimates(self, spec, focal):
         rows = []
-        for sample in json.loads(paths.KINGS_REST_COHORT.read_bytes()):
+        for sample in KR_PLUS24_SAMPLES:
             for boss, mechanic in MAGIC_AOE.items():
-                directory = paths.resolve(sample['pulls'][str(boss)])
-                if not (directory / 'fights.json').is_file():
-                    self.skipTest('Requires the cached +24 cohort pulls')
-                view = Pull(read_sample(directory, sample, boss))
+                _, loaded = load_kr_pull(sample['id'], boss)
+                view = Pull(loaded)
                 player = next(actor for actor, info in view.party.items() if info['spec'] == spec)
                 spans = {}
                 for interval in buffs.buff_intervals(

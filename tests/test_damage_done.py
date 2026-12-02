@@ -5,9 +5,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from battle_analysis import damage_done, skills
-from battle_analysis import dungeon as p13, paths, replay
-from battle_analysis import dungeon_cohort as p14
+from battle_analysis import analyzer, damage_done, paths, validator
+from tests.fixtures import KR_PLUS24_SAMPLES, kr_pull_dir, load_kr_pull, read_json, rule_arc
 
 SCOPE = ('test', 11, 1)
 EFFECT = {'damageSpellIds': [321], 'queryWindowMs': [-100, 300],
@@ -126,34 +125,13 @@ def import_cohort(cache):
     if len(pairs) != 6 or not all(path.is_file() for pair in pairs for path in pair):
         return False
     for request, response in pairs:
-        cache.import_response(replay.read_json(request), response.read_bytes())
+        cache.import_response(read_json(request), response.read_bytes())
     return True
 
 
-def replay_cohort(output, cache):
-    read_json = replay.read_json
-    samples = read_json(paths.KINGS_REST_COHORT)
-    spec = next(spec for spec in read_json(replay.MECHANICS_PATH)['2140'] if spec['key'] == 'arc')
-
-    def scoped_json(path):
-        if path == replay.MECHANICS_PATH:
-            return {'2140': [spec]}
-        if path == p13.SAMPLES_PATH:
-            return samples
-        return read_json(path)
-
-    for phase, run in (('phase13', p13.run), ('phase14', p14.run)):
-        destination = output / phase
-        destination.mkdir(parents=True)
-        with (patch.object(replay, 'read_json', scoped_json),
-              patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('Offline replay'))):
-            run(destination, effect_cache=cache)
-
-
 class DamageDoneReplayTests(unittest.TestCase):
-    def test_five_cached_reports_reach_both_structured_outputs(self):
-        samples = replay.read_json(paths.KINGS_REST_COHORT)
-        if not all((paths.resolve(sample['pulls']['2140']) / 'fights.json').is_file() for sample in samples):
+    def test_five_cached_reports_match_verified_reflection_evidence(self):
+        if not all((kr_pull_dir(sample, 2140) / 'fights.json').is_file() for sample in KR_PLUS24_SAMPLES):
             self.skipTest('Requires the five offline Arc Lightning reports')
         with TemporaryDirectory() as directory:
             output = Path(directory)
@@ -161,31 +139,32 @@ class DamageDoneReplayTests(unittest.TestCase):
             cache = damage_done.DamageDoneCache(output / 'cache', client)
             if not import_cohort(cache):
                 self.skipTest('Requires existing independent DamageDone responses')
-            replay_cohort(output, cache)
-            self.assertEqual(client.calls, [])
-            expected = replay.read_json(EXPERIMENTS / 'arc-lightning-reflection-cohort/verification.json')
+            expected = read_json(EXPERIMENTS / 'arc-lightning-reflection-cohort/verification.json')
             prior = {(case['team'], case['round']): case for case in expected['cases']}
-            phase13 = replay.read_json(output / 'phase13/dungeon-input.json')['samples']
-            phase14 = replay.read_json(output / 'phase14/cohort-summary.json')['teams']
+            rule = rule_arc()
             counts = Counter()
-            for left, right in zip(phase13, phase14, strict=True):
-                rounds13 = left['bosses']['2140']['mechanics']['arc']['responseRounds']
-                rounds14 = right['bosses']['2140']['mechanics']['arc']['rounds']
-                for wave13, wave14 in zip(rounds13, rounds14, strict=True):
-                    self.assertEqual(wave13, {'round': wave14['round'], **wave14['responseAnalysis']})
-                    counts['rounds'] += 1
-                    counts['incomingDamage'] += len(wave13['damageRefs'])
-                    for candidate in wave13['candidates']:
-                        case = prior.pop((left['id'], wave13['round']))
-                        evidence = candidate['damageDoneEvidence']
-                        self.assertEqual([hit['event'] for hit in evidence['events']],
-                                         [hit['rawEvent'] for hit in case['reflectionDamage']])
-                        self.assertFalse(evidence['ambiguousEvents'])
-                        counts[evidence['status']] += 1
-                        for hit in evidence['events']:
-                            raw = replay.read_json(Path(hit['rawFile']))
-                            for part in hit['jsonPointer'].strip('/').split('/'):
-                                raw = raw[int(part)] if isinstance(raw, list) else raw[part]
-                            self.assertEqual(raw, hit['event'])
+            with patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('Offline replay')):
+                for sample in KR_PLUS24_SAMPLES:
+                    _, loaded = load_kr_pull(sample['id'], 2140)
+                    evidence = analyzer.analyze(loaded, {'title': 'The Council of Tribes'}, rule, effect_cache=cache)
+                    validator.verify_accounting(evidence, loaded[-1], rule)
+                    validator.verify_references(evidence, loaded[-1])
+                    for wave in evidence['rounds']:
+                        response = wave['responseAnalysis']
+                        counts['rounds'] += 1
+                        counts['incomingDamage'] += len(response['damageRefs'])
+                        for candidate in response['candidates']:
+                            case = prior.pop((sample['id'], wave['round']))
+                            dd_evidence = candidate['damageDoneEvidence']
+                            self.assertEqual([hit['event'] for hit in dd_evidence['events']],
+                                             [hit['rawEvent'] for hit in case['reflectionDamage']])
+                            self.assertFalse(dd_evidence['ambiguousEvents'])
+                            counts[dd_evidence['status']] += 1
+                            for hit in dd_evidence['events']:
+                                raw = read_json(Path(hit['rawFile']))
+                                for part in hit['jsonPointer'].strip('/').split('/'):
+                                    raw = raw[int(part)] if isinstance(raw, list) else raw[part]
+                                self.assertEqual(raw, hit['event'])
+            self.assertEqual(client.calls, [])
             self.assertFalse(prior)
             self.assertEqual(counts, {'rounds': 73, 'incomingDamage': 202, 'evidence_found': 17, 'no_evidence': 4})

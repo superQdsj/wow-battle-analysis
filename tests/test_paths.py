@@ -45,13 +45,9 @@ class PathResolutionTests(unittest.TestCase):
         self.assertEqual(paths.resolve('raw', base), base/'raw')
         self.assertEqual(paths.resolve('elsewhere', base), base/'elsewhere')
 
-    def test_every_manifest_reference_is_in_the_layout_or_data_root(self):
+    def test_legacy_layout_targets_live_under_data_root(self):
         layout = paths.legacy_layout()
-        references = [row['raw'] for row in json.loads(paths.GOLDEN_SERPENT_COHORT.read_bytes())]
-        for manifest in (paths.KINGS_REST_PILOT, paths.KINGS_REST_COHORT):
-            references += [ref for row in json.loads(manifest.read_bytes()) for ref in row['pulls'].values()]
-        for reference in references:
-            self.assertTrue(reference in layout or reference.startswith('data/'), reference)
+        self.assertTrue(layout)
         self.assertTrue(all(value.startswith('data/') for value in layout.values()))
         self.assertEqual(len(set(layout.values())), len(layout) - sum(
             entry.get('duplicate', False) for entry in json.loads(paths.DATA_LAYOUT.read_bytes())['entries']))

@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from battle_analysis import boss_cycles, boss_discovery, boss_timeline, paths
 from battle_analysis.events import Pull
-from battle_analysis.pipeline import write_json
+from battle_analysis.paths import write_json
 
 EVENT_ROOT = '/data/reportData/report/events/data/'
 

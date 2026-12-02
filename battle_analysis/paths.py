@@ -1,13 +1,13 @@
 """Repository and data locations.
 
 Every module resolves files through this module instead of building paths from
-``__file__``. Tracked inputs live under ``knowledge/`` and ``cohorts/``; raw WCL
-caches and derived inputs live under the untracked data root.
+``__file__``. Tracked knowledge configurations live under ``knowledge/``; raw
+WCL caches and derived inputs live under the untracked data root.
 
 The data root defaults to ``<repo>/data`` and can be moved with the
 ``WOW_DATA_ROOT`` environment variable, so a git worktree can share one cache.
-Manifest paths that start with ``data/`` resolve against the data root. Paths
-used before Phase 21 resolve through ``knowledge/data-layout.json``.
+Paths starting with ``data/`` resolve against the data root. Historical paths
+used before Phase 21 still resolve through ``knowledge/data-layout.json``.
 """
 import json
 import os
@@ -16,24 +16,18 @@ from pathlib import Path, PurePosixPath
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 KNOWLEDGE = REPO_ROOT/'knowledge'
-COHORTS = REPO_ROOT/'cohorts'
 RESULTS = REPO_ROOT/'results'
 DATA_LAYOUT = KNOWLEDGE/'data-layout.json'
 
 # Tracked knowledge configuration.
-ENCOUNTERS = KNOWLEDGE/'encounters.json'
-SKILL_REVIEWS = KNOWLEDGE/'skill-reviews.json'
-PHASE9_BASELINE = KNOWLEDGE/'phase9-baseline.json'
-DUNGEON_MECHANICS = KNOWLEDGE/'dungeon-mechanics.json'
-DUNGEON_SKILLS = KNOWLEDGE/'dungeon-skills.json'
 BOSS_ABILITIES = KNOWLEDGE/'boss-abilities.json'
-
-# Tracked sample manifests.
-GOLDEN_SERPENT_COHORT = COHORTS/'golden-serpent-plus24.json'
-KINGS_REST_PILOT = COHORTS/'kings-rest-pilot.json'
-KINGS_REST_COHORT = COHORTS/'kings-rest-plus24.json'
+DEFENSIVE_SKILLS = KNOWLEDGE/'defensive-skills.json'
 
 DATA_PREFIX = 'data'
+
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 def data_root():

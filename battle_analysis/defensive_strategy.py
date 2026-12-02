@@ -29,10 +29,10 @@ from tempfile import TemporaryDirectory
 
 from . import buffs, collector, paths, skills
 from .events import Pull
-from .pipeline import write_json
+from .paths import write_json
 
 SCHEMA_VERSION = 1
-SKILLS_FILE = paths.KNOWLEDGE/'defensive-skills.json'
+SKILLS_FILE = paths.DEFENSIVE_SKILLS
 
 PASSIVE_MODES = frozenset({'passive_reactive', 'aura_or_heal'})
 UNIVERSAL_CATEGORIES = frozenset({'consumable', 'racial', 'trinket'})   # castable by anyone who owns them
