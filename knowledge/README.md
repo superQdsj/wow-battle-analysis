@@ -6,7 +6,6 @@
 | --- | --- | --- |
 | `boss-abilities.json` | 多副本 Boss 技能目录与 Wowhead 机制对照（按赛季与 Encounter ID 维护） | `boss_discovery`、`boss_timeline` |
 | `defensive-skills.json` | 多专精 6 大口径防御技能目录（个人减伤、治疗大招、外部减伤、饰品、消耗品、种族技能，经 Wowhead 核验） | `defensive_strategy` |
-| `data-layout.json` | 历史缓存位置到 `data/` 的迁移映射 | `paths`、`tools/migrate_data.py` |
 
 跨技能的证据口径（施法→光环关联时限、百分比减伤吸收分类 `absorb_kind`）维护在 [`battle_analysis/skills.py`](../battle_analysis/skills.py)。
 

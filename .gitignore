@@ -32,7 +32,3 @@ env/
 
 # Generated analysis outputs
 /results/
-
-# Legacy cache locations from before Phase 21 (tools/migrate_data.py moves them into data/)
-/raw/
-.wcl-cache/

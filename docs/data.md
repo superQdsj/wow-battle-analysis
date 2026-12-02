@@ -19,26 +19,11 @@ data/                                   (git 忽略；WOW_DATA_ROOT 可覆盖)
 │   └── drain-fluids/candidates.json    Drain Fluids 响应对照
 ├── derived/                            历史派生数据归档
 ├── attic/                              迁移时发现的逐字节重复目录，保留备查
-└── MIGRATION.json                      迁移日志（tools/migrate_data.py --revert 使用）
+└── MIGRATION.json                      Phase 21 目录迁移日志（历史）
 ```
 
 `results/` 只放可重新生成的分析输出，可以清空。不要把任何流水线的固定输入放进 `results/`。
 
 ## 路径解析规则
 
-`paths.resolve(reference, base)` 按以下顺序解析路径：
-
-1. 以 `data/` 开头的相对路径一律映射到数据根目录（支持 `WOW_DATA_ROOT`）。
-2. 相对 `base` 实际存在的路径直接使用。
-3. 历史路径按 [`knowledge/data-layout.json`](../knowledge/data-layout.json) 映射到 `data/` 下对应位置（兼容旧检出或 `tools/migrate_data.py`）。
-
-## 从旧布局迁移
-
-在早期工作区里切到本分支后，可执行：
-
-```sh
-python3 tools/migrate_data.py            # 预览，每项显示 move / done / conflict / missing
-python3 tools/migrate_data.py --apply    # 逐目录重命名，前后比对内容哈希，写 data/MIGRATION.json
-```
-
-迁移只做目录重命名，不改写文件内容；目标已存在时拒绝覆盖。需要回退时可执行 `python3 tools/migrate_data.py --revert`。
+`paths.resolve(reference, base)`：以 `data/` 开头的相对路径映射到数据根目录（支持 `WOW_DATA_ROOT`），其他相对路径按 `base` 解析，绝对路径原样返回。

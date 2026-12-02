@@ -6,17 +6,14 @@ WCL caches and derived inputs live under the untracked data root.
 
 The data root defaults to ``<repo>/data`` and can be moved with the
 ``WOW_DATA_ROOT`` environment variable, so a git worktree can share one cache.
-Paths starting with ``data/`` resolve against the data root. Historical paths
-used before Phase 21 still resolve through ``knowledge/data-layout.json``.
+Paths starting with ``data/`` resolve against the data root.
 """
 import json
 import os
-from functools import lru_cache
 from pathlib import Path, PurePosixPath
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 KNOWLEDGE = REPO_ROOT/'knowledge'
-DATA_LAYOUT = KNOWLEDGE/'data-layout.json'
 
 # Tracked knowledge configuration.
 BOSS_ABILITIES = KNOWLEDGE/'boss-abilities.json'
@@ -43,57 +40,18 @@ def wcl_cache():
     return data_path('wcl')
 
 
-@lru_cache(maxsize=1)
-def legacy_layout():
-    entries = json.loads(DATA_LAYOUT.read_bytes())['entries']
-    return {entry['legacy']: entry['canonical'] for entry in entries}
-
-
-def _relative_parts(reference):
-    path = Path(reference)
-    if not path.is_absolute():
-        return PurePosixPath(PurePosixPath(*path.parts))
-    try:
-        return PurePosixPath(path.resolve().relative_to(REPO_ROOT).as_posix())
-    except ValueError:
-        pass
-    # Absolute paths recorded by another checkout (for example in
-    # data/derived/phase12-cold/sample-index.json): match a legacy location
-    # by its path components. A bare ``raw`` is too generic to match.
-    parts = PurePosixPath(path.as_posix()).parts
-    matches = [(len(legacy_parts), index) for legacy in legacy_layout()
-               for legacy_parts in [PurePosixPath(legacy).parts]
-               if len(legacy_parts) > 1
-               for index in range(1, len(parts) - len(legacy_parts) + 1)
-               if parts[index:index + len(legacy_parts)] == legacy_parts]
-    if not matches:
-        return None
-    _, index = max(matches)
-    return PurePosixPath(*parts[index:])
-
-
 def resolve(reference, base=REPO_ROOT):
     """Resolve a manifest or recorded path to the directory on disk.
 
-    A relative ``data/...`` path always maps to the data root. Otherwise a path
-    that exists as given (relative to ``base``) wins, so a manifest can point at
-    its own raw pages or at an older checkout, and pre-Phase 21 locations map
-    through the data layout. Unknown paths are returned relative to ``base``.
+    A relative ``data/...`` path maps to the data root; any other relative path
+    is taken relative to ``base``. Absolute paths are returned unchanged.
     """
-    if not Path(reference).is_absolute() and Path(reference).parts[:1] == (DATA_PREFIX,):
-        return data_root().joinpath(*Path(reference).parts[1:])
-    literal = Path(reference) if Path(reference).is_absolute() else Path(base)/reference
-    if literal.exists():
-        return literal
-    relative = _relative_parts(reference)
-    if relative is None:
-        return Path(reference)
-    layout = legacy_layout()
-    for depth in range(len(relative.parts), 0, -1):
-        prefix = PurePosixPath(*relative.parts[:depth]).as_posix()
-        if prefix in layout:
-            return resolve(PurePosixPath(layout[prefix], *relative.parts[depth:]))
-    return literal
+    path = Path(reference)
+    if path.is_absolute():
+        return path
+    if path.parts[:1] == (DATA_PREFIX,):
+        return data_root().joinpath(*path.parts[1:])
+    return Path(base)/path
 
 
 def display(path):

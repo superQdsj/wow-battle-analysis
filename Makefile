@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: test regress accept migrate-preview clean blueprint
+.PHONY: test regress accept clean blueprint
 
 # Development: missing caches skip tests and checks, and are reported.
 test:
@@ -13,9 +13,6 @@ regress:
 accept:
 	$(PYTHON) tools/run_tests.py --strict
 	$(PYTHON) tools/regress.py --strict
-
-migrate-preview:
-	$(PYTHON) tools/migrate_data.py
 
 clean:
 	find . -name __pycache__ -type d -prune -not -path './data/*' -exec rm -rf {} +
