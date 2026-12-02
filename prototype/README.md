@@ -6,7 +6,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [golden-serpent-wireframe.md](golden-serpent-wireframe.md) | **Skill 范本 A（单阶段规整循环 Boss）**：诸王之眠 · 黄金巨蛇 |
+| [golden-serpent-wireframe.md](golden-serpent-wireframe.md) | **Skill 范本 A（单阶段规整循环 Boss）**：诸王之眠 · 黄金风蛇 |
 | [council-of-tribes-wireframe.md](council-of-tribes-wireframe.md) | **Skill 范本 B（多阶段返场 + 逃课 + 打断 Boss）**：诸王之眠 · 部族议会 |
 | [tech_radar.py](tech_radar.py) | **玩家技能倒推 Boss 机制雷达**：直接从逃课/规避技与硬吃/抬血技倒推 11 Boss 高层门道，产物输出至 `results/tech-radar/`（不入 Git，随时重跑） |
 
@@ -17,9 +17,10 @@
 3. **图文各司其职**：技能轮次、压力高低区分、个人减伤与治疗手牌对照留开放式 `[UI]` 占位框给后续前端发挥，文字绝不重复图表内容。
 4. **结构随 Boss 复杂度自然伸缩**：本原则是文风与表达宗旨，不是固定填空模板；复杂多阶段 Boss 按真实致死点自然展开。
 
-## 复现门道雷达
+## 复现门道雷达与技能反查
 
 ```sh
-python3 prototype/tech_radar.py
-# 生成 results/tech-radar/tech-radar-11bosses.md（零数字语义线索单）与 .json（原始审计档案）
+python3 prototype/tech_radar.py                 # 扫描 11 Boss -> results/tech-radar/（全中文 + spell:ID）
+python3 prototype/tech_radar.py --query 23920   # 按 Spell ID / 中文名 / 英文名 / 专精反查全副本用法
+python3 prototype/tech_radar.py --boss 2140     # 只吐出单个 Boss 的纯净语义线索单
 ```

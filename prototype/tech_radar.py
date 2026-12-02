@@ -3,15 +3,24 @@
 
 Two-layer output design (written to `results/tech-radar/`, gitignored):
 - `results/tech-radar/tech-radar-11bosses.json`: Full raw counts, pull coverage, spec-present
-  pull counts, durations, and party-hit distributions for auditing & debugging.
+  pull counts, durations, party-hit distributions, and canonical Spell IDs for auditing & querying.
 - `results/tech-radar/tech-radar-11bosses.md`: Clean semantic brief for downstream guide-writing
-  agents — zero raw stats or durations, only discrete prevalence tiers ([主流] / [常见]),
-  verified bypass outcomes, hard-soak pressure waves, phase shifts, combos, and stance dances.
+  agents — 100% Chinese + canonical `spell:ID` anchors, zero raw stats or durations, only
+  discrete prevalence tiers ([主流] / [常见]), verified bypass outcomes, hard-soak pressure waves,
+  phase shifts, combos, and stance dances.
+
+CLI usage:
+- `python3 prototype/tech_radar.py`                  # scan all 11 bosses -> JSON + MD
+- `python3 prototype/tech_radar.py --query 23920`    # reverse-lookup any Spell ID / skill / spec
+- `python3 prototype/tech_radar.py --query 法术反射` # reverse-lookup by Chinese or English name
+- `python3 prototype/tech_radar.py --boss 2139`      # print clean single-boss slice to stdout
 """
 
 from __future__ import annotations
 
+import argparse
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
@@ -105,6 +114,21 @@ def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def spell_anchor(name_zh: str, spell_id: int | None) -> str:
+    return f"{name_zh} (spell:{spell_id})" if spell_id else name_zh
+
+
+def primary_skill_spell_id(skill: dict[str, Any]) -> int | None:
+    m = re.search(r"spell=(\d+)", skill.get("wowheadUrl") or "")
+    if m:
+        return int(m.group(1))
+    for field in ("castSpellIds", "auraSpellIds", "healSpellIds", "absorbSpellIds"):
+        vals = skill.get(field) or []
+        if vals:
+            return int(vals[0])
+    return None
+
+
 def phase_of(phases: list[dict[str, Any]], off_ms: float) -> int:
     for ph in phases:
         if ph["startOffsetMs"] <= off_ms <= ph["endOffsetMs"] + 500:
@@ -132,6 +156,15 @@ def scan_all_bosses() -> dict[str, Any]:
         s["key"]: s
         for s in load_json(ROOT / "knowledge" / "defensive-skills.json")["skills"]
     }
+    def_skill_id_by_key: dict[str, int | None] = {
+        k: primary_skill_spell_id(s) for k, s in def_skills_kb.items()
+    }
+    def_skill_zh_by_key: dict[str, str] = {
+        k: s.get("nameZh") or s.get("name") or k for k, s in def_skills_kb.items()
+    }
+    probe_id_by_key: dict[str, int] = {
+        pr["key"]: sid for sid, pr in BYPASS_PROBES.items()
+    }
 
     # Spec pull counts per encounter (for accurate spec-adjusted prevalence!)
     spec_pulls_by_enc: dict[int, dict[str, int]] = defaultdict(dict)
@@ -157,20 +190,51 @@ def scan_all_bosses() -> dict[str, Any]:
         enc_name = t["encounterName"]
         pulls = t["pulls"]
         enc_kb = kb.get(str(enc_id), {})
+        enc_name_zh = enc_kb.get("nameZh") or enc_name
+        dungeon_zh_resolved = enc_kb.get("dungeonZh") or dungeon_zh
         ab_kb = enc_kb.get("abilities", {})
         spec_pull_counts = spec_pulls_by_enc.get(enc_id, {})
 
         spell_to_ab: dict[int, str] = {}
-        ab_names: dict[str, str] = {}
+        ab_names_en: dict[str, str] = {}
+        ab_names_zh: dict[str, str] = {}
+        ab_spell_ids: dict[str, int | None] = {}
+        trash_by_name_lower: dict[str, tuple[int, str, str]] = {}
+
         for ab_key, ab_info in ab_kb.items():
-            ab_names[ab_key] = ab_info.get("canonicalName", ab_key)
+            ab_names_en[ab_key] = ab_info.get("canonicalName", ab_key)
+            ab_names_zh[ab_key] = ab_info.get("nameZh") or ab_info.get("canonicalName", ab_key)
+            prim_id = ab_info.get("primarySpellId")
+            if prim_id is None:
+                ids = ab_info.get("anchorSpellIds") or ab_info.get("spellIds") or []
+                prim_id = ids[0] if ids else None
+            ab_spell_ids[ab_key] = prim_id
             for sid in ab_info.get("spellIds", []):
                 spell_to_ab[sid] = ab_key
+
         for sid_str, tr in enc_kb.get("knownTrashAbilities", {}).items():
             sid = int(sid_str)
-            k = f"trash:{tr['name']}"
+            tr_en = tr["name"]
+            tr_zh = tr.get("nameZh") or tr_en
+            k = f"trash:{tr_en}"
             spell_to_ab[sid] = k
-            ab_names[k] = f"[同拉小怪] {tr['name']}"
+            ab_names_en[k] = f"[同拉小怪] {tr_en}"
+            ab_names_zh[k] = f"[同拉小怪] {tr_zh}"
+            ab_spell_ids[k] = sid
+            trash_by_name_lower.setdefault(tr_en.casefold(), (sid, tr_en, tr_zh))
+
+        def resolve_ability(ab_k: str) -> tuple[str, str, int | None]:
+            if ab_k in ab_names_zh:
+                return ab_names_zh[ab_k], ab_names_en.get(ab_k, ab_k), ab_spell_ids.get(ab_k)
+            if ab_k.startswith("npc:"):
+                parts = ab_k.split(":", 2)
+                if len(parts) == 3:
+                    raw_nm = parts[2].casefold()
+                    if raw_nm in trash_by_name_lower:
+                        sid, tr_en, tr_zh = trash_by_name_lower[raw_nm]
+                        return f"[同拉小怪] {tr_zh}", f"[同拉小怪] {tr_en}", sid
+                    return f"[同拉小怪] {parts[2]}", ab_k, None
+            return ab_k, ab_k, None
 
         # Pass 1: Load pull streams & compute baseline party-hit distribution per ability
         # (so we NEVER mislabel a 100%-dodged frontal or 100%-interrupted cast as a "0-hit cancel"!)
@@ -395,7 +459,7 @@ def scan_all_bosses() -> dict[str, Any]:
 
         # Hard-soak clusters, externals, combos, stance dances
         hard_soak_by_ab: dict[tuple[int, str], Counter[str]] = defaultdict(Counter)
-        ext_targets_by_ab: dict[tuple[int, str], Counter[str]] = defaultdict(Counter)
+        ext_targets_by_ab: dict[tuple[int, str], Counter[tuple[str, str]]] = defaultdict(Counter)
         co_cast_combos: dict[tuple[int, str], Counter[tuple[str, str]]] = defaultdict(Counter)
         stance_dances: dict[tuple[int, str], list[float]] = defaultdict(list)
         by_pull_actor_ab: dict[tuple[str, int, int, str], list[tuple[float, str]]] = defaultdict(list)
@@ -407,19 +471,18 @@ def scan_all_bosses() -> dict[str, Any]:
             ph = prim.get("phaseIndex") or 1
             ab_k = prim.get("abilityKey")
             sk_key = e["skillKey"]
-            sk_zh = e.get("skillNameZh") or e.get("skillName")
             subcat = def_skills_kb.get(sk_key, {}).get("subCategory", "")
             if subcat in HARD_SOAK_SUBCATS or e.get("category") in ("healer_cd", "external"):
-                hard_soak_by_ab[(ph, ab_k)][sk_zh] += 1
+                hard_soak_by_ab[(ph, ab_k)][sk_key] += 1
             if e.get("category") == "external":
                 for r in e.get("recipients") or []:
                     r_spec = zh_spec(f"{r['class']}:{r['spec']}")
-                    ext_targets_by_ab[(ph, ab_k)][f"{sk_zh}→{r_spec}"] += 1
+                    ext_targets_by_ab[(ph, ab_k)][(sk_key, r_spec)] += 1
             if sk_key == "defensive_stance":
                 dur_ms = (e.get("aura") or {}).get("durationMs")
                 if dur_ms and dur_ms <= 5000:
                     stance_dances[(ph, ab_k)].append(dur_ms / 1000.0)
-            by_pull_actor_ab[(e["pullId"], e["caster"]["id"], ph, ab_k)].append((e["useOffsetMs"] / 1000.0, sk_zh))
+            by_pull_actor_ab[(e["pullId"], e["caster"]["id"], ph, ab_k)].append((e["useOffsetMs"] / 1000.0, sk_key))
 
         for (_pid, _aid, ph, ab_k), uses in by_pull_actor_ab.items():
             if len(uses) < 2:
@@ -458,13 +521,17 @@ def scan_all_bosses() -> dict[str, Any]:
                 tier = "偶发"
 
             durs = [r["durS"] for r in recs if r["durS"] is not None]
+            ab_zh, ab_en, ab_sid = resolve_ability(ab_k)
             bypass_findings.append(
                 {
                     "phase": ph,
                     "abilityKey": ab_k,
-                    "abilityName": ab_names.get(ab_k, ab_k),
+                    "abilityName": ab_en,
+                    "abilityNameZh": ab_zh,
+                    "abilitySpellId": ab_sid,
                     "probeKey": pr_key,
                     "probeZh": recs[0]["probeZh"],
+                    "probeSpellId": probe_id_by_key.get(pr_key),
                     "outcomeKey": outcome,
                     "outcomeZh": OUTCOME_ZH[outcome],
                     "tier": tier,
@@ -489,16 +556,36 @@ def scan_all_bosses() -> dict[str, Any]:
             if total_uses < max(3, len(pulls)):
                 continue
             intensity = "核心高压" if avg_per_pull >= 6.0 else "常规高压"
+            ab_zh, ab_en, ab_sid = resolve_ability(ab_k)
             hard_soak_findings.append(
                 {
                     "phase": ph,
                     "abilityKey": ab_k,
-                    "abilityName": ab_names.get(ab_k, ab_k),
+                    "abilityName": ab_en,
+                    "abilityNameZh": ab_zh,
+                    "abilitySpellId": ab_sid,
                     "intensity": intensity,
                     "totalHardSoakUses": total_uses,
                     "avgPerPull": round(avg_per_pull, 1),
-                    "topSkills": [[k, v] for k, v in sk_cnt.most_common(5)],
-                    "topExternals": [[k, v] for k, v in ext_targets_by_ab[(ph, ab_k)].most_common(3)],
+                    "topSkills": [
+                        {
+                            "skillKey": sk,
+                            "nameZh": def_skill_zh_by_key.get(sk, sk),
+                            "spellId": def_skill_id_by_key.get(sk),
+                            "count": v,
+                        }
+                        for sk, v in sk_cnt.most_common(5)
+                    ],
+                    "topExternals": [
+                        {
+                            "skillKey": sk,
+                            "nameZh": def_skill_zh_by_key.get(sk, sk),
+                            "spellId": def_skill_id_by_key.get(sk),
+                            "targetSpecZh": r_sp,
+                            "count": v,
+                        }
+                        for (sk, r_sp), v in ext_targets_by_ab[(ph, ab_k)].most_common(3)
+                    ],
                 }
             )
 
@@ -516,24 +603,39 @@ def scan_all_bosses() -> dict[str, Any]:
             hard_phs = sorted(ab_phases_hard[ab_k] - ab_phases_cancel[ab_k])
             cancel_phs = sorted(ab_phases_cancel[ab_k])
             if hard_phs and cancel_phs:
+                ab_zh, ab_en, ab_sid = resolve_ability(ab_k)
                 phase_shifts.append(
                     {
-                        "abilityName": ab_names.get(ab_k, ab_k),
+                        "abilityKey": ab_k,
+                        "abilityName": ab_en,
+                        "abilityNameZh": ab_zh,
+                        "abilitySpellId": ab_sid,
                         "hardPhases": hard_phs,
                         "cancelPhases": cancel_phs,
                     }
                 )
 
-        # Co-cast combos (require >= 3 occurrences & >= 35% of pulls to avoid 1-off noise)
+        # Co-cast combos (require >= 3 occurrences & >= 40% of pulls to avoid 1-off noise)
         combos_out = []
         for (ph, ab_k), pcnt in co_cast_combos.items():
+            ab_zh, ab_en, ab_sid = resolve_ability(ab_k)
             for pair, cnt in pcnt.most_common(3):
                 if cnt >= max(3, round(len(pulls) * 0.4)):
                     combos_out.append(
                         {
                             "phase": ph,
-                            "abilityName": ab_names.get(ab_k, ab_k),
-                            "pair": list(pair),
+                            "abilityKey": ab_k,
+                            "abilityName": ab_en,
+                            "abilityNameZh": ab_zh,
+                            "abilitySpellId": ab_sid,
+                            "pair": [
+                                {
+                                    "skillKey": sk,
+                                    "nameZh": def_skill_zh_by_key.get(sk, sk),
+                                    "spellId": def_skill_id_by_key.get(sk),
+                                }
+                                for sk in pair
+                            ],
                             "count": cnt,
                         }
                     )
@@ -543,10 +645,16 @@ def scan_all_bosses() -> dict[str, Any]:
         dances_out = []
         for (ph, ab_k), durs in stance_dances.items():
             if len(durs) >= 4:
+                ab_zh, ab_en, ab_sid = resolve_ability(ab_k)
                 dances_out.append(
                     {
                         "phase": ph,
-                        "abilityName": ab_names.get(ab_k, ab_k),
+                        "abilityKey": ab_k,
+                        "abilityName": ab_en,
+                        "abilityNameZh": ab_zh,
+                        "abilitySpellId": ab_sid,
+                        "skillKey": "defensive_stance",
+                        "skillSpellId": def_skill_id_by_key.get("defensive_stance"),
                         "count": len(durs),
                         "medianDurS": round(median(durs), 2),
                     }
@@ -555,9 +663,10 @@ def scan_all_bosses() -> dict[str, Any]:
 
         boss_reports.append(
             {
-                "dungeon": dungeon_zh,
+                "dungeon": dungeon_zh_resolved,
                 "encounterId": enc_id,
                 "encounterName": enc_name,
+                "encounterNameZh": enc_name_zh,
                 "pullCount": len(pulls),
                 "phaseMinHpMedian": {
                     str(ph): round(median(vals), 1)
@@ -580,12 +689,95 @@ def scan_all_bosses() -> dict[str, Any]:
     return {"totalBosses": len(boss_reports), "bosses": boss_reports}
 
 
+def render_boss_section_md(b: dict[str, Any]) -> list[str]:
+    """Render one Boss into clean zero-number semantic markdown with Spell ID anchors."""
+    lines: list[str] = []
+    all_phases = set(int(k) for k in b["phasePressureTier"])
+    all_phases.update(f["phase"] for f in b["bypassFindings"] if f["tier"] in ("主流", "常见"))
+    all_phases.update(h["phase"] for h in b["hardSoakFindings"])
+    multi_phase = len(all_phases) > 1
+
+    ph_str = " / ".join(f"P{ph} {tier}" for ph, tier in b["phasePressureTier"].items())
+    lines.append(f"### {b['encounterNameZh']}（ID:{b['encounterId']} · {ph_str}）")
+    lines.append("")
+
+    # Bypass clues (only 主流 / 常见, zero raw stats!)
+    main_bypass = [f for f in b["bypassFindings"] if f["tier"] in ("主流", "常见")]
+    lines.append("**逃课 / 规避门道**")
+    if main_bypass:
+        seen = set()
+        for f in main_bypass:
+            dk = (f["phase"], f["probeKey"], f["abilityKey"])
+            if dk in seen:
+                continue
+            seen.add(dk)
+            casters_zh = "、".join(zh_spec(c) for c, _n in f["topCasters"])
+            tgt_note = ""
+            if f["probeKey"] == "blessing_of_protection":
+                tgts_zh = "、".join(zh_spec(t) for t, _n in f["topTargets"])
+                tgt_note = f"（主要给：{tgts_zh}）"
+            ph_prefix = f"P{f['phase']} " if multi_phase else ""
+            probe_ref = spell_anchor(f["probeZh"], f.get("probeSpellId"))
+            ab_ref = spell_anchor(f["abilityNameZh"], f.get("abilitySpellId"))
+            lines.append(
+                f"- `[{f['tier']}]` {ph_prefix}{casters_zh}「{probe_ref}」→「{ab_ref}」：{f['outcomeZh']}{tgt_note}"
+            )
+    else:
+        lines.append("- 无明显逃课技，以常规减伤与治疗抬血为主")
+    lines.append("")
+
+    # Hard-soak waves (zero raw counts!)
+    lines.append("**硬吃高压波次**")
+    if b["hardSoakFindings"]:
+        for h in b["hardSoakFindings"][:4]:
+            ph_prefix = f"P{h['phase']} " if multi_phase else ""
+            ab_ref = spell_anchor(h["abilityNameZh"], h.get("abilitySpellId"))
+            sks = "、".join(spell_anchor(s["nameZh"], s.get("spellId")) for s in h["topSkills"][:4])
+            ext_list = [
+                f"{spell_anchor(x['nameZh'], x.get('spellId'))}→{x['targetSpecZh']}"
+                for x in h["topExternals"][:2]
+            ]
+            ext_note = f"｜外置倾斜：{'、'.join(ext_list)}" if ext_list else ""
+            lines.append(
+                f"- `[{h['intensity']}]` {ph_prefix}「{ab_ref}」：主交 {sks}{ext_note}"
+            )
+    else:
+        lines.append("- 无明显扎堆硬吃波次")
+    lines.append("")
+
+    # Extra verified tech (phase shifts, co-cast combos, 3s stance dances)
+    extras = []
+    for ps in b["phaseShifts"]:
+        hp = "/".join(f"P{x}" for x in ps["hardPhases"])
+        cp = "/".join(f"P{x}" for x in ps["cancelPhases"])
+        ab_ref = spell_anchor(ps["abilityNameZh"], ps.get("abilitySpellId"))
+        extras.append(f"跨阶段换打法：「{ab_ref}」在 {hp} 为硬吃，到 {cp} 改为免疫单消")
+    for c in b["coCastCombos"][:3]:
+        ph_prefix = f"P{c['phase']} " if multi_phase else ""
+        ab_ref = spell_anchor(c["abilityNameZh"], c.get("abilitySpellId"))
+        p0 = spell_anchor(c["pair"][0]["nameZh"], c["pair"][0].get("spellId"))
+        p1 = spell_anchor(c["pair"][1]["nameZh"], c["pair"][1].get("spellId"))
+        extras.append(f"双牌绑定：{ph_prefix}{p0} + {p1} @「{ab_ref}」")
+    for d in b["stanceDances"][:2]:
+        ph_prefix = f"P{d['phase']} " if multi_phase else ""
+        ab_ref = spell_anchor(d["abilityNameZh"], d.get("abilitySpellId"))
+        st_ref = spell_anchor("防御姿态", d.get("skillSpellId"))
+        extras.append(f"3 秒短切防姿舞（{st_ref}）：{ph_prefix}「{ab_ref}」")
+    if extras:
+        lines.append("**连招与打法切换**")
+        for ex in extras:
+            lines.append(f"- {ex}")
+        lines.append("")
+
+    return lines
+
+
 def render_writer_brief_md(data: dict[str, Any]) -> str:
     """Clean, zero-number semantic brief for downstream guide-writing agents."""
     lines = [
         "# 11 Boss 高层门道线索单（供攻略写作使用）",
         "",
-        "> 仅保留经实证的主流与常见门道（偶发单次噪音已滤除，原始统计与持续时间留存于同名 JSON）。",
+        "> 全中文 + 主 `spell:ID` 锚点，仅保留经实证的主流与常见门道（偶发单次噪音已滤除，原始统计留存于同名 JSON）。",
         "",
     ]
     cur_dungeon = None
@@ -594,80 +786,129 @@ def render_writer_brief_md(data: dict[str, Any]) -> str:
             cur_dungeon = b["dungeon"]
             lines.append(f"## {cur_dungeon}")
             lines.append("")
-
-        ph_str = " / ".join(f"P{ph} {tier}" for ph, tier in b["phasePressureTier"].items())
-        lines.append(f"### {b['encounterName']}（{ph_str}）")
-        lines.append("")
-
-        # Bypass clues (only 主流 / 常见, zero raw stats!)
-        main_bypass = [f for f in b["bypassFindings"] if f["tier"] in ("主流", "常见")]
-        lines.append("**逃课 / 规避门道**")
-        if main_bypass:
-            # Deduplicate same (phase, probeKey, abilityKey) keeping highest priority outcome
-            seen = set()
-            for f in main_bypass:
-                dk = (f["phase"], f["probeKey"], f["abilityKey"])
-                if dk in seen:
-                    continue
-                seen.add(dk)
-                casters_zh = "、".join(zh_spec(c) for c, _n in f["topCasters"])
-                tgt_note = ""
-                if f["probeKey"] == "blessing_of_protection":
-                    tgts_zh = "、".join(zh_spec(t) for t, _n in f["topTargets"])
-                    tgt_note = f"（主要给：{tgts_zh}）"
-                ph_prefix = f"P{f['phase']} " if len(b["phasePressureTier"]) > 1 else ""
-                lines.append(
-                    f"- `[{f['tier']}]` {ph_prefix}{casters_zh}「{f['probeZh']}」→ `{f['abilityName']}`：{f['outcomeZh']}{tgt_note}"
-                )
-        else:
-            lines.append("- 无明显逃课技，以常规减伤与治疗抬血为主")
-        lines.append("")
-
-        # Hard-soak waves (zero raw counts!)
-        lines.append("**硬吃高压波次**")
-        if b["hardSoakFindings"]:
-            for h in b["hardSoakFindings"][:4]:
-                ph_prefix = f"P{h['phase']} " if len(b["phasePressureTier"]) > 1 else ""
-                sks = "、".join(k for k, _v in h["topSkills"][:4])
-                ext_list = [k for k, _v in h["topExternals"][:2]]
-                ext_note = f"｜外置倾斜：{'、'.join(ext_list)}" if ext_list else ""
-                lines.append(
-                    f"- `[{h['intensity']}]` {ph_prefix}`{h['abilityName']}`：主交 {sks}{ext_note}"
-                )
-        else:
-            lines.append("- 无明显扎堆硬吃波次")
-        lines.append("")
-
-        # Extra verified tech (phase shifts, co-cast combos, 3s stance dances)
-        extras = []
-        for ps in b["phaseShifts"]:
-            hp = "/".join(f"P{x}" for x in ps["hardPhases"])
-            cp = "/".join(f"P{x}" for x in ps["cancelPhases"])
-            extras.append(f"跨阶段换打法：`{ps['abilityName']}` 在 {hp} 为硬吃，到 {cp} 改为免疫单消")
-        for c in b["coCastCombos"][:3]:
-            ph_prefix = f"P{c['phase']} " if len(b["phasePressureTier"]) > 1 else ""
-            extras.append(f"双牌绑定：{ph_prefix}{c['pair'][0]} + {c['pair'][1]} @ `{c['abilityName']}`")
-        for d in b["stanceDances"][:2]:
-            ph_prefix = f"P{d['phase']} " if len(b["phasePressureTier"]) > 1 else ""
-            extras.append(f"3 秒短切防姿舞：{ph_prefix}`{d['abilityName']}`")
-        if extras:
-            lines.append("**连招与打法切换**")
-            for ex in extras:
-                lines.append(f"- {ex}")
-            lines.append("")
-
+        lines.extend(render_boss_section_md(b))
     return "\n".join(lines) + "\n"
 
 
+def query_radar(data: dict[str, Any], term: str) -> str:
+    """Reverse-lookup any Spell ID, Chinese/English skill name, or spec across all bosses."""
+    q = term.strip()
+    q_low = q.casefold()
+    q_int = int(q) if q.isdigit() else None
+
+    def match_spell(sid: int | None, *names: str | None) -> bool:
+        if q_int is not None and sid == q_int:
+            return True
+        return any(n and q_low in n.casefold() for n in names)
+
+    hits: list[str] = []
+    for b in data["bosses"]:
+        boss_tag = f"{b['dungeon']} · {b['encounterNameZh']} ({b['encounterId']})"
+        boss_lines: list[str] = []
+        multi_phase = len(set(int(k) for k in b["phasePressureTier"]) | {f["phase"] for f in b["bypassFindings"]} | {h["phase"] for h in b["hardSoakFindings"]}) > 1
+
+        seen = set()
+        for f in b["bypassFindings"]:
+            if f["tier"] not in ("主流", "常见"):
+                continue
+            dk = (f["phase"], f["probeKey"], f["abilityKey"])
+            if dk in seen:
+                continue
+            casters_zh = [zh_spec(c) for c, _n in f["topCasters"]]
+            casters_en = [c for c, _n in f["topCasters"]]
+            if (
+                match_spell(f.get("probeSpellId"), f.get("probeZh"), f.get("probeKey"))
+                or match_spell(f.get("abilitySpellId"), f.get("abilityNameZh"), f.get("abilityName"), f.get("abilityKey"))
+                or any(q_low in s.casefold() for s in casters_zh + casters_en)
+            ):
+                seen.add(dk)
+                ph_prefix = f"P{f['phase']} " if multi_phase else ""
+                p_ref = spell_anchor(f["probeZh"], f.get("probeSpellId"))
+                a_ref = spell_anchor(f["abilityNameZh"], f.get("abilitySpellId"))
+                boss_lines.append(f"  - `[逃课/{f['tier']}]` {ph_prefix}{'、'.join(casters_zh)}「{p_ref}」→「{a_ref}」：{f['outcomeZh']}")
+
+        for h in b["hardSoakFindings"]:
+            ab_hit = match_spell(h.get("abilitySpellId"), h.get("abilityNameZh"), h.get("abilityName"), h.get("abilityKey"))
+            sk_hit = any(match_spell(s.get("spellId"), s.get("nameZh"), s.get("skillKey")) for s in h["topSkills"])
+            ext_hit = any(
+                match_spell(x.get("spellId"), x.get("nameZh"), x.get("skillKey"), x.get("targetSpecZh"))
+                for x in h["topExternals"]
+            )
+            if ab_hit or sk_hit or ext_hit:
+                ph_prefix = f"P{h['phase']} " if multi_phase else ""
+                a_ref = spell_anchor(h["abilityNameZh"], h.get("abilitySpellId"))
+                sks = "、".join(spell_anchor(s["nameZh"], s.get("spellId")) for s in h["topSkills"][:4])
+                boss_lines.append(f"  - `[硬吃/{h['intensity']}]` {ph_prefix}「{a_ref}」：主交 {sks}")
+
+        for c in b["coCastCombos"]:
+            if (
+                match_spell(c.get("abilitySpellId"), c.get("abilityNameZh"), c.get("abilityName"))
+                or any(match_spell(p.get("spellId"), p.get("nameZh"), p.get("skillKey")) for p in c["pair"])
+            ):
+                ph_prefix = f"P{c['phase']} " if multi_phase else ""
+                p0 = spell_anchor(c["pair"][0]["nameZh"], c["pair"][0].get("spellId"))
+                p1 = spell_anchor(c["pair"][1]["nameZh"], c["pair"][1].get("spellId"))
+                a_ref = spell_anchor(c["abilityNameZh"], c.get("abilitySpellId"))
+                boss_lines.append(f"  - `[双牌绑定]` {ph_prefix}{p0} + {p1} @「{a_ref}」")
+
+        for d in b["stanceDances"]:
+            if (
+                match_spell(d.get("abilitySpellId"), d.get("abilityNameZh"), d.get("abilityName"))
+                or match_spell(d.get("skillSpellId"), "防御姿态", "defensive_stance", "防姿")
+            ):
+                ph_prefix = f"P{d['phase']} " if multi_phase else ""
+                a_ref = spell_anchor(d["abilityNameZh"], d.get("abilitySpellId"))
+                boss_lines.append(f"  - `[防姿舞]` {ph_prefix}「{a_ref}」")
+
+        if boss_lines:
+            hits.append(f"**{boss_tag}**")
+            hits.extend(boss_lines)
+
+    if not hits:
+        return f"未找到与 `{term}` 匹配的已实证门道。\n"
+    return f"# 反查结果：`{term}`\n\n" + "\n".join(hits) + "\n"
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Skill-to-Mechanic Tech Radar & Reverse Lookup")
+    parser.add_argument("--query", help="按 Spell ID、中文/英文技能名或专精反查全部 Boss 门道")
+    parser.add_argument("--boss", help="按 Encounter ID 或中文/英文名只输出单个 Boss 的纯净线索单")
+    parser.add_argument("--rescan", action="store_true", help="强制重扫全部 11 Boss 缓存")
+    args = parser.parse_args()
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    res = scan_all_bosses()
     jp = OUT_DIR / "tech-radar-11bosses.json"
     mp = OUT_DIR / "tech-radar-11bosses.md"
-    jp.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    mp.write_text(render_writer_brief_md(res), encoding="utf-8")
-    print(f"Wrote {jp.relative_to(ROOT)} ({jp.stat().st_size:,} bytes)")
-    print(f"Wrote {mp.relative_to(ROOT)} ({mp.stat().st_size:,} bytes)")
+
+    need_scan = args.rescan or (not args.query and not args.boss) or not jp.exists()
+    if need_scan:
+        res = scan_all_bosses()
+        jp.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        mp.write_text(render_writer_brief_md(res), encoding="utf-8")
+        if not args.query and not args.boss:
+            print(f"Wrote {jp.relative_to(ROOT)} ({jp.stat().st_size:,} bytes)")
+            print(f"Wrote {mp.relative_to(ROOT)} ({mp.stat().st_size:,} bytes)")
+            return
+    else:
+        res = load_json(jp)
+
+    if args.boss:
+        bq = args.boss.strip().casefold()
+        matched = [
+            b for b in res["bosses"]
+            if str(b["encounterId"]) == bq
+            or bq in b["encounterNameZh"].casefold()
+            or bq in b["encounterName"].casefold()
+        ]
+        if not matched:
+            print(f"未找到 Boss: {args.boss}")
+            return
+        for b in matched:
+            print("\n".join(render_boss_section_md(b)))
+        return
+
+    if args.query:
+        print(query_radar(res, args.query), end="")
 
 
 if __name__ == "__main__":

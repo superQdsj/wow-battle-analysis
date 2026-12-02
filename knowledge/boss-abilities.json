@@ -4,7 +4,9 @@
   "encounters": {
     "2139": {
       "name": "The Golden Serpent",
+      "nameZh": "黄金风蛇",
       "dungeon": "Kings' Rest",
+      "dungeonZh": "诸王之眠",
       "journalUrl": "https://www.wowhead.com/guide/midnight/kings-rest-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         135322
@@ -18,6 +20,9 @@
       "abilities": {
         "spit_gold": {
           "canonicalName": "Spit Gold",
+          "nameZh": "吐金",
+          "primarySpellId": 265773,
+          "icon": "ability_creature_amber_01",
           "spellIds": [
             265773,
             1306736,
@@ -39,6 +44,9 @@
         },
         "molten_gold": {
           "canonicalName": "Molten Gold",
+          "nameZh": "熔化的黄金",
+          "primarySpellId": 265914,
+          "icon": "ability_creature_amber_02",
           "spellIds": [
             265914
           ],
@@ -50,6 +58,9 @@
         },
         "tail_thrash": {
           "canonicalName": "Tail Thrash",
+          "nameZh": "甩尾",
+          "primarySpellId": 265910,
+          "icon": "ability_hunter_pet_windserpent",
           "spellIds": [
             265910
           ],
@@ -63,6 +74,9 @@
         },
         "serpentine_gust": {
           "canonicalName": "Serpentine Gust",
+          "nameZh": "蛇之风",
+          "primarySpellId": 1311987,
+          "icon": "ability_skyreach_four_wind",
           "spellIds": [
             1311987,
             1311988
@@ -81,6 +95,9 @@
         },
         "lucres_call": {
           "canonicalName": "Lucre's Call",
+          "nameZh": "卢彻的召唤",
+          "primarySpellId": 265923,
+          "icon": "spell_holy_purifyingpower",
           "spellIds": [
             265923
           ],
@@ -97,6 +114,7 @@
         },
         "animated_gold": {
           "canonicalName": "Animated Gold",
+          "nameZh": "活性黄金",
           "spellIds": [],
           "npcIds": [
             135406
@@ -108,6 +126,9 @@
         },
         "luster": {
           "canonicalName": "Luster",
+          "nameZh": "金光闪闪",
+          "primarySpellId": 265991,
+          "icon": "inv_misc_gem_pearl_04",
           "spellIds": [
             265991
           ],
@@ -121,17 +142,23 @@
       "knownTrashAbilities": {
         "270003": {
           "name": "Suppression Slam",
+          "nameZh": "压制猛击",
+          "icon": "ability_golemthunderclap",
           "sourceNpcGameId": 133935
         },
         "1310755": {
           "name": "Heavy Slams",
+          "nameZh": "重力猛击",
+          "icon": "inv_11_arenaboss_conductionslam",
           "sourceNpcGameId": 133935
         }
       }
     },
     "2142": {
       "name": "Mchimba the Embalmer",
+      "nameZh": "殓尸者姆沁巴",
       "dungeon": "Kings' Rest",
+      "dungeonZh": "诸王之眠",
       "journalUrl": "https://www.wowhead.com/guide/midnight/kings-rest-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         134993
@@ -146,6 +173,9 @@
       "abilities": {
         "drain_fluids": {
           "canonicalName": "Drain Fluids",
+          "nameZh": "排干体液",
+          "primarySpellId": 267618,
+          "icon": "inv_misc_volatilewater",
           "spellIds": [
             267618
           ],
@@ -164,6 +194,9 @@
         },
         "explosive_acids": {
           "canonicalName": "Explosive Acids",
+          "nameZh": "爆炸酸液",
+          "primarySpellId": 1312143,
+          "icon": "spell_nature_acid_01",
           "spellIds": [
             1312143
           ],
@@ -177,6 +210,9 @@
         },
         "desiccation": {
           "canonicalName": "Desiccation",
+          "nameZh": "干枯",
+          "primarySpellId": 267626,
+          "icon": "spell_sandelemental",
           "spellIds": [
             267626
           ],
@@ -190,6 +226,9 @@
         },
         "burn_corruption": {
           "canonicalName": "Burn Corruption",
+          "nameZh": "燃烧腐蚀",
+          "primarySpellId": 267639,
+          "icon": "ability_siege_engineer_purification_beam",
           "spellIds": [
             267639
           ],
@@ -208,6 +247,9 @@
         },
         "burning_ground": {
           "canonicalName": "Burning Ground",
+          "nameZh": "燃烧之地",
+          "primarySpellId": 267874,
+          "icon": "ability_siege_engineer_purification_beam",
           "spellIds": [
             267874
           ],
@@ -221,6 +263,9 @@
         },
         "awakening_slam": {
           "canonicalName": "Awakening Slam",
+          "nameZh": "觉醒猛击",
+          "primarySpellId": 1312146,
+          "icon": "spell_necro_deathsdoor",
           "spellIds": [
             1312146
           ],
@@ -241,6 +286,9 @@
         },
         "entomb": {
           "canonicalName": "Entomb",
+          "nameZh": "埋葬",
+          "primarySpellId": 267702,
+          "icon": "achievement_bg_xkills_avgraveyard",
           "spellIds": [
             267702
           ],
@@ -258,6 +306,9 @@
         },
         "open_coffin": {
           "canonicalName": "Open Coffin",
+          "nameZh": "打开棺材",
+          "primarySpellId": 271290,
+          "icon": "achievement_bg_xkills_avgraveyard",
           "spellIds": [
             271290
           ],
@@ -277,6 +328,9 @@
         },
         "command_constructs": {
           "canonicalName": "Command Constructs",
+          "nameZh": "命令构造体",
+          "primarySpellId": 1312848,
+          "icon": "inv_sonic_debuff",
           "spellIds": [
             1312848
           ],
@@ -295,6 +349,9 @@
         },
         "wretched_discharge": {
           "canonicalName": "Wretched Discharge",
+          "nameZh": "恶疾排放",
+          "primarySpellId": 267763,
+          "icon": "spell_festergutgas",
           "spellIds": [
             267763
           ],
@@ -314,6 +371,7 @@
         },
         "struggle": {
           "canonicalName": "Struggle",
+          "nameZh": "挣扎",
           "spellIds": [],
           "anchorSpellIds": [],
           "category": "player_interaction",
@@ -325,13 +383,17 @@
       "knownTrashAbilities": {
         "1298104": {
           "name": "Putrid Seekers",
+          "nameZh": "腐烂搜寻者",
+          "icon": "inv_misc_slime_01",
           "sourceNpcGameId": 137989
         }
       }
     },
     "2140": {
       "name": "The Council of Tribes",
+      "nameZh": "部族议会",
       "dungeon": "Kings' Rest",
+      "dungeonZh": "诸王之眠",
       "journalUrl": "https://www.wowhead.com/guide/midnight/kings-rest-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         269811,
@@ -353,6 +415,9 @@
       "abilities": {
         "whirling_axes": {
           "canonicalName": "Whirling Axes",
+          "nameZh": "旋转利斧",
+          "primarySpellId": 266206,
+          "icon": "ability_butcher_whirl",
           "spellIds": [
             266206,
             266191
@@ -370,6 +435,9 @@
         },
         "severing_axe": {
           "canonicalName": "Severing Axe",
+          "nameZh": "斩首之斧",
+          "primarySpellId": 266231,
+          "icon": "ability_hunter_swiftstrike",
           "spellIds": [
             266231
           ],
@@ -386,6 +454,9 @@
         },
         "barrel_through": {
           "canonicalName": "Barrel Through",
+          "nameZh": "翻滚",
+          "primarySpellId": 266951,
+          "icon": "ability_monk_clashingoxcharge",
           "spellIds": [
             266951,
             267494,
@@ -404,6 +475,9 @@
         },
         "debilitating_backhand": {
           "canonicalName": "Debilitating Backhand",
+          "nameZh": "衰弱抽击",
+          "primarySpellId": 266237,
+          "icon": "inv_relics_totemofrage",
           "spellIds": [
             266237
           ],
@@ -421,6 +495,9 @@
         },
         "shattered_defenses": {
           "canonicalName": "Shattered Defenses",
+          "nameZh": "粉碎防御",
+          "primarySpellId": 266238,
+          "icon": "ability_warrior_sunder",
           "spellIds": [
             266238
           ],
@@ -434,6 +511,9 @@
         },
         "arc_lightning": {
           "canonicalName": "Arc Lightning",
+          "nameZh": "电弧",
+          "primarySpellId": 1305810,
+          "icon": "spell_nature_chainlightning",
           "spellIds": [
             1305810
           ],
@@ -450,6 +530,9 @@
         },
         "poison_nova": {
           "canonicalName": "Poison Nova",
+          "nameZh": "毒性新星",
+          "primarySpellId": 267273,
+          "icon": "ability_creature_disease_02",
           "spellIds": [
             267273
           ],
@@ -467,6 +550,9 @@
         },
         "call_of_the_elements": {
           "canonicalName": "Call of the Elements",
+          "nameZh": "元素的召唤",
+          "primarySpellId": 267060,
+          "icon": "ability_shaman_echooftheelements",
           "spellIds": [
             267060
           ],
@@ -488,6 +574,9 @@
         },
         "explode": {
           "canonicalName": "Explode",
+          "nameZh": "爆炸",
+          "primarySpellId": 267077,
+          "icon": "spell_shaman_firenova",
           "spellIds": [
             267077
           ],
@@ -506,6 +595,9 @@
         },
         "disruption": {
           "canonicalName": "Disruption",
+          "nameZh": "瓦解",
+          "primarySpellId": 267257,
+          "icon": "ability_thunderking_thunderstruck",
           "spellIds": [
             267257
           ],
@@ -524,6 +616,9 @@
         },
         "torrent": {
           "canonicalName": "Torrent",
+          "nameZh": "洪流",
+          "primarySpellId": 267105,
+          "icon": "ability_mage_waterjet",
           "spellIds": [
             267105
           ],
@@ -548,49 +643,71 @@
       "knownTrashAbilities": {
         "270482": {
           "name": "Violent Lunge",
+          "nameZh": "暴怒猛击",
+          "icon": "ability_heroicleap",
           "sourceNpcGameId": 135167
         },
         "270485": {
           "name": "Violent Lunge",
+          "nameZh": "暴怒猛击",
+          "icon": "trade_engineering",
           "sourceNpcGameId": 135167
         },
         "1301851": {
           "name": "Bloodthirsty Axe",
+          "nameZh": "嗜血飞斧",
+          "icon": "spell_druid_bloodythrash",
           "sourceNpcGameId": 135167
         },
         "270500": {
           "name": "Hunting Leap",
+          "nameZh": "狩猎跃击",
+          "icon": "ability_druid_ravage",
           "sourceNpcGameId": 135192
         },
         "270502": {
           "name": "Hunting Leap",
+          "nameZh": "狩猎跃击",
+          "icon": "inv_ammo_arrow_06",
           "sourceNpcGameId": 135192
         },
         "270503": {
           "name": "Hunting Leap",
+          "nameZh": "狩猎跃击",
+          "icon": "ability_druid_ravage",
           "sourceNpcGameId": 135192
         },
         "270514": {
           "name": "Seismic Upheaval",
+          "nameZh": "地震岩层",
+          "icon": "ability_rogue_kidneyshot",
           "sourceNpcGameId": 135231
         },
         "1302028": {
           "name": "Soul Crush",
+          "nameZh": "灵魂碾压",
+          "icon": "inv_ability_warlock_soulrot",
           "sourceNpcGameId": 135231
         },
         "270497": {
           "name": "Healing Tide Totem",
+          "nameZh": "治疗之潮图腾",
+          "icon": "trade_engineering",
           "sourceNpcGameId": 135239
         },
         "270499": {
           "name": "Frost Shock",
+          "nameZh": "冰霜震击",
+          "icon": "spell_frost_frostshock",
           "sourceNpcGameId": 135239
         }
       }
     },
     "2143": {
       "name": "King Dazar",
+      "nameZh": "达萨大王",
       "dungeon": "Kings' Rest",
+      "dungeonZh": "诸王之眠",
       "journalUrl": "https://www.wowhead.com/guide/midnight/kings-rest-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         136160,
@@ -613,6 +730,9 @@
       "abilities": {
         "blade_combo": {
           "canonicalName": "Blade Combo",
+          "nameZh": "剑刃连击",
+          "primarySpellId": 268586,
+          "icon": "ability_ironmaidens_bladerush",
           "spellIds": [
             268586,
             268587,
@@ -633,6 +753,9 @@
         },
         "aerial_smash": {
           "canonicalName": "Aerial Smash",
+          "nameZh": "凌空猛击",
+          "primarySpellId": 1303105,
+          "icon": "ability_heroicleap",
           "spellIds": [
             1303105,
             1303115
@@ -650,6 +773,9 @@
         },
         "gilded_destruction": {
           "canonicalName": "Gilded Destruction",
+          "nameZh": "镀金毁灭",
+          "primarySpellId": 1303267,
+          "icon": "inv_sword_2h_zandalarquest_b_01",
           "spellIds": [
             1303267
           ],
@@ -667,6 +793,9 @@
         },
         "searing_gold": {
           "canonicalName": "Searing Gold",
+          "nameZh": "灼金",
+          "primarySpellId": 1303374,
+          "icon": "ability_creature_amber_01",
           "spellIds": [
             1303374
           ],
@@ -680,6 +809,9 @@
         },
         "impaling_spear": {
           "canonicalName": "Impaling Spear",
+          "nameZh": "穿刺之矛",
+          "primarySpellId": 1302945,
+          "icon": "inv_spear_08",
           "spellIds": [
             1302945,
             268796
@@ -695,6 +827,9 @@
         },
         "hunting_leap": {
           "canonicalName": "Hunting Leap",
+          "nameZh": "狩猎跃击",
+          "primarySpellId": 269231,
+          "icon": "ability_druid_ravage",
           "spellIds": [
             269231,
             269232,
@@ -715,6 +850,9 @@
         },
         "deathly_roar": {
           "canonicalName": "Deathly Roar",
+          "nameZh": "致命咆哮",
+          "primarySpellId": 269369,
+          "icon": "ability_hunter_beastmastery",
           "spellIds": [
             269369
           ],
@@ -732,6 +870,9 @@
         },
         "quaking_leap": {
           "canonicalName": "Quaking Leap",
+          "nameZh": "震地之跃",
+          "primarySpellId": 1303324,
+          "icon": "inv_raptortravelform",
           "spellIds": [
             1303324,
             1303326,
@@ -750,6 +891,9 @@
         },
         "savage_maul": {
           "canonicalName": "Savage Maul",
+          "nameZh": "野蛮槌击",
+          "primarySpellId": 1303488,
+          "icon": "inv_misc_raptorfoot_white",
           "spellIds": [
             1303488,
             1303490
@@ -767,6 +911,7 @@
         },
         "eternal_bond": {
           "canonicalName": "Eternal Bond",
+          "nameZh": "永恒羁绊",
           "spellIds": [],
           "anchorSpellIds": [],
           "category": "passive_link",
@@ -779,7 +924,9 @@
     },
     "2609": {
       "name": "Melidrussa Chillworn",
+      "nameZh": "梅莉杜莎·寒妆",
       "dungeon": "Ruby Life Pools",
+      "dungeonZh": "红玉新生法池",
       "journalUrl": "https://www.wowhead.com/guide/midnight/ruby-life-pools-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         188252
@@ -808,6 +955,9 @@
       "abilities": {
         "frigid_shard": {
           "canonicalName": "Frigid Shard",
+          "nameZh": "冷冽飞弹",
+          "primarySpellId": 372808,
+          "icon": "spell_frost_iceshard",
           "spellIds": [
             372808
           ],
@@ -827,6 +977,9 @@
         },
         "hailburst": {
           "canonicalName": "Hailburst",
+          "nameZh": "冰雹爆裂",
+          "primarySpellId": 396044,
+          "icon": "spell_frost_frostshock",
           "spellIds": [
             396044
           ],
@@ -845,6 +998,9 @@
         },
         "hailbombs": {
           "canonicalName": "Hailbombs",
+          "nameZh": "冰雹炸弹",
+          "primarySpellId": 384024,
+          "icon": "inv_10_specialreagentfoozles_primalistrune_frost",
           "spellIds": [
             384024
           ],
@@ -861,6 +1017,9 @@
         },
         "chillstorm": {
           "canonicalName": "Chillstorm",
+          "nameZh": "霜风",
+          "primarySpellId": 372851,
+          "icon": "spell_shadow_soulleech_2",
           "spellIds": [
             372851,
             397077,
@@ -883,6 +1042,9 @@
         },
         "awaken_whelps": {
           "canonicalName": "Awaken Whelps",
+          "nameZh": "唤醒雏龙",
+          "primarySpellId": 373046,
+          "icon": "inv_dragonwhelp3_gemmed_red",
           "spellIds": [
             373046
           ],
@@ -905,6 +1067,9 @@
         },
         "frost_overload": {
           "canonicalName": "Frost Overload",
+          "nameZh": "冰霜过载",
+          "primarySpellId": 373680,
+          "icon": "spell_fire_blueflamering",
           "spellIds": [
             373680,
             373688
@@ -926,6 +1091,9 @@
         },
         "ice_bulwark": {
           "canonicalName": "Ice Bulwark",
+          "nameZh": "寒冰壁垒",
+          "primarySpellId": 372988,
+          "icon": "ability_mage_coldasice",
           "spellIds": [
             372988
           ],
@@ -943,6 +1111,9 @@
         },
         "cold_claws": {
           "canonicalName": "Cold Claws",
+          "nameZh": "冰寒利爪",
+          "primarySpellId": 1305234,
+          "icon": "ability_mage_wintersgrasp",
           "spellIds": [
             1305234
           ],
@@ -961,26 +1132,36 @@
       "knownTrashAbilities": {
         "1305225": {
           "name": "Tectonic Strike",
+          "nameZh": "地壳震击",
+          "icon": "inv_axe_2h_earthendungeon_c_01",
           "wowheadUrl": "https://www.wowhead.com/spell=1305225",
           "role": "co_pulled_trash"
         },
         "1307205": {
           "name": "Earthbound's Imprint",
+          "nameZh": "地缚印记",
+          "icon": "inv_ore_blackrock_ore",
           "wowheadUrl": "https://www.wowhead.com/spell=1307205",
           "role": "co_pulled_trash"
         },
         "372743": {
           "name": "Ice Shield",
+          "nameZh": "寒冰壁垒",
+          "icon": "ability_mage_coldasice",
           "wowheadUrl": "https://www.wowhead.com/spell=372743",
           "role": "co_pulled_trash"
         },
         "371984": {
           "name": "Frostbolt",
+          "nameZh": "寒冰箭",
+          "icon": "spell_frost_frostbolt02",
           "wowheadUrl": "https://www.wowhead.com/spell=371984",
           "role": "co_pulled_trash"
         },
         "1305234": {
           "name": "Cold Claws",
+          "nameZh": "冰寒利爪",
+          "icon": "ability_mage_wintersgrasp",
           "wowheadUrl": "https://www.wowhead.com/spell=1305234",
           "role": "co_pulled_trash"
         }
@@ -988,7 +1169,9 @@
     },
     "2606": {
       "name": "Kokia Blazehoof",
+      "nameZh": "柯姬雅·焰蹄",
       "dungeon": "Ruby Life Pools",
+      "dungeonZh": "红玉新生法池",
       "journalUrl": "https://www.wowhead.com/guide/midnight/ruby-life-pools-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         189232
@@ -1011,6 +1194,9 @@
       "abilities": {
         "ritual_of_blazebinding": {
           "canonicalName": "Ritual of Blazebinding",
+          "nameZh": "缚焰仪式",
+          "primarySpellId": 372863,
+          "icon": "spell_fire_totemofwrath",
           "spellIds": [
             372863,
             1309540
@@ -1034,6 +1220,9 @@
         },
         "molten_boulder": {
           "canonicalName": "Molten Boulder",
+          "nameZh": "熔火巨石",
+          "primarySpellId": 372107,
+          "icon": "spell_mage_flameorb",
           "spellIds": [
             372107
           ],
@@ -1052,6 +1241,9 @@
         },
         "searing_blows": {
           "canonicalName": "Searing Blows",
+          "nameZh": "灼热打击",
+          "primarySpellId": 372858,
+          "icon": "ability_shaman_lavalash",
           "spellIds": [
             372858,
             372859
@@ -1072,6 +1264,9 @@
         },
         "searing_wounds": {
           "canonicalName": "Searing Wounds",
+          "nameZh": "灼热伤口",
+          "primarySpellId": 372860,
+          "icon": "spell_fire_moltenblood",
           "spellIds": [
             372860
           ],
@@ -1088,6 +1283,9 @@
         },
         "scorched_earth": {
           "canonicalName": "Scorched Earth",
+          "nameZh": "焦灼之土",
+          "primarySpellId": 372820,
+          "icon": "spell_shaman_stormearthfire",
           "spellIds": [
             372820
           ],
@@ -1106,6 +1304,9 @@
         },
         "inferno": {
           "canonicalName": "Inferno",
+          "nameZh": "地狱烈火",
+          "primarySpellId": 384823,
+          "icon": "ability_warlock_inferno",
           "spellIds": [
             384823
           ],
@@ -1125,6 +1326,9 @@
         },
         "blaze_volley": {
           "canonicalName": "Blaze Volley",
+          "nameZh": "烈焰狂轰",
+          "primarySpellId": 373017,
+          "icon": "spell_fire_flamebolt",
           "spellIds": [
             373017
           ],
@@ -1144,6 +1348,9 @@
         },
         "burnout": {
           "canonicalName": "Burnout",
+          "nameZh": "燃尽",
+          "primarySpellId": 373087,
+          "icon": "spell_fire_selfdestruct",
           "spellIds": [
             373087
           ],
@@ -1164,36 +1371,50 @@
       "knownTrashAbilities": {
         "385536": {
           "name": "Flaming Barrage",
+          "nameZh": "燃焰弹幕",
+          "icon": "ability_warlock_burningembers",
           "wowheadUrl": "https://www.wowhead.com/spell=385536",
           "role": "co_pulled_trash"
         },
         "385567": {
           "name": "Flaming Barrage",
+          "nameZh": "燃焰弹幕",
+          "icon": "ability_warlock_burningembers",
           "wowheadUrl": "https://www.wowhead.com/spell=385567",
           "role": "co_pulled_trash"
         },
         "1305865": {
           "name": "Flaming Barrage",
+          "nameZh": "燃焰弹幕",
+          "icon": "ability_warlock_burningembers",
           "wowheadUrl": "https://www.wowhead.com/spell=1305865",
           "role": "co_pulled_trash"
         },
         "373972": {
           "name": "Blaze of Glory",
+          "nameZh": "荣耀烈焰",
+          "icon": "inv_ember",
           "wowheadUrl": "https://www.wowhead.com/spell=373972",
           "role": "co_pulled_trash"
         },
         "384194": {
           "name": "Cinderbolt",
+          "nameZh": "焰烬之箭",
+          "icon": "spell_fire_firebolt",
           "wowheadUrl": "https://www.wowhead.com/spell=384194",
           "role": "co_pulled_trash"
         },
         "373693": {
           "name": "Living Bomb",
+          "nameZh": "活动炸弹",
+          "icon": "inv_summerfest_firespirit",
           "wowheadUrl": "https://www.wowhead.com/spell=373693",
           "role": "co_pulled_trash"
         },
         "1307372": {
           "name": "Fiery Demise",
+          "nameZh": "炽烈灭亡",
+          "icon": "spell_shaman_lavasurge",
           "wowheadUrl": "https://www.wowhead.com/spell=1307372",
           "role": "co_pulled_trash"
         }
@@ -1201,7 +1422,9 @@
     },
     "2623": {
       "name": "Kyrakka and Erkhart Stormvein",
+      "nameZh": "基拉卡与厄克哈特·风脉",
       "dungeon": "Ruby Life Pools",
+      "dungeonZh": "红玉新生法池",
       "journalUrl": "https://www.wowhead.com/guide/midnight/ruby-life-pools-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         190484,
@@ -1237,6 +1460,9 @@
       "abilities": {
         "roaring_firebreath": {
           "canonicalName": "Roaring Firebreath",
+          "nameZh": "怒吼火息",
+          "primarySpellId": 381525,
+          "icon": "ability_warlock_inferno",
           "spellIds": [
             381525
           ],
@@ -1255,6 +1481,9 @@
         },
         "inferno_spit": {
           "canonicalName": "Inferno Spit",
+          "nameZh": "烈焰喷吐",
+          "primarySpellId": 381602,
+          "icon": "spell_fire_firebolt",
           "spellIds": [
             381602,
             381605,
@@ -1280,6 +1509,9 @@
         },
         "flaming_embers": {
           "canonicalName": "Flaming Embers",
+          "nameZh": "烈焰余烬",
+          "primarySpellId": 384773,
+          "icon": "spell_fire_felflamering_red",
           "spellIds": [
             384773,
             1312669
@@ -1299,6 +1531,9 @@
         },
         "stormslam": {
           "canonicalName": "Stormslam",
+          "nameZh": "风暴猛击",
+          "primarySpellId": 381512,
+          "icon": "ability_shaman_stormstrike",
           "spellIds": [
             381512,
             381513,
@@ -1324,6 +1559,9 @@
         },
         "winds_of_change": {
           "canonicalName": "Winds of Change",
+          "nameZh": "变迁之风",
+          "primarySpellId": 381517,
+          "icon": "spell_nature_purge",
           "spellIds": [
             381517,
             381518
@@ -1344,6 +1582,9 @@
         },
         "interrupting_cloudburst": {
           "canonicalName": "Interrupting Cloudburst",
+          "nameZh": "阻断暴雨",
+          "primarySpellId": 381516,
+          "icon": "spell_nature_cyclone",
           "spellIds": [
             381516
           ],
@@ -1364,6 +1605,8 @@
       "knownTrashAbilities": {
         "392399": {
           "name": "Stormcloud Detonation",
+          "nameZh": "雷云引爆",
+          "icon": "spell_nature_unrelentingstorm",
           "wowheadUrl": "https://www.wowhead.com/spell=392399",
           "role": "co_pulled_trash"
         }
@@ -1371,7 +1614,9 @@
     },
     "2124": {
       "name": "Adderis and Aspix",
+      "nameZh": "阿德里斯与阿斯匹克斯",
       "dungeon": "Temple of Sethraliss",
+      "dungeonZh": "塞塔里斯神庙",
       "journalUrl": "https://www.wowhead.com/guide/midnight/temple-of-sethraliss-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         262530,
@@ -1409,6 +1654,9 @@
       "abilities": {
         "thunder_and_lightning": {
           "canonicalName": "Thunder and Lightning",
+          "nameZh": "电闪雷鸣",
+          "primarySpellId": 1288087,
+          "icon": "warrior_talent_icon_thunderstruck",
           "spellIds": [
             1288087,
             1288092,
@@ -1431,6 +1679,9 @@
         },
         "overload": {
           "canonicalName": "Overload",
+          "nameZh": "过载",
+          "primarySpellId": 1288428,
+          "icon": "ability_thunderking_overcharge",
           "spellIds": [
             1288428,
             1308740
@@ -1451,6 +1702,9 @@
         },
         "gust": {
           "canonicalName": "Gust",
+          "nameZh": "阵风",
+          "primarySpellId": 1288457,
+          "icon": "ability_skyreach_wind",
           "spellIds": [
             1288457
           ],
@@ -1470,6 +1724,9 @@
         },
         "gale_force": {
           "canonicalName": "Gale Force",
+          "nameZh": "狂风之力",
+          "primarySpellId": 1289062,
+          "icon": "ability_skyreach_four_wind",
           "spellIds": [
             1289062,
             1310712
@@ -1490,6 +1747,9 @@
         },
         "tempest_winds": {
           "canonicalName": "Tempest Winds",
+          "nameZh": "暴风",
+          "primarySpellId": 1288864,
+          "icon": "achievement_raidprimalist_windelemental",
           "spellIds": [
             1288864,
             1311808
@@ -1510,6 +1770,9 @@
         },
         "storm_blessed": {
           "canonicalName": "Storm Blessed",
+          "nameZh": "风暴祝福",
+          "primarySpellId": 1310311,
+          "icon": "spell_nature_lightningshield",
           "spellIds": [
             1310311
           ],
@@ -1530,6 +1793,9 @@
         },
         "frenzy": {
           "canonicalName": "Frenzy",
+          "nameZh": "狂乱",
+          "primarySpellId": 1292035,
+          "icon": "ability_fixated_state_red",
           "spellIds": [
             1292035
           ],
@@ -1552,46 +1818,64 @@
       "knownTrashAbilities": {
         "1291262": {
           "name": "Lightning Bolt",
+          "nameZh": "闪电箭",
+          "icon": "spell_nature_lightning",
           "wowheadUrl": "https://www.wowhead.com/spell=1291262",
           "role": "co_pulled_trash"
         },
         "1292623": {
           "name": "Sandburst Arrow",
+          "nameZh": "沙爆箭",
+          "icon": "spell_sandexplosion",
           "wowheadUrl": "https://www.wowhead.com/spell=1292623",
           "role": "co_pulled_trash"
         },
         "1308113": {
           "name": "Arrow Barrage",
+          "nameZh": "箭雨",
+          "icon": "inv_misc_ammo_arrow_05",
           "wowheadUrl": "https://www.wowhead.com/spell=1308113",
           "role": "co_pulled_trash"
         },
         "1308116": {
           "name": "Arrow Barrage",
+          "nameZh": "箭雨",
+          "icon": "inv_misc_ammo_arrow_05",
           "wowheadUrl": "https://www.wowhead.com/spell=1308116",
           "role": "co_pulled_trash"
         },
         "1295610": {
           "name": "Slither Strike",
+          "nameZh": "蜿蜒打击",
+          "icon": "inv_knife_1h_snakeman_c_01",
           "wowheadUrl": "https://www.wowhead.com/spell=1295610",
           "role": "co_pulled_trash"
         },
         "1295635": {
           "name": "Slither Strike",
+          "nameZh": "蜿蜒打击",
+          "icon": "inv_knife_1h_snakeman_c_01",
           "wowheadUrl": "https://www.wowhead.com/spell=1295635",
           "role": "co_pulled_trash"
         },
         "1291399": {
           "name": "Serrated Charge",
+          "nameZh": "锯齿冲锋",
+          "icon": "inv_artifact_bloodoftheassassinated",
           "wowheadUrl": "https://www.wowhead.com/spell=1291399",
           "role": "co_pulled_trash"
         },
         "1291468": {
           "name": "Sunder Slam",
+          "nameZh": "破甲猛击",
+          "icon": "ability_warrior_shieldbreak",
           "wowheadUrl": "https://www.wowhead.com/spell=1291468",
           "role": "co_pulled_trash"
         },
         "265966": {
           "name": "Ground Pound",
+          "nameZh": "震地",
+          "icon": "ability_smash",
           "wowheadUrl": "https://www.wowhead.com/spell=265966",
           "role": "co_pulled_trash"
         }
@@ -1599,7 +1883,9 @@
     },
     "2125": {
       "name": "Merektha",
+      "nameZh": "米利克萨",
       "dungeon": "Temple of Sethraliss",
+      "dungeonZh": "塞塔里斯神庙",
       "journalUrl": "https://www.wowhead.com/guide/midnight/temple-of-sethraliss-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         133384
@@ -1629,6 +1915,9 @@
       "abilities": {
         "lightning_bite": {
           "canonicalName": "Lightning Bite",
+          "nameZh": "闪电撕咬",
+          "primarySpellId": 1290797,
+          "icon": "ability_thunderking_balllightning",
           "spellIds": [
             1290797,
             1308838
@@ -1649,6 +1938,9 @@
         },
         "a_knot_of_snakes": {
           "canonicalName": "A Knot of Snakes",
+          "nameZh": "缠绕蛇群",
+          "primarySpellId": 1290031,
+          "icon": "ability_hunter_snaketrap",
           "spellIds": [
             1290031,
             263958
@@ -1673,6 +1965,9 @@
         },
         "thunder_spit": {
           "canonicalName": "Thunder Spit",
+          "nameZh": "雷霆喷吐",
+          "primarySpellId": 1289602,
+          "icon": "ability_thunderking_thunderstruck",
           "spellIds": [
             1289602,
             1298329
@@ -1693,6 +1988,9 @@
         },
         "serpentstorm": {
           "canonicalName": "Serpentstorm",
+          "nameZh": "毒蛇风暴",
+          "primarySpellId": 1293048,
+          "icon": "spell_nature_lightningoverload",
           "spellIds": [
             1293048
           ],
@@ -1711,6 +2009,9 @@
         },
         "hatch": {
           "canonicalName": "Hatch",
+          "nameZh": "孵化",
+          "primarySpellId": 1289205,
+          "icon": "inv_egg_03",
           "spellIds": [
             1289205
           ],
@@ -1729,6 +2030,9 @@
         },
         "burrow": {
           "canonicalName": "Burrow",
+          "nameZh": "钻地",
+          "primarySpellId": 264172,
+          "icon": "spell_shaman_earthquake",
           "spellIds": [
             264172,
             264206
@@ -1750,6 +2054,9 @@
         },
         "burrowquake": {
           "canonicalName": "Burrowquake",
+          "nameZh": "钻地之震",
+          "primarySpellId": 1300227,
+          "icon": "spell_shaman_earthquake",
           "spellIds": [
             1300227
           ],
@@ -1766,6 +2073,9 @@
         },
         "lingering_storm": {
           "canonicalName": "Lingering Storm",
+          "nameZh": "萦绕风暴",
+          "primarySpellId": 1289589,
+          "icon": "spell_nature_stormreach",
           "spellIds": [
             1289589
           ],
@@ -1783,6 +2093,9 @@
         },
         "poison_spit": {
           "canonicalName": "Poison Spit",
+          "nameZh": "毒素喷吐",
+          "primarySpellId": 267027,
+          "icon": "ability_hunter_cobrastrikes",
           "spellIds": [
             267027
           ],
@@ -1802,6 +2115,9 @@
         },
         "storm_catalyst": {
           "canonicalName": "Storm Catalyst",
+          "nameZh": "风暴触媒",
+          "primarySpellId": 1291622,
+          "icon": "spell_nature_unrelentingstorm",
           "spellIds": [
             1291622
           ],
@@ -1823,6 +2139,8 @@
       "knownTrashAbilities": {
         "1291399": {
           "name": "Serrated Charge",
+          "nameZh": "锯齿冲锋",
+          "icon": "inv_artifact_bloodoftheassassinated",
           "wowheadUrl": "https://www.wowhead.com/spell=1291399",
           "role": "co_pulled_trash"
         }
@@ -1830,7 +2148,9 @@
     },
     "2126": {
       "name": "Galvazzt",
+      "nameZh": "加瓦兹特",
       "dungeon": "Temple of Sethraliss",
+      "dungeonZh": "塞塔里斯神庙",
       "journalUrl": "https://www.wowhead.com/guide/midnight/temple-of-sethraliss-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         263658
@@ -1847,6 +2167,9 @@
       "abilities": {
         "induction": {
           "canonicalName": "Induction",
+          "nameZh": "诱导",
+          "primarySpellId": 1290531,
+          "icon": "ability_thunderking_overcharge",
           "spellIds": [
             1290531,
             1309525
@@ -1867,6 +2190,9 @@
         },
         "galvanized": {
           "canonicalName": "Galvanized",
+          "nameZh": "镀流",
+          "primarySpellId": 266923,
+          "icon": "spell_shaman_staticshock",
           "spellIds": [
             266923
           ],
@@ -1886,6 +2212,9 @@
         },
         "lightning_spire": {
           "canonicalName": "Lightning Spire",
+          "nameZh": "闪电尖塔",
+          "primarySpellId": 1291618,
+          "icon": "ability_thunderking_rockfalllow",
           "spellIds": [
             1291618
           ],
@@ -1904,6 +2233,9 @@
         },
         "energize": {
           "canonicalName": "Energize",
+          "nameZh": "充能",
+          "primarySpellId": 265973,
+          "icon": "spell_chargepositive",
           "spellIds": [
             265973
           ],
@@ -1922,6 +2254,9 @@
         },
         "consume_charge": {
           "canonicalName": "Consume Charge",
+          "nameZh": "放电",
+          "primarySpellId": 266512,
+          "icon": "spell_nature_unrelentingstorm",
           "spellIds": [
             266512
           ],
@@ -1939,6 +2274,9 @@
         },
         "capacitance": {
           "canonicalName": "Capacitance",
+          "nameZh": "电容",
+          "primarySpellId": 266511,
+          "icon": "spell_chargepositive",
           "spellIds": [
             266511
           ],
@@ -1955,6 +2293,9 @@
         },
         "induction_field": {
           "canonicalName": "Induction Field",
+          "nameZh": "诱导力场",
+          "primarySpellId": 1291815,
+          "icon": "ability_vehicle_electrocharge",
           "spellIds": [
             1291815
           ],
@@ -1974,7 +2315,9 @@
     },
     "2127": {
       "name": "Avatar of Sethraliss",
+      "nameZh": "塞塔里斯的化身",
       "dungeon": "Temple of Sethraliss",
+      "dungeonZh": "塞塔里斯神庙",
       "journalUrl": "https://www.wowhead.com/guide/midnight/temple-of-sethraliss-dungeon-overview-mythic-plus",
       "bossNpcIds": [
         268522,
@@ -2012,6 +2355,9 @@
       "abilities": {
         "corruption": {
           "canonicalName": "Corruption",
+          "nameZh": "腐化",
+          "primarySpellId": 1312214,
+          "icon": "inv_nullstone_shadow",
           "spellIds": [
             1312214
           ],
@@ -2028,6 +2374,9 @@
         },
         "consume_lifeforce": {
           "canonicalName": "Consume Lifeforce",
+          "nameZh": "消耗生命力",
+          "primarySpellId": 1302897,
+          "icon": "ability_druid_replenish",
           "spellIds": [
             1302897
           ],
@@ -2048,6 +2397,9 @@
         },
         "consumed_lifeforce": {
           "canonicalName": "Consumed Lifeforce",
+          "nameZh": "消耗的生命力",
+          "primarySpellId": 1300907,
+          "icon": "inv_10_worlddroplevelingoptionalreagent_misc_orb_air",
           "spellIds": [
             1300907
           ],
@@ -2064,6 +2416,9 @@
         },
         "siphon_the_weak": {
           "canonicalName": "Siphon the Weak",
+          "nameZh": "虹吸弱者",
+          "primarySpellId": 1302296,
+          "icon": "spell_holy_consumemagic",
           "spellIds": [
             1302296
           ],
@@ -2080,6 +2435,9 @@
         },
         "defiling_taint": {
           "canonicalName": "Defiling Taint",
+          "nameZh": "污染之秽",
+          "primarySpellId": 1301199,
+          "icon": "ability_creature_disease_05",
           "spellIds": [
             1301199
           ],
@@ -2098,6 +2456,9 @@
         },
         "tainted_strike": {
           "canonicalName": "Tainted Strike",
+          "nameZh": "污秽打击",
+          "primarySpellId": 1300803,
+          "icon": "ability_ironmaidens_convulsiveshadows",
           "spellIds": [
             1300803,
             1303446
@@ -2119,6 +2480,9 @@
         },
         "vile_charge": {
           "canonicalName": "Vile Charge",
+          "nameZh": "邪恶冲锋",
+          "primarySpellId": 1302616,
+          "icon": "ability_rogue_shadowstep",
           "spellIds": [
             1302616,
             1302618
@@ -2140,6 +2504,9 @@
         },
         "unstable_corruption": {
           "canonicalName": "Unstable Corruption",
+          "nameZh": "不稳定腐化",
+          "primarySpellId": 1302761,
+          "icon": "spell_mage_supernova_nightborne",
           "spellIds": [
             1302761
           ],
@@ -2156,6 +2523,9 @@
         },
         "latent_hex": {
           "canonicalName": "Latent Hex",
+          "nameZh": "潜藏妖术",
+          "primarySpellId": 1302153,
+          "icon": "inv_shoulder_armor_hextroll_d_01",
           "spellIds": [
             1302153,
             1311964,
@@ -2182,6 +2552,9 @@
         },
         "hex_muck": {
           "canonicalName": "Hex Muck",
+          "nameZh": "妖术淤泥",
+          "primarySpellId": 1300684,
+          "icon": "spell_shaman_hex",
           "spellIds": [
             1300684
           ],
@@ -2199,6 +2572,9 @@
         },
         "flame_shock": {
           "canonicalName": "Flame Shock",
+          "nameZh": "烈焰震击",
+          "primarySpellId": 1302158,
+          "icon": "spell_fire_flameshock",
           "spellIds": [
             1302158
           ],
@@ -2218,6 +2594,9 @@
         },
         "fixate": {
           "canonicalName": "Fixate",
+          "nameZh": "锁定",
+          "primarySpellId": 1300704,
+          "icon": "ability_fixated_state_purple",
           "spellIds": [
             1300704
           ],
@@ -2236,6 +2615,9 @@
         },
         "tormentor_melee": {
           "canonicalName": "Tormentor Melee",
+          "nameZh": "折磨者近战",
+          "primarySpellId": 1317558,
+          "icon": "ability_meleedamage",
           "spellIds": [
             1317558
           ],
@@ -2252,6 +2634,9 @@
         },
         "shadowlash": {
           "canonicalName": "Shadowlash",
+          "nameZh": "暗影鞭笞",
+          "primarySpellId": 1300714,
+          "icon": "ability_rogue_focusedattacks",
           "spellIds": [
             1300714
           ],
@@ -2268,6 +2653,9 @@
         },
         "corrupted_lifeforce": {
           "canonicalName": "Corrupted Lifeforce",
+          "nameZh": "腐蚀生命力",
+          "primarySpellId": 1300871,
+          "icon": "inv_nullstone_shadow",
           "spellIds": [
             1300871
           ],

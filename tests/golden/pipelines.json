@@ -4,14 +4,14 @@
   "discovery.json": "de0c0fc3918cf529192d9bab3f5463ab22b07fa95f97f388bac5bc7572bda5be",
   "report.md": "f20bf6e1b1f14270e0a3bf5ab1c43a14e7e656174876ca40f5e8e0c8510f70cd",
   "timelines.json": "64c9d55d4976f63887c6c7531dfcebf8b2a062592f9d6c5721f90dc72a48a882",
-  "wowhead-crosswalk.json": "25535f7ae3903c205c9ec0554c702ca34bfa2fdbce100b6064c9d4ac48d6a819"
+  "wowhead-crosswalk.json": "ac83a869c1335444c4ed0b307c6d502a777488fa1f149c8e6ac56f15b16651e3"
  },
  "boss_timeline_2140": {
   "cycles.json": "9a74dcf5c28c2b3102b148e3902a642c8ce5d3fa33bf3b829e3f2b4bac661493",
   "discovery.json": "833df18a282a98bc9438f5933469d2cdde51ed72aedbbd71d20feac11e0f2b95",
   "report.md": "c8d3c8debaf5a76980d554ae2ae966c9290ce0e357326be99c0db8d36b32bfdb",
   "timelines.json": "bd089239cfd0756500c1c570004cc05e173bc4401ea37a61d5c65a75e127c07f",
-  "wowhead-crosswalk.json": "2a32998fb2a47d73695e8f35ab3fe571bb7018f077144b29cb0322b8b4957da5"
+  "wowhead-crosswalk.json": "cddc72b5da7a6e86266a6a233a9f10246b5b53556d661e8e6f4624fc6270dfef"
  },
  "defensive_strategy": {
   "events.json": "41563a4304db56672ff7fb0ad66a82f9aacd4bbb9969841498403ff2c3ced03a",
