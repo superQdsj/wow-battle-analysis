@@ -205,13 +205,126 @@ class ExtractionTests(unittest.TestCase):
                 'casts-friendlies': [ev(10000, 'cast', PALADIN, 1022, ROGUE)],
                 'buffs': [ev(10002, 'applybuff', PALADIN, 1022, ROGUE), ev(20000, 'removebuff', PALADIN, 1022, ROGUE)],
                 'damage-taken': [ev(offset, 'damage', 99, ability, ROGUE, amount=1000) for offset, ability in hits]}
-            boss = [occurrence('mixed', 10500, [(offset, ROGUE, ability) for offset, ability in hits], end=10500)]
-            return only(analyze(streams, boss)[2], 'blessing_of_protection')[0]
-        magic = run([(11000, GUST)])
+            boss_rows = [occurrence('mixed', 10500, [(offset, ROGUE, ability) for offset, ability in hits], end=10500)]
+            _, boss, result = analyze(streams, boss_rows, slots={boss_rows[0]['ref']: (1, 0)})
+            encounter = ds.new_encounter(1, 'Synthetic', 'boss', {1: 65000}, {1: {0: 0}})
+            ds.add_pull(encounter, {'pullId': PULL_ID, 'durationMs': 240000, 'kill': True}, result, boss)
+            profile = ds.spec_profile(encounter, 'Paladin:Holy', CATALOG, 1, 65000)
+            roles = ds.role_comparison([encounter], CATALOG)
+            return only(result, 'blessing_of_protection')[0], profile, roles
+
+        magic, magic_profile, magic_roles = run([(11000, GUST)])
         self.assertTrue(magic['schoolMismatch'])
         self.assertEqual(magic['schoolLimitMask'], 1)
-        self.assertFalse(run([(11000, SPIT)])['schoolMismatch'])             # physical hit is covered
-        self.assertFalse(run([(11000, GUST), (12000, SPIT)])['schoolMismatch'])
+        self.assertFalse(magic['boss']['unmatchedToScheduledMechanic'])      # timing match is preserved
+        self.assertEqual(magic['boss']['primary']['coveredHitCount'], 0)
+        self.assertEqual(magic['boss']['primary']['windowHitCount'], 1)
+        self.assertFalse(magic['boss']['primary']['effectiveCoverage'])
+        self.assertEqual(magic_profile['cycleSlotMatrix'][0]['coverageRate'], 0.0)
+        self.assertEqual(magic_profile['mechanicCoverage'][0]['playerOccurrencesWithDefensive'], 0)
+        self.assertEqual(magic_roles['healer']['occurrencesWithDefensive'], 0)
+
+        physical, phys_profile, _ = run([(11000, SPIT)])
+        self.assertFalse(physical['schoolMismatch'])                         # physical hit is covered
+        self.assertEqual(physical['boss']['primary']['coveredHitCount'], 1)
+        self.assertEqual(phys_profile['cycleSlotMatrix'][0]['coverageRate'], 1.0)
+
+        mixed, mixed_profile, _ = run([(11000, GUST), (12000, SPIT)])
+        self.assertFalse(mixed['schoolMismatch'])
+        self.assertEqual((mixed['boss']['primary']['coveredHitCount'], mixed['boss']['primary']['windowHitCount']), (1, 2))
+        self.assertEqual(mixed_profile['cycleSlotMatrix'][0]['coverageRate'], 1.0)
+
+    def test_aura_coverage_uses_the_hit_targets_intervals(self):
+        streams = {
+            'casts-friendlies': [ev(10000, 'cast', ROGUE, 1291894)],
+            'buffs': [ev(10001, 'applybuff', ROGUE, 1307578, ROGUE),
+                      ev(10500, 'removebuff', ROGUE, 1307578, ROGUE),
+                      ev(10501, 'applybuff', ROGUE, 1307578, WARRIOR),
+                      ev(11500, 'applybuff', ROGUE, 1307578, ROGUE),
+                      ev(12000, 'removebuff', ROGUE, 1307578, ROGUE),
+                      ev(18000, 'removebuff', ROGUE, 1307578, WARRIOR)],
+            'damage-taken': hit_events([11000], ROGUE) + hit_events([14000], WARRIOR),
+        }
+        boss = [occurrence('during_gap', 10800, [(11000, ROGUE, GUST)]),
+                occurrence('while_protected', 13500, [(14000, WARRIOR, GUST)])]
+        _, _, result = analyze(streams, boss)
+        event, = only(result, 'soulcoiler_ritual_vessel')
+        match, = event['boss']['matches']
+        self.assertEqual((match['abilityKey'], match['coveredHitCount']), ('while_protected', 1))
+        overlap, = event['boss']['weakOverlaps']
+        self.assertEqual((overlap['abilityKey'], overlap['coveredHitCount'], overlap['effectiveCoverage']),
+                         ('during_gap', 0, False))
+
+    def test_school_mismatch_survives_other_matches(self):
+        streams = {
+            'casts-friendlies': [ev(10000, 'cast', PALADIN, 1022, ROGUE)],
+            'buffs': [ev(10001, 'applybuff', PALADIN, 1022, ROGUE), ev(19000, 'removebuff', PALADIN, 1022, ROGUE)],
+            'damage-taken': hit_events([12000], ROGUE) + hit_events([14000], ROGUE, ability=9999)
+                            + hit_events([16000], ROGUE, ability=SPIT),
+        }
+        boss_rows = [occurrence('timing_only', 10100, []),
+                     occurrence('magic', 11500, [(12000, ROGUE, GUST)]),
+                     occurrence('unknown_school', 13500, [(14000, ROGUE, 9999)]),
+                     occurrence('physical', 15500, [(16000, ROGUE, SPIT)])]
+        _, boss, result = analyze(streams, boss_rows)
+        event, = only(result, 'blessing_of_protection')
+        self.assertEqual(event['boss']['primary']['abilityKey'], 'physical')
+        self.assertTrue(event['schoolMismatch'])
+        self.assertEqual({m['abilityKey']: m['effectiveCoverage'] for m in event['boss']['matches']},
+                         {'timing_only': False, 'magic': False, 'unknown_school': False, 'physical': True})
+        encounter = ds.new_encounter(1, 'Synthetic', 'boss', {}, {})
+        ds.add_pull(encounter, {'pullId': PULL_ID, 'durationMs': 240000, 'kill': True}, result, boss)
+        profile = ds.spec_profile(encounter, 'Paladin:Holy', CATALOG, None, None)
+        self.assertEqual(profile['skills'][0]['schoolMismatchUses'], 1)
+        self.assertEqual({m['abilityKey']: m['coverageRate'] for m in profile['mechanicCoverage']},
+                         {'timing_only': 0.0, 'magic': 0.0, 'unknown_school': 0.0, 'physical': 1.0})
+
+    def test_orphan_aura_is_separated_from_active_uses_and_reuse_intervals(self):
+        players = {SHAMAN: ('Shaman', 'Restoration')}
+        streams = {
+            'casts-friendlies': [ev(10000, 'cast', SHAMAN, 114052), ev(195000, 'cast', SHAMAN, 114052)],
+            'buffs': [
+                ev(10001, 'applybuff', SHAMAN, 114052, SHAMAN), ev(25000, 'removebuff', SHAMAN, 114052, SHAMAN),
+                # Three proc-triggered auras without a cast (Deeply Rooted Elements style).
+                ev(55000, 'applybuff', SHAMAN, 114052, SHAMAN), ev(61000, 'removebuff', SHAMAN, 114052, SHAMAN),
+                ev(95000, 'applybuff', SHAMAN, 114052, SHAMAN), ev(101000, 'removebuff', SHAMAN, 114052, SHAMAN),
+                ev(140000, 'applybuff', SHAMAN, 114052, SHAMAN), ev(146000, 'removebuff', SHAMAN, 114052, SHAMAN),
+                ev(195001, 'applybuff', SHAMAN, 114052, SHAMAN), ev(210000, 'removebuff', SHAMAN, 114052, SHAMAN),
+                # Stoneform is aura_only (never has a cast) and must remain an active use.
+                ev(30000, 'applybuff', SHAMAN, 65116, SHAMAN), ev(38000, 'removebuff', SHAMAN, 65116, SHAMAN),
+            ],
+        }
+        _, boss, result = analyze(streams, players=players)
+        self.assertEqual([e['useOffsetMs'] for e in only(result, 'ascendance')], [10000, 195000])
+        self.assertEqual(len(only(result, 'stoneform')), 1)
+        self.assertEqual([e['useOffsetMs'] for e in result['orphanAuras']], [55000, 95000, 140000])
+        self.assertTrue(all(e['orphanAura'] and not e['castLogged'] for e in result['orphanAuras']))
+        ids = [event['eventId'] for event in result['events'] + result['orphanAuras']]
+        self.assertEqual(len(set(ids)), len(ids))
+        encounter = ds.new_encounter(1, 'Synthetic', 'boss', {1: 65000}, {1: {0: 0}})
+        ds.add_pull(encounter, {'pullId': PULL_ID, 'durationMs': 240000, 'kill': True}, result, boss)
+        profile = ds.spec_profile(encounter, 'Shaman:Restoration', CATALOG, 1, 65000)
+        self.assertEqual(profile['activeUses'], 3)                           # 2 cast Ascendance + 1 Stoneform
+        asc = next(row for row in profile['skills'] if row['skillKey'] == 'ascendance')
+        self.assertEqual(asc['uses'], 2)
+        self.assertEqual(asc['cooldownCycleAlignment']['observedReuseMs']['median'], 185000)
+        self.assertEqual(profile['orphanAuraObservations']['ascendance']['observations'], 3)
+        self.assertFalse(profile['orphanAuraObservations']['ascendance']['countedAsActiveUse'])
+
+    def test_orphan_and_active_auras_share_effect_attribution_without_double_counting(self):
+        streams = {
+            'casts-friendlies': [ev(10000, 'cast', ROGUE, 1291894)],
+            'buffs': [ev(10001, 'applybuff', ROGUE, 1307578, ROGUE), ev(30000, 'removebuff', ROGUE, 1307578, ROGUE),
+                      ev(15000, 'applybuff', ROGUE, 1307578, WARRIOR), ev(21000, 'removebuff', ROGUE, 1307578, WARRIOR)],
+            'healing': [ev(16000, 'absorbed', ROGUE, 1307578, WARRIOR, amount=9000),
+                        ev(17000, 'absorbed', ROGUE, 1307578, ROGUE, amount=3000)],
+        }
+        pull, _, result = analyze(streams)
+        active, = only(result, 'soulcoiler_ritual_vessel')
+        orphan, = result['orphanAuras']
+        self.assertEqual(active['absorb']['totalAbsorbed'], 3000)
+        self.assertEqual(orphan['absorb']['totalAbsorbed'], 9000)
+        self.assertEqual(orphan['absorb']['refs'], [f"{PULL_ID}/{pull.streams['healing'][0]['ref']}"])
 
     def test_external_caster_and_recipient_attribution(self):
         streams = {
@@ -375,6 +488,78 @@ class AlignmentMathTests(unittest.TestCase):
         mechanic, = profile['mechanicCoverage']
         self.assertEqual((mechanic['totalOpportunities'], mechanic['playerOccurrencesWithDefensive']), (4, 4))
 
+    def test_slot_index_map_reads_combat_segments_and_reset_rotation(self):
+        # 1) combatSegments (Melidrussa 2609 style): phases has no detectedCycle, each combatSegment has its own.
+        seg_cycles = {
+            'phases': [{'phaseIndex': 1, 'detectedCycle': None, 'cycleInstances': []}],
+            'combatSegments': [
+                {'segmentIndex': 1,
+                 'detectedCycle': {'periodMs': {'median': 24267}, 'slots': [{'slotIndex': 0, 'offsetInCycleMs': {'median': 0}}]},
+                 'cycleInstances': [{'pullId': PULL_ID, 'opening': [], 'cycles': [{'cycleIndex': 1, 'slots': [{'slotIndex': 0, 'ref': 'r1'}]}]}]},
+                {'segmentIndex': 2,
+                 'detectedCycle': {'periodMs': {'median': 24292}, 'slots': [{'slotIndex': 0, 'offsetInCycleMs': {'median': 0}}]},
+                 'cycleInstances': [{'pullId': PULL_ID, 'opening': [], 'cycles': [{'cycleIndex': 1, 'slots': [{'slotIndex': 0, 'ref': 'r2'}]}]}]},
+            ],
+        }
+        refs, periods, offsets, scope = ds._cycle_layout(seg_cycles)
+        self.assertEqual(scope, 'combat_segment')
+        self.assertEqual(periods, {1: 24267, 2: 24292})
+        self.assertEqual(refs[PULL_ID], {'r1': (1, 0), 'r2': (1, 0)})
+        occ1 = {**occurrence('hailburst', 6000, []), 'ref': 'r1', 'combatSegmentIndex': 1}
+        occ2 = {**occurrence('hailburst', 80000, []), 'ref': 'r2', 'combatSegmentIndex': 2}
+        boss = ds.build_boss({'occurrences': [occ1, occ2]}, {}, set(PLAYERS), refs[PULL_ID], True, segment_scope=scope)
+        self.assertEqual([(o['alignment'], o['label'], o['phaseIndex']) for o in boss],
+                         [('cycle', 'Seg1.C1S0', 1), ('cycle', 'Seg2.C1S0', 2)])
+
+        # 2) resetRotation (Merektha 2125 style): fixed rotation reset across combat segments.
+        t_occs = [
+            {**occurrence('bite', 0, [], index=1), 'ref': 'm1', 'combatSegmentIndex': 1},
+            {**occurrence('burrow', 44000, [], index=1), 'ref': 'm2', 'combatSegmentIndex': 1},
+            {**occurrence('bite', 100000, [], index=2), 'ref': 'm3', 'combatSegmentIndex': 2},
+            {**occurrence('burrow', 144000, [], index=2), 'ref': 'm4', 'combatSegmentIndex': 2},
+        ]
+        rot_cycles = {
+            'phases': [{'phaseIndex': 1, 'detectedCycle': None, 'cycleInstances': []}],
+            'combatSegments': [{'segmentIndex': 1, 'detectedCycle': None, 'cycleInstances': []},
+                               {'segmentIndex': 2, 'detectedCycle': None, 'cycleInstances': []}],
+            'resetRotation': {
+                'pattern': ['bite', 'burrow'],
+                'slots': [{'slotIndex': 0, 'offsetInCycleMs': {'median': 0}},
+                          {'slotIndex': 1, 'offsetInCycleMs': {'median': 44000}}],
+                'matches': [
+                    {'pullId': PULL_ID, 'segmentIndex': 1, 'status': 'complete', 'startRef': 'm1', 'endRef': 'm2'},
+                    {'pullId': PULL_ID, 'segmentIndex': 2, 'status': 'complete', 'startRef': 'm3', 'endRef': 'm4'},
+                ],
+            },
+        }
+        refs, periods, offsets, scope = ds._cycle_layout(rot_cycles, [{'pullId': PULL_ID, 'occurrences': t_occs}])
+        self.assertEqual(scope, 'reset_rotation')
+        self.assertEqual(periods, {1: 100000})
+        self.assertEqual(refs[PULL_ID], {'m1': (1, 0), 'm2': (1, 1), 'm3': (2, 0), 'm4': (2, 1)})
+        boss = ds.build_boss({'occurrences': t_occs}, {}, set(PLAYERS), refs[PULL_ID], False, segment_scope=scope)
+        self.assertEqual([(o['alignment'], o['label']) for o in boss],
+                         [('cycle', 'C1S0'), ('cycle', 'C1S1'), ('cycle', 'C2S0'), ('cycle', 'C2S1')])
+        for occ in t_occs[2:]:
+            occ['combatSegmentIndex'] = 3
+            occ['offsetMs'] += 100000
+        rot_cycles['resetRotation']['matches'][1]['segmentIndex'] = 3
+        _, periods, _, _ = ds._cycle_layout(rot_cycles, [{'pullId': PULL_ID, 'occurrences': t_occs}])
+        self.assertEqual(periods, {})                                      # two rounds apart, no one-round sample
+
+    def test_slot_gaps_keep_round_numbers_without_inventing_a_wrap(self):
+        encounter = ds.new_encounter(1, 'Synthetic', 'boss', {1: 100000}, {1: {0: 0}})
+        encounter['rows'].update({
+            (1, 'cycle', 1, 0, 'bite'): {'label': 'C1S0'},
+            (1, 'cycle', 3, 0, 'bite'): {'label': 'C3S0'},
+        })
+        recurring = [{'skillKey': 'feint', 'label': label} for label in ('C1S0', 'C3S0')]
+        gaps = ds._slot_gaps(encounter, recurring, 'feint', 120000, 1, 100000)
+        self.assertEqual(gaps['cycleIndexes'], [1, 3])
+        self.assertEqual(gaps['slotIndexes'], [0, 0])
+        self.assertEqual(gaps['gapsMs'], [200000])
+        self.assertEqual(gaps['nominalFits'], ['could_be_ready_under_nominal_cd'])
+        self.assertIsNone(ds._slot_gaps(encounter, recurring[:1], 'feint', 120000, 1, 100000))
+
 
 class OutputTests(unittest.TestCase):
     def synthetic_encounter(self):
@@ -387,6 +572,15 @@ class OutputTests(unittest.TestCase):
         pull, boss, analysis = analyze(streams, boss_rows, slots={boss_rows[0]['ref']: (1, 0)})
         ds.add_pull(encounter, {'pullId': PULL_ID, 'durationMs': 240000, 'kill': True}, analysis, boss)
         return encounter
+
+    def test_evidence_index_includes_supplementary_caches(self):
+        encounter = self.synthetic_encounter()
+        encounter['pulls'][0].update(rawDir='data/wcl/research/synthetic-1-1-auto',
+                                     supplementaryDirs={'interrupts': ['data/wcl/supplementary/interrupt-export']})
+        self.assertEqual(ds.build_events([encounter], ds.SKILLS_FILE)['rawDirectories'], {
+            PULL_ID: 'data/wcl/research/synthetic-1-1-auto',
+            'interrupt-export': 'data/wcl/supplementary/interrupt-export',
+        })
 
     def test_outputs_are_deterministic_atomic_and_never_overwrite(self):
         with TemporaryDirectory() as folder, mock.patch.object(ds, 'load_encounter', lambda *a, **k: self.synthetic_encounter()):
@@ -453,9 +647,10 @@ class GoldenSerpentIntegrationTests(unittest.TestCase):
 
     def test_every_event_ref_resolves_to_a_matching_raw_event(self):
         checked = Counter()
-        rows = self.events['events']
+        rows = self.events['events'] + self.events['orphanAuraObservations']
         self.assertTrue(rows)
         for row in rows:
+            self.assertEqual(row['boss']['matchCount'], len(row['boss']['matches']))
             skill = CATALOG.by_key[row['skillKey']]
             expected = set(skill.cast_ids) if row['castLogged'] else set(skill.aura_ids)
             event = self.raw_event(row['ref'])
@@ -479,7 +674,7 @@ class GoldenSerpentIntegrationTests(unittest.TestCase):
         directory, rest = ref.split('/', 1)
         name, pointer = rest.split('#', 1)
         self.assertTrue(pointer.startswith('/data/reportData/report/events/data/'), ref)
-        page = json.loads((paths.wcl_cache()/directory/name).read_bytes())
+        page = json.loads((paths.resolve(self.events['rawDirectories'][directory])/name).read_bytes())
         row = int(pointer.rsplit('/', 1)[1])
         return page['data']['reportData']['report']['events']['data'][row]
 

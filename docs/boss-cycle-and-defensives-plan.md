@@ -58,7 +58,7 @@
    - 受限于 WCL v2 rate limit，务必**珍惜每次请求**：优先复用 `data/` 缓存，精简 GraphQL 查询范围与页数，所有拉取的原始数据落盘缓存并记录请求与响应。
 3. **证据可追溯与回归验收**：
    - 所有结论尽量可回溯到原始事件（`文件#JSON Pointer`），明确区分“现场观察”、“条件推算”与“未知”。
-   - 不破坏现有冻结基线（`knowledge/phase9-baseline.json`、`cohorts/`、`data/experiments/`），代码改动注意维护测试并通过 `make accept`。
+   - 旧单副本 CLI 入口、旧样本清单与 Phase 9 冻结基线已按用户确认下线，验收已切换至 `boss_timeline` 与 `defensive_strategy` 三条新通用流水线回归并通过 `make accept`。
 
 ---
 

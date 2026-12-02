@@ -1,6 +1,6 @@
 # 阶段二：大秘境 11 Boss × 16 专精防御应对策略深度报告
 
-> 本文档对应 [`docs/boss-cycle-and-defensives-plan.md`](boss-cycle-and-defensives-plan.md) 阶段二（Milestone 4）交付成果。全量数据由 `battle_analysis/defensive_strategy.py` 基于 11 个 Boss 时间轴（阶段一产出）与本地 WCL 原始日志自动生成，聚合产物位于 [`results/defensives-all11/summary.json`](../results/defensives-all11/summary.json)、[`results/defensives-all11/events.json`](../results/defensives-all11/events.json) 与 [`results/defensives-all11/report.md`](../results/defensives-all11/report.md)。文中每一条 `ref` 均严格采用 `<pull_dir>/<filename>#/data/reportData/report/events/data/<idx>` 格式，可直接回溯至本地 `data/wcl/` 原始事件。
+> 本文档对应 [`docs/boss-cycle-and-defensives-plan.md`](boss-cycle-and-defensives-plan.md) 阶段二（Milestone 4）交付成果。全量数据由 `battle_analysis/defensive_strategy.py` 基于 11 个 Boss 时间轴（阶段一产出）与本地 WCL 原始日志自动生成，聚合产物位于 [`results/defensives-all11-reviewed/summary.json`](../results/defensives-all11-reviewed/summary.json)、[`results/defensives-all11-reviewed/events.json`](../results/defensives-all11-reviewed/events.json) 与 [`results/defensives-all11-reviewed/report.md`](../results/defensives-all11-reviewed/report.md)。文中每一条 `ref` 均严格采用 `<pull_dir>/<filename>#/data/reportData/report/events/data/<idx>` 格式，可用 `events.json` 中的 `rawDirectories` 定位原始缓存。第 3–5 节的专精案例和槽位数字保留初版研究快照，复跑后的排轴、覆盖率和技能级统计见上面的生成产物。
 
 ---
 
@@ -8,22 +8,22 @@
 
 ### 1.1 副本与 Boss 分布（74 场拉怪 × 3 个 Midnight Season 2 副本 × 11 个 Boss）
 
-本批分析共覆盖 **74 场**高层大秘境 Boss 战斗（296 个非坦克玩家场次：`222` 个 DPS 场次 + `74` 个治疗场次），横跨 3 个 Midnight Season 2 副本的 **11 个 Boss**，共提取 **3,566 次主动防御动作**与 **2,568 次被动防御触发片段**（已剔除坦克专精：血 DK `61p`、熊德 `4p`、防骑 `4p`、酒仙 `3p`、防战 `2p`）：
+本批分析共覆盖 **74 场**高层大秘境 Boss 战斗（296 个非坦克玩家场次：`222` 个 DPS 场次 + `74` 个治疗场次），横跨 3 个 Midnight Season 2 副本的 **11 个 Boss**，共提取 **3,332 次主动防御动作**、**234 次无施法孤立光环观测**（独立统计，不计入主动排轴）与 **2,568 次被动防御触发片段**（已剔除坦克专精：血 DK `61p`、熊德 `4p`、防骑 `4p`、酒仙 `3p`、防战 `2p`）：
 
 | 副本 | Encounter ID | Boss 名称 | 拉怪场次 | 非坦克玩家场次 | 主循环周期 | 主动防御事件 | 被动触发片段 | 出场非坦克专精数 |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 诸王之眠 | `2139` | 黄金巨蛇（The Golden Serpent） | 25 | 100 | `65,015 ms` | 1,318 | 921 | 12 |
-| 诸王之眠 | `2140` | 部族议会（The Council of Tribes） | 6 | 24 | `23,070 ms` | 324 | 172 | 6 |
-| 诸王之眠 | `2142` | 殓尸者姆沁巴（Mchimba the Embalmer） | 6 | 24 | `65,608.5 ms` | 230 | 100 | 6 |
-| 诸王之眠 | `2143` | 达萨大王（King Dazar） | 6 | 24 | `44,011 ms` | 328 | 179 | 6 |
-| 塞塔里斯神庙 | `2124` | 阿德里斯与阿斯匹克斯（Adderis and Aspix） | 4 | 16 | `20,608 ms`（P2） | 190 | 168 | 11 |
-| 塞塔里斯神庙 | `2125` | 米利克萨（Merektha） | 4 | 16 | 未检出单周期 | 113 | 111 | 11 |
-| 塞塔里斯神庙 | `2126` | 加瓦兹特（Galvazzt） | 4 | 16 | 未检出单周期 | 177 | 158 | 11 |
-| 塞塔里斯神庙 | `2127` | 塞塔里斯的化身（Avatar of Sethraliss） | 4 | 16 | 未检出单周期 | 168 | 101 | 11 |
-| 红玉新生法池 | `2606` | 柯姬雅·焰蹄（Kokia Blazehoof） | 5 | 20 | `40,100.5 ms` | 260 | 242 | 12 |
-| 红玉新生法池 | `2609` | 梅莉杜莎·寒磨损（Melidrussa Chillworn） | 5 | 20 | 阶段化高频交替 | 207 | 213 | 12 |
-| 红玉新生法池 | `2623` | 基拉卡与埃克哈特·风暴脉（Kyrakka & Erkhart） | 5 | 20 | 双目标转阶段 | 251 | 203 | 12 |
-| **合计** | **11 Boss** | **3 个副本** | **74** | **296** | — | **3,566** | **2,568** | **16（11 DPS + 5 治疗）** |
+| 诸王之眠 | `2139` | 黄金巨蛇（The Golden Serpent） | 25 | 100 | `65,015 ms` | 1,240 | 921 | 12 |
+| 诸王之眠 | `2140` | 部族议会（The Council of Tribes） | 6 | 24 | `23,070 ms` | 300 | 172 | 6 |
+| 诸王之眠 | `2142` | 殓尸者姆沁巴（Mchimba the Embalmer） | 6 | 24 | `65,608.5 ms` | 214 | 100 | 6 |
+| 诸王之眠 | `2143` | 达萨大王（King Dazar） | 6 | 24 | `44,011 ms` | 316 | 179 | 6 |
+| 塞塔里斯神庙 | `2124` | 阿德里斯与阿斯匹克斯（Adderis and Aspix） | 4 | 16 | `20,608 ms`（P2） | 172 | 168 | 11 |
+| 塞塔里斯神庙 | `2125` | 米利克萨（Merektha） | 4 | 16 | `98,932.5 ms`（相邻重置轮之间） | 100 | 111 | 11 |
+| 塞塔里斯神庙 | `2126` | 加瓦兹特（Galvazzt） | 4 | 16 | 未检出单周期 | 166 | 158 | 11 |
+| 塞塔里斯神庙 | `2127` | 塞塔里斯的化身（Avatar of Sethraliss） | 4 | 16 | 未检出单周期 | 151 | 101 | 11 |
+| 红玉新生法池 | `2606` | 柯姬雅·焰蹄（Kokia Blazehoof） | 5 | 20 | `40,100.5 ms` | 246 | 242 | 12 |
+| 红玉新生法池 | `2609` | 梅莉杜莎·寒磨损（Melidrussa Chillworn） | 5 | 20 | `24,267 ms`（第一战斗子段） | 191 | 213 | 12 |
+| 红玉新生法池 | `2623` | 基拉卡与埃克哈特·风暴脉（Kyrakka & Erkhart） | 5 | 20 | 双目标转阶段 | 236 | 203 | 12 |
+| **合计** | **11 Boss** | **3 个副本** | **74** | **296** | — | **3,332** | **2,568** | **16（11 DPS + 5 治疗）** |
 
 ### 1.2 11 个 DPS 专精与 5 个治疗专精全量覆盖清单
 
@@ -32,21 +32,21 @@
 | 专精（英文 / 中文） | 职责 | 覆盖 Boss 数 | 玩家场次 | 独立玩家数 | 主动事件合计 | 个人减伤 | 治疗大招 | 外部减伤 | 饰品 | 消耗品 | 种族 | 被动片段 | 样本厚度定位 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | `Warrior:Arms`（武器战） | DPS | 11 | 67 | 19 | 818 | 741 | 0 | 1 | 0 | 65 | 11 | 226 | 核心大样本（可统计排轴分布） |
-| `Shaman:Elemental`（元素萨） | DPS | 11 | 55 | 21 | 160 | 130 | 0 | 3 | 0 | 20 | 7 | 275 | 核心大样本（可统计排轴分布） |
+| `Shaman:Elemental`（元素萨） | DPS | 11 | 55 | 21 | 157 | 130 | 0 | 0 | 0 | 20 | 7 | 275 | 核心大样本（可统计排轴分布） |
 | `Rogue:Subtlety`（敏锐贼） | DPS | 11 | 48 | 21 | 691 | 678 | 0 | 0 | 0 | 11 | 2 | 529 | 核心大样本（可统计排轴分布） |
 | `Paladin:Retribution`（惩戒骑） | DPS | 8 | 11 | 2 | 63 | 40 | 0 | 17 | 0 | 4 | 2 | 10 | 中等样本（跨 3 副本追踪） |
 | `Mage:Arcane`（奥法） | DPS | 8 | 10 | 3 | 131 | 127 | 0 | 0 | 0 | 2 | 2 | 17 | 中等样本（诸王 + 塞塔里斯） |
 | `Hunter:Survival`（生存猎） | DPS | 8 | 8 | 1 | 39 | 35 | 0 | 0 | 0 | 4 | 0 | 206 | 跨 3 副本单人长程案例 |
 | `Rogue:Assassination`（奇袭贼） | DPS | 3 | 6 | 2 | 101 | 91 | 0 | 0 | 0 | 8 | 2 | 89 | 红玉新生法池双人样本 |
 | `DeathKnight:Frost`（冰 DK） | DPS | 5 | 5 | 2 | 44 | 42 | 0 | 0 | 0 | 2 | 0 | 16 | 薄样本（仅作实战案例观察） |
-| `DemonHunter:Devourer`（噬灭 DH） | DPS | 5 | 5 | 1 | 89 | 89 | 0 | 0 | 0 | 0 | 0 | 29 | 薄样本（仅作实战案例观察） |
-| `Druid:Feral`（野德） | DPS | 4 | 4 | 2 | 53 | 47 | 0 | 0 | 0 | 1 | 5 | 21 | 薄样本（仅作实战案例观察） |
+| `DemonHunter:Devourer`（噬灭 DH） | DPS | 5 | 5 | 1 | 73 | 73 | 0 | 0 | 0 | 0 | 0 | 29 | 薄样本（仅作实战案例观察） |
+| `Druid:Feral`（野德） | DPS | 4 | 4 | 2 | 43 | 37 | 0 | 0 | 0 | 1 | 5 | 21 | 薄样本（仅作实战案例观察） |
 | `Rogue:Outlaw`（狂徒贼） | DPS | 3 | 3 | 1 | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 46 | 薄样本（仅作实战案例观察） |
-| `Paladin:Holy`（神圣骑） | 治疗 | 11 | 42 | 13 | 850 | 164 | 455 | 95 | 87 | 42 | 7 | 571 | 核心大样本（可统计排轴分布） |
-| `Shaman:Restoration`（恢复萨） | 治疗 | 8 | 18 | 5 | 229 | 35 | 103 | 27 | 50 | 12 | 2 | 306 | 中大样本（跨 3 副本多人验证） |
-| `Monk:Mistweaver`（织雾僧） | 治疗 | 7 | 7 | 1 | 107 | 9 | 41 | 22 | 30 | 5 | 0 | 171 | 跨 2 副本单人长程案例 |
-| `Druid:Restoration`（恢复德） | 治疗 | 4 | 4 | 1 | 63 | 31 | 15 | 4 | 11 | 0 | 2 | 16 | 薄样本（诸王 4 Boss 完整链路） |
-| `Evoker:Preservation`（恩护龙） | 治疗 | 3 | 3 | 1 | 81 | 10 | 60 | 3 | 4 | 4 | 0 | 40 | 薄样本（红玉 3 Boss 完整链路） |
+| `Paladin:Holy`（神圣骑） | 治疗 | 11 | 42 | 13 | 731 | 164 | 347 | 95 | 76 | 42 | 7 | 571 | 核心大样本（可统计排轴分布） |
+| `Shaman:Restoration`（恢复萨） | 治疗 | 8 | 18 | 5 | 161 | 35 | 38 | 26 | 48 | 12 | 2 | 306 | 中大样本（跨 3 副本多人验证） |
+| `Monk:Mistweaver`（织雾僧） | 治疗 | 7 | 7 | 1 | 101 | 9 | 41 | 22 | 24 | 5 | 0 | 171 | 跨 2 副本单人长程案例 |
+| `Druid:Restoration`（恢复德） | 治疗 | 4 | 4 | 1 | 55 | 24 | 15 | 4 | 10 | 0 | 2 | 16 | 薄样本（诸王 4 Boss 完整链路） |
+| `Evoker:Preservation`（恩护龙） | 治疗 | 3 | 3 | 1 | 77 | 7 | 59 | 3 | 4 | 4 | 0 | 40 | 薄样本（红玉 3 Boss 完整链路） |
 
 > **薄样本统计声明**：冰 DK（5p/2 人）、噬灭 DH（5p/1 人）、野德（4p/2 人）、狂徒贼（3p/1 人）、恢复德（4p/1 人）、恩护龙（3p/1 人）以及单玩家多本样本（生存猎 8p/1 人、织雾僧 7p/1 人）均**仅代表高层实战个案观察**，用于验证技能轴与 Boss 机制的物理对齐方式，**不做全服/全职业分布泛化**。
 
@@ -56,23 +56,24 @@
 
 ### 2.1 六大主动口径与被动触发分离统计
 
-全量 74 场战斗中，**主动防御动作 3,566 次**按 6 大口径精确拆分，且与 **2,568 次被动防御触发**严格隔离（任何 `isPassive=true` 效果均不计入主动次数）：
+全量 74 场战斗中，**主动防御动作 3,332 次**按 6 大口径精确拆分，与 **234 次无施法孤立光环（`orphanAuraObservations`）** 及 **2,568 次被动防御触发**严格隔离（任何 `isPassive=true` 或无施法记录的孤立光环均不计入主动排轴次数与复用间隔；学派错配 `schoolMismatch` 保留时序关联但不计入有效覆盖率）：
 
 | 防御口径 | 主动次数 | 占比 | DPS 场均（222p） | 治疗场均（74p） | 核心代表技能（次数） |
 | --- | ---: | ---: | ---: | ---: | --- |
-| `personal_defensive`（主动个人减伤/免疫/自疗） | **2,316** | 64.9% | 9.311 | 3.365 | `feint` (624)、`spell_reflection` (396)、`divine_protection` (131)、`defensive_stance` (130)、`astral_shift` (126)、`die_by_the_sword` (99) |
-| `healer_cd`（治疗团队大招/抬血/群减） | **674** | 18.9% | 0.000 | 9.108 | `holy_bulwark` (299)、`avenging_wrath` (112)、`ascendance` (69)、`temporal_anomaly` (47)、`aura_mastery` (44)、`healing_tide_totem` (21)、`invoke_chi_ji` (21) |
-| `trinket`（主动防御/回血饰品） | **182** | 5.1% | 0.000 | 2.459 | `soulcoiler_ritual_vessel` (127)、`unstable_felheart_crystal` (55) |
-| `consumable`（消耗品药水/治疗石） | **180** | 5.0% | 0.527 | 0.851 | `liquid_luster` (109，含偏进攻标注)、`silvermoon_health_potion` (71)、`healthstone` (0) |
-| `external`（外部减伤/单体救援） | **172** | 4.8% | 0.095 | 2.041 | `blessing_of_sacrifice` (48)、`lay_on_hands` (33)、`earth_shield` (30)、`life_cocoon` (22)、`blessing_of_freedom` (16)、`blessing_of_protection` (15)、`ironbark` (4)、`time_dilation` (3)、`intervene` (1) |
-| `racial`（种族防御/脱战技能） | **42** | 1.2% | 0.140 | 0.149 | `stoneform` (30)、`shadowmeld` (12) |
-| **主动防御合计** | **3,566** | **100%** | **10.072** | **17.973** | **DPS 覆盖排程机制率 `1,488/5,514 (27%)`；治疗覆盖率 `1,204/1,838 (66%)`** |
+| `personal_defensive`（主动个人减伤/免疫/自疗） | **2,280** | 68.4% | 9.194 | 3.230 | `feint`、`spell_reflection`、`divine_protection`、`defensive_stance`、`astral_shift`、`die_by_the_sword` |
+| `healer_cd`（治疗团队大招/抬血/群减） | **500** | 15.0% | 0.000 | 6.757 | `holy_bulwark`、`avenging_wrath`、`temporal_anomaly`、`aura_mastery`、`healing_tide_totem`、`invoke_chi_ji`、`ascendance`（主动 4 次） |
+| `consumable`（消耗品药水/治疗石） | **180** | 5.4% | 0.527 | 0.851 | `liquid_luster` (109，含偏进攻标注)、`silvermoon_health_potion` (71)、`healthstone` (0) |
+| `external`（外部减伤/单体救援） | **168** | 5.0% | 0.081 | 2.027 | `blessing_of_sacrifice`、`lay_on_hands`、`earth_shield`、`life_cocoon`、`blessing_of_freedom`、`blessing_of_protection`、`ironbark`、`time_dilation`、`intervene` |
+| `trinket`（主动防御/回血饰品） | **162** | 4.9% | 0.000 | 2.189 | `soulcoiler_ritual_vessel`、`unstable_felheart_crystal` |
+| `racial`（种族防御/脱战技能） | **42** | 1.3% | 0.140 | 0.149 | `stoneform` (30)、`shadowmeld` (12) |
+| **主动防御合计** | **3,332** | **100%** | **9.941** | **15.203** | **DPS 有效覆盖率 `1,454/5,514 (26.4%)`；治疗有效覆盖率 `732/1,838 (39.8%)`** |
+| `orphanAuraObservations`（无施法孤立光环，不计入主动） | **234** | 独立统计 | — | — | `holy_bulwark` (108)、`ascendance` (65)、`soulcoiler_ritual_vessel` (20)、`soul_immolation` (16)、`frenzied_regeneration` (12) 等 |
 | `passiveObservations`（被动触发，不计入主动） | **2,568** | 独立统计 | 6.595 | 14.919 | `preternatural_antivenom` (931)、`danger_sense` (605)、`natures_guardian` (227)、`wind_barrier` (220)、`dont_look_back` (202)、`second_wind` (138)、`yulons_grace` (91)、`healing_elixir` (80)、`aessinas_renewal` (36)、`first_in_last_out` (22)、`will_of_the_necropolis` (12)、`blood_draw` (4) |
 
-按证据类型划分：
-- `observed_cast_and_effect`：**3,264 次**（91.5%），同时观察到施法事件与光环/吸收/治疗生效事件；
-- `observed_aura_only`：**264 次**（7.4%），含 30 次纯 Buff 种族技石像形态与 234 次孤立光环（详见 2.2 与第 6 节）；
-- `observed_cast_only`：**38 次**（1.1%），仅观察到施法事件（如无后续治疗/吸收结算或目标未受击的瞬发技）。
+按证据类型划分（主动防御 3,332 次）：
+- `observed_cast_and_effect`：**3,254 次**（97.7%），同时观察到施法事件与光环/吸收/治疗生效事件；
+- `observed_cast_only`：**48 次**（1.4%），仅观察到施法事件（如无后续治疗/吸收结算或目标未受击的瞬发技）；
+- `observed_aura_only`：**30 次**（0.9%），全部为原生不记录施法的纯 Buff 种族技石像形态（`stoneform`）；其余 234 次无施法孤立光环已单独归入 `orphanAuraObservations`。
 
 ### 2.2 关键日志取证细节与数据质量核查
 
@@ -85,16 +86,16 @@
    - **冰 DK 大墓地意志 `206967`**：12 次被动触发全部隔离在 `passiveObservations` 中，累计记录 `603,437` 点百分比减伤吸收（`shield_absorb=0`）。例证（2124 单片段减免 `75,192`）：`CMZywpTBbjRfgYc9-21-2124-auto/healing-01.json#/data/reportData/report/events/data/2825`。
 
 3. **外部技能施法者 → 受益人精确归因**：
-   - 全部 **172 次** `external` 事件中，**161 次**（93.6%）直接由 `cast` 的 `targetID` 精确归因（`cast_target`），4 次由非施法者光环目标归因（`aura_targets`），3 次回退为自施（`self_default`），仅 4 次因日志缺失目标而诚实标为 `unknown`。
-   - 其中 **152 次给队友（`selfCast=false`）**、**20 次自施（`selfCast=true`）**。高频给予流向高度聚焦高脆皮/高承伤输出位：
+   - 全部 **168 次**主动 `external` 事件中，**161 次**（95.8%）通过 `cast` 的 `targetID` 确认受益人（`cast_target`），3 次回退为自施（`self_default`），4 次标为 `unknown`。
+   - 其中 **144 次归给队友**、**20 次归为自施**，另有 4 次目标未知。常见的施法与目标组合如下：
      - 织雾僧 `life_cocoon` → 元素萨（15 次）、武器战（4 次）、敏锐贼（2 次）；
      - 神圣骑 `blessing_of_sacrifice` → 元素萨（14 次）、武器战（14 次）、血 DK（5 次）、敏锐贼（3 次）；
      - 神圣骑 `lay_on_hands` → 武器战（11 次）、神圣骑自救（7 次）、敏锐贼（4 次）、元素萨（4 次）；
      - 惩戒骑 `blessing_of_sacrifice` → 武器战（7 次）、恢复萨（2 次）。
 
-4. **法术学派错配（`schoolMismatch`）实证检出（共 9 次）**：
-   - **保护祝福 `1022`（物理免疫，`schoolLimitMask=1`）遇纯魔法伤害（7 次）**：其中 5 次发生在 2139 黄金巨蛇的 `Spit Gold`（火焰/魔法点名）、1 次在 2139 `Serpentine Gust`（魔法 AOE）、1 次在 2143 `Gilded Destruction`（魔法伤害）。这说明高层奶骑偶发习惯性给 `Spit Gold` 交保护，但日志证实该伤害并非物理学派。例证：`6Fvn7bLgTdaGpyD1-14-2139-auto/casts-friendlies-01.json#/data/reportData/report/events/data/47`（奶骑给敏锐贼交 BoP 覆盖 Spit Gold）。
-   - **法术反射 `23920` 与暗影斗篷 `31224` 遇物理伤害（各 1 次）**：均发生在 2140 部族议会 `Barrel Through`（纯物理冲锋），例证：`1fPnAdcbGTBJk28C-11-2140-auto/casts-friendlies-01.json#/data/reportData/report/events/data/752`、`jm7nPhK9VCx1y2tk-52-2140-auto/casts-friendlies-01.json#/data/reportData/report/events/data/1429`。
+4. **法术学派错配（`schoolMismatch`，13 次主动用技）**：
+   - 保护祝福 9 次、暗影斗篷 3 次、法术反射 1 次。同一次施法可与多个机制对齐，任一排程强匹配检出错配，事件级字段就会保留该标记。每个机制仍独立判断覆盖。
+   - 例证为 `6Fvn7bLgTdaGpyD1-14-2139-auto/casts-friendlies-01.json#/data/reportData/report/events/data/47`。这次保护祝福在 `Spit Gold` 和 `Serpentine Gust` 上均检出错配，`Tail Thrash` 只有时序关联。
 
 5. **偏进攻/混用技能诚实标注**：
    - **`liquid_luster`（`1295132` / 光环 `1295147`，全能叠层战斗药水）**：共观测 **109 次**，已全部打上 `caveat`（*"Stacking Versatility combat potion (Lustrous Gleam 1295147); offensive-leaning, review before counting as defensive."*）。实战中其中位释放时点大幅早于 Boss 机制（例如武器战 `dStart=-3,516 ms`、奶骑 `dStart=-9,511 ms`、元素萨 `dStart=-5,624 ms`），多在嗜血/爆发期提前饮用，兼具输出与少量全能减伤。例证：`B2M43LgGNbjPvmTq-26-2125-auto/casts-friendlies-01.json#/data/reportData/report/events/data/27`。
@@ -223,7 +224,7 @@
 
 ## 4. 5 个治疗专精实战防御与团队排轴策略拆解
 
-治疗专精整体排程机制覆盖率高达 **66%（1,204/1,838）**，场均主动防御/团队大招 **17.97 次**（约为 DPS 的 1.78 倍），且**全部 182 次主动防御饰品（`soulcoiler_ritual_vessel` 127 次、`unstable_felheart_crystal` 55 次）均由治疗专精贡献**。
+复跑后，治疗专精的排程机制有效覆盖率为 **39.8%（732/1,838）**，场均主动防御 **15.20 次**。全部 162 次主动防御饰品均由治疗专精使用，其中 `soulcoiler_ritual_vessel` 107 次，`unstable_felheart_crystal` 55 次。以下专精案例保留初版快照。
 
 ### 4.1 神圣骑（`Paladin:Holy`，42 场 / 13 人 / 11 Boss，850 次主动 + 571 次被动）
 
@@ -243,7 +244,7 @@
 
 - **个人自保（35 次）**：`astral_shift`（30 次，复用中位 `96,686 ms`，`dHit=-584 ms`，在 2139 `C1S2` 达到 `4/4` 100% 覆盖）与 `earth_elemental`（5 次，`dHit=-6,892 ms`）。
 - **团队大招（103 次）**：
-  - `ascendance`（`114052`，180s 名义 CD，69 次，复用中位 `58,913 ms`，`dHit=-1,213 ms`）：受先祖指引/升腾触发机制影响，复用极高频（含 65 次 `orphanAura` 被动/联动触发光环），广泛覆盖 2139 Gust/Spit Gold 与 2609 Chillstorm。
+  - `ascendance`（`114052`，180s 名义 CD）：**主动施法 4 次**（2126 复用 `182,296 ms`、2127 复用 `196,996 ms`，与 180s 名义 CD 一致）；另有 **65 次无施法记录的孤立光环**（`orphanAuraObservations`，源于深邃根基/先祖联动触发，不计入主动排轴与复用间隔）。
   - `healing_tide_totem`（`108280`，180s CD，21 次，复用中位 `129,205 ms`，`dHit=+332 ms`）：落血后抬血大招，在 2139 中对齐 `C2S2 (2/4)` → `C4S2 (3/4)`（跨 2 轮循环）。
   - `spirit_link_totem`（`98008`，180s CD，13 次，`dHit=+1,040 ms`）：救急平衡血线，在 2139 `C2S5 (2/4)` 与 `C3S2` 交出。
 - **外部减伤（27 次）**：`earth_shield`（27 次，`dHit=-12,638 ms` 提前补挂，主要给武器战 9 次、惩戒骑 6 次、生存猎 5 次）。
@@ -326,19 +327,19 @@
 
 | 认知层级 | 具体内容 | 本批 74 场数据实证状态与影响 |
 | --- | --- | --- |
-| **现场观察（Observed）** | 施法、光环起止、伤害命中、治疗与吸收事件、施法者/受益人归因、学派错配 | 3,566 次主动事件 + 2,568 次被动片段全部带有可验证 `ref`，91.5% 同时观测到施法与生效事件。 |
+| **现场观察（Observed）** | 施法、光环起止、伤害命中、治疗与吸收事件、施法者/受益人归因、学派错配 | 3,332 次主动事件 + 234 次独立孤立光环 + 2,568 次被动片段全部带有可验证 `ref`，97.7% 主动事件同时观测到施法与生效事件。 |
 | **条件推算（Conditional Estimate）** | 两次施法之间的冷却可用性、名义最大可用次数、最小循环间隔 | **缺失 `CombatantInfo`**：本地 WCL 事件流不含天赋树、英雄天赋分支与装备特效细节，无法直接证实天赋减 CD（如星界转移/圣佑/朱鹤/升腾缩短冷却）、双充能（如适者生存/黑曜鳞片/圣光壁垒）或重置机制。因此所有冷却可用性均诚实标注为 `conditional_estimate`。 |
 | **未知（Unknown）** | 未观察到施法的技能是否处于冷却中，或是否被玩家刻意留存 | “未交技”不能等同于“技能在 CD”，也不能直接推断玩家意图。 |
 
 ### 6.1 四项具体工程与数据局限
 
-1. **839 次未匹配到排程 Boss 机制的主动防御（占主动事件 23.5%）**：
-   - 分析管线严格规定：仅当光环覆盖 Boss 施法至伤害窗口且有有效命中，或瞬发/外部/治疗大招落于 Boss 读条开始 `-4,000 ms ~ +8,000 ms` 内才归因于排程机制，**绝不强行挂靠**。
-   - 这 839 次未匹配事件中，**565 次（67.3%）明确与未排程事件重叠**（`overlappingUnscheduled`，主要对应同拉小怪技能、Boss 召唤物点名或随机场地伤害）；其余 **274 次**主要源于循环混用技能（如噬灭 DH `soul_immolation` 50 次未匹配）、提前预铺的战斗药水/饰品，或脱战/仇恨处理型 `shadowmeld`（12 次中 11 次未匹配）。
+1. **785 次主动防御未匹配排程 Boss 机制（23.6%）**：
+   - 光环覆盖逐目标、逐区间判定。瞬发、外部技能和治疗大招也可依据 Boss 施法前 4 秒至后 8 秒建立时序匹配。带光环的技能需要受击者在命中时有对应光环，才计入有效覆盖。
+   - 785 次未匹配用技中，527 次（67.1%）与未排程事件重叠，其余 258 次没有这类重叠记录。
 
-2. **234 次孤立光环（`orphanAura`）**：
-   - 全部 264 次 `observed_aura_only` 事件中，扣除 30 次原生无施法日志的 `stoneform`，剩余 **234 次**被诚实标记为 `orphanAura=true`（仅在 `buffs` 流看到光环而无匹配窗口内的 `cast` 事件）。
-   - 主要来源：`holy_bulwark`（108 次，英雄天赋联动/二次传播护盾光环 `432496`）、`ascendance`（65 次，深渊/天赋被动触发升腾光环 `114052`）、`soulcoiler_ritual_vessel`（20 次，延迟传播/队友共享光环 `1307578`）、`soul_immolation`（16 次）、`frenzied_regeneration`（12 次）、`bear_form`（5 次）、`earth_shield`（4 次）、`obsidian_scales`（3 次）、`stasis`（1 次）。上述情况说明，在无 `CombatantInfo` 区分主动施法与天赋联动光环时，部分技能的主动计数存在轻度高估风险，后续可结合 `castLogged` 过滤做严格口径与宽松口径双轨展示。
+2. **234 次无施法孤立光环（`orphanAuraObservations`，已与主动排轴分离）**：
+   - 扣除 30 次原生无施法日志的 `stoneform` 后，剩余 **234 次**仅在 `buffs` 流看到光环而无匹配窗口内 `cast` 事件的记录已被单独归入 `orphanAuraObservations`（`countedAsActiveUse=false`），独立于主动使用次数、CD 复用间隔和有效覆盖率。复跑为这些光环关联了 190 条治疗事件和 1,064 条吸收事件。
+   - 主要来源：`holy_bulwark`（108 次，英雄天赋联动/二次传播护盾光环 `432496`）、`ascendance`（65 次，天赋被动触发升腾光环 `114052`）、`soulcoiler_ritual_vessel`（20 次，延迟传播/队友共享光环 `1307578`）、`soul_immolation`（16 次）、`frenzied_regeneration`（12 次）、`bear_form`（5 次）、`earth_shield`（4 次）、`obsidian_scales`（3 次）、`stasis`（1 次）。
 
 3. **治疗石 `Healthstone`（`6262`）在本批 74 场中为 0 观测**：
    - 本批高层样本的队伍配置中**无任何术士（Warlock）出场**，因此消耗品口径下的 `healthstone`（`6262`）观测次数为 **0**（该能力已通过单元测试 `test_instant_heal_uses_timing_window_and_links_heal_events` 验证可正常提取，并非代码漏检）。

@@ -15,8 +15,8 @@
 | **阶段一 · Step 1**：能力盘点 + 单 Boss 闭环 | 跑通黄金巨蛇（2139）技能发现、Wowhead 对照、时间轴与循环识别 | 20/20 场（后扩展至 **25/25 场**）100% 匹配 **65.015s** 7-技能循环；7 项 Wowhead 机制全量对照（5 实测 + 1 仅单位元数据 + 1 未触发失败惩罚） | [stage1-step1-inventory-and-golden-serpent.md](stage1-step1-inventory-and-golden-serpent.md) |
 | **阶段一 · Step 2**：同副本全部 4 Boss | 扩展至诸王之眠 2139 / 2142 / 2140 / 2143，验证多目标议会、打断、召唤与转阶段 | 4 Boss 全部跑通：2139（65.0s）、2142（65.6s + Open Coffin 漂移量化）、2140（Kula→Aka'ali→Zanazal 三阶段 + 40.1s 退场灵魂循环）、2143（P1 44.0s + P2 47.0s）；**48/48** 补充打断全关联 | [stage1-step2-kings-rest-all-bosses.md](stage1-step2-kings-rest-all-bosses.md) |
 | **阶段一 · Step 3**：泛化至 1～2 个新大秘境副本 | 当前赛季 +22～+24 层，WCL v2 精简采录并验证同一流水线 | 精简采集 **2 个新副本（+24）**（Ruby Life Pools 5 场×3 Boss + Temple of Sethraliss 4 场×4 Boss + 5 场多专精 KR 2139，共 36 场 `read_sample` 全过，小时配额剩余 98.1%），成功泛化至 **3 副本 / 11 Boss / 74 拉怪** | [stage1-step3-new-dungeons-generalization.md](stage1-step3-new-dungeons-generalization.md) |
-| **阶段二**：多专精防御应对策略 | ≥6 DPS + ≥3 治疗，覆盖全部 6 大防御口径并还原循环轮次排轴 | 自然覆盖 **11 个 DPS 专精** + **5 个治疗专精**（16 专精），解析 **3,566 次主动防御**（6 大口径全有实证）+ **2,568 次独立被动触发**，全部 `ref` 可回溯原始 JSON | [stage2-multi-spec-defensives.md](stage2-multi-spec-defensives.md) |
-| **工程质量与基线保护** | 不破坏冻结基线，`make accept` 零跳过全过 | **`make accept` 151/151 测试通过（原 94 + 新增 57），3/3 条既有流水线回归指纹零变更**；纯标准库、原子写出、逐字节可复现 | `Makefile` / `tests/` |
+| **阶段二**：多专精防御应对策略 | ≥6 DPS + ≥3 治疗，覆盖全部 6 大防御口径并还原循环轮次排轴 | 自然覆盖 **11 个 DPS 专精** + **5 个治疗专精**（16 专精），解析 **3,332 次主动防御**（6 大口径全有实证）+ **234 次无施法孤立光环（独立统计）** + **2,568 次独立被动触发**，全部 `ref` 可回溯原始 JSON | [stage2-multi-spec-defensives.md](stage2-multi-spec-defensives.md) |
+| **工程质量与回归验收** | 维护通用流水线测试与回归，`make accept` 零跳过全过 | 旧单副本入口与 Phase 9 冻结基线已按确认下线；**`make accept` 148/148 单元测试 + 3/3 条通用流水线回归零跳过全过**；纯标准库、原子写出、逐字节可复现 | `Makefile` / `tests/` |
 
 ---
 
@@ -73,12 +73,12 @@ make accept
 
 ### 3.2 阶段二：16 专精（11 DPS + 5 治疗）6 大口径防御策略规律
 
-- **全局六大口径实证（74 拉怪，3,566 主动 + 2,568 被动）**：
-  - `personal_defensive` **2,316**（DPS 场均 9.31 次，治疗 3.37 次）
-  - `healer_cd` **674**（治疗场均 9.11 次，DPS 0.0 次，无跨专精误计）
-  - `trinket` **182**（主动护盾饰品 `Soulcoiler Ritual Vessel` / `Unstable Felheart Crystal` 集中由治疗在重 AoE 轮次交出，另有被动 `Preternatural Antivenom` 归入被动池）
+- **全局六大口径实证（74 拉怪，3,332 主动 + 234 独立孤立光环 + 2,568 被动）**：
+  - `personal_defensive` **2,280**（DPS 场均 9.19 次，治疗 3.23 次）
+  - `healer_cd` **500**（治疗场均 6.76 次，DPS 0.0 次，无跨专精误计；无施法记录的孤立光环如 `holy_bulwark` 108 次、`ascendance` 65 次已分离至 `orphanAuraObservations`）
+  - `trinket` **162**（主动护盾饰品 `Soulcoiler Ritual Vessel` / `Unstable Felheart Crystal` 集中由治疗在重 AoE 轮次交出，另有被动 `Preternatural Antivenom` 归入被动池）
   - `consumable` **180**（`1295247` 大红药水 71 次 + 偏进攻/全能减伤战斗药水 `1295132` Liquid Luster 109 次；因 74 场无术士，`Healthstone` 0 观测）
-  - `external` **172**（93.6% 经施法目标精确归因施法者→受益人，并检出 9 次 `schoolMismatch`）
+  - `external` **168**（经施法目标精确归因施法者→受益人，并检出 `schoolMismatch` 关联——保留施法时序但不计入有效覆盖率）
   - `racial` **42**（含 `65116` 石像形态纯 Buff 流检出 30 次 / 0 施法，以及 `58984` 影遁 12 次）
 - **冷却轴与 Boss 循环对齐模式**：
   - **短 CD 常规覆盖（≤30s）**：盗贼 `Feint`（15s）、武器战 `Spell Reflection`（25s）、奥法 `Prismatic Barrier`（25s）几乎实现每轮 `Serpentine Gust`（28s/37s）或 `Hailburst`/`Inferno` 全覆盖。

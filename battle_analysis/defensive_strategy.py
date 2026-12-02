@@ -68,6 +68,15 @@ EPISTEMIC_NOTES = (
     'evidence that the cooldown was unavailable, nor that it was held back on purpose.',
     'Passive and reactive effects (isPassive) are listed as passive observations and never counted as active '
     'cooldown uses. Percentage damage reductions that WCL logs as `absorbed` events are not shield pools.',
+    'Unattributed aura-only observations of cast-logged skills (`orphanAura`, such as proc-triggered Ascendance or '
+    'Frenzied Regeneration) are listed separately under `orphanAuraObservations` and never counted in active use '
+    'counts, reuse intervals, or coverage rates.',
+    'School-restricted defensives whose `schoolLimitMask` misses the boss hit school (`schoolMismatch`) retain '
+    'their timing alignment to the boss occurrence, but do not count toward effective hit coverage or slot '
+    'coverage rates.',
+    'Aura-backed coverage requires a school-compatible hit within the hit target’s own observed aura interval. '
+    'Timing-only matches for aura-backed or school-restricted skills do not establish coverage.',
+    'An event is flagged with schoolMismatch when any strong scheduled match has a known school mismatch.',
     'A use is matched to a scheduled boss occurrence only when its aura overlaps the cast-to-damage window and a '
     'relevant hit lands inside the effect window, or (instants, externals and healer cooldowns) when the use time '
     f'falls within -{BOSS_BEFORE_MS} to +{BOSS_AFTER_MS} ms of the boss cast start. Other uses are flagged '
@@ -220,20 +229,17 @@ def _read_json(path):
         raise ValueError(f'Missing boss timeline file: {path}') from error
 
 
-def slot_index_map(cycles):
-    """``{pullId: {occurrence ref: (cycleIndex, slotIndex) | None for opening}}`` and phase cycle periods/slots."""
+def _collect_cycle_sources(sources):
     refs = defaultdict(dict)
     periods = {}
     slot_offsets = {}
-    phases = cycles.get('phases') or []
-    sources = [(index, phase) for index, phase in enumerate(phases, 1)] or [(1, cycles)]
-    for phase_index, phase in sources:
-        detected = phase.get('detectedCycle')
+    for group_index, group in sources:
+        detected = group.get('detectedCycle')
         if detected:
-            periods[phase_index] = detected['periodMs']['median']
-            slot_offsets[phase_index] = {slot['slotIndex']: slot['offsetInCycleMs']['median']
+            periods[group_index] = detected['periodMs']['median']
+            slot_offsets[group_index] = {slot['slotIndex']: slot['offsetInCycleMs']['median']
                                          for slot in detected['slots']}
-        for instance in phase.get('cycleInstances') or ():
+        for instance in group.get('cycleInstances') or ():
             target = refs[instance['pullId']]
             for item in instance.get('opening') or ():
                 if item.get('ref'):
@@ -244,7 +250,74 @@ def slot_index_map(cycles):
     return refs, periods, slot_offsets
 
 
-def build_boss(timeline, damage_events, party_ids, slots, multi_phase):
+def _reset_rotation_layout(rotation, timelines):
+    refs = defaultdict(dict)
+    periods = {}
+    slot_offsets = {}
+    slots = rotation.get('slots') or ()
+    if slots:
+        slot_offsets[1] = {slot['slotIndex']: slot['offsetInCycleMs']['median'] for slot in slots}
+    pattern = tuple(rotation.get('pattern') or ())
+    pulls_by_id = {}
+    if isinstance(timelines, dict) and 'pulls' in timelines:
+        pulls_by_id = {pull['pullId']: pull for pull in timelines['pulls']}
+    elif timelines:
+        pulls_by_id = {pull['pullId']: pull for pull in timelines}
+    segment_starts = defaultdict(dict)
+    for match in rotation.get('matches') or ():
+        pull_id, seg_index = match['pullId'], match['segmentIndex']
+        timeline = pulls_by_id.get(pull_id)
+        if not timeline:
+            continue
+        casts = sorted(
+            (occ for occ in timeline.get('occurrences', ())
+             if occ.get('combatSegmentIndex') == seg_index and occ.get('scheduled')),
+            key=lambda occ: (occ['offsetMs'], occ['ref']),
+        )
+        if not casts or casts[0]['ref'] != match['startRef']:
+            continue
+        if pattern and tuple(occ['canonicalKey'] for occ in casts) != pattern[:len(casts)]:
+            continue
+        target = refs[pull_id]
+        for slot_index, occ in enumerate(casts):
+            target[occ['ref']] = (seg_index, slot_index)
+        segment_starts[pull_id][seg_index] = casts[0]['offsetMs']
+    gaps = []
+    for starts in segment_starts.values():
+        gaps.extend(starts[index + 1] - start for index, start in starts.items() if index + 1 in starts)
+    if gaps:
+        periods[1] = _number(statistics.median(gaps))
+    return refs, periods, slot_offsets
+
+
+def _cycle_layout(cycles, timelines=None):
+    """Extract ``(refs, periods, slot_offsets, scope)`` from phases, combatSegments, or resetRotation."""
+    phases = cycles.get('phases') or []
+    sources = [(index, phase) for index, phase in enumerate(phases, 1)] or [(1, cycles)]
+    refs, periods, slot_offsets = _collect_cycle_sources(sources)
+    if periods or refs:
+        return refs, periods, slot_offsets, 'phase'
+    segments = cycles.get('combatSegments') or []
+    if segments:
+        seg_sources = [(segment['segmentIndex'], segment) for segment in segments]
+        refs, periods, slot_offsets = _collect_cycle_sources(seg_sources)
+        if periods or refs:
+            return refs, periods, slot_offsets, 'combat_segment'
+    rotation = cycles.get('resetRotation')
+    if rotation:
+        refs, periods, slot_offsets = _reset_rotation_layout(rotation, timelines)
+        if periods or refs or slot_offsets:
+            return refs, periods, slot_offsets, 'reset_rotation'
+    return refs, periods, slot_offsets, 'phase'
+
+
+def slot_index_map(cycles, timelines=None):
+    """``{pullId: {occurrence ref: (cycleIndex, slotIndex) | None for opening}}`` and cycle periods/slots."""
+    refs, periods, slot_offsets, _ = _cycle_layout(cycles, timelines)
+    return refs, periods, slot_offsets
+
+
+def build_boss(timeline, damage_events, party_ids, slots, multi_phase, *, segment_scope='phase'):
     """Occurrence records of one pull: window, slot position and the hits on party players."""
     occurrences = []
     for occurrence in timeline['occurrences']:
@@ -259,7 +332,8 @@ def build_boss(timeline, damage_events, party_ids, slots, multi_phase):
         hits.sort(key=lambda hit: (hit['offset'], hit['target'], hit['ref']))
         end = max([occurrence.get('endOffsetMs') or start] + [hit['offset'] for hit in hits])
         placement = slots.get(occurrence['ref'], 'unslotted')
-        phase = occurrence.get('phaseIndex')
+        phase = (occurrence.get('combatSegmentIndex') or occurrence.get('phaseIndex')
+                 if segment_scope == 'combat_segment' else occurrence.get('phaseIndex'))
         if isinstance(placement, tuple):
             alignment, (cycle, slot) = 'cycle', placement
             label = f'C{cycle}S{slot}'
@@ -270,7 +344,8 @@ def build_boss(timeline, damage_events, party_ids, slots, multi_phase):
             alignment, cycle, slot = 'unslotted', None, None
             label = f"{occurrence['canonicalKey']}#{occurrence['occurrenceIndex']}"
         if multi_phase:
-            label = f'P{phase}.{label}'
+            prefix = 'Seg' if segment_scope == 'combat_segment' else 'P'
+            label = f'{prefix}{phase}.{label}'
         occurrences.append({
             'key': occurrence['canonicalKey'], 'name': occurrence['canonicalName'], 'phaseIndex': phase,
             'occurrenceIndex': occurrence['occurrenceIndex'], 'ref': occurrence['ref'], 'start': start, 'end': end,
@@ -327,6 +402,13 @@ class PullContext:
 # Boss alignment
 # ---------------------------------------------------------------------------------------------------------------
 
+def _hit_matches_school(skill, hit, schools):
+    """True for unrestricted skills or when the hit's school is known to be compatible."""
+    if skill.school_mask is None:
+        return True
+    return bool((schools.get(hit['ability']) or 0) & skill.school_mask)
+
+
 def _school_mismatch(skill, hits, schools):
     """True when every hit of known school misses ``schoolLimitMask``; None when not judgeable."""
     if skill.school_mask is None:
@@ -337,34 +419,47 @@ def _school_mismatch(skill, hits, schools):
     return all(not school & skill.school_mask for school in known.values())
 
 
-def align(ctx, skill, *, start, span, targets, window_end, absorbs=(), heals=()):
+def align(ctx, skill, *, start, span, targets, window_end, aura_spans=None, absorbs=(), heals=()):
     """Match one defensive effect to the boss occurrences it overlaps.
 
     ``start``/``span``/``window_end`` are offsets in ms since the pull start; ``span`` is the observed aura
-    ``(start, end)`` or ``None``; ``targets`` are the player IDs whose hits count; ``absorbs``/``heals`` are
-    ``(offset, amount)`` pairs of the use's own effect events.
+    ``(start, end)`` or ``None``; ``targets`` are the player IDs whose hits count. For active and orphan auras,
+    ``aura_spans`` maps each target to its individual offset intervals. Passive episodes use their episode span.
+    ``absorbs`` and ``heals`` are ``(offset, amount)`` pairs of the use's own effect events.
 
-    Strong matches have a relevant hit inside the effect window or fall in the use-time window. An aura that
-    overlaps an occurrence without any relevant hit inside the effect window is a weak match and is reported
-    separately; a use with no strong match is ``unmatchedToScheduledMechanic``.
+    Strong matches have a relevant hit inside the effect window or fall in the use-time window. School-mismatched
+    hits still preserve the timing match, while effective hit coverage (``coveredHitCount``) counts only
+    school-compatible hits. An aura that overlaps an occurrence without any relevant hit inside the effect window
+    is a weak match and is reported separately; a use with no strong match is ``unmatchedToScheduledMechanic``.
     """
-    effect = span or (start, window_end)
+    if aura_spans is None:
+        intervals = [span] if span else []
+        hit_spans = dict.fromkeys(targets, (span or (start, window_end),))
+    else:
+        hit_spans = {target: aura_spans.get(target, ()) for target in targets}
+        intervals = [interval for spans in hit_spans.values() for interval in spans]
     strong, weak, unscheduled = [], [], []
     for occurrence in ctx.boss:
         first, last = occurrence['start'], occurrence['end']
         kinds = []
-        if span and span[1] >= first and span[0] <= last:
+        if any(end >= first and begin <= last for begin, end in intervals):
             kinds.append('aura_overlap')
         if (span is None or skill.category in TIMING_CATEGORIES) and -BOSS_BEFORE_MS <= start - first <= BOSS_AFTER_MS:
             kinds.append('use_window')
         if not kinds:
             continue
         relevant = [hit for hit in occurrence['hits'] if hit['target'] in targets]
-        covered = [hit for hit in relevant if effect[0] <= hit['offset'] <= effect[1]]
+        window_hits = [
+            hit for hit in relevant
+            if buffs.is_active(hit_spans[hit['target']], hit['offset'])
+        ]
+        covered = [hit for hit in window_hits if _hit_matches_school(skill, hit, ctx.pull.schools)]
+        mismatch = _school_mismatch(skill, window_hits or relevant, ctx.pull.schools)
         if not occurrence['scheduled']:
             unscheduled.append({'abilityKey': occurrence['key'], 'abilityName': occurrence['name'],
                                 'sourceClass': occurrence['sourceClass'], 'occurrenceIndex': occurrence['occurrenceIndex'],
-                                'matchKinds': kinds, 'coveredHitCount': len(covered), 'occurrenceRef': occurrence['ref']})
+                                'matchKinds': kinds, 'coveredHitCount': len(covered), 'windowHitCount': len(window_hits),
+                                'schoolMismatch': mismatch, 'occurrenceRef': occurrence['ref']})
             continue
         match = {
             'matchedBossAbility': occurrence['name'], 'abilityKey': occurrence['key'],
@@ -379,14 +474,18 @@ def align(ctx, skill, *, start, span, targets, window_end, absorbs=(), heals=())
             'damageAbsorbedOnCoveredHits': sum(hit['absorbed'] for hit in covered),
             'absorbedDuringWindow': sum(amount for offset, amount in absorbs if first <= offset <= last + EFFECT_TAIL_MS),
             'healedDuringWindow': sum(amount for offset, amount in heals if first <= offset <= last + EFFECT_TAIL_MS),
-            'coveredHitCount': len(covered), 'totalHitCount': len(relevant),
-            'schoolMismatch': _school_mismatch(skill, relevant, ctx.pull.schools),
+            'coveredHitCount': len(covered), 'windowHitCount': len(window_hits), 'totalHitCount': len(relevant),
+            'schoolMismatch': mismatch,
+            'effectiveCoverage': bool(covered) or (span is None and skill.school_mask is None and 'use_window' in kinds),
             'occurrenceRef': occurrence['ref'],
         }
-        (strong if covered or 'use_window' in kinds else weak).append(match)
-    strong.sort(key=lambda m: (-m['coveredHitCount'], abs(m['timingOffsetMs']['fromBossStartMs']), m['occurrenceRef']))
+        (strong if window_hits or 'use_window' in kinds else weak).append(match)
+    strong.sort(key=lambda m: (-m['coveredHitCount'], -m['windowHitCount'],
+                               abs(m['timingOffsetMs']['fromBossStartMs']), m['occurrenceRef']))
+    school_results = {match['schoolMismatch'] for match in strong}
     return {'unmatchedToScheduledMechanic': not strong, 'primary': strong[0] if strong else None,
-            'matchCount': len(strong), 'matches': strong[:MAX_MATCHES], 'weakOverlaps': weak[:MAX_MATCHES],
+            'schoolMismatch': True if True in school_results else False if False in school_results else None,
+            'matchCount': len(strong), 'matches': strong, 'weakOverlaps': weak[:MAX_MATCHES],
             'overlappingUnscheduled': unscheduled[:MAX_MATCHES]}
 
 
@@ -443,16 +542,25 @@ def _effect_end(ctx, use):
 
 
 def _claim_effects(ctx, uses, player_id, attribute, store, pool):
-    """Attribute absorbed/heal events of the player's skills to the latest use whose window contains them."""
+    """Assign each effect once, preferring evidence of an aura on the recipient."""
     abilities = sorted({ability for use in uses for ability in getattr(use['skill'], attribute)})
     for ability in abilities:
         for event in pool.get(ability, ()):
             if event['sourceID'] != player_id:
                 continue
-            owners = [use for use in uses if ability in getattr(use['skill'], attribute)
-                      and use['start'] - CAST_PRE_MS <= event['timestamp'] <= use['effectEnd'] + EFFECT_TAIL_MS]
+            owners = []
+            stamp, target = event['timestamp'], event['targetID']
+            for use in uses:
+                if ability not in getattr(use['skill'], attribute):
+                    continue
+                on_recipient = any(iv['targetID'] == target and iv['start'] <= stamp <= (
+                    iv['end'] if iv['end'] is not None else ctx.pull.end) for iv in use['auras'])
+                in_window = use['start'] - CAST_PRE_MS <= stamp <= use['effectEnd'] + EFFECT_TAIL_MS
+                if on_recipient or (in_window and not use['orphanAura']):
+                    owners.append((on_recipient, use))
             if owners:
-                max(owners, key=lambda use: (use['start'], use['skill'].key))[store].append(event)
+                _, owner = max(owners, key=lambda item: (item[0], item[1]['start'], item[1]['skill'].key))
+                owner[store].append(event)
 
 
 def _cast_groups(casts):
@@ -467,9 +575,13 @@ def _cast_groups(casts):
     return groups
 
 
-def active_uses(ctx, player_id, applicable):
-    """Chronological active (non passive) uses of one player, effects linked, not yet aligned."""
-    uses = []
+def extract_uses(ctx, player_id, applicable):
+    """Chronological ``(active_uses, orphan_aura_uses)`` of one player, effects linked, not yet aligned.
+
+    Unclaimed aura applications of cast-logged skills (``orphanAura=True``) are separated from active uses so
+    proc-triggered or unattributed auras never inflate active cooldown counts or reuse intervals.
+    """
+    uses, orphans = [], []
     casts = ctx.casts.get(player_id, ())
     for skill in applicable:
         if skill.passive:
@@ -478,6 +590,7 @@ def active_uses(ctx, player_id, applicable):
         mine = _cast_groups([event for event in casts if event['abilityGameID'] in skill.cast_ids])
         auras = _aura_candidates(ctx, skill, player_id) if skill.aura_ids else []
         skill_uses = []
+        skill_orphans = []
         for index, group in enumerate(mine):
             cast = group[0]
             ceiling = cast['timestamp'] + skill.link_ms
@@ -500,17 +613,29 @@ def active_uses(ctx, player_id, applicable):
                 if earlier and group[0]['start'] - earlier[-1]['start'] <= ORPHAN_MERGE_MS:
                     earlier[-1]['auras'].extend(group)       # delayed or chained application of that use
                     continue
-                skill_uses.append({'skill': skill, 'cast': None, 'extraCasts': [], 'start': group[0]['start'],
-                                   'auras': group, 'absorbs': [], 'heals': [],
-                                   'orphanAura': skill.mode != 'aura_only'})
-                skill_uses.sort(key=lambda use: use['start'])
+                record = {'skill': skill, 'cast': None, 'extraCasts': [], 'start': group[0]['start'],
+                          'auras': group, 'absorbs': [], 'heals': [],
+                          'orphanAura': skill.mode != 'aura_only'}
+                if record['orphanAura']:
+                    skill_orphans.append(record)
+                else:
+                    skill_uses.append(record)
+                    skill_uses.sort(key=lambda use: use['start'])
         uses.extend(skill_uses)
-    for use in uses:
+        orphans.extend(skill_orphans)
+    all_uses = uses + orphans
+    for use in all_uses:
         use['effectEnd'] = _effect_end(ctx, use)
+    _claim_effects(ctx, all_uses, player_id, 'absorb_ids', 'absorbs', ctx.absorbed)
+    _claim_effects(ctx, all_uses, player_id, 'heal_ids', 'heals', ctx.heals)
     uses.sort(key=lambda use: (use['start'], use['skill'].key))
-    _claim_effects(ctx, uses, player_id, 'absorb_ids', 'absorbs', ctx.absorbed)
-    _claim_effects(ctx, uses, player_id, 'heal_ids', 'heals', ctx.heals)
-    return uses
+    orphans.sort(key=lambda use: (use['start'], use['skill'].key))
+    return uses, orphans
+
+
+def active_uses(ctx, player_id, applicable):
+    """Chronological active (non passive, non orphan-aura) uses of one player."""
+    return extract_uses(ctx, player_id, applicable)[0]
 
 
 def _recipients(ctx, skill, player_id, use):
@@ -555,6 +680,10 @@ def build_event(ctx, player_id, use, ordinal):
     recipients, basis = _recipients(ctx, skill, player_id, use)
     targets = _effect_targets(ctx, skill, player_id, recipients)
     aura_block, span = (_aura_summary(ctx, use['auras']) if use['auras'] else (None, None))
+    aura_spans = {
+        target: [(pull.offset(first), pull.offset(last)) for first, last in buffs.active_spans(intervals, window_end=pull.end)]
+        for target, intervals in buffs.index_by(use['auras'], 'targetID').items()
+    }
     absorbs = [(ctx.offset(event), event['amount']) for event in use['absorbs']]
     heals = [(ctx.offset(event), event['amount']) for event in use['heals']]
     kinds = Counter()
@@ -572,10 +701,10 @@ def build_event(ctx, player_id, use, ordinal):
         'refs': _cap_refs(ctx.ref(event) for event in use['heals'])}
     window_end = pull.offset(use['effectEnd'])
     boss = align(ctx, skill, start=start, span=span, targets=targets, window_end=window_end,
-                 absorbs=absorbs, heals=heals)
-    primary = boss['primary']
+                 aura_spans=aura_spans if span else None, absorbs=absorbs, heals=heals)
+    event_id = f'{ctx.id}:{player_id}:{skill.key}:{ordinal}'
     return {
-        'eventId': f'{ctx.id}:{player_id}:{skill.key}:{ordinal}',
+        'eventId': f'{event_id}:orphan' if use['orphanAura'] else event_id,
         'pullId': ctx.id,
         **skill.descriptor(),
         'caster': ctx.person(player_id),
@@ -588,7 +717,7 @@ def build_event(ctx, player_id, use, ordinal):
         'chainedCastRefs': [ctx.ref(event) for event in use['extraCasts']],
         'aura': aura_block, 'absorb': absorb_block, 'heal': heal_block,
         'schoolLimitMask': skill.school_mask,
-        'schoolMismatch': primary['schoolMismatch'] if primary else None,
+        'schoolMismatch': boss['schoolMismatch'],
         'percentDrAsAbsorb': skill.percent_dr, 'caveat': skill.caveat,
         'boss': boss,
     }
@@ -648,9 +777,9 @@ def passive_observations(ctx, player_id, applicable):
 
 
 def analyze_pull(catalog, pull, pull_id, boss, *, include_tanks=False):
-    """All active defensive events and passive observations of one pull's players."""
+    """All active defensive events, unattributed orphan-aura observations, and passive observations of one pull."""
     ctx = PullContext(pull, pull_id, boss, catalog)
-    events, passive, players, skipped = [], [], [], []
+    events, orphan_auras, passive, players, skipped = [], [], [], [], []
     for player_id in sorted(pull.party):
         actor = pull.party[player_id]
         role = catalog.role_of(actor['subType'], actor['spec'])
@@ -660,12 +789,17 @@ def analyze_pull(catalog, pull, pull_id, boss, *, include_tanks=False):
         players.append({'pullId': pull_id, 'id': player_id, 'class': actor['subType'], 'spec': actor['spec'],
                         'role': role, 'identity': (actor['name'], actor.get('server'))})
         applicable = catalog.applicable(actor['subType'], actor['spec'])
+        active, orphans = extract_uses(ctx, player_id, applicable)
         ordinals = Counter()
-        for use in active_uses(ctx, player_id, applicable):
+        for use in active:
             ordinals[use['skill'].key] += 1
             events.append(build_event(ctx, player_id, use, ordinals[use['skill'].key]))
+        orphan_ordinals = Counter()
+        for use in orphans:
+            orphan_ordinals[use['skill'].key] += 1
+            orphan_auras.append(build_event(ctx, player_id, use, orphan_ordinals[use['skill'].key]))
         passive.extend(passive_observations(ctx, player_id, applicable))
-    return {'events': events, 'passive': passive, 'players': players, 'skipped': skipped}
+    return {'events': events, 'orphanAuras': orphan_auras, 'passive': passive, 'players': players, 'skipped': skipped}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -674,8 +808,8 @@ def analyze_pull(catalog, pull, pull_id, boss, *, include_tanks=False):
 
 def new_encounter(encounter_id, name, boss_dir, periods, slot_offsets):
     return {'encounterId': encounter_id, 'encounterName': name, 'bossDir': str(boss_dir),
-            'cyclePeriodsMs': periods, 'slotOffsetsMs': slot_offsets, 'pulls': [], 'events': [], 'passive': [],
-            'players': [], 'skipped': [],
+            'cyclePeriodsMs': periods, 'slotOffsetsMs': slot_offsets, 'pulls': [], 'events': [], 'orphanAuras': [],
+            'passive': [], 'players': [], 'skipped': [],
             'rows': defaultdict(lambda: {'offsets': [], 'pulls': set(), 'name': None, 'label': None, 'alignment': None})}
 
 
@@ -683,9 +817,10 @@ def add_pull(encounter, timeline, analysis, boss):
     """Append one analyzed pull (``timeline`` supplies pullId, durationMs, kill, keystoneLevel)."""
     encounter['pulls'].append({'pullId': timeline['pullId'], 'durationMs': timeline['durationMs'],
                                'kill': timeline['kill'], 'keystoneLevel': timeline.get('keystoneLevel'),
+                               'rawDir': timeline.get('rawDir'), 'supplementaryDirs': timeline.get('supplementaryDirs', {}),
                                'players': analysis['players'], 'boss': boss})
-    for key in ('events', 'passive', 'players', 'skipped'):
-        encounter[key].extend(analysis[key])
+    for key in ('events', 'orphanAuras', 'passive', 'players', 'skipped'):
+        encounter[key].extend(analysis.get(key, ()))
     for occurrence in boss:
         if occurrence['scheduled']:
             row = encounter['rows'][row_key(occurrence)]
@@ -707,8 +842,9 @@ def load_encounter(spec, catalog, *, include_tanks=False):
              if not selected or pull['pullId'] in selected or Path(pull['rawDir']).name in selected]
     if not pulls:
         raise ValueError(f'No pulls selected from {boss_dir}')
-    refs, periods, slot_offsets = slot_index_map(cycles)
-    multi_phase = len(cycles.get('phases') or ()) > 1
+    refs, periods, slot_offsets, scope = _cycle_layout(cycles, timelines['pulls'])
+    multi_phase = (len(cycles.get('combatSegments') or ()) > 1 if scope == 'combat_segment'
+                   else len(cycles.get('phases') or ()) > 1)
     result = new_encounter(encounter_id, timelines['encounterName'], spec['bossDir'], periods, slot_offsets)
     for timeline in sorted(pulls, key=lambda row: row['pullId']):
         raw = paths.resolve(timeline['rawDir'])
@@ -717,9 +853,10 @@ def load_encounter(spec, catalog, *, include_tanks=False):
         sample = {'code': timeline['reportCode'], 'fight': timeline['fightId'], 'pull': timeline['dungeonPullId']}
         pull = Pull(collector.read_sample(raw, sample, encounter_id))
         damage = {event['ref']: event for event in pull.streams['damage-taken'] if event['type'] == 'damage'}
-        boss = build_boss(timeline, damage, set(pull.party), refs.get(timeline['pullId'], {}), multi_phase)
+        boss = build_boss(timeline, damage, set(pull.party), refs.get(timeline['pullId'], {}), multi_phase,
+                          segment_scope=scope)
         analysis = analyze_pull(catalog, pull, timeline['pullId'], boss, include_tanks=include_tanks)
-        add_pull(result, timeline, analysis, boss)
+        add_pull(result, {**timeline, 'rawDir': paths.display(raw)}, analysis, boss)
     return result
 
 
@@ -766,6 +903,8 @@ def spec_profile(encounter, class_spec, catalog, period_phase, period_ms):
     role = catalog.spec_roles.get(class_spec)
     players = [p for p in encounter['players'] if f"{p['class']}:{p['spec']}" == class_spec]
     events = [e for e in encounter['events'] if f"{e['caster']['class']}:{e['caster']['spec']}" == class_spec]
+    orphans = [e for e in encounter.get('orphanAuras', ())
+               if f"{e['caster']['class']}:{e['caster']['spec']}" == class_spec]
     passive = [e for e in encounter['passive'] if f"{e['player']['class']}:{e['player']['spec']}" == class_spec]
     pulls_with = {p['pullId'] for p in players}
     player_pulls = len(players)
@@ -787,11 +926,13 @@ def spec_profile(encounter, class_spec, catalog, period_phase, period_ms):
             row_meta[row_key(occ)] = occ
     scheduled_per_row = {key: encounter['rows'][key] for key in row_opportunities}
 
-    # (player, occurrence) -> skills that matched it strongly.
+    # (player, occurrence) -> skills that matched it effectively (excluding school-mismatched hits).
     covered = defaultdict(set)
     covered_category = defaultdict(set)
     for event in events:
         for match in event['boss']['matches']:
+            if not match['effectiveCoverage']:
+                continue
             slot = (event['pullId'], event['caster']['id'], match['occurrenceRef'])
             covered[slot].add(event['skillKey'])
             covered_category[slot].add(event['category'])
@@ -829,6 +970,8 @@ def spec_profile(encounter, class_spec, catalog, period_phase, period_ms):
         used = defaultdict(set)
         for event in events:
             for match in event['boss']['matches']:
+                if not match['effectiveCoverage']:
+                    continue
                 if row_key_of_match(match) == key:
                     used[event['skillKey']].add((event['pullId'], event['caster']['id']))
                     players_any.add((event['pullId'], event['caster']['id']))
@@ -894,12 +1037,22 @@ def spec_profile(encounter, class_spec, catalog, period_phase, period_ms):
     passive_skills = defaultdict(list)
     for episode in passive:
         passive_skills[episode['skillKey']].append(episode)
+    orphan_skills = defaultdict(list)
+    for event in orphans:
+        orphan_skills[event['skillKey']].append(event)
     return {
         'encounterId': encounter['encounterId'], 'classSpec': class_spec, 'role': role,
         'pullCount': len(pulls_with), 'uniquePlayerCount': len({p['identity'] for p in players}),
         'playerPullCount': player_pulls,
         'bossOccurrenceCount': dict(sorted(occurrence_counts.items())),
         'activeUses': len(events), 'categoryBreakdown': categories,
+        'orphanAuraObservations': {key: {'observations': len(rows),
+                                         'playerPullsObserved': len({(e['pullId'], e['caster']['id']) for e in rows}),
+                                         'matchedToScheduledMechanic': sum(
+                                             not e['boss']['unmatchedToScheduledMechanic'] for e in rows),
+                                         'countedAsActiveUse': False,
+                                         'category': rows[0]['category']}
+                                   for key, rows in sorted(orphan_skills.items())},
         'passiveObservations': {key: {'episodes': len(rows), 'playerPullsObserved': len({e['pullId'] for e in rows}),
                                       'healTotal': sum(e['healTotal'] for e in rows),
                                       'isPassive': True, 'countedAsActiveUse': False,
@@ -929,19 +1082,21 @@ def row_key_of_match(match):
 
 
 def _slot_gaps(encounter, recurring, skill_key, nominal_ms, phase, period_ms):
-    """Gaps between the cycle slots where a skill recurs, and whether its nominal cooldown fits each gap."""
+    """Estimate gaps between assigned slots on the numbered rounds of the primary cycle."""
     labels = {row['label'] for row in recurring if row['skillKey'] == skill_key}
     if not labels or not period_ms or phase not in encounter['slotOffsetsMs']:
         return None
-    offsets = {}
-    for key, row in encounter['rows'].items():
-        if key[1] == 'cycle' and key[0] == phase and row['label'] in labels:
-            offsets[key[3]] = encounter['slotOffsetsMs'][phase].get(key[3])
-    ordered = sorted(offset for offset in offsets.values() if offset is not None)
-    if not ordered:
+    offsets = encounter['slotOffsetsMs'][phase]
+    ordered = []
+    for (group, kind, cycle, slot, _), row in encounter['rows'].items():
+        if group == phase and kind == 'cycle' and row['label'] in labels and offsets.get(slot) is not None:
+            ordered.append(((cycle - 1) * period_ms + offsets[slot], cycle, slot, row['label']))
+    ordered.sort()
+    if len(ordered) < 2:
         return None
-    gaps = [b - a for a, b in zip(ordered, ordered[1:])] + [period_ms - ordered[-1] + ordered[0]]
-    return {'recurringSlots': sorted(labels), 'slotIndexes': sorted(offsets), 'gapsMs': [_number(g) for g in gaps],
+    gaps = [right[0] - left[0] for left, right in zip(ordered, ordered[1:])]
+    return {'recurringSlots': [row[3] for row in ordered], 'cycleIndexes': [row[1] for row in ordered],
+            'slotIndexes': [row[2] for row in ordered], 'gapsMs': [_number(g) for g in gaps],
             'nominalFits': [None if nominal_ms is None else
                             ('could_be_ready_under_nominal_cd' if nominal_ms <= gap else 'not_ready_under_nominal_cd')
                             for gap in gaps],
@@ -960,7 +1115,8 @@ def role_comparison(encounters, catalog):
             roles[role]['uses'][event['category']] += 1
             roles[role]['unmatched' if event['boss']['unmatchedToScheduledMechanic'] else 'matched'] += 1
             for match in event['boss']['matches']:
-                covered.add((event['pullId'], event['caster']['id'], match['occurrenceRef']))
+                if match['effectiveCoverage']:
+                    covered.add((event['pullId'], event['caster']['id'], match['occurrenceRef']))
         for player in encounter['players']:
             data = roles[player['role']]
             data['playerPulls'] += 1
@@ -1020,13 +1176,16 @@ def build_summary(encounters, catalog, skills_path, include_tanks):
         'overall': {
             'encounters': [{'encounterId': e['encounterId'], 'encounterName': e['encounterName'],
                             'pullCount': len(e['pulls']), 'playerPulls': len(e['players']),
-                            'activeEvents': len(e['events']), 'passiveEpisodes': len(e['passive'])}
+                            'activeEvents': len(e['events']),
+                            'orphanAuraObservations': len(e.get('orphanAuras', ())),
+                            'passiveEpisodes': len(e['passive'])}
                            for e in encounters],
             'pullCount': sum(len(e['pulls']) for e in encounters),
             'specCount': len(coverage), 'specCountByRole': dict(sorted(roles.items(), key=lambda i: str(i[0]))),
             'activeEvents': sum(totals.values()),
             'activeEventsByCategory': {cat: totals.get(cat, 0) for cat in catalog.categories},
             'evidenceTypeCounts': {kind: evidence.get(kind, 0) for kind in EVIDENCE_TYPES if kind != 'observed_passive_proc'},
+            'orphanAuraObservations': sum(len(e.get('orphanAuras', ())) for e in encounters),
             'passiveEpisodes': sum(len(e['passive']) for e in encounters),
             'unmatchedToScheduledMechanic': sum(event['boss']['unmatchedToScheduledMechanic']
                                                 for e in encounters for event in e['events']),
@@ -1041,11 +1200,26 @@ def build_summary(encounters, catalog, skills_path, include_tanks):
 
 
 def build_events(encounters, skills_path):
+    raw_dirs = {}
+    for encounter in encounters:
+        for pull in encounter['pulls']:
+            directories = [
+                (Path(directory).name, directory)
+                for group in pull['supplementaryDirs'].values() for directory in group
+            ]
+            if pull['rawDir']:
+                directories.append((pull['pullId'], pull['rawDir']))
+            for prefix, directory in directories:
+                if raw_dirs.setdefault(prefix, directory) != directory:
+                    raise ValueError(f'Conflicting raw cache paths for evidence prefix {prefix}')
     return {
         'schemaVersion': SCHEMA_VERSION, 'skillsFile': paths.display(skills_path),
-        'rawDirectories': {pull['pullId']: encounter['bossDir'] for encounter in encounters for pull in encounter['pulls']},
+        'rawDirectories': dict(sorted(raw_dirs.items())),
         'events': [event for encounter in encounters for event in
                    ({'encounterId': encounter['encounterId'], **row} for row in encounter['events'])],
+        'orphanAuraObservations': [event for encounter in encounters for event in
+                                   ({'encounterId': encounter['encounterId'], **row}
+                                    for row in encounter.get('orphanAuras', ()))],
         'passiveObservations': [row for encounter in encounters for row in
                                 ({'encounterId': encounter['encounterId'], **ep} for ep in encounter['passive'])]}
 
@@ -1152,6 +1326,10 @@ def _render_profile(profile):
         lines.extend(['', 'Common per-pull assignment sets (skill@mechanic, presence only; rotation skills excluded):', ''])
         lines.extend(f"- {', '.join(row['pattern']) or '(none)'}: {row['supportPlayerPulls']} player-pulls "
                      f"({_pct(row['shareOfPlayerPulls'])})" for row in patterns)
+    if profile.get('orphanAuraObservations'):
+        lines.extend(['', 'Unattributed aura observations (no logged cast; not counted as active uses):', ''])
+        lines.extend(f"- {key}: {row['observations']} observations in {row['playerPullsObserved']} player-pulls"
+                     for key, row in profile['orphanAuraObservations'].items())
     if profile['passiveObservations']:
         lines.extend(['', 'Passive observations (not counted as active uses):', ''])
         lines.extend(f"- {key}: {row['episodes']} episodes in {row['playerPullsObserved']} pulls"

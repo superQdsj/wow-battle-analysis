@@ -16,7 +16,7 @@
 | M2：阶段一 Step 2（诸王之眠全部 4 个 Boss：2139 / 2142 / 2140 / 2143） | ✅ 已完成 | `d059f67` | 多阶段切分、退场灵魂循环、条件施法漂移量化、48/48 打断关联、[stage1-step2-kings-rest-all-bosses.md](stage1-step2-kings-rest-all-bosses.md) |
 | M3：阶段一 Step 3（泛化至 Ruby Life Pools & Temple of Sethraliss + 25 场 2139） | ✅ 已完成 | `56c0bd2` | 36 场新 +24 精简采集落盘至 `data/wcl/research-v1/`、覆盖 3 副本 11 Boss 74 拉怪、[stage1-step3-new-dungeons-generalization.md](stage1-step3-new-dungeons-generalization.md) |
 | M4：阶段二（多专精防御应对策略：11 DPS + 5 治疗，6 大口径） | ✅ 已完成 | `940d98b` | `knowledge/defensive-skills.json`（81 技能）、`battle_analysis/defensive_strategy.py`、`tests/test_defensive_strategy.py`（29 项测试）、[stage2-multi-spec-defensives.md](stage2-multi-spec-defensives.md)（47/47 原始 `ref` 核验） |
-| M5：总报告沉淀与最终严格验收 | ✅ 已完成 | 当前提交 | [boss-cycle-and-defensives-report.md](boss-cycle-and-defensives-report.md)、`make accept` 151 tests + 3 regressions 全过、冻结基线零改动 |
+| M5：总报告沉淀与最终严格验收 | ✅ 已完成 | 当前提交 | [boss-cycle-and-defensives-report.md](boss-cycle-and-defensives-report.md)、旧单副本入口与 Phase 9 基线按确认下线、防御分析三项 P1 口径修复（`schoolMismatch` 不计有效覆盖、`orphanAura` 分离、`combatSegments`/`resetRotation` 循环对齐），`make accept` 全量测试 + 3 条通用流水线回归零跳过通过 |
 
 ---
 
