@@ -18,8 +18,7 @@ data/                                   (git 忽略；WOW_DATA_ROOT 可覆盖)
 │   ├── arc-lightning-*/                Arc Lightning 返伤请求与核对
 │   └── drain-fluids/candidates.json    Drain Fluids 响应对照
 ├── derived/                            历史派生数据归档
-├── attic/                              迁移时发现的逐字节重复目录，保留备查
-└── MIGRATION.json                      Phase 21 目录迁移日志（历史）
+└── attic/                              逐字节重复的旧缓存目录，保留备查
 ```
 
 `results/` 只放可重新生成的分析输出，可以清空。不要把任何流水线的固定输入放进 `results/`。
