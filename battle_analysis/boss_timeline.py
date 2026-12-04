@@ -27,6 +27,30 @@ def _line(*values):
     return '| ' + ' | '.join(map(_cell, values)) + ' |'
 
 
+def _first_ref(node):
+    """First raw-event ref (``<prefix>/<file>#<JSON Pointer>``) inside a JSON record, depth first."""
+    if isinstance(node, str):
+        return node if '.json#/' in node else None
+    values = node.values() if isinstance(node, dict) else node if isinstance(node, list) else ()
+    for value in values:
+        if found := _first_ref(value):
+            return found
+    return None
+
+
+def _pointer(base, *tokens):
+    return base + ''.join('/' + str(token).replace('~', '~0').replace('/', '~1') for token in tokens)
+
+
+def _evidence(record, pointer):
+    """Evidence cell: one representative raw ref and the JSON record that holds the full evidence."""
+    ref = _first_ref(record)
+    return f"`{ref}` · `{pointer}`" if ref else f"— · `{pointer}`"
+
+
+EVIDENCE_HEADER = 'Evidence (sample ref · full record)'
+
+
 def _count_events(counts):
     return ', '.join(f'{kind} {count:,}' for kind, count in counts.items()) or '—'
 
@@ -35,7 +59,7 @@ def _render_interrupts(lines, discovery, timelines):
     summary = discovery['interruptSummary']
     coverage = Counter(stem for pull in timelines for stem in pull['supplementaryDirs'])
     lines.extend([
-        '', '## Interrupts', '',
+        '', '## Interrupts (现场观察；施法关联为条件推算)', '',
         f"Supplementary coverage includes {coverage['debuffs']} pulls with debuffs and "
         f"{coverage['interrupts']} pulls with interrupts. "
         f"Observed {summary['observedCount']} enemy-cast interrupts. "
@@ -44,16 +68,17 @@ def _render_interrupts(lines, discovery, timelines):
     if summary['bySpell']:
         spell_names = {row['abilityGameID']: row['name'] for row in discovery['spells']}
         lines.extend([
-            '', '| Interrupted spell | Spell ID | Observed | Linked | Unlinked |',
-            '| --- | ---: | ---: | ---: | ---: |',
+            '', f'| Interrupted spell | Spell ID | Observed | Linked | Unlinked | {EVIDENCE_HEADER} |',
+            '| --- | ---: | ---: | ---: | ---: | --- |',
         ])
-        for row in summary['bySpell']:
+        for index, row in enumerate(summary['bySpell']):
             spell = row['spellId']
             lines.append(_line(spell_names.get(spell, spell), spell, row['observedCount'],
-                               row['linkedCount'], row['unlinkedCount']))
+                               row['linkedCount'], row['unlinkedCount'],
+                               _evidence(row, _pointer('discovery.json#', 'interruptSummary', 'bySpell', index))))
 
 
-def _render_cycle(lines, detected, instances=()):
+def _render_cycle(lines, detected, pointer, instances=()):
     if not detected:
         lines.append('The scheduled casts did not meet both the sequence and period thresholds for a cycle.')
         return
@@ -73,143 +98,163 @@ def _render_cycle(lines, detected, instances=()):
             f"Cycle instances by status are {_count_events(dict(sorted(status.items())))}.",
         ])
     lines.extend([
-        '', '| Slot | Ability | Into cycle, median (min–max) ms | Observed cycles |',
-        '| ---: | --- | ---: | ---: |',
+        '', f'| Slot | Ability | Into cycle, median (min–max) ms | Observed cycles | {EVIDENCE_HEADER} |',
+        '| ---: | --- | ---: | ---: | --- |',
     ])
-    for slot in detected['slots']:
-        lines.append(_line(slot['slotIndex'], slot['abilityName'], _ms(slot['offsetInCycleMs']), slot['supportCount']))
+    for index, slot in enumerate(detected['slots']):
+        lines.append(_line(slot['slotIndex'], slot['abilityName'], _ms(slot['offsetInCycleMs']), slot['supportCount'],
+                           _evidence(slot, _pointer(pointer, 'slots', index))))
 
 
-def _render_intervals(lines, rows):
+def _render_intervals(lines, rows, pointer):
     lines.extend([
         '| Ability | Pulls observed | Opening, median (min–max) ms | Opening spread (ms) | '
-        'Interval, median (min–max) ms | IQR (ms) | Interval cluster medians (observations) |',
-        '| --- | ---: | ---: | ---: | ---: | ---: | --- |',
+        f'Interval, median (min–max) ms | IQR (ms) | Interval cluster medians (observations) | {EVIDENCE_HEADER} |',
+        '| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |',
     ])
-    for row in rows:
+    for index, row in enumerate(rows):
         iqr = _number(row['intervalMs']['iqr']) if row['intervalMs'] else '—'
         clusters = ', '.join(f"{_number(cluster['median'])} ms ({cluster['supportCount']})"
                              for cluster in row['intervalClustersMs'])
         lines.append(_line(row['abilityName'], f"{row['pullsObserved']}/{row['totalPulls']}", _ms(row['openingOffsetMs']),
-                           _number(row['openingOffsetMs']['spread']), _ms(row['intervalMs']), iqr, clusters or '—'))
+                           _number(row['openingOffsetMs']['spread']), _ms(row['intervalMs']), iqr, clusters or '—',
+                           _evidence(row, _pointer(pointer, index))))
 
 
-def _render_analysis(lines, analysis, heading):
-    lines.extend(['', f'{heading} Detected cycle', ''])
-    _render_cycle(lines, analysis['detectedCycle'], analysis['cycleInstances'])
+def _render_analysis(lines, analysis, heading, pointer):
+    lines.extend(['', f'{heading} Detected cycle (条件推算：周期拟合)', ''])
+    _render_cycle(lines, analysis['detectedCycle'], _pointer(pointer, 'detectedCycle'), analysis['cycleInstances'])
 
     if analysis['abilityIntervals']:
-        lines.extend(['', f'{heading} Per-ability intervals', ''])
-        _render_intervals(lines, analysis['abilityIntervals'])
+        lines.extend(['', f'{heading} Per-ability intervals (现场观察)', ''])
+        _render_intervals(lines, analysis['abilityIntervals'], _pointer(pointer, 'abilityIntervals'))
     if analysis.get('backgroundAbilityIntervals'):
-        lines.extend(['', f'{heading} Post-death and background casts', ''])
-        _render_intervals(lines, analysis['backgroundAbilityIntervals'])
+        lines.extend(['', f'{heading} Post-death and background casts (现场观察)', ''])
+        _render_intervals(lines, analysis['backgroundAbilityIntervals'], _pointer(pointer, 'backgroundAbilityIntervals'))
         if analysis['backgroundCycle']:
-            lines.extend(['', 'The background loop is aligned to a common opening ability.', ''])
-            _render_cycle(lines, analysis['backgroundCycle'])
+            lines.extend(['', 'The background loop is aligned to a common opening ability '
+                          '(条件推算：周期拟合).', ''])
+            _render_cycle(lines, analysis['backgroundCycle'], _pointer(pointer, 'backgroundCycle'))
     if analysis.get('supportAbilityIntervals'):
-        lines.extend(['', f'{heading} Conditional and encounter-add casts', ''])
-        _render_intervals(lines, analysis['supportAbilityIntervals'])
+        lines.extend(['', f'{heading} Conditional and encounter-add casts (现场观察)', ''])
+        _render_intervals(lines, analysis['supportAbilityIntervals'], _pointer(pointer, 'supportAbilityIntervals'))
     if analysis['perturbations']:
         lines.extend([
-            '', f'{heading} Conditional casts and cycle drift', '',
+            '', f'{heading} Conditional casts and cycle drift (条件推算)', '',
             'Drift compares intervals spanning each conditional cast with typical repeats of the same cycle slot.',
             '',
-            '| Pull | Ability | Offset (ms) | Drift, median (min–max) ms | Slot pairs |',
-            '| --- | --- | ---: | ---: | ---: |',
+            f'| Pull | Ability | Offset (ms) | Drift, median (min–max) ms | Slot pairs | {EVIDENCE_HEADER} |',
+            '| --- | --- | ---: | ---: | ---: | --- |',
         ])
-        for row in analysis['perturbations']:
-            lines.append(_line(row['pullId'], row['canonicalName'], _number(row['offsetMs']),
-                               _ms(row['driftMs']), len(row['intervalEvidence'])))
+        for index, row in enumerate(analysis['perturbations']):
+            offset = row.get('phaseOffsetMs', row.get('segmentOffsetMs', row['offsetMs']))
+            lines.append(_line(row['pullId'], row['canonicalName'], _number(offset),
+                               _ms(row['driftMs']), len(row['intervalEvidence']),
+                               _evidence(row, _pointer(pointer, 'perturbations', index))))
 
     lines.extend([
-        '', f'{heading} Cross-pull aligned timeline', '',
+        '', f'{heading} Cross-pull aligned timeline (条件推算：跨拉对齐)', '',
         'Coverage counts pulls with an observed cast over pulls that reached its median offset. '
         'A pull with an earlier observation also contributes to coverage.',
         '',
-        '| Cycle / slot | Ability | Offset, median (min–max) ms | Pull coverage |',
-        '| --- | --- | ---: | ---: |',
+        f'| Cycle / slot | Ability | Offset, median (min–max) ms | Pull coverage | {EVIDENCE_HEADER} |',
+        '| --- | --- | ---: | ---: | --- |',
     ])
-    for row in analysis['alignedTimeline']:
+    for index, row in enumerate(analysis['alignedTimeline']):
         location = (f"{row['cycleIndex']} / {row['slotIndex']}" if row['alignment'] == 'cycle'
                     else f"{row['alignment'].capitalize()} {row['occurrenceIndex']}")
         lines.append(_line(location, row['abilityName'], _ms(row['offsetMs']),
-                           f"{row['observedPulls']}/{row['activePullsAtThatTime']}"))
+                           f"{row['observedPulls']}/{row['activePullsAtThatTime']}",
+                           _evidence(row, _pointer(pointer, 'alignedTimeline', index))))
 
 
-def _render_bosses(lines, rows, npc_names, heading):
-    for row in rows:
-        lines.extend(['', f"{heading} {npc_names[row['npcGameId']]} cadence", ''])
-        _render_cycle(lines, row['detectedCycle'])
+def _render_bosses(lines, rows, npc_names, heading, pointer):
+    for index, row in enumerate(rows):
+        boss = _pointer(pointer, 'byBoss', index)
+        lines.extend(['', f"{heading} {npc_names[row['npcGameId']]} cadence (条件推算：周期拟合)", ''])
+        _render_cycle(lines, row['detectedCycle'], _pointer(boss, 'detectedCycle'))
         lines.append('')
-        _render_intervals(lines, row['abilityIntervals'])
+        _render_intervals(lines, row['abilityIntervals'], _pointer(boss, 'abilityIntervals'))
 
 
 def _render_combat_segments(lines, timelines, cycles):
-    lines.extend(['', '## Intermissions and combat resets', '',
+    lines.extend(['', '## Intermissions and combat resets (条件推算：标志施法)', '',
                   'The timeline uses the intermission cast and the first observed return cast as boundaries. '
                   'Intervals compare casts within the same combat segment.', '',
-                  '| Pull | Intermission | Start (ms) | Resume (ms) | Duration (ms) |',
-                  '| --- | ---: | ---: | ---: | ---: |'])
-    for pull in timelines:
+                  f'| Pull | Intermission | Start (ms) | Resume (ms) | Duration (ms) | {EVIDENCE_HEADER} |',
+                  '| --- | ---: | ---: | ---: | ---: | --- |'])
+    for pull_index, pull in enumerate(timelines):
         for index, segment in enumerate(pull.get('intermissions', ()), 1):
             lines.append(_line(pull['pullId'], index, _number(segment['startOffsetMs']),
                                _number(segment['endOffsetMs']) if segment['endOffsetMs'] is not None else '—',
-                               _number(segment['durationMs']) if 'durationMs' in segment else '—'))
+                               _number(segment['durationMs']) if 'durationMs' in segment else '—',
+                               _evidence(segment, _pointer('timelines.json#', 'pulls', pull_index,
+                                                           'intermissions', index - 1))))
     if rotation := cycles['resetRotation']:
-        lines.extend(['', '### Repeated rotation through the intermission cast', '',
+        lines.extend(['', '### Repeated rotation through the intermission cast (条件推算：周期拟合)', '',
                       f"{rotation['completedSegments']}/{rotation['totalIntermissionBoundaries']} "
                       'observed intermission boundaries complete this cast sequence.', '',
-                      '| Slot | Ability | Into rotation, median (min–max) ms | Observed segments |',
-                      '| ---: | --- | ---: | ---: |'])
-        for slot in rotation['slots']:
-            lines.append(_line(slot['slotIndex'], slot['abilityName'], _ms(slot['offsetInCycleMs']), slot['supportCount']))
-    for segment in cycles['combatSegments']:
+                      f'| Slot | Ability | Into rotation, median (min–max) ms | Observed segments | {EVIDENCE_HEADER} |',
+                      '| ---: | --- | ---: | ---: | --- |'])
+        for index, slot in enumerate(rotation['slots']):
+            lines.append(_line(slot['slotIndex'], slot['abilityName'], _ms(slot['offsetInCycleMs']), slot['supportCount'],
+                               _evidence(slot, _pointer('cycles.json#', 'resetRotation', 'slots', index))))
+    for segment_index, segment in enumerate(cycles['combatSegments']):
         if rotation and not segment['detectedCycle']:
             continue
+        pointer = _pointer('cycles.json#', 'combatSegments', segment_index)
         lines.extend(['', f"### Combat segment {segment['segmentIndex']}", ''])
-        _render_cycle(lines, segment['detectedCycle'])
+        _render_cycle(lines, segment['detectedCycle'], _pointer(pointer, 'detectedCycle'))
         if segment['abilityIntervals']:
             lines.append('')
-            _render_intervals(lines, segment['abilityIntervals'])
+            _render_intervals(lines, segment['abilityIntervals'], _pointer(pointer, 'abilityIntervals'))
 
 
 def _render_health_and_waves(lines, timelines):
-    lines.extend(['', '## Add waves and healing progression', '',
+    lines.extend(['', '## Add waves and healing progression (现场观察；波次划分为条件推算)', '',
                   'Wave starts use the first qualifying cast from a new add instance. '
                   'Each health sample is a target resource snapshot from a healing event.', '',
-                  '| Pull | Wave starts (ms) | Healing snapshots | First HP | Last HP |',
-                  '| --- | --- | ---: | ---: | ---: |'])
-    for pull in timelines:
+                  f'| Pull | Wave starts (ms) | Healing snapshots | First HP | Last HP | {EVIDENCE_HEADER} |',
+                  '| --- | --- | ---: | ---: | ---: | --- |'])
+    for pull_index, pull in enumerate(timelines):
         points = pull.get('healthProgression', [])
         waves = ', '.join(_number(wave['startOffsetMs']) for wave in pull.get('waves', ()))
+        field = 'waves' if pull.get('waves') else 'healthProgression'
         lines.append(_line(pull['pullId'], waves or '—', len(points),
                            f"{points[0]['healthPercent']}%" if points else '—',
-                           f"{points[-1]['healthPercent']}%" if points else '—'))
-    lines.extend(['', '| Pull | Offset (ms) | HP sample |', '| --- | ---: | ---: |'])
-    for pull in timelines:
+                           f"{points[-1]['healthPercent']}%" if points else '—',
+                           _evidence(pull.get(field, ()), _pointer('timelines.json#', 'pulls', pull_index, field))))
+    lines.extend(['', f'| Pull | Offset (ms) | HP sample | {EVIDENCE_HEADER} |', '| --- | ---: | ---: | --- |'])
+    for pull_index, pull in enumerate(timelines):
         points = pull.get('healthProgression', [])
         indices = sorted({round(i * (len(points) - 1) / 4) for i in range(5)}) if points else []
         for index in indices:
             point = points[index]
             lines.append(_line(pull['pullId'], _number(point['offsetMs']),
-                               f"{point['healthPercent']}% ({_number(point['hitPoints'])}/{_number(point['maxHitPoints'])})"))
+                               f"{point['healthPercent']}% ({_number(point['hitPoints'])}/{_number(point['maxHitPoints'])})",
+                               _evidence(point, _pointer('timelines.json#', 'pulls', pull_index,
+                                                         'healthProgression', index))))
     if any(pull.get('waves') for pull in timelines):
-        lines.extend(['', '| Pull | Wave | Opening evidence | Add casts through next wave |', '| --- | ---: | --- | --- |'])
-        for pull in timelines:
+        lines.extend(['', f'| Pull | Wave | Opening evidence | Add casts through next wave | {EVIDENCE_HEADER} |',
+                      '| --- | ---: | --- | --- | --- |'])
+        for pull_index, pull in enumerate(timelines):
             names = {cast['canonicalKey']: cast['canonicalName'] for cast in pull['occurrences']}
-            for wave in pull.get('waves', ()):
+            for index, wave in enumerate(pull.get('waves', ())):
                 markers = ', '.join(cast['canonicalName'] for cast in wave['firstCastMarkers'])
                 casts = _count_events({names.get(key, key): count for key, count in wave['addCastCounts'].items()})
-                lines.append(_line(pull['pullId'], wave['waveIndex'], markers, casts))
+                lines.append(_line(pull['pullId'], wave['waveIndex'], markers, casts,
+                                   _evidence(wave, _pointer('timelines.json#', 'pulls', pull_index, 'waves', index))))
     if any(pull.get('abilityBursts') for pull in timelines):
-        lines.extend(['', '| Pull | Ability | Burst starts (ms) | Events per burst |', '| --- | --- | --- | --- |'])
-        for pull in timelines:
+        lines.extend(['', f'| Pull | Ability | Burst starts (ms) | Events per burst | {EVIDENCE_HEADER} |',
+                      '| --- | --- | --- | --- | --- |'])
+        for pull_index, pull in enumerate(timelines):
             names = {cast['canonicalKey']: cast['canonicalName'] for cast in pull['occurrences']}
             for ability, groups in pull.get('abilityBursts', {}).items():
                 lines.append(_line(pull['pullId'], names.get(ability, ability),
                                    ', '.join(_number(group['startOffsetMs']) for group in groups),
-                                   ', '.join(_number(group['eventCount']) for group in groups)))
+                                   ', '.join(_number(group['eventCount']) for group in groups),
+                                   _evidence(groups, _pointer('timelines.json#', 'pulls', pull_index,
+                                                              'abilityBursts', ability))))
 
 
 def render_report(discovery, crosswalk, timelines, cycles):
@@ -221,43 +266,51 @@ def render_report(discovery, crosswalk, timelines, cycles):
         '',
         f"Analyzed {pulls} cached pulls. Supplementary event pages matched {supplemental} pulls.",
         '',
-        '## Discovery',
+        'Each table row ends with an evidence cell: one representative raw event as `<prefix>/<file>#<JSON Pointer>` '
+        '(map the prefix to its cache directory with `discovery.json#/rawDirectories`), then the JSON record in this '
+        'directory that holds the row\'s full evidence. Headings state the confidence of the row values: 现场观察 '
+        '(observed raw events), 条件推算 (inferred from observed events under stated rules), 未知 (not established).',
         '',
-        '| Actor | NPC ID | Classification | Pulls observed |',
-        '| --- | ---: | --- | ---: |',
+        '## Discovery (现场观察；来源分类为条件推算)',
+        '',
+        f'| Actor | NPC ID | Classification | Pulls observed | {EVIDENCE_HEADER} |',
+        '| --- | ---: | --- | ---: | --- |',
     ]
-    for npc in discovery['npcs']:
-        lines.append(_line(npc['name'], npc['npcGameId'] or '—', npc['classification'], f"{npc['pullsObserved']}/{pulls}"))
+    for index, npc in enumerate(discovery['npcs']):
+        lines.append(_line(npc['name'], npc['npcGameId'] or '—', npc['classification'], f"{npc['pullsObserved']}/{pulls}",
+                           _evidence(npc, _pointer('discovery.json#', 'npcs', index))))
     lines.extend([
         '',
-        '| Spell | Spell ID | Source | School mask | Events | Pulls observed |',
-        '| --- | ---: | --- | ---: | --- | ---: |',
+        f'| Spell | Spell ID | Source | School mask | Events | Pulls observed | {EVIDENCE_HEADER} |',
+        '| --- | ---: | --- | ---: | --- | ---: | --- |',
     ])
-    for spell in discovery['spells']:
+    for index, spell in enumerate(discovery['spells']):
         lines.append(_line(spell['name'], spell['abilityGameID'], ', '.join(spell['sourceClasses']),
                            spell['school'] if spell['school'] is not None else '—',
-                           _count_events(spell['eventTypeCounts']), f"{spell['pullsObserved']}/{pulls}"))
+                           _count_events(spell['eventTypeCounts']), f"{spell['pullsObserved']}/{pulls}",
+                           _evidence(spell, _pointer('discovery.json#', 'spells', index))))
     lines.extend([
         '',
         f"Melee context includes {discovery['melee']['eventCount']:,} events. "
         f"Player exclusions account for {discovery['playerExcluded']['eventCount']:,} rows.",
         '',
-        '## Wowhead crosswalk',
+        '## Wowhead crosswalk (条件推算：知识配置对照)',
         '',
     ])
     if discovery['journalUrl']:
         lines.extend([f"[{discovery['season']} Dungeon Journal]({discovery['journalUrl']})", ''])
     lines.extend([
-        '| Mechanic | Status | Mapped spell IDs | Observed spell IDs | Events | Pulls observed | Notes |',
-        '| --- | --- | --- | --- | --- | ---: | --- |',
+        f'| Mechanic | Status | Mapped spell IDs | Observed spell IDs | Events | Pulls observed | Notes | {EVIDENCE_HEADER} |',
+        '| --- | --- | --- | --- | --- | ---: | --- | --- |',
     ])
-    for row in crosswalk:
+    for index, row in enumerate(crosswalk):
         name = row['canonicalName']
         if row.get('wowheadUrl'):
             name = f"[{name}]({row['wowheadUrl']})"
         lines.append(_line(name, row['status'], ', '.join(map(str, row['spellIds'])) or '—',
                            ', '.join(map(str, row['observedSpellIds'])) or '—',
-                           _count_events(row['eventTypeCounts']), f"{row['pullsObserved']}/{pulls}", row['reason']))
+                           _count_events(row['eventTypeCounts']), f"{row['pullsObserved']}/{pulls}", row['reason'],
+                           _evidence(row, _pointer('wowhead-crosswalk.json#', 'abilities', index))))
 
     _render_interrupts(lines, discovery, timelines)
     phases = cycles['phases']
@@ -271,14 +324,18 @@ def render_report(discovery, crosswalk, timelines, cycles):
             lines.extend([
                 '', f'## Phase {index} — {names}' if names else f'## Phase {index}', '',
                 f"Observed in {phase['totalPulls']}/{pulls} pulls. "
-                f"The phase starts {_ms(phase['startOffsetMs'])} ms from the pull start (median and range). "
-                "The tables below use milliseconds from the phase start.",
+                f"The phase starts {_ms(phase['startOffsetMs'])} ms from the pull start (median and range; "
+                f"条件推算：阶段边界, evidence `{_pointer('cycles.json#', 'phases', index - 1, 'phaseEvidence')}`). "
+                "The tables below use milliseconds from the phase start (`phaseOffsetMs` in evidence records; "
+                "their `offsetMs` stays pull-relative).",
             ])
-            _render_analysis(lines, phase, '###')
-            _render_bosses(lines, phase.get('byBoss', ()), npc_names, '###')
+            _render_analysis(lines, phase, '###', _pointer('cycles.json#', 'phases', index - 1))
+            _render_bosses(lines, phase.get('byBoss', ()), npc_names, '###', _pointer('cycles.json#', 'phases', index - 1))
+    elif phases:
+        _render_analysis(lines, phases[0], '##', _pointer('cycles.json#', 'phases', 0))
     else:
-        _render_analysis(lines, phases[0] if phases else cycles, '##')
-    _render_bosses(lines, cycles.get('byBoss', ()), npc_names, '##')
+        _render_analysis(lines, cycles, '##', 'cycles.json#')
+    _render_bosses(lines, cycles.get('byBoss', ()), npc_names, '##', 'cycles.json#')
     if cycles.get('combatSegments'):
         _render_combat_segments(lines, timelines, cycles)
     if any('waves' in pull or 'healthProgression' in pull for pull in timelines):

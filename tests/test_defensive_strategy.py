@@ -475,18 +475,23 @@ class AlignmentMathTests(unittest.TestCase):
         profile = ds.spec_profile(encounter, 'Rogue:Subtlety', CATALOG, 1, 65000)
         matrix = {row['label']: row for row in profile['cycleSlotMatrix']}
         self.assertEqual(set(matrix), {'C1S0', 'C1S1'})
-        self.assertEqual(matrix['C1S0']['opportunities'], 2)
-        self.assertEqual(matrix['C1S0']['skills']['feint'], {'players': 2, 'rate': 1.0})
+        self.assertEqual(matrix['C1S0']['exposures'], 2)
+        self.assertEqual(matrix['C1S0']['skills']['feint'],
+                         {'players': 2, 'rate': 1.0, 'eventIds': ['pull-1:1:feint:1', 'pull-2:1:feint:1']})
         self.assertEqual(matrix['C1S0']['skills']['cloak_of_shadows']['players'], 2)
-        self.assertEqual(matrix['C1S1']['skills'], {'feint': {'players': 2, 'rate': 1.0}})
+        self.assertEqual(matrix['C1S1']['skills'],
+                         {'feint': {'players': 2, 'rate': 1.0, 'eventIds': ['pull-1:1:feint:2', 'pull-2:1:feint:2']}})
+        # The any-defensive cell lists every covering use, so the matrix traces back to events.json.
+        self.assertEqual(matrix['C1S0']['eventIds'], sorted(
+            matrix['C1S0']['skills']['feint']['eventIds'] + matrix['C1S0']['skills']['cloak_of_shadows']['eventIds']))
         recurring = {(row['label'], row['skillKey']) for row in profile['recurringAssignments']}
-        # Opportunities per row (2) are below the recurrence minimum (3), so nothing is claimed as a pattern.
+        # Exposures per row (2) are below the recurrence minimum (3), so nothing is claimed as a pattern.
         self.assertEqual(recurring, set())
         self.assertEqual(profile['pullCount'], 2)
         self.assertEqual(profile['uniquePlayerCount'], 1)
         self.assertEqual(profile['bossOccurrenceCount'], {'serpentine_gust': 4})
         mechanic, = profile['mechanicCoverage']
-        self.assertEqual((mechanic['totalOpportunities'], mechanic['playerOccurrencesWithDefensive']), (4, 4))
+        self.assertEqual((mechanic['totalExposures'], mechanic['playerOccurrencesWithDefensive']), (4, 4))
 
     def test_slot_index_map_reads_combat_segments_and_reset_rotation(self):
         # 1) combatSegments (Melidrussa 2609 style): phases has no detectedCycle, each combatSegment has its own.

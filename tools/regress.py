@@ -1,9 +1,11 @@
 """Full offline regression: replay the maintained generic pipelines and compare outputs.
 
 Each check runs offline against ``data/wcl`` and writes only into a temporary
-directory. Pipeline outputs are compared file by file with the SHA-256
-fingerprints in ``tests/golden/pipelines.json``, after replacing the temporary
-output root, data root and repo root with placeholders.
+directory. Every evidence pointer in the outputs must resolve against the raw
+caches, with matching event fields (``tools/evidence_check.py``). Pipeline
+outputs are then compared file by file with the SHA-256 fingerprints in
+``tests/golden/pipelines.json``, after replacing the temporary output root, data
+root and repo root with placeholders.
 
     python3 tools/regress.py                  # development: missing inputs are skipped and reported
     python3 tools/regress.py --strict         # acceptance: any skipped check fails the run
@@ -25,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from battle_analysis import boss_discovery, paths  # noqa: E402
+from tools import evidence_check  # noqa: E402
 
 GOLDEN = ROOT/'tests'/'golden'/'pipelines.json'
 
@@ -109,11 +112,15 @@ def check_pipeline(name, golden, update):
     with TemporaryDirectory() as directory:
         for command in CHECKS[name]['commands']:
             run(command, directory)
+        stats, problems = evidence_check.check(directory)
         actual = tree(Path(directory)/'run', directory)
+    if problems or not stats['refs']:
+        return 'FAIL', [f'evidence: {line}' for line in problems] or ['evidence: no refs found']
+    evidence = [f'evidence: {evidence_check.describe(stats)}, 0 problems']
     if update:
         golden[name] = actual
-        return 'updated', []
-    return ('ok', []) if actual == golden.get(name) else ('FAIL', compare(golden.get(name, {}), actual))
+        return 'updated', evidence
+    return ('ok', evidence) if actual == golden.get(name) else ('FAIL', compare(golden.get(name, {}), actual))
 
 
 def main():
