@@ -1896,8 +1896,7 @@
       ],
       "auraSpellIds": [],
       "absorbSpellIds": [
-        406220,
-        1260681
+        406220
       ],
       "healSpellIds": [],
       "detectionMode": "cast_or_absorb",
