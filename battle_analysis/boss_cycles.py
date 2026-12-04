@@ -393,8 +393,15 @@ def _range(values):
 
 
 def _point(item):
-    return {key: item[key] for key in ('canonicalKey', 'canonicalName', 'offsetMs', 'ref', 'occurrenceIndex',
-                                      'pullOffsetMs') if key in item}
+    """Evidence point: ``offsetMs`` is always pull-relative; a phase or combat-segment view adds its own offset."""
+    point = {key: item[key] for key in ('canonicalKey', 'canonicalName') if key in item}
+    if 'pullOffsetMs' in item:
+        point['offsetMs'] = item['pullOffsetMs']
+        point[item['viewOffsetKey']] = item['offsetMs']
+    elif 'offsetMs' in item:
+        point['offsetMs'] = item['offsetMs']
+    point.update((key, item[key]) for key in ('ref', 'occurrenceIndex') if key in item)
+    return point
 
 
 def _delta(pull_id, left, right):
@@ -688,7 +695,8 @@ def _phase_views(timelines):
                 key = cast['canonicalKey']
                 indices[key] += 1
                 casts.append({**cast, 'occurrenceIndex': indices[key],
-                              'pullOffsetMs': cast['offsetMs'], 'offsetMs': cast['phaseOffsetMs']})
+                              'pullOffsetMs': cast['offsetMs'], 'offsetMs': cast['phaseOffsetMs'],
+                              'viewOffsetKey': 'phaseOffsetMs'})
             signature = phase.get('phaseKey'), tuple(phase['activeNpcGameIds'])
             views[signature].append({
                 'pullId': timeline['pullId'], 'kill': timeline['kill'], 'occurrences': casts,
@@ -778,7 +786,7 @@ def _combat_views(timelines):
                 key = cast['canonicalKey']
                 indices[key] += 1
                 casts.append({**cast, 'occurrenceIndex': indices[key], 'pullOffsetMs': cast['offsetMs'],
-                              'offsetMs': cast['offsetMs'] - start})
+                              'offsetMs': cast['offsetMs'] - start, 'viewOffsetKey': 'segmentOffsetMs'})
             groups[index].append({**segment, 'pullId': timeline['pullId'], 'kill': timeline['kill'],
                                   'durationMs': segment['endOffsetMs'] - start, 'occurrences': casts})
     return groups

@@ -28,6 +28,14 @@ WCL v2 API ──collector──▶ data/wcl/<pull>/（五类事件流分页 + f
 
 每条证据都带 `文件名#JSON Pointer`（或 `<拉怪目录>/<文件>#JSON Pointer`）形式的 `ref`，原始缓存严格只读。
 
+### 证据字段约定
+
+- **`ref` 与前缀映射**：`<前缀>/<文件>#<JSON Pointer>`。前缀经 `discovery.json#/rawDirectories`（Boss 目录）或 `events.json#/rawDirectories`（防御目录）映射到缓存目录，再按 RFC 6901 取值。`make regress` 会用 `tools/evidence_check.py` 解析全部指针，并核对 `abilityGameID`/`sourceID`/`targetID`/`type`/`useTimestamp` 与 pull 相对 `offsetMs`；也可以单独运行 `python3 tools/evidence_check.py results/`。
+- **时间字段**：带 `ref` 的记录里，`offsetMs` 一律是相对 pull 起点的毫秒数。阶段视图里的记录另带 `phaseOffsetMs`（相对阶段起点），战斗分段视图里的记录另带 `segmentOffsetMs`（相对分段起点）。`cycles.json` 中各阶段的聚合区间（如 `alignedTimeline[].offsetMs`、`openingOffsetMs`）是阶段相对的统计量，不带 `ref`。
+- **采样字段**：`sampleRefs`、`sampleRefsByEventType`、`sampleEvidence` 每项最多保留 3 条，只用于定位样例，不能据此复算计数。
+- **防御矩阵**：`summary.json` 的 `cycleSlotMatrix[]` 用 `exposures`（玩家 × 排程 Boss 技能次数）作分母，`mechanicCoverage[].totalExposures` 与 `roleComparison.*.scheduledOccurrenceExposures` 同义。暴露不等于可用机会：冷却是否就绪未知，0 只表示未观察到使用。矩阵行与 `skills.*` 单元格、`recurringAssignments[]` 都带完整的 `eventIds`，可以在 `events.json` 中按 `eventId` 反查。
+- **报告**：`report.md` 每个表格行末尾有证据列，给出一个代表性原始 `ref` 和存放完整证据的 JSON 记录（例如 `cycles.json#/phases/0/abilityIntervals/1`）。标题注明口径：现场观察、条件推算、未知。
+
 ## 模块清单
 
 ### 1. 共享底层底座

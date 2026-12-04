@@ -53,7 +53,7 @@ MAX_EVIDENCE_REFS = 20
 MAX_MATCHES = 12
 TOP_PATTERNS = 5
 RECURRING_RATE = 0.5
-RECURRING_MIN_OPPORTUNITIES = 3
+RECURRING_MIN_EXPOSURES = 3
 MATRIX_SKILL_COLUMNS = 8
 
 EVIDENCE_TYPES = ('observed_cast_and_effect', 'observed_cast_only', 'observed_aura_only', 'observed_passive_proc')
@@ -66,6 +66,9 @@ EPISTEMIC_NOTES = (
     '(`conditional_estimate`). Talent cooldown reduction, charges and resets are unknown without CombatantInfo.',
     'Unknown: a skill that was never observed cast may still have been available; absence of a use is not '
     'evidence that the cooldown was unavailable, nor that it was held back on purpose.',
+    'Exposures, not opportunities: matrix and coverage denominators count players × scheduled boss occurrences. '
+    'Whether a cooldown was ready at an exposure is unknown, so a 0 or · cell means no use was observed, not that '
+    'a ready skill was missed. Matrix cells and recurring assignments list their `eventIds` in `events.json`.',
     'Passive and reactive effects (isPassive) are listed as passive observations and never counted as active '
     'cooldown uses. Percentage damage reductions that WCL logs as `absorbed` events are not shield pools.',
     'Unattributed aura-only observations of cast-logged skills (`orphanAura`, such as proc-triggered Ascendance or '
@@ -905,20 +908,21 @@ def spec_profile(encounter, class_spec, catalog, period_phase, period_ms):
     by_pull = {pull['pullId']: pull for pull in encounter['pulls']}
     player_count_by_pull = Counter(p['pullId'] for p in players)
 
-    # Opportunities: every spec player faces every scheduled occurrence of every pull it was present in.
-    mech_opportunities, row_opportunities = Counter(), Counter()
+    # Exposures: every spec player faces every scheduled occurrence of every pull it was present in. An exposure is
+    # not an opportunity: whether a cooldown was ready at that moment is unknown.
+    mech_exposures, row_exposures = Counter(), Counter()
     mech_names, row_meta = {}, {}
     occurrence_counts = Counter()
     for pull_id in sorted(pulls_with):
         for occ in by_pull[pull_id]['boss']:
             if not occ['scheduled']:
                 continue
-            mech_opportunities[occ['key']] += player_count_by_pull[pull_id]
-            row_opportunities[row_key(occ)] += player_count_by_pull[pull_id]
+            mech_exposures[occ['key']] += player_count_by_pull[pull_id]
+            row_exposures[row_key(occ)] += player_count_by_pull[pull_id]
             occurrence_counts[occ['key']] += 1
             mech_names[occ['key']] = occ['name']
             row_meta[row_key(occ)] = occ
-    scheduled_per_row = {key: encounter['rows'][key] for key in row_opportunities}
+    scheduled_per_row = {key: encounter['rows'][key] for key in row_exposures}
 
     # (player, occurrence) -> skills that matched it effectively (excluding school-mismatched hits).
     covered = defaultdict(set)
@@ -945,48 +949,49 @@ def spec_profile(encounter, class_spec, catalog, period_phase, period_ms):
 
     # Mechanic coverage and the cycle / slot matrix.
     mechanics = []
-    for key in sorted(mech_opportunities, key=lambda k: (mech_names[k], k)):
+    for key in sorted(mech_exposures, key=lambda k: (mech_names[k], k)):
         slots = [slot for slot, skill_keys in covered.items() if skill_keys and _slot_key(by_pull, slot) == key]
         by_skill = Counter(skill for slot in slots for skill in covered[slot])
         by_category = Counter(cat for slot in slots for cat in covered_category[slot])
         mechanics.append({
             'abilityKey': key, 'abilityName': mech_names[key], 'bossOccurrenceCount': occurrence_counts[key],
-            'totalOpportunities': mech_opportunities[key], 'playerOccurrencesWithDefensive': len(slots),
-            'coverageRate': rate(len(slots), mech_opportunities[key]),
-            'bySkill': {skill: {'used': n, 'usedOnMechanic': n, 'rate': rate(n, mech_opportunities[key])}
+            'totalExposures': mech_exposures[key], 'playerOccurrencesWithDefensive': len(slots),
+            'coverageRate': rate(len(slots), mech_exposures[key]),
+            'bySkill': {skill: {'used': n, 'usedOnMechanic': n, 'rate': rate(n, mech_exposures[key])}
                         for skill, n in sorted(by_skill.items())},
-            'byCategory': {cat: {'used': n, 'rate': rate(n, mech_opportunities[key])}
+            'byCategory': {cat: {'used': n, 'rate': rate(n, mech_exposures[key])}
                            for cat, n in sorted(by_category.items())}})
     matrix = []
-    for key in sorted(row_opportunities, key=lambda k: (stats(scheduled_per_row[k]['offsets'])['median'], k)):
+    for key in sorted(row_exposures, key=lambda k: (stats(scheduled_per_row[k]['offsets'])['median'], k)):
         meta = scheduled_per_row[key]
         players_any = set()
         used = defaultdict(set)
+        used_ids = defaultdict(list)
         for event in events:
-            for match in event['boss']['matches']:
-                if not match['effectiveCoverage']:
-                    continue
-                if row_key_of_match(match) == key:
-                    used[event['skillKey']].add((event['pullId'], event['caster']['id']))
-                    players_any.add((event['pullId'], event['caster']['id']))
-        opportunities = row_opportunities[key]
+            if any(match['effectiveCoverage'] and row_key_of_match(match) == key for match in event['boss']['matches']):
+                used[event['skillKey']].add((event['pullId'], event['caster']['id']))
+                used_ids[event['skillKey']].append(event['eventId'])
+                players_any.add((event['pullId'], event['caster']['id']))
+        exposures = row_exposures[key]
         matrix.append({
             'phaseIndex': key[0], 'alignment': key[1], 'cycleIndex': key[2] if key[1] == 'cycle' else None,
             'slotIndex': key[3] if key[1] == 'cycle' else None, 'abilityKey': key[4], 'abilityName': meta['name'],
             'label': meta['label'], 'offsetMs': stats(meta['offsets']), 'pullsObserved': len(meta['pulls']),
-            'opportunities': opportunities, 'playersWithAnyDefensive': len(players_any),
-            'coverageRate': rate(len(players_any), opportunities),
-            'skills': {skill: {'players': len(users), 'rate': rate(len(users), opportunities)}
+            'exposures': exposures, 'playersWithAnyDefensive': len(players_any),
+            'coverageRate': rate(len(players_any), exposures),
+            'eventIds': sorted(event_id for ids in used_ids.values() for event_id in ids),
+            'skills': {skill: {'players': len(users), 'rate': rate(len(users), exposures),
+                               'eventIds': sorted(used_ids[skill])}
                        for skill, users in sorted(used.items())}})
 
     # Per-skill statistics and cooldown-cycle alignment.
     recurring = []
     for row in matrix:
         for skill, cell in row['skills'].items():
-            if cell['rate'] >= RECURRING_RATE and row['opportunities'] >= RECURRING_MIN_OPPORTUNITIES:
+            if cell['rate'] >= RECURRING_RATE and row['exposures'] >= RECURRING_MIN_EXPOSURES:
                 recurring.append({'label': row['label'], 'abilityName': row['abilityName'], 'skillKey': skill,
-                                  'players': cell['players'], 'opportunities': row['opportunities'],
-                                  'rate': cell['rate']})
+                                  'players': cell['players'], 'exposures': row['exposures'],
+                                  'rate': cell['rate'], 'eventIds': cell['eventIds']})
     durations = [by_pull[pull_id]['durationMs'] for pull_id in sorted(pulls_with)]
     skill_rows = []
     by_skill_events = defaultdict(list)
@@ -1100,7 +1105,7 @@ def _slot_gaps(encounter, recurring, skill_key, nominal_ms, phase, period_ms):
 def role_comparison(encounters, catalog):
     """Pooled per-role strategy comparison across all encounters."""
     roles = defaultdict(lambda: {'playerPulls': 0, 'uses': Counter(), 'matched': 0, 'unmatched': 0,
-                                 'opportunities': 0, 'covered': 0, 'passiveEpisodes': 0})
+                                 'exposures': 0, 'covered': 0, 'passiveEpisodes': 0})
     for encounter in encounters:
         by_pull = {pull['pullId']: pull for pull in encounter['pulls']}
         covered = set()
@@ -1114,7 +1119,7 @@ def role_comparison(encounters, catalog):
         for player in encounter['players']:
             data = roles[player['role']]
             data['playerPulls'] += 1
-            data['opportunities'] += sum(occ['scheduled'] for occ in by_pull[player['pullId']]['boss'])
+            data['exposures'] += sum(occ['scheduled'] for occ in by_pull[player['pullId']]['boss'])
             data['covered'] += sum(1 for slot in covered if slot[:2] == (player['pullId'], player['id']))
         for episode in encounter['passive']:
             roles[episode['player']['role']]['passiveEpisodes'] += 1
@@ -1127,9 +1132,9 @@ def role_comparison(encounters, catalog):
             'usesPerPlayerPullByCategory': {cat: round(data['uses'].get(cat, 0)/pulls, 3) if pulls else None
                                             for cat in catalog.categories},
             'matchedUses': data['matched'], 'unmatchedToScheduledMechanic': data['unmatched'],
-            'scheduledOccurrenceOpportunities': data['opportunities'],
+            'scheduledOccurrenceExposures': data['exposures'],
             'occurrencesWithDefensive': data['covered'],
-            'coverageRate': rate(data['covered'], data['opportunities']), 'passiveEpisodes': data['passiveEpisodes']}
+            'coverageRate': rate(data['covered'], data['exposures']), 'passiveEpisodes': data['passiveEpisodes']}
     return result
 
 
@@ -1240,81 +1245,133 @@ def _ms(value):
     return f'{int(value):,}' if float(value).is_integer() else f'{value:,}'
 
 
-def render_report(summary, catalog):
+EVIDENCE_HEADER = 'Evidence (sample ref · full record)'
+
+
+class _Evidence:
+    """First matching active use per grouping, rendered as ``raw ref · events.json pointer``."""
+
+    def __init__(self, events):
+        self.first = {}
+        self.by_id = {}
+        for index, event in enumerate(events['events'] if events else ()):
+            spec = f"{event['caster']['class']}:{event['caster']['spec']}"
+            self.by_id[event['eventId']] = (index, event)
+            for key in (('spec', spec), ('category', event['category']), ('role', event['caster']['role']),
+                        ('profile-category', event['encounterId'], spec, event['category']),
+                        ('profile-skill', event['encounterId'], spec, event['skillKey'])):
+                self.first.setdefault(key, (index, event))
+
+    @staticmethod
+    def _cell(found, pointer=None):
+        if found is None:
+            return f'— · `{pointer}`' if pointer else '—'
+        index, event = found
+        return f"`{event['ref']}` · `{pointer or f'events.json#/events/{index}'}`"
+
+    def group(self, *key):
+        return self._cell(self.first.get(key))
+
+    def ids(self, event_ids, pointer):
+        return self._cell(self.by_id.get(event_ids[0]) if event_ids else None, pointer)
+
+
+def render_report(summary, catalog, events=None):
     overall = summary['overall']
+    evidence = _Evidence(events)
     lines = ['# Multi-spec defensive strategy', '',
              f"{overall['pullCount']} pulls across {len(overall['encounters'])} encounters; "
              f"{overall['specCount']} specs ({', '.join(f'{n} {r}' for r, n in overall['specCountByRole'].items())}); "
              f"{overall['activeEvents']:,} active defensive uses and {overall['passiveEpisodes']:,} passive proc episodes "
              f"({overall['unmatchedToScheduledMechanic']:,} active uses matched no scheduled boss mechanic).", '',
-             '## Spec coverage', '',
-             _line('Spec', 'Role', 'Encounters', 'Player-pulls', 'Unique players', *catalog.categories, 'Passive episodes'),
-             _line(*(['---'] * 5 + ['---:'] * (len(catalog.categories) + 1)))]
+             '## Epistemic boundaries', '',
+             '- **A skill that was not observed is not unavailable (未知).** Every matrix denominator counts exposures, '
+             'not opportunities; whether a cooldown was ready is unknown.',
+             '- Headings state the confidence of their values: 现场观察 (observed raw events), 条件推算 (inferred '
+             'under stated rules, such as nominal cooldowns or scheduled-slot alignment), 未知 (not established).',
+             '- Each table row ends with an evidence cell: the raw `ref` of one active use '
+             '(`<pull directory>/<file>#<JSON Pointer>`, prefix mapped by `events.json#/rawDirectories`) and its '
+             'record. The full list is every `events.json` `events[]` row of the same spec, category, role or skill '
+             '(per encounter in spec sections); matrix rows point to their `eventIds` in `summary.json`.']
+    lines.extend(f'- {note}' for note in summary['epistemicNotes'])
+    lines.extend(['', '## Spec coverage (现场观察)', '',
+                  _line('Spec', 'Role', 'Encounters', 'Player-pulls', 'Unique players', *catalog.categories,
+                        'Passive episodes', EVIDENCE_HEADER),
+                  _line(*(['---'] * 5 + ['---:'] * (len(catalog.categories) + 1) + ['---']))])
     for row in summary['specCoverage']:
         lines.append(_line(row['classSpec'], row['role'], ', '.join(map(str, row['encounters'])), row['playerPulls'],
                            row['uniquePlayerCount'], *(row['activeUsesByCategory'][c] for c in catalog.categories),
-                           row['passiveEpisodes']))
-    lines.extend(['', '## Six-category breakdown (active uses)', '',
-                  _line('Category', 'Uses'), _line('---', '---:')])
+                           row['passiveEpisodes'], evidence.group('spec', row['classSpec'])))
+    lines.extend(['', '## Six-category breakdown (active uses; 现场观察)', '',
+                  _line('Category', 'Uses', EVIDENCE_HEADER), _line('---', '---:', '---')])
     for category, count in overall['activeEventsByCategory'].items():
-        lines.append(_line(category, count))
-    lines.extend(['', '## Healer versus DPS', '',
+        lines.append(_line(category, count, evidence.group('category', category)))
+    lines.extend(['', '## Healer versus DPS (uses 现场观察; scheduled occurrences 条件推算：排程识别)', '',
                   _line('Role', 'Player-pulls', 'Active uses', *(f'{c} / pull' for c in catalog.categories),
-                        'Scheduled occurrences with a defensive', 'Passive episodes'),
-                  _line(*(['---'] + ['---:'] * (len(catalog.categories) + 4)))])
+                        'Exposures with a defensive', 'Passive episodes', EVIDENCE_HEADER),
+                  _line(*(['---'] + ['---:'] * (len(catalog.categories) + 4) + ['---']))])
     for role, row in summary['roleComparison'].items():
         lines.append(_line(role, row['playerPulls'], row['activeUses'],
                            *(row['usesPerPlayerPullByCategory'][c] for c in catalog.categories),
-                           f"{row['occurrencesWithDefensive']}/{row['scheduledOccurrenceOpportunities']} "
-                           f"({_pct(row['coverageRate'])})", row['passiveEpisodes']))
-    for encounter in summary['encounters']:
+                           f"{row['occurrencesWithDefensive']}/{row['scheduledOccurrenceExposures']} "
+                           f"({_pct(row['coverageRate'])})", row['passiveEpisodes'], evidence.group('role', role)))
+    for encounter_index, encounter in enumerate(summary['encounters']):
         lines.extend(['', f"## {encounter['encounterName']} ({encounter['encounterId']})", ''])
         period = encounter['primaryCyclePeriodMs']
-        lines.append(f"Primary cycle period: {_ms(period)} ms." if period else 'No cycle period detected.')
-        for profile in encounter['specProfiles']:
-            lines.extend(_render_profile(profile))
-    lines.extend(['', '## Epistemic boundaries', ''])
-    lines.extend(f'- {note}' for note in summary['epistemicNotes'])
+        lines.append(f"Primary cycle period (条件推算：周期拟合): {_ms(period)} ms." if period
+                     else 'No cycle period detected.')
+        for profile_index, profile in enumerate(encounter['specProfiles']):
+            pointer = f'summary.json#/encounters/{encounter_index}/specProfiles/{profile_index}'
+            lines.extend(_render_profile(profile, evidence, pointer))
     lines.append('')
     return '\n'.join(lines)
 
 
-def _render_profile(profile):
-    lines = ['', f"### {profile['classSpec']} ({profile['role']})", '',
+def _render_profile(profile, evidence, pointer):
+    encounter, spec = profile['encounterId'], profile['classSpec']
+    lines = ['', f"### {spec} ({profile['role']})", '',
              f"{profile['pullCount']} pulls, {profile['uniquePlayerCount']} unique players, "
-             f"{profile['playerPullCount']} player-pulls, {profile['activeUses']} active uses.", '']
-    lines.extend([_line('Category', 'Uses', 'Per player-pull', 'Matched', 'Unmatched'), _line('---', '---:', '---:', '---:', '---:')])
+             f"{profile['playerPullCount']} player-pulls, {profile['activeUses']} active uses.", '',
+             'Active uses by category (现场观察; matched/unmatched 条件推算：机制时间窗对齐):', '']
+    lines.extend([_line('Category', 'Uses', 'Per player-pull', 'Matched', 'Unmatched', EVIDENCE_HEADER),
+                  _line('---', '---:', '---:', '---:', '---:', '---')])
     for category, row in profile['categoryBreakdown'].items():
         if row['uses']:
-            lines.append(_line(category, row['uses'], row['perPlayerPullAvg'], row['matchedUses'], row['unmatchedUses']))
+            lines.append(_line(category, row['uses'], row['perPlayerPullAvg'], row['matchedUses'], row['unmatchedUses'],
+                               evidence.group('profile-category', encounter, spec, category)))
     skills_used = [row for row in profile['skills']]
     if skills_used:
-        lines.extend(['', _line('Skill', 'Category', 'Uses', 'Nominal CD (ms)', 'Observed reuse median (ms)',
-                                'Cycles per CD', 'Min cycles between uses', 'Matched'),
-                      _line('---', '---', '---:', '---:', '---:', '---:', '---:', '---:')])
+        lines.extend(['', 'Skills (uses and observed reuse 现场观察; cooldown cycles 条件推算：名义 CD):', '',
+                      _line('Skill', 'Category', 'Uses', 'Nominal CD (ms)', 'Observed reuse median (ms)',
+                            'Cycles per CD', 'Min cycles between uses', 'Matched', EVIDENCE_HEADER),
+                      _line('---', '---', '---:', '---:', '---:', '---:', '---:', '---:', '---')])
         for row in skills_used:
             align_ = row['cooldownCycleAlignment']
             observed = align_['observedReuseMs']
             lines.append(_line(row['skillName'] + (' (rotation)' if row['rotational'] else ''), row['category'], row['uses'],
                                _ms(row['nominalCooldownMs']), _ms(observed['median']) if observed else '—',
                                align_.get('cooldownCycles', '—'), align_.get('minCyclesBetweenUses', '—'),
-                               row['matchedUses']))
+                               row['matchedUses'], evidence.group('profile-skill', encounter, spec, row['skillKey'])))
         lines.append('')
         lines.append('Cooldown availability between uses is a `conditional_estimate` (nominal cooldown only).')
     columns = [row['skillKey'] for row in profile['skills'] if not row['rotational']][:MATRIX_SKILL_COLUMNS]
     if columns and profile['cycleSlotMatrix']:
-        lines.extend(['', 'Cycle / slot matrix (players using the skill on that occurrence / opportunities):', '',
-                      _line('Slot', 'Mechanic', 'Median offset (ms)', 'Any defensive', *columns),
-                      _line(*(['---', '---', '---:', '---:'] + ['---:'] * len(columns)))])
-        for row in profile['cycleSlotMatrix']:
-            cells = [f"{row['skills'][c]['players']}/{row['opportunities']}" if c in row['skills'] else '·'
+        lines.extend(['', 'Cycle / slot matrix (条件推算：排程槽位对齐). Cells: players observed using the skill on '
+                      'that occurrence / exposures (players × scheduled occurrences). 0 or · means no use was '
+                      'observed; whether the skill was ready is unknown (未知).', '',
+                      _line('Slot', 'Mechanic', 'Median offset (ms)', 'Any defensive', *columns, EVIDENCE_HEADER),
+                      _line(*(['---', '---', '---:', '---:'] + ['---:'] * len(columns) + ['---']))])
+        for index, row in enumerate(profile['cycleSlotMatrix']):
+            cells = [f"{row['skills'][c]['players']}/{row['exposures']}" if c in row['skills'] else '·'
                      for c in columns]
             lines.append(_line(row['label'], row['abilityName'], _ms(row['offsetMs']['median']),
-                               f"{row['playersWithAnyDefensive']}/{row['opportunities']}", *cells))
+                               f"{row['playersWithAnyDefensive']}/{row['exposures']}", *cells,
+                               evidence.ids(row['eventIds'], f'{pointer}/cycleSlotMatrix/{index}/eventIds')))
     if profile['recurringAssignments']:
-        lines.extend(['', 'Recurring assignments (used by at least half of the opportunities):', ''])
-        lines.extend(f"- {row['skillKey']} on {row['label']} {row['abilityName']}: {row['players']}/{row['opportunities']}"
-                     for row in profile['recurringAssignments'][:12])
+        lines.extend(['', 'Recurring assignments (observed on at least half of the exposures; 条件推算：排程槽位对齐):', ''])
+        lines.extend(f"- {row['skillKey']} on {row['label']} {row['abilityName']}: {row['players']}/{row['exposures']} "
+                     f"— {evidence.ids(row['eventIds'], f'{pointer}/recurringAssignments/{index}/eventIds')}"
+                     for index, row in enumerate(profile['recurringAssignments'][:12]))
     patterns = profile['commonPatterns']['mechanicSets']
     if patterns:
         lines.extend(['', 'Common per-pull assignment sets (skill@mechanic, presence only; rotation skills excluded):', ''])
@@ -1365,9 +1422,10 @@ def run(boss_dirs, output, *, manifest=None, skills_path=SKILLS_FILE, include_ta
     with TemporaryDirectory(dir=output.parent) as staging:
         destination = Path(staging)/'analysis'
         destination.mkdir()
+        events = build_events(encounters, skills_path)
         write_json(destination/'summary.json', summary)
-        write_json(destination/'events.json', build_events(encounters, skills_path))
-        (destination/'report.md').write_text(render_report(summary, catalog), encoding='utf-8')
+        write_json(destination/'events.json', events)
+        (destination/'report.md').write_text(render_report(summary, catalog, events), encoding='utf-8')
         destination.rename(output)
     return summary
 

@@ -10,7 +10,7 @@ make accept    # 两者的 --strict：任何跳过都算失败，合并前必须
 
 开发模式下缺缓存的测试和检查会跳过，退出码仍为 0，输出 `WARNING: incomplete ...`。`regress.py` 会检查所需 encounter 在 `data/wcl` 下是否存在缓存拉怪目录，缺失时列出缺失项。
 
-`tools/regress.py` 在临时目录运行核心通用流水线（`boss_timeline_2139`、`boss_timeline_2140`、`defensive_strategy`）。它将输出中的临时输出目录、数据根目录和仓库根目录替换为 `<OUT>`、`<DATA>`、`<REPO>`，然后逐文件比对 `tests/golden/pipelines.json` 中的 SHA-256。
+`tools/regress.py` 在临时目录运行核心通用流水线（`boss_timeline_2139`、`boss_timeline_2140`、`defensive_strategy`）。它将输出中的临时输出目录、数据根目录和仓库根目录替换为 `<OUT>`、`<DATA>`、`<REPO>`，然后逐文件比对 `tests/golden/pipelines.json` 中的 SHA-256。比对前先用 `tools/evidence_check.py` 解析输出里的全部证据指针：断链、未知前缀、字段与原始事件不一致，或 `summary.json` 的 `eventIds` 在 `events.json` 中找不到，都会让该项失败。
 
 - 纯重构必须 `make accept` 通过。
 - 有意改变分析结果时，先说明原因并逐项检查差异，再执行 `python3 tools/regress.py --update-golden` 并把 `tests/golden/pipelines.json` 的变化和原因一起提交。
