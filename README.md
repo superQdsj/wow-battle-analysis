@@ -43,6 +43,7 @@ python3 prototype/tech_radar.py --query 23920                         # 按技�
 - [knowledge/](knowledge)：Boss 技能目录（`boss-abilities.json`）和防御技能目录（`defensive-skills.json`），分析结论直接取决于这里。
 - [prototype/](prototype)：攻略蓝图样板、门道雷达和卡片生成器。
 - [tests/](tests)、[tools/](tools)：测试与离线回归。
+- [docs/wow-client.md](docs/wow-client.md)：查本机游戏客户端的官方中文原文（参考资料，`tools/wow_client_grep.py`）。
 - `data/`：原始缓存；`results/`：生成产物。两者都由 Git 忽略。
 
 旧的单机制、副本与队列分析已移除，需要时可 checkout tag `legacy-dungeon-pipelines`。
