@@ -8,7 +8,7 @@
 | --- | --- |
 | [golden-serpent-wireframe.md](golden-serpent-wireframe.md) | **Skill 范本 A（单阶段规整循环 Boss）**：诸王之眠 · 黄金风蛇 |
 | [council-of-tribes-wireframe.md](council-of-tribes-wireframe.md) | **Skill 范本 B（多阶段返场 + 逃课 + 打断 Boss）**：诸王之眠 · 部族议会 |
-| [writing-style.md](writing-style.md) | **攻略写作规则草案**：参考 ASD-STE100 的 5 条中文写作规则与术语表 |
+| [writing-style.md](writing-style.md) | **攻略写作规则草案**：参考 ASD-STE100 的 7 条中文写作规则、术语表、禁用词与简称表 |
 | [tech_radar.py](tech_radar.py) | **玩家技能倒推 Boss 机制雷达**：直接从逃课/规避技与硬吃/抬血技倒推 11 Boss 高层门道，产物输出至 `results/tech-radar/`（不入 Git，随时重跑） |
 | [build_playbook_cards.py](build_playbook_cards.py) | **极简单 Boss 卡片生成器 & 现场切片器**：为每个 Boss 生成 1 份干净小 JSON（`results/playbook/<副本>/<boss>.json`，不入 Git），并支持按 `Boss × 专精` 现切 ~30 行纯净写作线索卡 |
 
