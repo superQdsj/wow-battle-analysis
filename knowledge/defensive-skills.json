@@ -710,7 +710,7 @@
     {
       "key": "exhilaration",
       "name": "Exhilaration",
-      "nameZh": "振奋",
+      "nameZh": "意气风发",
       "category": "personal_defensive",
       "subCategory": "self_heal",
       "classes": [
@@ -786,7 +786,7 @@
     {
       "key": "prismatic_barrier",
       "name": "Prismatic Barrier",
-      "nameZh": "棱光屏障",
+      "nameZh": "棱光护体",
       "category": "personal_defensive",
       "subCategory": "magic_absorb",
       "classes": [
@@ -899,7 +899,7 @@
     {
       "key": "ice_cold",
       "name": "Ice Cold",
-      "nameZh": "寒冰之寒",
+      "nameZh": "深寒凝冰",
       "category": "personal_defensive",
       "subCategory": "active_dr",
       "classes": [
@@ -1882,7 +1882,7 @@
     {
       "key": "invoke_chi_ji",
       "name": "Invoke Chi-Ji, the Red Crane",
-      "nameZh": "朱鹤",
+      "nameZh": "朱鹤下凡",
       "category": "healer_cd",
       "subCategory": "throughput",
       "classes": [
