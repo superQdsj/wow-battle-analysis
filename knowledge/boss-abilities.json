@@ -911,8 +911,10 @@
         },
         "eternal_bond": {
           "canonicalName": "Eternal Bond",
-          "nameZh": "永恒羁绊",
-          "spellIds": [],
+          "nameZh": "永恒联结",
+          "spellIds": [
+            1303519
+          ],
           "anchorSpellIds": [],
           "category": "passive_link",
           "expectedObservation": "not_observed_in_sample",
@@ -1614,7 +1616,7 @@
     },
     "2124": {
       "name": "Adderis and Aspix",
-      "nameZh": "阿德里斯与阿斯匹克斯",
+      "nameZh": "阿德里斯和阿斯匹克斯",
       "dungeon": "Temple of Sethraliss",
       "dungeonZh": "塞塔里斯神庙",
       "journalUrl": "https://www.wowhead.com/guide/midnight/temple-of-sethraliss-dungeon-overview-mythic-plus",

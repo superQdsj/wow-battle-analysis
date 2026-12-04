@@ -80,7 +80,7 @@ BYPASS_PROBES: dict[int, dict[str, Any]] = {
     1856:   {"key": "vanish", "zh": "消失", "kind": "drop_target", "nominalDur": 3.0, "mode": "cast", "buffIds": {11327, 1856}},
     110959: {"key": "greater_invisibility", "zh": "强化隐形术", "kind": "drop_target", "nominalDur": 3.0, "mode": "cast", "buffIds": {110960}},
     65116:  {"key": "stoneform", "zh": "石像形态", "kind": "cleanse_dr", "nominalDur": 8.0, "mode": "buff", "buffIds": {65116}},
-    265221: {"key": "fireblood", "zh": "火血", "kind": "cleanse_dr", "nominalDur": 8.0, "mode": "buff", "buffIds": {265221}},
+    265221: {"key": "fireblood", "zh": "烈焰之血", "kind": "cleanse_dr", "nominalDur": 8.0, "mode": "buff", "buffIds": {265221}},
     1044:   {"key": "blessing_of_freedom", "zh": "自由祝福", "kind": "freedom", "nominalDur": 8.0, "mode": "cast", "buffIds": {1044}},
     342245: {"key": "alter_time", "zh": "操控时间", "kind": "hp_snapshot", "nominalDur": 10.0, "mode": "cast", "buffIds": {342246}},
     115310: {"key": "revival", "zh": "还魂术", "kind": "mass_dispel", "nominalDur": 0.0, "mode": "cast", "buffIds": set()},

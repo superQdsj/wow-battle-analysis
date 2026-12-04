@@ -140,7 +140,7 @@
     {
       "key": "death_pact",
       "name": "Death Pact",
-      "nameZh": "死亡契约",
+      "nameZh": "天灾契约",
       "category": "personal_defensive",
       "subCategory": "self_heal",
       "classes": [
@@ -251,7 +251,7 @@
     {
       "key": "will_of_the_necropolis",
       "name": "Will of the Necropolis",
-      "nameZh": "大墓地的意志",
+      "nameZh": "浮空城意志",
       "category": "personal_defensive",
       "subCategory": "passive_dr",
       "classes": [
@@ -280,7 +280,7 @@
     {
       "key": "blood_draw",
       "name": "Blood Draw",
-      "nameZh": "血液吸取",
+      "nameZh": "抽血",
       "category": "personal_defensive",
       "subCategory": "passive_proc",
       "classes": [
@@ -385,7 +385,7 @@
     {
       "key": "first_in_last_out",
       "name": "First In, Last Out",
-      "nameZh": "先入后出",
+      "nameZh": "陷阵殿后",
       "category": "personal_defensive",
       "subCategory": "passive_absorb",
       "classes": [
@@ -584,7 +584,7 @@
     {
       "key": "aessinas_renewal",
       "name": "Aessina's Renewal",
-      "nameZh": "艾辛娜的复兴",
+      "nameZh": "艾森娜的复苏",
       "category": "personal_defensive",
       "subCategory": "passive_heal",
       "classes": [
@@ -648,7 +648,7 @@
     {
       "key": "survival_of_the_fittest",
       "name": "Survival of the Fittest",
-      "nameZh": "生存专家",
+      "nameZh": "优胜劣汰",
       "category": "personal_defensive",
       "subCategory": "active_dr",
       "classes": [
@@ -710,7 +710,7 @@
     {
       "key": "exhilaration",
       "name": "Exhilaration",
-      "nameZh": "振奋",
+      "nameZh": "意气风发",
       "category": "personal_defensive",
       "subCategory": "self_heal",
       "classes": [
@@ -755,7 +755,7 @@
     {
       "key": "dont_look_back",
       "name": "Don't Look Back",
-      "nameZh": "莫回头",
+      "nameZh": "决意无悔",
       "category": "personal_defensive",
       "subCategory": "passive_absorb",
       "classes": [
@@ -786,7 +786,7 @@
     {
       "key": "prismatic_barrier",
       "name": "Prismatic Barrier",
-      "nameZh": "棱光屏障",
+      "nameZh": "棱光护体",
       "category": "personal_defensive",
       "subCategory": "magic_absorb",
       "classes": [
@@ -899,7 +899,7 @@
     {
       "key": "ice_cold",
       "name": "Ice Cold",
-      "nameZh": "寒冰之寒",
+      "nameZh": "深寒凝冰",
       "category": "personal_defensive",
       "subCategory": "active_dr",
       "classes": [
@@ -1005,7 +1005,7 @@
     {
       "key": "healing_elixir",
       "name": "Healing Elixir",
-      "nameZh": "治疗灵药",
+      "nameZh": "金创药",
       "category": "personal_defensive",
       "subCategory": "passive_heal",
       "classes": [
@@ -1036,7 +1036,7 @@
     {
       "key": "yulons_grace",
       "name": "Yu'lon's Grace",
-      "nameZh": "玉珑的恩惠",
+      "nameZh": "玉珑的优雅",
       "category": "personal_defensive",
       "subCategory": "passive_absorb",
       "classes": [
@@ -1446,7 +1446,7 @@
     {
       "key": "wind_barrier",
       "name": "Wind Barrier",
-      "nameZh": "风之屏障",
+      "nameZh": "轻风屏障",
       "category": "personal_defensive",
       "subCategory": "passive_absorb",
       "classes": [
@@ -1609,7 +1609,7 @@
     {
       "key": "impending_victory",
       "name": "Impending Victory",
-      "nameZh": "乘胜追击",
+      "nameZh": "胜利在望",
       "category": "personal_defensive",
       "subCategory": "self_heal",
       "classes": [
@@ -1773,7 +1773,7 @@
     {
       "key": "stasis",
       "name": "Stasis",
-      "nameZh": "停滞",
+      "nameZh": "静滞",
       "category": "healer_cd",
       "subCategory": "throughput",
       "classes": [
@@ -1838,7 +1838,7 @@
     {
       "key": "temporal_anomaly",
       "name": "Temporal Anomaly",
-      "nameZh": "时间异常",
+      "nameZh": "时空畸体",
       "category": "healer_cd",
       "subCategory": "team_absorb",
       "classes": [
@@ -1882,7 +1882,7 @@
     {
       "key": "invoke_chi_ji",
       "name": "Invoke Chi-Ji, the Red Crane",
-      "nameZh": "朱鹤",
+      "nameZh": "朱鹤下凡",
       "category": "healer_cd",
       "subCategory": "throughput",
       "classes": [
@@ -2272,7 +2272,7 @@
     {
       "key": "life_cocoon",
       "name": "Life Cocoon",
-      "nameZh": "生命茧",
+      "nameZh": "作茧缚命",
       "category": "external",
       "subCategory": "external_absorb",
       "classes": [
@@ -2511,7 +2511,7 @@
     {
       "key": "soulcoiler_ritual_vessel",
       "name": "Soulcoiler Ritual Vessel",
-      "nameZh": "Soulcoiler Ritual Vessel",
+      "nameZh": "盘魂者仪式容器",
       "category": "trinket",
       "subCategory": "item_team_absorb",
       "classes": [
@@ -2563,7 +2563,7 @@
     {
       "key": "unstable_felheart_crystal",
       "name": "Unstable Felheart Crystal",
-      "nameZh": "Unstable Felheart Crystal",
+      "nameZh": "动荡的邪心水晶",
       "category": "trinket",
       "subCategory": "item_external_absorb",
       "classes": [
@@ -2613,7 +2613,7 @@
     {
       "key": "preternatural_antivenom",
       "name": "Preternatural Antivenom",
-      "nameZh": "Preternatural Antivenom",
+      "nameZh": "超自然抗毒剂",
       "category": "trinket",
       "subCategory": "item_proc_heal",
       "classes": [
@@ -2654,7 +2654,7 @@
     {
       "key": "silvermoon_health_potion",
       "name": "Concentrated Silvermoon Health Potion",
-      "nameZh": "浓缩银月治疗药水",
+      "nameZh": "浓缩银月城生命药水",
       "category": "consumable",
       "subCategory": "potion_heal",
       "classes": [
@@ -2716,7 +2716,7 @@
     {
       "key": "liquid_luster",
       "name": "Liquid Luster",
-      "nameZh": "Liquid Luster",
+      "nameZh": "液态光泽",
       "category": "consumable",
       "subCategory": "potion_buff",
       "classes": [
@@ -2872,7 +2872,7 @@
     {
       "key": "fireblood",
       "name": "Fireblood",
-      "nameZh": "火血",
+      "nameZh": "烈焰之血",
       "category": "racial",
       "subCategory": "racial_dispel",
       "classes": [],
