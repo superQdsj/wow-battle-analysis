@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "responseMechanics": {
+    "2139": ["spit_gold", "tail_thrash", "serpentine_gust"],
+    "2142": ["drain_fluids", "burn_corruption", "awakening_slam", "entomb"],
+    "2140": ["severing_axe", "barrel_through", "arc_lightning", "poison_nova", "explode"],
+    "2143": ["aerial_smash", "gilded_destruction", "deathly_roar", "quaking_leap", "savage_maul"]
+  },
+  "extraHighlights": {
+    "Warrior:Arms": {
+      "446035": ["bladestorm", "offensive"], "167105": ["colossus_smash", "offensive"],
+      "107574": ["avatar", "offensive"], "6552": ["pummel", "utility"],
+      "107570": ["storm_bolt", "utility"], "46968": ["shockwave", "utility"]
+    },
+    "Paladin:Holy": {
+      "432472": ["sacred_weapon", "augmentation"], "853": ["hammer_of_justice", "utility"],
+      "115750": ["blinding_light", "utility"], "4987": ["cleanse", "utility"]
+    },
+    "Shaman:Elemental": {
+      "114050": ["ascendance", "offensive"], "191634": ["stormkeeper", "offensive"],
+      "443454": ["ancestral_swiftness", "augmentation"], "57994": ["wind_shear", "utility"],
+      "192058": ["capacitor_totem", "utility"]
+    },
+    "Shaman:Restoration": {
+      "57994": ["wind_shear", "utility"], "192058": ["capacitor_totem", "utility"],
+      "77130": ["purify_spirit", "utility"]
+    },
+    "Rogue:Subtlety": {
+      "121471": ["shadow_blades", "offensive"], "185313": ["shadow_dance", "offensive"],
+      "1766": ["kick", "utility"], "2094": ["blind", "utility"]
+    },
+    "Rogue:Assassination": {
+      "360194": ["deathmark", "offensive"], "385627": ["kingsbane", "offensive"],
+      "1766": ["kick", "utility"], "2094": ["blind", "utility"]
+    },
+    "Mage:Arcane": {
+      "365350": ["arcane_surge", "offensive"], "321507": ["touch_of_the_magi", "offensive"],
+      "2139": ["counterspell", "utility"]
+    },
+    "Paladin:Retribution": {
+      "31884": ["avenging_wrath", "offensive"], "255937": ["wake_of_ashes", "offensive"],
+      "96231": ["rebuke", "utility"]
+    },
+    "DeathKnight:Frost": {
+      "51271": ["pillar_of_frost", "offensive"], "47528": ["mind_freeze", "utility"]
+    }
+  },
+  "modelSkills": {
+    "Warrior:Arms": ["avatar", "colossus_smash", "bladestorm", "spell_reflection", "die_by_the_sword", "rallying_cry"],
+    "Paladin:Holy": ["avenging_wrath", "aura_mastery", "lay_on_hands", "blessing_of_sacrifice", "holy_bulwark", "sacred_weapon", "divine_protection", "divine_shield"],
+    "Shaman:Elemental": ["ascendance", "stormkeeper", "astral_shift", "earth_elemental"],
+    "Shaman:Restoration": ["healing_tide_totem", "spirit_link_totem", "ascendance", "astral_shift"],
+    "Rogue:Subtlety": ["shadow_blades", "shadow_dance", "cloak_of_shadows", "evasion", "feint"]
+  }
+}

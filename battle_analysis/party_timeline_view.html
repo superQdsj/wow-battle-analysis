@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>诸王之眠 · Boss 技能轴</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --canvas: #101418; --surface: #192127; --line: #35424a;
+      --text: #edf3f5; --muted: #b4c3c9; --accent: #9de2d3;
+      --offensive: #f4b07a; --response: #89dfcb; --utility: #a8b6ff; --other: #d5b5ef; --boss: #f1d27d;
+    }
+    * { box-sizing: border-box }
+    body { background: var(--canvas); color: var(--text); margin: 0; font: 15px/1.55 system-ui, sans-serif }
+    main { max-width: 1300px; margin: auto; padding: 34px clamp(15px, 4vw, 55px) 56px }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); margin: 0 0 .2em; letter-spacing: -.025em }
+    h2 { margin: 0 0 .45em; font-size: 1.16rem }
+    h3 { margin: .45em 0 }
+    p { margin: .25em 0 .7em }
+    small, .muted { color: var(--muted) }
+    .controls, nav, .legend { display: flex; gap: .65rem; flex-wrap: wrap; align-items: end; margin: 1rem 0 }
+    label { display: flex; flex-direction: column; gap: .25rem }
+    button, select {
+      background: var(--surface); border: 1px solid var(--line); color: var(--text);
+      padding: .45rem .65rem; border-radius: 7px; font: inherit;
+    }
+    button { cursor: pointer }
+    a { color: var(--accent) }
+    button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    nav button[aria-pressed="true"] { background: var(--accent); color: #102522; border-color: var(--accent) }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; margin: .8rem 0 }
+    .scroll { overflow-x: auto; padding: 0 .2rem }
+    .axis { min-width: 740px; padding: .15rem .8rem .2rem 0 }
+    .lane { display: grid; grid-template-columns: 9rem 1fr; border-bottom: 1px solid var(--line) }
+    .lane:last-child { border-bottom: 0 }
+    .lane-label { align-self: center; overflow-wrap: anywhere; padding: .55rem .6rem .55rem 0 }
+    .track { position: relative; min-height: 2.25rem }
+    .gridline { border-left: 1px solid var(--line); position: absolute; height: 100%; pointer-events: none; z-index: 0 }
+    .tick { color: var(--muted); font-size: .8rem; position: absolute; top: .36rem; white-space: nowrap }
+    .mark {
+      --ink: var(--other);
+      background: var(--ink); border: 1px solid var(--canvas); border-radius: 5px; color: #151e25;
+      position: absolute; padding: 0; width: 20px; height: 20px; transform: translateX(-50%);
+      font-size: 11px; font-weight: 800;
+    }
+    .mark[aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: 1px; z-index: 1 }
+    .legend { font-size: .85rem; color: var(--muted); align-items: center }
+    .legend span::before { content: '●'; color: var(--ink, var(--other)); margin-right: .28em }
+    .offensive-mark { --ink: var(--offensive) } .response-mark { --ink: var(--response) }
+    .utility-mark { --ink: var(--utility) } .boss-mark { --ink: var(--boss) }
+    code { color: var(--muted); overflow-wrap: anywhere; font-size: .83rem }
+    summary { cursor: pointer }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+    th { color: var(--muted); font-weight: 550 }
+    th, td { padding: .42rem .68rem .42rem 0; border-bottom: 1px solid var(--line); vertical-align: top }
+    .stats { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem }
+    .pattern + .pattern { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .65rem }
+    .pattern button { margin-bottom: .4rem }
+    [hidden] { display: none !important }
+  </style>
+</head>
+<body>
+<main>
+  <h1>诸王之眠 Boss 技能轴</h1>
+  <p class="muted" id="coverage"></p>
+  <nav aria-label="视图">
+    <button id="fight-tab" aria-pressed="true">单场队伍</button>
+    <button id="spec-tab" aria-pressed="false">同专精分析</button>
+  </nav>
+  <div class="controls">
+    <label>Boss<select id="boss"></select></label>
+    <label id="run-field">战斗<select id="run"></select></label>
+    <label id="zoom-field">显示区间<select id="zoom"><option value="0">整场</option><option value="45000">开场 45 秒</option></select></label>
+    <label id="spec-field" hidden>专精<select id="spec"></select></label>
+    <label id="scope-field" hidden>统计窗口<select id="scope"></select></label>
+  </div>
+  <section id="fight-panel" aria-label="单场队伍轴">
+    <div class="panel">
+      <p id="fight-meta"></p>
+      <div class="legend">
+        <span class="boss-mark">Boss</span><span class="offensive-mark">进攻爆发</span>
+        <span class="response-mark">减伤与治疗</span><span class="utility-mark">功能技</span><span>其他重点</span>
+      </div>
+      <div class="scroll"><div class="axis" id="axis"></div></div>
+    </div>
+    <div id="evidence" class="panel" aria-live="polite">选择时间轴上的事件查看来源。</div>
+    <details id="casts-panel" class="panel">
+      <summary>逐条查看玩家施法</summary>
+      <div class="controls">
+        <label>玩家<select id="actor"></select></label>
+        <label>技能<select id="spell"></select></label>
+      </div>
+      <div id="cast-list" class="scroll"></div>
+    </details>
+  </section>
+  <section id="spec-panel" aria-label="同专精聚合" hidden>
+    <div class="panel" id="spec-report" aria-live="polite"></div>
+    <div class="panel" id="patterns"></div>
+    <details class="panel" id="slots-panel"><summary>逐槽使用率与共同出现检验</summary><div id="slots" class="scroll"></div></details>
+  </section>
+</main>
+<script id="model-data" type="application/json"><!-- DATA --></script>
+<script>
+  'use strict';
+  const data = JSON.parse(document.getElementById('model-data').textContent);
+  const byId = id => document.getElementById(id);
+  const bossSelect = byId('boss');
+  const runSelect = byId('run');
+  const specSelect = byId('spec');
+  const scopeSelect = byId('scope');
+  const actorSelect = byId('actor');
+  const spellSelect = byId('spell');
+  const scopeNames = {
+    opening: '开场 45 秒', opening_burst: '开场 15 秒 · 按开怪对齐',
+    opening_burst_relative: '开场 15 秒 · 按首个爆发技能对齐'
+  };
+  const basisNames = {first_party_damage: '首次记录到队员受伤', cast_end: '施法完成', cast_start: '施法开始'};
+  const roles = {dps: '输出', healer: '治疗'};
+  const categories = {
+    offensive: ['offensive-mark', '爆'], personal_defensive: ['response-mark', '减'],
+    external: ['response-mark', '援'], healer_cd: ['response-mark', '疗'], utility: ['utility-mark', '功']
+  };
+  const seconds = ms => (ms / 1000).toFixed(1) + ' s';
+  const pct = ratio => ratio == null ? '—' : Math.round(100 * ratio) + '%';
+  const elem = (tag, value, className) => {
+    const node = document.createElement(tag);
+    if (value != null) node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  };
+  const sampleFights = new Map();
+  data.encounters.forEach(boss => boss.fights.forEach(fight =>
+    fight.players.forEach(player => sampleFights.set(player.sampleId, fight.id))
+  ));
+  const labelScope = scope => scopeNames[scope.scope] ||
+    `整场 · 战斗时长 ${scope.startMs / 1000}–<${scope.endMsExclusive / 1000} 秒`;
+  const dateLabel = stamp => new Date(stamp).toISOString().slice(0, 10);
+  const levels = Object.entries(data.runsByKeyLevel).map(([key, n]) => `+${key} ${n} 把`).join(' · ');
+  byId('coverage').textContent = `${data.runCount} 把 WCL 公开通关 · ${levels} · ${data.dateRangeUtc.join(' 至 ')} UTC`;
+
+  function options(select, rows, preferred = select.value) {
+    select.replaceChildren(...rows.map(([value, label]) => new Option(label, value)));
+    if (rows.some(([value]) => String(value) === preferred)) select.value = preferred;
+  }
+
+  function encounter() {
+    return data.encounters[bossSelect.selectedIndex];
+  }
+
+  function profileSet() {
+    return data.specProfiles[bossSelect.selectedIndex];
+  }
+
+  function fight() {
+    return encounter().fights[runSelect.selectedIndex];
+  }
+
+  function setTab(key) {
+    const isFight = key === 'fight';
+    byId('fight-tab').setAttribute('aria-pressed', isFight);
+    byId('spec-tab').setAttribute('aria-pressed', !isFight);
+    ['fight-panel', 'run-field', 'zoom-field'].forEach(id => byId(id).hidden = !isFight);
+    ['spec-panel', 'spec-field', 'scope-field'].forEach(id => byId(id).hidden = isFight);
+  }
+
+  function showEvidence(row, player, marker, lookup) {
+    const current = marker.closest('.axis').querySelector('[aria-pressed="true"]');
+    if (current) current.setAttribute('aria-pressed', 'false');
+    marker.setAttribute('aria-pressed', 'true');
+    const detail = [row.name, seconds(row.offsetMs), player ? player.name : basisNames[row.basis]];
+    if (row.anchor && lookup.has(row.anchor)) {
+      const direction = row.anchorDeltaMs < 0 ? '前' : '后';
+      detail.push(`${lookup.get(row.anchor).name}${direction} ${seconds(Math.abs(row.anchorDeltaMs))}`);
+    } else if (row.alignmentAmbiguous) {
+      detail.push('多个机制邻近');
+    }
+    if (row.previousSameSkillDeltaMs != null) detail.push(`距上次观察到的同技能 ${seconds(row.previousSameSkillDeltaMs)}`);
+    byId('evidence').replaceChildren(elem('p', detail.join(' · ')), elem('code', row.ref));
+  }
+
+  function lane(name, sub, duration, ticks, entries = [], player = null, lookup = new Map()) {
+    const row = elem('div', null, 'lane');
+    const label = elem('div', null, 'lane-label');
+    label.append(elem('strong', name));
+    if (sub) label.append(elem('br'), elem('small', sub));
+    const track = elem('div', null, 'track');
+    ticks.forEach(stamp => {
+      const pos = Math.min(100, 100 * stamp / duration);
+      const grid = elem('div', null, 'gridline');
+      grid.style.left = pos + '%';
+      track.append(grid);
+      if (!name) {
+        const tick = elem('span', String(stamp / 1000), 'tick');
+        tick.style.left = pos + '%';
+        track.append(tick);
+      }
+    });
+    const last = [];
+    entries.filter(event => event.offsetMs <= duration).forEach(event => {
+      const pos = 100 * event.offsetMs / duration;
+      let band = last.findIndex(x => pos - x >= 3.2);
+      if (band < 0) band = last.length;
+      last[band] = pos;
+      const [color, symbol] = player ? (categories[event.category] || ['', '•']) : ['boss-mark', 'B'];
+      const mark = elem('button', symbol, 'mark ' + color);
+      mark.type = 'button';
+      mark.style.left = pos + '%';
+      mark.style.top = (band * 23 + 7) + 'px';
+      mark.setAttribute('aria-label', `${event.name} · ${seconds(event.offsetMs)}`);
+      mark.setAttribute('aria-pressed', 'false');
+      mark.title = mark.getAttribute('aria-label');
+      mark.onclick = () => showEvidence(event, player, mark, lookup);
+      track.append(mark);
+    });
+    track.style.minHeight = Math.max(35, 23 * last.length + 12) + 'px';
+    row.append(label, track);
+    return row;
+  }
+
+  function table(headers, rows) {
+    const output = elem('table');
+    const head = elem('thead');
+    const labels = elem('tr');
+    headers.forEach(text => labels.append(elem('th', text)));
+    head.append(labels);
+    const body = elem('tbody');
+    rows.forEach(cells => {
+      const tr = elem('tr');
+      cells.forEach(value => {
+        const td = elem('td');
+        td.append(value instanceof Node ? value : document.createTextNode(value));
+        tr.append(td);
+      });
+      body.append(tr);
+    });
+    output.append(head, body);
+    return output;
+  }
+
+  function renderCasts(refreshSpells) {
+    if (!byId('casts-panel').open) return;
+    const selected = fight();
+    const player = selected.players[actorSelect.selectedIndex];
+    if (refreshSpells) {
+      const ids = new Set(player.casts.map(cast => cast[1]));
+      const spells = Array.from(ids, id => [id, selected.spellNames[id]]).sort((a, b) => a[1].localeCompare(b[1]));
+      options(spellSelect, [['all', '全部技能'], ...spells], 'all');
+    }
+    const logs = player.casts.filter(cast => spellSelect.value === 'all' || String(cast[1]) === spellSelect.value);
+    byId('cast-list').replaceChildren(elem('p', `${logs.length} 条 WCL 施法记录`, 'muted'),
+      table(['开怪后', '技能', '原始事件'], logs.map(([ms, id, page, index]) =>
+        [seconds(ms), selected.spellNames[id], elem('code', `${selected.castRefBases[page]}/${index}`)])));
+  }
+
+  function renderFight() {
+    const selected = fight();
+    const duration = Math.min(selected.durationMs, Number(byId('zoom').value) || Infinity);
+    const tickGap = duration <= 60000 ? 5000 : 30000;
+    const ticks = Array.from({length: Math.floor(duration / tickGap) + 1}, (_, index) => index * tickGap);
+    const lookup = new Map(selected.bossEvents.map(event => [event.id, event]));
+    const replay = elem('a', '在 WCL 查看报告');
+    replay.href = `https://www.warcraftlogs.com/reports/${encodeURIComponent(selected.reportCode)}#fight=${selected.fightId}`;
+    replay.target = '_blank';
+    replay.rel = 'noopener noreferrer';
+    byId('fight-meta').replaceChildren(`+${selected.keystoneLevel} · ${seconds(selected.durationMs)} · `, replay);
+    byId('axis').replaceChildren(lane('', null, duration, ticks), lane('Boss', null, duration, ticks, selected.bossEvents),
+      ...selected.players.map(player => lane(player.name, roles[player.role] + ' · ' + player.classSpec, duration,
+        ticks, player.highlights, player, lookup)));
+    byId('evidence').textContent = '选择时间轴上的事件查看来源。';
+    options(actorSelect, selected.players.map(player => [player.actorId, `${player.name} · ${player.classSpec}`]));
+    renderCasts(true);
+  }
+
+  function showSample(sampleId) {
+    runSelect.value = sampleFights.get(sampleId);
+    byId('zoom').value = '0';
+    setTab('fight');
+    renderFight();
+    runSelect.focus();
+  }
+
+  function slotName(slot, anchors) {
+    if (slot.startsWith('pull:')) return `开怪后 ${Number(slot.slice(5))/1000} 秒起的 15 秒窗`;
+    const anchor = anchors.get(slot);
+    const index = slot.split('#').at(-1).split(':')[0];
+    return anchor ? `${anchor.name} #${index} · ${basisNames[anchor.basis]}` : slot;
+  }
+
+  function renderSpec(reloadScopes) {
+    const spec = profileSet().profiles.find(entry => entry.classSpec === specSelect.value);
+    if (reloadScopes) options(scopeSelect, (spec?.cohorts || []).map((scope, index) => [index, labelScope(scope)]));
+    const scope = spec?.cohorts[scopeSelect.selectedIndex];
+    const output = byId('spec-report');
+    const patterns = byId('patterns');
+    const slots = byId('slots');
+    if (!scope) {
+      output.replaceChildren(elem('p', '该专精有逐场施法记录，当前试点尚未为它定义跨场技能清单。'));
+      patterns.replaceChildren();
+      slots.replaceChildren();
+      return;
+    }
+    const held = scope.heldOutValidation;
+    const anchors = new Map(encounter().fights.flatMap(fight => fight.bossEvents.map(row => [row.id, row])));
+    output.replaceChildren(elem('h2', `${spec.classSpec} · ${labelScope(scope)}`),
+      elem('p', `${scope.eligibleCount} 个玩家样本 · ${scope.groupCount} 个依赖组 · ${scope.emptyModelCount} 条未观察到建模技能`),
+      elem('p', `组外复验 ${held.matched}/${held.eligible}，依赖组等权 ${pct(held.groupWeightedShare)}。 ` +
+        (scope.hasRobustMajorityPattern ? '这个窗口内观察到稳健多数模式。' : '这个窗口内的样本未证实稳健多数模式。')));
+    if (scope.minimumActions > 1) {
+      output.append(elem('p', `至少 ${scope.minimumActions} 次爆发施法才参加序列匹配。未达到的 ${scope.belowActionThresholdCount} 个样本仍计入分母。`));
+    }
+    const leading = scope.patterns;
+    patterns.replaceChildren(elem('h2', '具有跨队伍重复的交法'));
+    if (!leading.length) patterns.append(elem('p', '没有两个依赖组达到该窗口的相似度门槛。'));
+    for (const pattern of leading) {
+      const open = elem('button', '回到代表场次');
+      open.onclick = () => showSample(pattern.representative);
+      const detail = elem('details', null, 'pattern');
+      detail.append(elem('summary', `${pattern.memberCount}/${scope.eligibleCount} · ${pattern.groupCount} 个依赖组 · 依赖组等权 ${pct(pattern.groupWeightedShare)}`),
+        elem('p', `完整技能与机制顺序相同的样本 ${pattern.sameOrderedSequenceInCohort}/${scope.eligibleCount}，其中 ${pattern.exactKeyAndAnchorMembers} 个在本组。`),
+        elem('p', `本组首个技能在开怪后 ${seconds(pattern.firstCastOffsetMs.min)} 至 ${seconds(pattern.firstCastOffsetMs.max)}。`), open,
+        table(['开怪后', '代表场次的实际施法', '相对机制'], pattern.actions.map(action => [
+          seconds(action.offsetMs), action.name,
+          action.anchor ? `${slotName(action.anchor, anchors)} · ${seconds(action.anchorDeltaMs)}` :
+            (action.comparisonOffsetMs != null ? `首个爆发技能后 ${seconds(action.comparisonOffsetMs)}` : '—')
+        ])));
+      patterns.append(detail);
+    }
+    const joint = scope.slotStats.jointOfSlotMajorities;
+    const rows = scope.slotStats.rows;
+    slots.replaceChildren(elem('p', joint.slotCount ?
+      `${joint.slotCount} 个高频槽位共同出现 ${joint.observed}/${joint.eligible}。` : '此窗口没有达到门槛的高频槽位。'),
+      table(['槽位', '技能', '观察到 / 可观察', '依赖组', '依赖组等权', '槽内时间中位数'], rows.map(row => [
+        slotName(row.slot, anchors),
+        row.skillKey, `${row.observed}/${row.eligible}`, String(row.eligibleGroups), pct(row.groupWeightedShare), seconds(row.timingWithinSlotMs.median)
+      ])));
+  }
+
+  function changeBoss() {
+    options(runSelect, encounter().fights.map(selected =>
+      [selected.id, `+${selected.keystoneLevel} · ${dateLabel(selected.epochMs)} · ${selected.reportCode} / ${selected.fightId}`]));
+    options(specSelect, Object.entries(profileSet().specCoverage).sort((a, b) => b[1] - a[1]).map(
+      ([spec, count]) => [spec, `${spec} · ${count} 个玩家样本`]));
+    renderFight();
+    renderSpec(true);
+  }
+
+  options(bossSelect, data.encounters.map(boss => [boss.encounterId, boss.name]));
+  bossSelect.onchange = changeBoss;
+  runSelect.onchange = renderFight;
+  byId('zoom').onchange = renderFight;
+  specSelect.onchange = () => renderSpec(true);
+  scopeSelect.onchange = () => renderSpec(false);
+  byId('casts-panel').ontoggle = () => renderCasts(true);
+  actorSelect.onchange = () => renderCasts(true);
+  spellSelect.onchange = () => renderCasts(false);
+  byId('fight-tab').onclick = () => setTab('fight');
+  byId('spec-tab').onclick = () => setTab('spec');
+  changeBoss();
+</script>
+</body>
+</html>

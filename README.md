@@ -23,6 +23,10 @@ make blueprint
 
 覆盖范围：诸王之眠（2139、2142、2140、2143）、红玉新生法池（2609、2606、2623）、塞塔里斯神庙（2124、2125、2126、2127）。
 
+## 队伍技能轴试点
+
+诸王之眠试点从 40 把完整通关重建每个 Boss 的三输出与一治疗技能轴，并分析同专精的真实交法。采样方法、独立复验和交互产物的生成方式见 [试点记录](docs/party-timeline-pilot.md)。
+
 ## 写攻略
 
 [prototype/](prototype) 下的两份蓝图是之后沉淀"攻略写作 Skill"的样板：[黄金风蛇](prototype/golden-serpent-wireframe.md)（单阶段规整循环）和 [部族议会](prototype/council-of-tribes-wireframe.md)（多阶段返场、逃课、打断）。
