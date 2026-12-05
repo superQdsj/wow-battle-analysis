@@ -34,6 +34,7 @@ if str(ROOT / "prototype") not in sys.path:
     sys.path.insert(0, str(ROOT / "prototype"))
 
 import tech_radar  # noqa: E402
+from battle_analysis import paths  # noqa: E402
 
 PLAYBOOK_DIR = ROOT / "results" / "playbook"
 RADAR_JSON = ROOT / "results" / "tech-radar" / "tech-radar-11bosses.json"
@@ -281,7 +282,7 @@ def build_all_cards() -> list[tuple[Path, dict[str, Any]]]:
 
         for p in pulls:
             pid = p["pullId"]
-            md = load_json(ROOT / p["rawDir"] / "master-data.json")
+            md = load_json(paths.resolve(p["rawDir"]) / "master-data.json")
             actors = {a["id"]: a for a in md["data"]["reportData"]["report"]["masterData"]["actors"]}
             prev_int_off: dict[tuple[int, str], float] = {}
             for o in p.get("occurrences", []):

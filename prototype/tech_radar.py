@@ -21,12 +21,18 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from battle_analysis import paths  # noqa: E402
+
 OUT_DIR = ROOT / "results" / "tech-radar"
 
 BOSS_DIRS = [
@@ -237,7 +243,7 @@ def scan_all_bosses() -> dict[str, Any]:
         for p in pulls:
             pid = p["pullId"]
             start = p["startTime"]
-            raw_dir = ROOT / p["rawDir"]
+            raw_dir = paths.resolve(p["rawDir"])
             phases = p.get("phases") or [{"phaseIndex": 1, "startOffsetMs": 0, "endOffsetMs": p["durationMs"]}]
             md = load_json(raw_dir / "master-data.json")
             actors = {a["id"]: a for a in md["data"]["reportData"]["report"]["masterData"]["actors"]}
