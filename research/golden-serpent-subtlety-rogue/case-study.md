@@ -1,3 +1,7 @@
+> **文档状态：历史探索研究产物（Issue `#21`，已归档）**
+> 本文为单场战斗（`1fPnAdcbGTBJk28C` F11，与 `#19/#20` 同场）的原始复盘，保留供证据溯源；文中诱导转向归属、猩红之瓶 20 能量门槛与吐金斗篷判断已由 `#25`、`#28` 修正。
+> 当前有效攻略入口见 [../golden-serpent-subtlety-guide/guide.md](../golden-serpent-subtlety-guide/guide.md)，研究总索引见 [../README.md](../README.md)。
+
 # +24 诸王之眠「黄金风蛇」敏锐盗贼完整战斗深度案例研究
 
 ## 一、研究样本与战场全景

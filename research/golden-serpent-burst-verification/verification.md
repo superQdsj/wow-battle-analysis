@@ -1,3 +1,7 @@
+> **文档状态：当前有效的专项验证报告（Issue `#27`，`#26` 重复归并于此 · 爆发策略与攻防联动）**
+> 本文针对 `#24` 初稿的爆发节奏与攻防联动假设完成 55 场实证核验，核心纠偏（`SD3-SB` 秘技双峰、`2:33–2:40` 雷区、2 轮 vs 3 轮决策规则）已用于最终攻略修订。
+> 当前有效攻略见 [../golden-serpent-subtlety-guide/guide.md](../golden-serpent-subtlety-guide/guide.md)，全轮研究总索引见 [../README.md](../README.md)。
+
 # 黄金风蛇 · 敏锐盗贼爆发策略与攻防联动验证报告
 
 > 本研究针对 Issue #23 发现的「开场小怪药水 → 第 2 轮暗影之刃 → 后续暗影之舞 → 第 6 波蛇之风隐匿无踪」决策链，以及 Issue #24 攻略底稿（`research/golden-serpent-subtlety-guide/guide.md`、`evidence.md`、`decisions.md`）中的爆发策略与攻防联动建议，在扩大的 **55 场 +23/+24 敏锐盗贼击杀样本（48 名独立玩家）**与定向补采的 **18 场 +24 `DamageDone` 伤害表 + 12 场战前/战后施法流**上进行实证检验。

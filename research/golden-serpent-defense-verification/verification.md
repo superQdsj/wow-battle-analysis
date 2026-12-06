@@ -1,3 +1,7 @@
+> **文档状态：当前有效的专项验证报告（Issue `#28` · 防御策略跨样本实战验证）**
+> 本文针对 `#24` 初稿的防御建议完成 55 场实证核验，核心纠偏（预开斗篷吃吐金、命中后佯攻、`2/7` 闪避变体、提前闪避仅限奇数波、G1 斗篷+佯攻强实证）已用于最终攻略修订。
+> 当前有效攻略见 [../golden-serpent-subtlety-guide/guide.md](../golden-serpent-subtlety-guide/guide.md)，全轮研究总索引见 [../README.md](../README.md)。
+
 # 黄金风蛇敏锐盗贼防御策略：实战验证报告
 
 > 本研究针对 Issue #24 黄金风蛇敏锐盗贼攻略底稿（`research/golden-serpent-subtlety-guide/guide.md`、`evidence.md`、`decisions.md`）中的核心防御建议，基于本地 55 场 +23/+24 敏锐盗贼实战日志及定向补采的 WCL v2 原始事件流（6 场吐金 `Debuffs` 流 + 6 场开怪前 150 秒盗贼施法流），逐项开展跨样本实战验证。

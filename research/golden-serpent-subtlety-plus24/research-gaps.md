@@ -1,3 +1,7 @@
+> **文档状态：历史探索研究产物（Issue `#19`，已归档）**
+> 本文为单场战斗（`1fPnAdcbGTBJk28C` F11，与 `#20/#21` 同场）的原始研究空白记录，保留供溯源；其中核心待证项已由 `#24`、`#25`、`#27`、`#28` 闭环或明确暂缓。
+> 当前有效攻略入口见 [../golden-serpent-subtlety-guide/guide.md](../golden-serpent-subtlety-guide/guide.md)，研究总索引见 [../README.md](../README.md)。
+
 # 哪些判断还不足以写进攻略
 
 以下问题都针对同一次 +24 黄金风蛇击杀，沿用[案例中的原始文件及事件索引](case-study.md#原始证据怎么查)。

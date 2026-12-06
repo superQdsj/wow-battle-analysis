@@ -1,3 +1,7 @@
+> **文档状态：历史双场对照研究产物（Issue `#23`，已归档）**
+> 本文为双场对照阶段整理的研究空白清单，保留供溯源；其中高优先级与中优先级问题已由 `#25`、`#27`、`#28` 实证闭环，其余不影响核心决策的问题已明确暂缓。
+> 当前有效攻略入口见 [../golden-serpent-subtlety-guide/guide.md](../golden-serpent-subtlety-guide/guide.md)，研究总索引见 [../README.md](../README.md)。
+
 # 待研究问题
 
 > 只列值得继续研究的问题，按对玩家决策的影响排序。编号 F1–F9、G1–G8、证据简写见 [case-study.md](case-study.md)。

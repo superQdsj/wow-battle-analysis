@@ -1,3 +1,7 @@
+> **文档状态：当前有效的专项验证报告（Issue `#25` · 天赋与职业防御机制）**
+> 本文针对 `#24` 初稿的天赋与防御机制假设完成实证核验，核心纠偏（装死闪避魔减 0%、心灵手巧下猩红之瓶 10 能量）已用于最终攻略修订。
+> 当前有效攻略见 [../golden-serpent-subtlety-guide/guide.md](../golden-serpent-subtlety-guide/guide.md)，全轮研究总索引见 [../README.md](../README.md)。
+
 # 黄金风蛇敏锐盗贼攻略：天赋与职业机制验证报告
 
 > 本研究针对 Issue #24 综合攻略底稿（`research/golden-serpent-subtlety-guide/guide.md`、`evidence.md`、`decisions.md`）中尚未闭环的天赋分布与职业机制假设进行定向实证验证，服务于攻略表述的纠偏与定稿。
