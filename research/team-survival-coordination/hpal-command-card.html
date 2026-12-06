@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>黄金风蛇 · 奶骑团队指挥</title>
+<style>
+  :root {
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif);
+    color: var(--foreground, #e5e7eb);
+    line-height: 1.45;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .panel {
+    width: 100%;
+    padding: 0;
+  }
+  .grid-card {
+    background: var(--card, rgba(255,255,255,0.03));
+    border: 1px solid var(--border, rgba(255,255,255,0.1));
+    border-radius: var(--radius);
+    padding: 12px 10px 6px 10px;
+  }
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .title-block .kicker {
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    letter-spacing: 0.02em;
+    margin-bottom: 2px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--foreground, #f3f4f6);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-verified {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--success, #22c55e) 16%, transparent);
+    color: var(--success, #4ade80);
+    border: 1px solid color-mix(in srgb, var(--success, #22c55e) 35%, transparent);
+  }
+  .badge-adv {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--warning, #f59e0b) 16%, transparent);
+    color: var(--warning, #fbbf24);
+    border: 1px solid color-mix(in srgb, var(--warning, #f59e0b) 35%, transparent);
+  }
+  .tabs {
+    display: inline-flex;
+    background: var(--secondary, rgba(255,255,255,0.06));
+    border: 1px solid var(--border, rgba(255,255,255,0.1));
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground, #9ca3af);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--primary, #3b82f6);
+    color: var(--primary-foreground, #ffffff);
+  }
+  .plan-summary {
+    font-size: 12px;
+    color: var(--muted-foreground, #9ca3af);
+    margin: 0 0 12px 0;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--secondary, rgba(255,255,255,0.04));
+    border-left: 3px solid var(--primary, #3b82f6);
+  }
+  .plan-summary strong {
+    color: var(--foreground, #f3f4f6);
+  }
+  .grid-scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
+  table.cmd-grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    min-width: 640px;
+  }
+  table.cmd-grid th, table.cmd-grid td {
+    border-bottom: 1px solid var(--border, rgba(255,255,255,0.08));
+    padding: 9px 3px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  table.cmd-grid thead th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-foreground, #9ca3af);
+    padding-top: 4px;
+    padding-bottom: 8px;
+  }
+  table.cmd-grid thead th.role-col {
+    text-align: left;
+    padding-left: 6px;
+    width: 78px;
+  }
+  .wave-ts {
+    display: block;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 1px;
+  }
+  .wave-warn {
+    color: var(--warning, #fbbf24);
+  }
+  td.role-cell {
+    text-align: left;
+    padding-left: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .role-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .c-hpal { color: #f48cba; }
+  .d-hpal { background: #f48cba; }
+  .c-ele  { color: #3b9cff; }
+  .d-ele  { background: #3b9cff; }
+  .c-rog  { color: #fff468; }
+  .d-rog  { background: #fff468; }
+  .c-war  { color: #c69b6d; }
+  .d-war  { background: #c69b6d; }
+  .c-bdk  { color: #ff5b73; }
+  .d-bdk  { background: #ff5b73; }
+
+  .cell-dash {
+    color: var(--muted-foreground, #4b5563);
+    font-size: 13px;
+    opacity: 0.55;
+  }
+  .cell-hold {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--muted-foreground, #9ca3af);
+    background: var(--secondary, rgba(255,255,255,0.06));
+    border: 1px dashed var(--border, rgba(255,255,255,0.18));
+  }
+  .cell-watch {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 5px;
+    border-radius: 5px;
+    color: var(--warning, #fbbf24);
+    background: color-mix(in srgb, var(--warning, #f59e0b) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warning, #f59e0b) 35%, transparent);
+  }
+  .skill-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .icon-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .ic-wrap {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1.5px solid rgba(255,255,255,0.28);
+    background: #1f2430;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ic-wrap.sm {
+    width: 26px;
+    height: 26px;
+  }
+  .ic-wrap.req {
+    border-color: var(--warning, #fbbf24);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--warning, #f59e0b) 45%, transparent);
+  }
+  .ic-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ic-fb {
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .sk-label {
+    font-size: 10px;
+    color: var(--foreground, #d1d5db);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .sk-sub {
+    font-size: 9px;
+    color: var(--warning, #fbbf24);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .sk-opt {
+    opacity: 0.72;
+  }
+  .warn-col {
+    background: color-mix(in srgb, var(--warning, #f59e0b) 6%, transparent);
+  }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border, rgba(255,255,255,0.08));
+  }
+  @media (max-width: 580px) {
+    .rules-grid { grid-template-columns: 1fr; }
+  }
+  .rule-box {
+    background: var(--secondary, rgba(255,255,255,0.035));
+    border: 1px solid var(--border, rgba(255,255,255,0.08));
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .rule-box h2 {
+    margin: 0 0 7px 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--foreground, #f3f4f6);
+    letter-spacing: 0.02em;
+  }
+  .rule-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 12px;
+    color: var(--muted-foreground, #cbd5e1);
+  }
+  .rule-list li {
+    margin-bottom: 5px;
+  }
+  .rule-list li:last-child {
+    margin-bottom: 0;
+  }
+  .rule-list strong {
+    color: var(--foreground, #f3f4f6);
+  }
+  .tag-ok {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--success, #22c55e) 15%, transparent);
+    color: var(--success, #4ade80);
+  }
+  .tag-warn {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--warning, #f59e0b) 16%, transparent);
+    color: var(--warning, #fbbf24);
+  }
+  .foot-note {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <div class="header-row">
+      <div class="title-block">
+        <div class="kicker">诸王之眠 +22–24 · 44 场实战安全性验证 · 65s 双波循环</div>
+        <h1>
+          黄金风蛇 · 奶骑团队指挥
+          <span id="plan-badge" class="badge-verified">大样本稳健 · N=19 零死亡</span>
+        </h1>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="btn-a" onclick="switchPlan('A')">方案 A · 主流稳健</button>
+        <button class="tab-btn" id="btn-b" onclick="switchPlan('B')">方案 B · G1 牺牲置换</button>
+      </div>
+    </div>
+
+    <p class="plan-summary" id="plan-summary"></p>
+
+    <div class="grid-card"><div class="grid-scroll">
+      <table class="cmd-grid" id="cmd-table"></table>
+    </div></div>
+
+    <div class="rules-grid">
+      <div class="rule-box">
+        <h2>动态指挥规则（临场 2 秒决策）</h2>
+        <ul class="rule-list" id="dynamic-rules"></ul>
+      </div>
+      <div class="rule-box">
+        <h2>开怪前 10 秒自检 &amp; 保底红线</h2>
+        <ul class="rule-list">
+          <li><strong>停交个人减伤</strong>：入口小怪最后 90–120s 停交斗篷/剑在/星界，保证 G1 至少 2–3 人就绪。</li>
+          <li><strong>活化守卫未死</strong>：若重力猛击拖入 G1，<strong>绝不让无星界元素萨仅靠翅膀硬吃</strong>（实测致死案例）。</li>
+          <li><strong>翅膀相位切换</strong>：若进门翅膀已好（~23%），改走 <strong>G1 / G4 / G7</strong>，盘魂仍留 <strong>G2 / G6</strong>。</li>
+          <li><strong>无盘魂饰品</strong>：将光环、AMZ、集结拆开覆盖 G2/G3/G4/G6/G7，严禁同波叠开。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      <span>短 CD 常驻基线未列入：敏锐贼非斗篷波必按佯攻 · 武器战每波法反 · 奶骑非无敌波隔波圣佑（~43s CD）。</span>
+      <span>⚠️ 高亮列 = 元素萨无星界重点盯防波</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const ICON_DATA = {"am": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAUEBgcDCP/EAC4QAAICAQIDBwMEAwAAAAAAAAECAwQRAAUGEiEUIjFBUWFxEzKRBxWBoUOC0f/EABgBAQEBAQEAAAAAAAAAAAAAAAYFBAAC/8QALhEAAQIDBgQEBwAAAAAAAAAAAQIDAAQRBRIhMUHwUYGR0QYTFrEiJDJSYXGh/9oADAMBAAIRAxEAPwC3fpzwUY68giXlsVQlSs3kkzjMkvyozj01et0erw9UrbNtVcun+OFWPfx4yPjqxYjpk4wPfTvg2jJR2aJpouWyzy2HTzVpOij5wdQkkp1uLb9y5G0qwKkMLIodRheueuR4HB0Ptt5csylts3VKzPAUrGqU+beU46LwGmhOXvU84RU97u7fZTt9TsqNgfUhQoye+Ptb4OnO88L1NwSZ4EVFuqWxERyxWlGUlT05h+cjXHia1Hucc8CQh35clY1A+mcdCSeg+dOuBbAs8PVD0kaJVV8eKtGcj8ow/Gj9hWi45MGXdUVJJwJ3uv6pSn5VKWQ+2m6dfcb2fO3HPBVm/vf7hWqcwsxLJIFGAHyQw/Iz/OjW4XmTZ79mrLSnmjeVpYHjUEFGOR/edGlQupF1wkEZ4HtHN2pNJQAhpKhocMR15coajclpbbGbNlC8eJLUi4flkZ8HOOmRnw/5pHvE9aPfrWxxK9uGyqPHMwDOhK5Jz4keB0jozTS3BXtSvKrQSgK2Aq4U9Aq91evkMn1Ol++NPPZ7eiuUdFHOuemFAIJHxoXbNpmcWVEbyPKNVmWcGCEqPaunSGXFW6bb22zbpRvdj5YkLcpVVIBBz75Gp/6f7pLVKFJCv14pLBi8RlSOoH9fHxqrcV3q+82qsW0UnhiihCshRQS3mcjyHvqNDZCyzTq5MNCpyRsCR3icZyPcn8ajNOFl8OpzBrhCBUmHZTylYV49B3jZGuWIp5uxwyXKzyF4nhVZFUEDK5z5HPTRrJX3y7KEeOwtkFR33otMc+feUjP+3X+MaNNk+KqgfD/YM+lXVYmkTGv3K3Cuy2knLSMVccwBCARL3QMfb3j8+unPEsMdbYKe7UwaliYIZBCSqMSuft8NGjRGbGe+MVWfrR+Yh16MFyeCswaKK0VaZYu7z5jBx8Z8tVm7dZOJ4dpigrxU4byj6ap9+Dgcx8W0aNS5fFRrw7xYlDVwg/aTzxEc94uTbZuEqqRYM7GRmlyDnJTA5cDGEHl66NGjSSUlWVsIUpIJIj0FGkf/2Q==", "amz": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAAcGCAIEBQP/xAAsEAABAwMDAQgDAAMAAAAAAAABAgMEBQYRABIhBxMUIjEyQVFhCHGBFkLB/8QAGAEAAwEBAAAAAAAAAAAAAAAAAwQFAQb/xAAuEQABAwMCAgcJAAAAAAAAAAABAAIRAyExBEESEwUUIlFhcYEjMkJicpGx4vD/2gAMAwEAAhEDEQA/AONWPyIaXPi0fp1QY8RERlEZuZIYCnChIxgeyU+fyTqR9cL+uSi9P6Xb8lvF0V9jvFR7AFBDXIQgc4RkerHGAfnS4/FCw4Vy3wtTLbj9JhK7aRIWkpK0JI2oI9iVe2fIHUk602Pdl13tXb4uJpNJodPe7u2t3gJbQdqENjzcUrJ9I8yf519JjG8AgcQufCTDReZO+MxZLcqmKgAGLpR9K4dpTaw7Wr9rTjMeN4kxGEFb7ygcbEDyA45USMe2rGUK5rFvev051FlPSqfEAYjd9nIRHp8dtO9bnYp9IA5KlZycDOdLX8erHolwXvvrNoy6hCWpKQ20pSAwnOe0dA9vokacNaoogM1SHLqFsW7S5W9hUWlQGnXVsZOG1OHCfs5JP60ZlLl+zee1E5N5tMC8+cWgYWal7G3cY9YVbOrvVZdaveU9SWu50yOBHhMR8NoQyknbwnjJyT/dGmPKoPQ+G8WFQarLUn1Oiekbj78JRgaNCNGv8JgfT+yxuqoAYP2Xom0796fRbnhUtp5i3oEpLbklY7Hvqsp2hAHKhznCeMeZ02KFCF/9NolS6lzZzKmKg6+EtOBpt5OwBKUD/VKRkZ+cnPOtLoc1WLgsepf5nV35VLjCMyht7xDDe5ZQk/PpBPwf1pW9bL/XUZpiR3AxEaTtbYRgJbHPB005hJ5b7OYfeFosLDxO+wGEGtUqF/AwCe9TK9esNPodOFvWUzHp1Pa4CWUhRX9qJ8z8k50gbnvR2S+p2XM3qJJxu8v4NQe5K6+8pTDCilBPiWPM64K0BSCtS8n7OptfpRtGWaceZO/mclMUtK1pk3Pef63opPIudlTpOVH9J0ah5B0alnpfUzlM3V67hnyad0PtmPCX2Dc2mIlyAjje6sEqUf8Amqn3pKfMVbm87irk6NGrdcnqZO5J/JU3RXqVT8xULbUpxR3qJzrF8bXNozjRo1yxPZVPZb1LgMyo6nHFOAhe3wkfA+tGjRoKxf/Z", "as": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAAYHBQQI/8QAMBAAAQMDAgUDAgUFAAAAAAAAAQIDBAAFEQYhEhMxQVEHImGBkQgUFTKhJEJxorH/xAAZAQACAwEAAAAAAAAAAAAAAAAFBwIEBgj/xAAuEQABAgQEAwYHAAAAAAAAAAABAgMABBEhBTFBYRKRoRMUUXGBsiIyM7HR4fD/2gAMAwEAAhEDEQA/AO6/uyZOpGbfb2nXFuSAwwyrIyM4Sk9xt3+M1UdS3+F6X6ATFQgzZJIbUon97ywSVHvgYOB4xS76U3lm66ulTLk029+nxud+YWyAtLilcIx524q4vxMQXLzpe2vadiy5v9ctyUhlpSygcogKOOg2P3pRSTImZxmUcsk/NvatCdxG4m1hTiWyDwDlXcxOrTernqWc5GkOIccWlTjYCQnBAJx/FZGoG3bNCTNnoLbjwJZbV+5Q848fNYvp9rVnSeoIt6XBTPMZeeSvZK9iOvxn71u6l1Nb9XazXcWZvLfln2l9kJSFEY4QrcAAbDp8U7sEwmXad4ggAaaRfmprtggM0Nr31qdPLrE3fv12L7imHZqUk9GlKCc/SiqjM1XaNMzHrMjTjjhYVhRfew4FY34inYnvnwR4orX91VoBzEZpTD1TVXWPTWsbFarUxcJVq5DUiS23zWwoDCUk7/XP8VAfWjV990/aodntU9+C5cWVuSlMuYUWeIoCM9gohROOwpzsWqbUzqVUe9TjJjOo9kVtXtStODsM4H923zSf+KZy13uFadR2uGqPylmE4T0WnClp2Hg8f3rnjA0Mu4ulamwkG4F6VpbPwv0gmUPy8qpggqvUm3LOIG0FLWEpST2xWyu3PQ2G33ctqPuSRuB8Hwa5bOy7IlNsx+IrUrHAASTVwVpW1aW0TcmL1Jhy9SS46Sm3q9xZQCFHqMc7HbYDfqac7KFEptnEZdlAZLiyQa/Dz/r5DcxLYeo4Ritt3a2Nznmk8CXVnB4B0H+Bv/yili6kJnvGElwR1KJQMZwPpRRYIfFqRE4isG6Un0/UPt3dcalofbUUuJIUkjsetMWt3nJPpFPceVxH9QhLA7AkOZx4zRRSUkAO+Sx3/MEJj6bw8vvCb6PgH1JsKcbGc0P9hVVa0var5ataaiuyXpU6AXltFThCSUKOOLGCeg7g0UU3pJRCag+HugZMEhpr19wjzncytMriQ843zEhZCTgZPgdqKKKNEmucC1E1j//Z", "aw": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGgAAAwADAQAAAAAAAAAAAAAAAAUGAwQHAf/EADIQAAIBAwMCBAMGBwAAAAAAAAECAwQFEQAGEiExEyJBUQcyYRQjQlJicSUzQ3KBocH/xAAbAQACAgMBAAAAAAAAAAAAAAAEBQEDAAIGB//EACkRAAEDAgQGAQUAAAAAAAAAAAEAAgMEESExQVESE2FxkfDRBRUjseH/2gAMAwEAAhEDEQA/AKGzWxr/ABNZbOYKS0QymGuqTNipCgfeOqAHLHJRSSACTjPE66rSOi1i2qnhFNb6eiCQUYT7oxjChCCMEAADB75J1yiwS1O29s0lripZzdqxjVVAgYeIrciV5MPycgCexbPpq3m3Yl0o6eKvqjSrHG091kaTpTrGcFR1xlm7fTXn0knLHC3XXc7/AAunrTJMQbYDIbD+6pdNtvb9DfLTJGklnq6+V0mtkM7GHgQwSZBn7o81C4BwevT28raMReJPExlVRxdyoLgfrH9RfcHrj37aT7Vlrb98X6V7rLS04r41uFJHBVo7inhPKCMoMsvILyycD+Z6kacXuSptO5ppZEeOCWXDA9vTqND1Yc6QY42v3Rf0uYtuwlSNz2tbaqsaXxaOAkDKTZbHr5SO6nOQdGqG9iGnreBoYqhSoZC3TiDnp+2cn/OjUtrKgAWf75TMw0xNyDfuoe27toJX51saUs0q8Y6vJaGZfw4b8P7EDr37aR/EK6S3Xw9q0RjDVhSW4Sw5KykHMa9Opx8xx3PEavLltDbN6g8emElnrJz4jTQKHgmJ7iWI+UkfmXi3Y5Osnw62PDt7cq3+/TW+SK3Rj7IKapMizyD5HKsAUVe/Ekktj0HXZk0LXcYzGnXTuhpw5rS3hx/fvVI9u7W+IO3jcN4Da71MM1UJHWINFWxqiBQ6LgSKgGVGOWfVCOurW1fEO0brt4iqv4gSOpCqlWh+qDyTY90Kt+jOmVTvuuNa1RHOQgPlQ47am9z2Owb8aS5RU5s185DFfTRjEzj5RKnyyf3dGHvrHyMePztt1GnvTwgRTTB3FYXG3uK3L9W0E9VE1DcIJYlhVeQbBz16EHqD26Hro1yq5VO6KCqajuFhp7vLF5Vq1hjnEijthnIbH0IyPr30an7aw5PHlvymbZpQAOWfBV5YJSt0goVUCnqEhcp1whdc+X1GMnH/AHW9LRQ1UzrKZPKxXIcjOPcdv9aNGqHC0nu6ZTtBJvsFmjsdEicyZnIGcM/TWe4uaO0xtTgJzSTIHoFGcD2znro0areSZACqmMaMhqFD7v3VcdvXGCioYqR0kpkmdpouTM7Zyc5+gGPpo0aNdFTU0LoWuc0Xsl9RPK2VwDjmv//Z", "clk": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGwABAQADAAMAAAAAAAAAAAAABgAEBQcCAwj/xAAxEAACAQQBAgUCAgsAAAAAAAABAgMABAURIRIxBhMiQVEVcWGBIzIzQlKCkaKxwdH/xAAYAQEAAwEAAAAAAAAAAAAAAAAFAgQGA//EACgRAAIBAwMBCAMAAAAAAAAAAAECAAMRIQQFEiIGFTFRYZHR8DJBwf/aAAwDAQACEQMRAD8A+Y5pXLmVmZmc7Znbk/JJNdQx/gbG4yBxdiLN3qKPMWCX9DbsTyrINOfgsdD4HvXKoYmgQ+suOw3TGXJ3eLskz9nGReNj4iHPqAZh5TMQe49PI5B6qS2JNNzd668uIv8AROG106LOxcXt98Iqn8T4LFSNZ2eExzzRn1iG2jEY+zFST/r5NYcuZ8MZjcOV8PWtuzn9tEBGwOv40A1+YIodlESGaC7toTFDdRiaNO5j5IeP+Ugj7arxDg/vgj8a1S6mlWGaalfLiPi/tHSVJsVFvKw+Iok8B+JUlc+Fpbm5xrnqUi4MbK3Yq4BALDQ5HcaPHYVbzwxfNFgbRZpH6imxo+3tVSS9htHWUVASA2bXOL5tJ9xaR+rIv6zjltcxS6EbONknVMchbfUrP6THNbpJLj7VYWmJVVICMedHXJb+tEYraKBPQOg9hv3pngovqmNtHM6215ZgRxvIhIuIwfSEIB5BPTyNcjnfFYPY+L1mpNfqBEz+2MhrFR+xDeBd7jGXmEnJW7sXe4txv9YDiaP+3rH4qfmvTE7sCqgjX+KaX0mDw+RNxb2+8kCJZPKhXy2mKEH1FiQAzHfSNEg6+aIRWrxorPdBeNAKmzTtPTNSUBj7RkUyosTFOJupbiwjZpCGQdDD8RVRpXmj2qXjKN8jpX/tVPU924oF5HHqJaFcAWzNrisbaGytryWITSyziLUnKqPkDsT99itrBNImMkvEbpna/NkHHdE8vZI+GPbfsOBrZqqoPaqappbqLY/ko7cijTqQIcmPVMWOvYAewGu1YdwWAZgxB6+n8tbqqqy/4id2mIJWPso+wqqqqVhIz//Z", "dbts": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAAUEBwEGCAP/xAAvEAABAwIFAwQABQUAAAAAAAABAgMEBREABhIhQQciMQgTMlEUFTNhgUJSYvDx/8QAGAEAAwEBAAAAAAAAAAAAAAAABAUGAwL/xAArEQACAAQEBAUFAAAAAAAAAAABAgADBBEFITFREmFx4QYTIkGxM2KBwfD/2gAMAwEAAhEDEQA/AJ/QV+iZqywlieXGZSUfhFSmXSh0FFygHgpKVEWUCCRjT+q/Sekx6q4hqS1GecBcjrQ3paXbfubHwO4uUXHOkDfCX09wsxxJahCbalQpICXVR5La9BBuDbVcEHfxxi3K/GqOYZzlIeSkTIiwta12QI6v6XNR+Isrb7Cinc+J2kVGmPIvYjMEa27H5itxV5tLMWoln0uLldRfmPiOaK90trzFcqxZguyIrQ9xmQ0kqbdCyNJSobEWUT/GJ2Wei+Y6mn3DEEdtB7lvnSB/HnF8SqhHpricuUSQ/WJynAmRdRRGSrklI8W3NvJ5Aw6rdNqbEUqmB5qM2AAxe2pZsAhI8FROwH/cGBKkA+Y4AG23O8ALiFMovLk3Y7k69BrFPwek1OpzHsSM0zmHCdRTGdQ2g8XAK9/Hn9sGHGbcywqJWFQPdpL7qUJU8XqcZGlZ8pSrUBpAsNtiQTzgwvNUp0Ln89ocphuIOoayC/294m5BybT8nxxVawW2Ftd2pdhpH738f7zYFjUqxVK88tqAh2BT3CXFK1aH302A1rUf00W21Hu8BNr2x4JjTqvPTLq7mv2nBpZSCtqOoi4uNi68d7J2++1IuJVQTJiulsoLDQcB0X1F1d7JUsj5K32A2TeyRyWFJRJSguxux1P9oIQYnik7EZgvkoyAHtG49PadRcqxnqxLVEaajtlwuukIQwgbldt7D6G5337thoGZusNQzRnyJGpsFtmhR1qaYjSrIckFYKVOKUf0lFPwHAJvurGc1OZelZaYgVatJDst9aGEMOhTTDjVu57hwBSgNrhO9rqFwoj5FlJp7kpDaZE1HYqOmyg82OAf7z8k/Yt9jHUupkVXHKvf22v032jKbR1VEEnsvDfQ8x++sLcy9KKlXa3JqdCnxpUR1ZumVqafYUPLTiQCNQ+wbEEHnBiXGmPCOhKoMOqpSNKH5LikOhI8IVbyU+LnfjjBjEYdNUcKzMhyEMx4mn2zUExenSyLEqWQqXWJMRgvyGj2BPY1vZWkebqIuokkk+TYACoPURU5dOqsyPBWI7aXywkIuNKfZCiR9KOognzbYWubmDG9f9MdYEwFQ1YAwvrHPdUqs72qYn31BLTF0J4F3Fk46I9PVfqUkQoUhxLrKZLDACxchCydr/4ndP1c8EjBgwJUKFaWVFs4oONptJUhzewBzz2hf6jXfyLqOtqlITFblRW5LyWyQFOKKgpVr2BOkXtzvzgwYMOoho//2Q==", "ds": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAAYFBwIDBAj/xAAxEAACAQMDAgQEBAcAAAAAAAABAgMEBREABiESMQcTIkEUMmGxCEJRkRZSYnGBoaL/xAAYAQEAAwEAAAAAAAAAAAAAAAAEBQYHA//EACsRAAECBAMHBAMAAAAAAAAAAAECAwAEESEFMUESFFFhgZHwE3GhsSIj0f/aAAwDAQACEQMRAD8A2Wyih2bsc18TM00vrllGWY55P1yffWFi2Ped2Vct/ucX8P2CcCWnaulLkIB2jjwGf9cnj66mvEJaOtrqG2qs8bO6CPpHoyzhSXx3AQn/AD9Nb99eIeKH42GmSdxViICRgI0PUelpyThY1GOkfmbpzgd8xwwuyrW9qRtOuE0r5p04V0OlzDylAIbzOZ4cLZfB9o23fwqsdTAUsN2kirXjWVYLnAIBMP50deFDEjhu3YkZ1CWxrnZNwUe2rxY66gnCNHLLOzOlYC3pKnHSQBxkE8++ouzbzrKK50NPI1TWrcGjlJNWs0yysGzUIvBKNj1gYQqMjBHLdvO8i/2emneV4aegrCIjSuxVJDGcFD+Zcp347nnI5c+85iaDLTCLkEpItxzF+eo0PMHZU4w4A4apOp07Ur7EdYrreuzVg3FUGhlrIYpcSEQMyqSffg98Afto1c1AtJWUMEzUtRI3QASqg/caNVoYnPtD0zpbtDN6SLQi79RrPu+nmlmlPQq4McwROoHJBPOftrOkoqPcgrKKkamiuMMZkpusZhqIGyTBJjgrz0hu4K/prnqaGHxDsdBW0SnM5VBGW6zHxy5PAyD99KNkudxtt0NDPMIKqhLGN2IJQAgY47qR3/catmFTDc5LCXcH7G7EZGmv1UcwIjpmXdCaoP5Dz7+DDBs3akcslXUVVNNbKGkQU1S8sSxzMqnijjKgZUE+qQ5JGOTxqYv15oUsMFDCPI84ho4oZ/JYR4KooGORgk4/r10bn3Aaqnp3lqEWEKpaFsHLMDgsAfkH/X9s5Trdb7tuGtS/15bp+JMSsy5CyYLdQUc44PsAMj2HD0lmQTvKshlXMmng79TS6XXjtO24Aede0XDYrPXCzUjpOPXH1HMy5zk8Hnvo1VW8fEe02C7iz+TKXpYljcrMoBbnOAQcaNUky+IPn1UoNFXyGvWG7k4b7Q+P7Cd+Gi815ljoGkBhmQu4I5znB1Ze4LJbaaeOKOnXy5Qz9DAEKQp+X3A0aNNniWsbUEWqL06xOEAyzROZQmvYQv2qGB62YtBGemVcZGeckZ500bxIsGzaq425VWqdB1SMMkjB4/1o0a746tS3mUqNQVgREoAC7R463Bdq57tO7TEszZJI7k6NGjWiMtoDabaRSZ6dmBMuAOHM6x//2Q==", "ee": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAAAAQFBgcBAggD/8QAMBAAAQMDAwIEBAYDAAAAAAAAAQIDBAAFEQYSIRMxBxUiQRRRYXEIFiMyUoEzQrH/xAAXAQEBAQEAAAAAAAAAAAAAAAAFBAMG/8QAKBEAAQMEAQEIAwAAAAAAAAAAAQACAwQREjEhQQUUIlFhkdHhUoGx/9oADAMBAAIRAxEAPwCovDfwtsd/KvzVeLnHmvDqIaiNBxSSo8birJUtROcD2xk806ar/D3eYLZXZZzUzJSCxMT8I+lBIT1Tn0FAJwrnI74NK7DAvY1Wxa9PRnnHQw4ray4B0kIXy46SfQnHO5RxVmXCw3yXazb5Ehu5+YYS/Mt7Kj0QFApI6mOrt9XIAGDxnOaFmqZY3Z5cHomoqaGQYW5CgXg9ZvDrT10t78e6TV3lqUW37g80AyUEY3sgHASeU7VeohRJ4wB0lBa0bc3TLiLY6vRWt0hzBZb/ANm0qH7Qrnjvg1zDdvBrV1jlvS7U3FuFscd2IV1A08ATlIcbWEgZ9sH+6YZUnUcO0z7PZLZdVuSmTGuDqbcpaIiDgrHYqK+ANwAwD396IruzGdputnz+XkD06cD6Woe6maXxuI4tjoE33feumtJg8W9bSJWtpKtPznEQEIS2jYsgHA+n9D7AUVHGIKWYrLbMGa6Qj9RbLBWCvJznP7SOBj6Z96K6ingigibE1oIaLc7/AIjpqueaR0jnG5N9n5V4ybNqG1rlXJTHl3mlukPKCgErSW1JKd3JBCiOB3ORSrQMec9KTImJuEuVKjPb1uySlJTkI2nYkkKIyBz2wRUou/mN3iwpmon2m7bISIUOChoqWvB3dXd888nPbgdqX6C0u43Man2+epiO1H6qGkOENr4wN38u+e32oGaR1tb0moGtHN/0tLTcmbMUJhOzY4c5UZ8lT2zjACX0knbnjY42tP8A2sS7mWIUi+KgQYD0JwKkvQ5LKWXEtrP+RAPo7HBHpOcenOKZ7m5en3AbzbYLyUhSFFCNivulSCMfOnFyxaeZ0XDkyLem4xWnVurjS09RBGed3YrPsEkgccio2yDIZKt9LZpLRyqh17e9FXPV9wuTCr20JbgeV8IEpbWpSQSsAg9zzn3oqwpd1tanApnQkQtlIKAmX8PsH8ShI25H0+3tRS7aoNAGJ9whnUwubvHt9qzNNvpatkGcmLGMpmOppt5TeVpQTlSQfYEgZp409d5cyLIdeSzws4SlsBIHbGPlRRQ1U92NrpqiY0vNwvZemtO3VceLPssN5uU9seACkbxycekj5VAPEot6dhPQLQwzHjRGVrZbCMhOOwwe4ooraMDu7T6qVxPeHj0SjT2i7NLtbb0tU151QCioyVJ7pCjwnAHJPYUUUVwlTX1QmcBId+abjpoSweAew+F//9k=", "eva": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAAYDBwEEBQj/xAAqEAABAwIFBAEFAQEAAAAAAAABAgMEBREABhIhMQcTFCJBMkJRYXGBCP/EABcBAQEBAQAAAAAAAAAAAAAAAAIEAwX/xAAqEQABAgUCBAYDAAAAAAAAAAABAhEAAxIhMUFhBFFxgRQiMqGxwdHh8P/aAAwDAQACEQMRAD8AqjoD0yar8+nT60zqp78sNNNlWjyQDdZ5voSEq45P6BxZXWSpwJ+c5sDL0ShdvKscxmWZK0NtNu9sKfdKPuDSdLY25KzuRiRdecyPSMgyan0wej0FynsRqpWlh/vxNSrFbbiToQCCldiLncHnfS/6WqlTqVTpGS4qY0iW9GUyZrbjbbDrJcK3XyU2CQpLaCongJV+dzMCuIWyh5Ro+B7Pv12jtcKQibSBZL9/m7t/CK7ah5XzPlKdmmnU6NGmxnB5UNKSpuOpR0hznWWiTcI3sTbjCjIp9PXRRVlxO4wy+GpoaWCWddwCL39dhvv8jbDxk+h5fpebIEWkzVP02rUh9Bfkq0t1FRC2y2hKhdALqQkFR3slVxfC1kmGhdUrVCUl6P5ERTCWHdlOrv8AQUq+lfrsD91sVKnqEoh3YJIz6S4Y2ezG+lqriKZ6KkoJAc2LYJ0OITK/QnY88BhtCmVtpW2ts+jiT9w52NsGGGjOR2YhYenx2Q24pCG5CbrQkHg/7fBiKZNpWQfiIvCyVXNu8emOkPU3N8rpv5Bhx6xS2WvBEeW2C04qxs2oE8hIKjYm4vcbDCBn3ynaKitU/LlGdpcWm+OxBSlYU9T1yCjuAghSNTyFFKb7NkJItzHSsz0LLOS8g5WqKyYzrnnS9Pqdb6gCVKFj20NgJuNyVG3046/XqmZee6hIi0uY7T8qxqMqRWlsX1PrTJdtuditS3ARx8n4wkpTWx9O97AgH6bdsw+HSBOYD9WyX750is6hSTSpEHNOZW3KnKnkeBDjOoEaOEnZtbw9UlIFu0gApHyMQTpE2PmJquIahz63XH3HWZfeSYcZwkn1ufZxN7+xsDbZWNmHRqXT8lVeQJL1Vys5JjTIzjY0PApWppaFA7JWO4m/6tbY45FWpkR/KTXZmIVBkzwuK+oaUtqU2QUrHwboAP8AQeMaNUkpJy4PQ4DW5hxrraw1nIUhgNRU2/N8F9Do+A0K1TRBgzXY0nyZUhCj3nFAN3Xe5sCCbfs2v+MGM5tYImRfLTJEjxG0u6U39k3Qdyd/pwYSEpKQ5v1jmzDMQspSA0c6fPlzCyuS8pwstoabv9qEiyR/gw6ZvzbWazkilR5rySSpbT7qQQuSGiEtlw39ikKP4/Jud8GDDnAVDY/SoCFqZd9PxCtDrFSh0ebSY8paYM1KfIZ5SspOpJt8EEcj42xpvT5YiOQw8oR3FhxbfwVJBAV/bE4MGNZqEhSQBl/Z4JWqjOIimVOXL7XkuB1TTYaSpQudIJIBPzzgwYMSMIVaucf/2Q==", "rc": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAYEBQcDAf/EAC8QAAIBAwMCBQMCBwAAAAAAAAECAwQFEQAGEiExBxNBUWEUInEVQiMkMoHB0fD/xAAXAQEBAQEAAAAAAAAAAAAAAAAGBQQH/8QAJREAAQMEAQQCAwAAAAAAAAAAAQACAwQFERIxFCFRUhNBscHx/9oADAMBAAIRAxEAPwDCbhue61ckphmNPGzZ/hjLn8v3yfjVjadmbkuEKukaxxysMCaUIWBOeTZ7D16+nppdtNJUxX36etiKeS48xG9P++NaCmz7puGc1bJHMHA4PywY1HZR7fnro7WVr43AbYCU0NvY9hdpn6VhD4Y+JVusM16o0gNLRQtODDVgyBAeLcFHVhgliucYBx16F78PJrT4WbWj3veaQVG7LnEf0i2M5K00RHWd8/cqsDkZOeJAHqRW+Eu5rvsGaspLusNRTPjzGEzeXTN258VGGGSOXYlQcAnoa+9bU3TurctWapbZZ5lnZKr6u4IiRsMfcnIl2Qggr6Y7dNbbVVPnd8ZdlTL1SNp2mTXA5S1f913u+XeputyulTNVVDlnIlKqPYKoOFUdgBo1Z3/w8orRX/RSblo6p1QFpIpF4En2+46NI+ncinWRrM6qriW4SJGqokcCKgTsCB+3PXGc4002zdt1oaVaSJ0fK8myuCOnp7dtLdHb0ulNPAT/ADEQDxkf1Edjj3x7fJ1zrkmpJxT5KsYQgfHfoP8AWP76FPjZIQ08ro7JHxgubx/U2VZu93ipDW263cOStFFUYj81VJbDBWDYOSMj7uvQjUHxEr6S7X2K90tPDSfqFLHLUUyEv5M6gJJ1P7TgED0HTAIOodn2/ckuVurHmpZ08+OR0jq1MvAEFvtzyzjOrq7bfotx3e5vtmaKOpjnlK2x2ALRhzxMLdmGDnj3HzqvboRHNpF4Kh3OQyxbS857JKaqhU8TIoI7jt/jRqebpfLY7UMyorxEgrUUqs6/GWGdGrWr/CgaNUGRmSRGRirDOCDgjXaSpmqIVhncyqoPEt1Zfwe+jRooRwmme5C8s8tQ84iaqqPKLDkgkIDduh9x17aZPEShhse8XhtpkgWKOKSMqxyhKg9Do0a1W9xFc0D1P6U6vGaJxPsPwVsHhnXDc204LhfKGhratHaHzpIQWZV7Z+eujRo10ONoLASEMcTkr//Z", "sac": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGgAAAwADAQAAAAAAAAAAAAAAAAYHAQQFCP/EADQQAAIBAwIEBAMGBwEAAAAAAAECAwQFEQAGBxITITEyQVEIIoEWM0JhkbEVI1JicYKS8f/EABkBAAIDAQAAAAAAAAAAAAAAAAUGAAIDBP/EAC0RAAEDAgMGBQUBAAAAAAAAAAECAxEAIQQxQRITUWGB8AUGIpGxYnGhwdHx/9oADAMBAAIRAxEAPwBP2jsrbdhtx3Zuq6EUkY6xVwzMSSeVivYuWYEKg85BJIUd+yOL+/7nSSvw12tS2qy21eZ6yeiFTOqn8T9unECO+FHb31PuMm5Df92UFrjJS20UCyrD4AM3kyP7Y+VR9ffTbat6XQcPpOHtk5V/i1SsEQRRzM8pCAHHcgZzj2X20uMAoIWokk5fb+/Ay1p/ThE+IJcfIhtBsmYgZzzgQPqJvAArmxcc+NyyyGov9tuMaKkop6u3QFXR15lYcqj0/PTHZ97WPi7BLZrxbhY9wIOoUpsnrAeLRljliPExknIzykEZ0t/ETZotr8UmttMFSlSigpIzjzLHEvIc+pID/pqYV1VNb6ylutI5hrKVxJFIPHIPbPv/AO66nknEjZ10PPnxH5GlDWGG22Bi8MSlQmRPcWOVwapVy2tdLVWPSx9eJfMphqWEcgPg648QRgg6NMtDvHYdfQwVO5LdJU1Dxh4SjFQkbfOU7eztJ9MaNDk4Z0id5HKMqYh5lwqhK2ROsQB0GlRnfazUG7DLOCrPCg+b0ZPkYfQqRqkfCsKO6caLRVXB40p7dBNVAu2F6mBHH39Dl+3+da3E3a53Sv2ioTH1Gblq1AIWOq/HnHlSXsQfAOWX2yh2iqq9mXyXqwVUcdTB0aiBj0Z0XmVgUY9uZXRWDDIOMHx0UTsLbAQZIFLDqcThd7hXLXv3r+xVX+KOsS97wu1VRMlQi0kM0DgeUU/3hH/ZP5/TUHkklnLu4PLGC7d/p+5053TdNkkslyjgN0qrvc4xTPWXDpxx08HOrSBETJeR+UAkkYBPbvre2pw+ul4pYag26althcPGaj+XJXMO+R/TGoyxY9gBnPrqJVuUDeG/t32awbQdlQm2g4nvM8LcKztnZu4L9ZoJrbRGeOnUQOxbGHChiP0caNOf29qNoxQ2La96pFpIEBlmiBxUzsSXkw2CBk8oGPKq6NYF9gm8+xo215VxryA4lxABvBUAeomx5UobC3PeLfMkVJOqRFCrRlAysGyGDA+YH1ByDqzbRp6S47For5VUNJIKiR0egkhEtKvLg5VZOYr/AKsB+WjRoa4kAuQOfWreJ+rBoWc5InWBkOlMNlpNu28Us1r2ZtmgqpowzVMVvUyKSSCRzEgfppX4j3SsoN11FtgkHTaBxK7D55R4gMfRRgfKML28NGjWGJJ3IM3/ANqvkxtL+OcDo2gEk3veDevNF5qZlulQA5+8P76NGjTA0hJQLaUGxTzm/X6jmfk1/9k=", "sc": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQIAHAAcAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAkACQDASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAAUHBggE/8QAKxAAAQQBBAAGAQQDAAAAAAAAAQIDBBEFAAYSIRMUIjFBUWEHFXHBJDOB/8QAGwEAAgIDAQAAAAAAAAAAAAAABAUCBgABAwf/xAAmEQABAwMDBAIDAAAAAAAAAAABAAIRAwQhEjFBBQYiUWHBE7Hw/9oADAMBAAIRAxEAPwDmLYe15u7txNw23Q00bdkyXLIaQCOSj8qPfQ+SRrop2HCfxmDwuKxbkrymMCW3gU+YZCVcQeXsQb7T7G+tST9JF41jHz1zsrGiCQPCDalcXHPfoE9JFkd/GqztnN5OLgoUbEQsjNdfedacagvtFuLSkpSCeJNkHny66ujdDS2611KukbBHWzvw2+sGC7mJiDtE855HCzr23SmW2xn4zsvHyHVMh1qMpLJWCSoeKrqgAbI7sUCdS/cO3YsrzuZwzSGIIcATGSSShF8Uqs3YNWfonVQ3rkXHI+ShHKSlPSUojIgsIJZhstqHYSFFPI8bBu6WeVHS3aOGMiBJfTkIbRfYW1Hx7jakLUoe1qrj8fBN/jRFrRcHjKW9Xv2MtXPgyDgwSd+SBt87DlTJBmQypiPJeaSD2lDiki/4GjWj3lB8hnnmFoI9KVDqrsaNMS2DEJBSunVWB7RIOUp2E62tbsFxCD4gJRzArl9d+16peI2rOxTMKWEs4h+Y4ptQQ4ELSwBRUVDpNk1fv31epjt5j/JBHJCgfervW73NkJ0vbsZ5PN3y7ZZcN2Wxdgn5o965uoggu5WO6jWp3LKLXQwmT7mMAH0fr5VPTisazjjBhYxKCUhDjEbi8tPIVyWtVpbSe/Uu1H3CR7DC71E2Dk3VSRHQh0IDfFanEBKargasKFdihfRGl+D3hk2MQYjrpSnmXfXQPaUgk/zV6T5bNuyEqDrri/EP+y/T+B91376B0GclWbS3SWtGN9z/AH0qhtH9s3Ft6LMyDLKpjSPBeLh9RUO7P/CNGpVgcvIhx3mmZAbSXiquRHdAf1o01betDQCvObztG4qXD30nQ0kkCTzn2s/BKmpI4KIIXQN/nVZ2OUzguNKabcS6gIWop9Shf3/ejRrdNR7j8aRIwVOM82Im4J8NtSi226pAKjZIv50kU64WEqKiSAB39fWjRoB48lfLVxNBhJ4b+gvTCR6XByV0v7/A0aNGoplAX//Z"};
+const ICON_FB = { aw:'翅', am:'光', sc:'盘', sac:'牺', ds:'无', as:'星', ee:'土', clk:'斗', eva:'闪', dbts:'剑', rc:'集', amz:'罩' };
+
+function ic(key, sm=false, req=false) {
+  const fb = ICON_FB[key] || '';
+  return `<span class="ic-wrap${sm ? ' sm' : ''}${req ? ' req' : ''}" title="${fb}"><img src="${ICON_DATA[key]}" alt="${fb}" /></span>`;
+}
+
+function cell(spec) {
+  if (!spec || spec.type === 'dash') return '<span class="cell-dash">—</span>';
+  if (spec.type === 'hold') return `<span class="cell-hold">${spec.text || '保留'}</span>`;
+  if (spec.type === 'watch') return `<span class="cell-watch">${spec.text || '盯防'}</span>`;
+  const sm = spec.icons.length > 1;
+  const iconsHtml = spec.icons.map(k => ic(k, sm, spec.req)).join('');
+  const sub = spec.sub ? `<span class="sk-sub">${spec.sub}</span>` : '';
+  return `<div class="skill-stack${spec.opt ? ' sk-opt' : ''}"><div class="icon-row">${iconsHtml}</div><span class="sk-label">${spec.label}</span>${sub}</div>`;
+}
+
+const WAVES = [
+  { id: 'G1', ts: '14s' },
+  { id: 'G2', ts: '42s' },
+  { id: 'G3', ts: '79s' },
+  { id: 'G4', ts: '107s' },
+  { id: 'G5', ts: '144s' },
+  { id: 'G6', ts: '172s' },
+  { id: 'G7', ts: '209s' },
+  { id: 'G8', ts: '237s' },
+];
+
+const PLANS = {
+  A: {
+    badgeText: '大样本稳健 · N=19 零死亡',
+    badgeClass: 'badge-verified',
+    summary: '<strong>方案 A（默认推荐 · 集合石/固定队通用）</strong>：G1 三 DPS 全交个人长 CD；奶骑留盘魂到 <strong>G2 翅膀+盘魂</strong>（实战最稳 G2，贼/战 0 跌破 20%）；G3 光环、G4 集结+元素星界 #2；G5 翅膀+个人重启；G6 盘魂 #2；G7 AMZ+元素星界 #3；G8 光环 #2+翅膀 #3。',
+    warnWaves: [2, 5], // 0-indexed: G3, G6
+    rows: [
+      { role: '奶骑', cls: 'hpal', cells: [
+        { type: 'hold', text: '留盘魂' },
+        { icons: ['aw', 'sc'], label: '翅膀+盘魂' },
+        { icons: ['am'], label: '光环掌握' },
+        { type: 'dash' },
+        { icons: ['aw'], label: '复仇之怒' },
+        { icons: ['sc'], label: '盘魂 #2' },
+        { type: 'dash' },
+        { icons: ['am', 'aw'], label: '光环+翅膀' },
+      ]},
+      { role: '元素萨', cls: 'ele', cells: [
+        { icons: ['as'], label: '星界转移' },
+        { type: 'dash' },
+        { type: 'watch', text: '无星界·盯防' },
+        { icons: ['as'], label: '星界 #2' },
+        { icons: ['ee'], label: '土元素', opt: true },
+        { type: 'watch', text: '无星界·盯防' },
+        { icons: ['as'], label: '星界 #3' },
+        { type: 'dash' },
+      ]},
+      { role: '敏锐贼', cls: 'rog', cells: [
+        { icons: ['clk'], label: '暗影斗篷' },
+        { type: 'hold', text: '保留' },
+        { icons: ['eva'], label: '闪避', opt: true },
+        { type: 'dash' },
+        { icons: ['clk'], label: '斗篷 #2' },
+        { type: 'hold', text: '保留' },
+        { icons: ['eva'], label: '闪避 #2', opt: true },
+        { type: 'dash' },
+      ]},
+      { role: '武器战', cls: 'war', cells: [
+        { icons: ['dbts'], label: '剑在人在' },
+        { type: 'dash' },
+        { type: 'dash' },
+        { icons: ['rc'], label: '集结呐喊' },
+        { icons: ['dbts'], label: '剑在 #2' },
+        { type: 'hold', text: '保留' },
+        { type: 'dash' },
+        { type: 'dash' },
+      ]},
+      { role: '血 DK', cls: 'bdk', cells: [
+        { type: 'hold', text: '留 AMZ' },
+        { type: 'dash' },
+        { type: 'dash' },
+        { type: 'dash' },
+        { type: 'dash' },
+        { type: 'dash' },
+        { icons: ['amz'], label: 'AMZ' },
+        { type: 'dash' },
+      ]},
+    ],
+    rules: [
+      '<strong>翅膀 ≠ 替个人减伤</strong>：仅盘魂/光环/AMZ/集结波可让<strong>武器战、盗贼</strong>省剑在/斗篷；<strong>不要叫停元素萨星界</strong>。',
+      '<strong>吐金三级外减</strong>：日常吐金给<strong>神圣壁垒</strong>；中吐金且无个人长 CD 立刻给<strong>牺牲祝福</strong> <span class="tag-ok">濒死 24.4%→0%</span>（同步开圣佑/无敌）；≤30% 给<strong>圣疗</strong>。',
+      '<strong>重点补漏波（G3 / G6）</strong>：元素萨星界 CD 中，若中吐金直接预交牺牲或壁垒；光环若未好由血 DK 提前在 G3 交 AMZ。',
+      '<strong>无团减波喊自疗</strong>：提醒队友备好猩红之瓶、胜利在望与浓缩银月城生命药水（无团减波触发率 42%）。',
+    ],
+  },
+  B: {
+    badgeText: '进阶错峰 · 小样本 N=3 附硬前提',
+    badgeClass: 'badge-adv',
+    summary: '<strong>方案 B（进阶固定队 · G1 牺牲置换轴）</strong>：G1 奶骑用 <strong>牺牲→元素萨 + 圣盾术（必绑）</strong> 换出元素萨星界移至 G2，从而省出盘魂保高压奇数波 <strong>G3 &amp; G7</strong>；G6 由元素萨星界 #2 + 土元素 + 液态光泽稳吃。',
+    warnWaves: [6], // 0-indexed: G7
+    rows: [
+      { role: '奶骑', cls: 'hpal', cells: [
+        { icons: ['sac', 'ds'], label: '牺牲+无敌', sub: '必绑无敌', req: true },
+        { icons: ['aw'], label: '复仇之怒' },
+        { icons: ['sc'], label: '盘魂(必交)', req: true },
+        { type: 'dash' },
+        { icons: ['aw'], label: '复仇 #2' },
+        { type: 'dash' },
+        { icons: ['sc'], label: '盘魂 #2' },
+        { icons: ['am', 'aw'], label: '光环/翅膀' },
+      ]},
+      { role: '元素萨', cls: 'ele', cells: [
+        { type: 'hold', text: '留给 G2' },
+        { icons: ['as'], label: '星界转移' },
+        { type: 'dash' },
+        { type: 'dash' },
+        { icons: ['ee'], label: '土元素' },
+        { icons: ['as'], label: '星界 #2' },
+        { type: 'watch', text: '无星界·盯防' },
+        { type: 'dash' },
+      ]},
+      { role: '敏锐贼', cls: 'rog', cells: [
+        { icons: ['clk'], label: '暗影斗篷' },
+        { type: 'dash' },
+        { icons: ['eva'], label: '闪避', opt: true },
+        { type: 'dash' },
+        { icons: ['clk'], label: '斗篷 #2' },
+        { type: 'dash' },
+        { icons: ['eva'], label: '闪避 #2', opt: true },
+        { type: 'dash' },
+      ]},
+      { role: '武器战', cls: 'war', cells: [
+        { icons: ['dbts'], label: '剑在人在' },
+        { type: 'dash' },
+        { type: 'dash' },
+        { icons: ['rc'], label: '集结(替AMZ)', opt: true },
+        { icons: ['dbts'], label: '剑在 #2' },
+        { type: 'dash' },
+        { type: 'dash' },
+        { type: 'dash' },
+      ]},
+      { role: '血 DK', cls: 'bdk', cells: [
+        { type: 'dash' },
+        { type: 'dash' },
+        { type: 'dash' },
+        { icons: ['amz'], label: 'AMZ(必交)', req: true },
+        { type: 'dash' },
+        { type: 'dash' },
+        { type: 'dash' },
+        { type: 'dash' },
+      ]},
+    ],
+    rules: [
+      '<strong>G1 硬前提</strong>：牺牲给元素萨（星界留 G2），<strong>奶骑必须同步开圣盾术</strong> <span class="tag-warn">实测 5/5 必绑</span>，避免吃转移伤暴毙。',
+      '<strong>G2–G4 不可断档</strong>：G2 奶骑翅膀+元素萨星界（盯防武器战吐金）；<strong>G3 必交盘魂</strong>、<strong>G4 必交 AMZ 或集结</strong>，否则无星界元素萨极易跌破 15%。',
+      '<strong>G7 唯一薄弱波</strong>：元素萨刚在 G6 交掉星界 #2，G7 即使有盘魂 #2 仍须优先给元素萨壁垒/牺牲/圣疗。',
+      '<strong>吐金动态规则</strong>：中吐金且无个人长 CD 优先给<strong>牺牲祝福</strong>（濒死 0%），常规吐金给神圣壁垒，≤30% 给圣疗。',
+    ],
+  },
+};
+
+function switchPlan(key) {
+  const p = PLANS[key];
+  document.getElementById('btn-a').classList.toggle('active', key === 'A');
+  document.getElementById('btn-b').classList.toggle('active', key === 'B');
+  const badge = document.getElementById('plan-badge');
+  badge.textContent = p.badgeText;
+  badge.className = p.badgeClass;
+  document.getElementById('plan-summary').innerHTML = p.summary;
+
+  let thead = '<thead><tr><th class="role-col">资源分配</th>';
+  WAVES.forEach((w, idx) => {
+    const isWarn = p.warnWaves.includes(idx);
+    thead += `<th class="${isWarn ? 'warn-col' : ''}">${w.id}${isWarn ? ' <span class="wave-warn">⚠</span>' : ''}<span class="wave-ts">${w.ts}</span></th>`;
+  });
+  thead += '</tr></thead>';
+
+  let tbody = '<tbody>';
+  p.rows.forEach(r => {
+    tbody += `<tr><td class="role-cell c-${r.cls}"><span class="role-dot d-${r.cls}"></span>${r.role}</td>`;
+    r.cells.forEach((c, idx) => {
+      const isWarn = p.warnWaves.includes(idx);
+      tbody += `<td class="${isWarn ? 'warn-col' : ''}">${cell(c)}</td>`;
+    });
+    tbody += '</tr>';
+  });
+  tbody += '</tbody>';
+  document.getElementById('cmd-table').innerHTML = thead + tbody;
+
+  document.getElementById('dynamic-rules').innerHTML = p.rules.map(r => `<li>${r}</li>`).join('');
+}
+
+switchPlan('A');
+</script>
+</body>
+</html>
