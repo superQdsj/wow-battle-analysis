@@ -1,0 +1,2536 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "Phase 7 (Issue #35)",
+  "frozen_policy_version": "1.0.0",
+  "frozen_policy_sha256": "4f34c60a5e35208be3360fb9242fa7bd69d8da7f9d53e08f74602b7e58d2ffab",
+  "simc": {
+    "version": "1210-01",
+    "git_branch": "midnight",
+    "git_revision": "98b7c5e",
+    "wow_version": "12.1.7.71319"
+  },
+  "strategies": {
+    "community_baseline": {
+      "profile_path": "research/rotation-apl/apls/community_baseline.simc",
+      "executable_apl_lines": 53,
+      "warnings_non_item": [],
+      "smoke_240s": {
+        "effective_iterations": 200,
+        "dps_mean": 240489.41,
+        "dps_std_dev": 7295.63,
+        "dps_ci95_half_width": 1011.12,
+        "attribution": {
+          "total_apl_rows_parsed": 44,
+          "folded_marker_rows_total": 0,
+          "folded_marker_rows_executed": 0,
+          "total_mean_core_gcd_casts": 226.09,
+          "total_mean_cooldown_casts": 24.0,
+          "total_mean_combat_casts": 250.09,
+          "core_gcd_by_provenance": {
+            "community_fallback": {
+              "mean_executions": 226.09,
+              "share_pct": 100.0
+            }
+          },
+          "cooldown_by_provenance": {
+            "community_fallback": {
+              "mean_executions": 24.0,
+              "share_pct": 100.0
+            }
+          },
+          "all_casts_by_provenance": {
+            "community_fallback": {
+              "mean_executions": 250.09,
+              "share_pct": 100.0
+            }
+          },
+          "realtime_semantic_refinement_tagged_gcd_casts": {
+            "mean_executions": 0,
+            "share_of_core_gcd_pct": 0.0
+          },
+          "candidate_set_resolved_gcd_casts": {
+            "mean_executions": 0,
+            "share_of_core_gcd_pct": 0.0
+          },
+          "by_rule_id": {},
+          "executed_lines": [
+            {
+              "action_list": "default",
+              "list_line_index": 11,
+              "marker": "H",
+              "action": "shadowstrike",
+              "mean_executions": 13.33,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:default"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadowstrike,if=variable.build_at_max_for_apex&variable.targets<=2&(buff.darkest_night.up|(talent.unseen_blade&buff.supercharge_1.up)|cooldown.secret_technique.ready)"
+            },
+            {
+              "action_list": "build",
+              "list_line_index": 0,
+              "marker": "L",
+              "action": "shuriken_storm",
+              "mean_executions": 1.44,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:build"
+              ],
+              "candidate_resolution": null,
+              "expr": "shuriken_storm,if=buff.shadow_dance.up&buff.premeditation.up&(debuff.deathstalkers_mark.up|buff.darkest_night.up|!talent.deathstalkers_mark)"
+            },
+            {
+              "action_list": "build",
+              "list_line_index": 1,
+              "marker": "M",
+              "action": "shadowstrike",
+              "mean_executions": 26.94,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:build"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadowstrike,if=!debuff.deathstalkers_mark.up&talent.deathstalkers_mark&!buff.darkest_night.up|variable.targets<=2-set_bonus.midnight_season_2_2pc|variable.priority_rotation"
+            },
+            {
+              "action_list": "build",
+              "list_line_index": 4,
+              "marker": "P",
+              "action": "backstab",
+              "mean_executions": 73.66,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:build"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=variable.targets<2&!variable.stealth"
+            },
+            {
+              "action_list": "cds",
+              "list_line_index": 0,
+              "marker": "Q",
+              "action": "goremaws_bite",
+              "mean_executions": 5.11,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "goremaws_bite,if=buff.shadow_dance.up&!buff.ancient_arts.up|fight_remains<=14"
+            },
+            {
+              "action_list": "cds",
+              "list_line_index": 1,
+              "marker": "R",
+              "action": "shadow_blades",
+              "mean_executions": 3.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_blades,if=variable.dance_condition&cooldown.shadow_dance.charges_fractional>=1+0.8*talent.deathstalkers_mark&(buff.ancient_arts.up|!talent.unseen_blade)|(fight_remains<=20|target.time_to_die.remains<=20)"
+            },
+            {
+              "action_list": "cds",
+              "list_line_index": 2,
+              "marker": "S",
+              "action": "shadow_dance",
+              "mean_executions": 0.48,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=variable.dance_condition&talent.deathstalkers_mark&(variable.targets<=3&(buff.darkest_night.up|cooldown.secret_technique.ready&debuff.deathstalkers_mark.stack<=1)|variable.targets>3&debuff.deathstalkers_mark.stack>=2)&(cooldown.shadow_blades.remains>=35-cooldown.secret_technique.duration)|(fight_remains<=10|target.time_to_die-remains<=9)"
+            },
+            {
+              "action_list": "cds",
+              "list_line_index": 3,
+              "marker": "T",
+              "action": "shadow_dance",
+              "mean_executions": 9.66,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=variable.dance_condition&talent.unseen_blade&(cooldown.secret_technique.ready&(cooldown.shadow_blades.remains>=25-cooldown.secret_technique.duration))|(fight_remains<=10|target.time_to_die-remains<=9)"
+            },
+            {
+              "action_list": "cds",
+              "list_line_index": 4,
+              "marker": "U",
+              "action": "shadow_dance",
+              "mean_executions": 2.86,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=buff.shadow_blades.up&(talent.unseen_blade|variable.targets>=3)"
+            },
+            {
+              "action_list": "cds",
+              "list_line_index": 5,
+              "marker": "V",
+              "action": "vanish",
+              "mean_executions": 2.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "vanish,if=!variable.stealth&energy>=50&!buff.subterfuge.up&combo_points<=2"
+            },
+            {
+              "action_list": "cds",
+              "list_line_index": 6,
+              "marker": "W",
+              "action": "shadowmeld",
+              "mean_executions": 2.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadowmeld,if=energy>=50&!variable.stealth&combo_points.deficit>=2"
+            },
+            {
+              "action_list": "finish",
+              "list_line_index": 0,
+              "marker": "b",
+              "action": "eviscerate",
+              "mean_executions": 1.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=buff.darkest_night.up|!buff.slice_and_dice.up"
+            },
+            {
+              "action_list": "finish",
+              "list_line_index": 1,
+              "marker": "c",
+              "action": "secret_technique",
+              "mean_executions": 10.97,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=buff.shadow_dance.up"
+            },
+            {
+              "action_list": "finish",
+              "list_line_index": 2,
+              "marker": "d",
+              "action": "secret_technique",
+              "mean_executions": 1.73,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=talent.unseen_blade&cooldown.secret_technique.duration<18&!cooldown.shadow_dance.ready"
+            },
+            {
+              "action_list": "finish",
+              "list_line_index": 3,
+              "marker": "e",
+              "action": "coup_de_grace",
+              "mean_executions": 13.71,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=cooldown.secret_technique.remains>=3|buff.shadow_dance.up"
+            },
+            {
+              "action_list": "finish",
+              "list_line_index": 6,
+              "marker": "h",
+              "action": "eviscerate",
+              "mean_executions": 78.2,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=cooldown.secret_technique.remains>=3&talent.unseen_blade|buff.shadow_dance.up|buff.shadow_blades.up|debuff.deathstalkers_mark.stack>1|debuff.deathstalkers_mark.stack=1&buff.shadow_techniques.stack>=5"
+            },
+            {
+              "action_list": "item",
+              "list_line_index": 0,
+              "marker": "i",
+              "action": "potion",
+              "mean_executions": 1.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:item"
+              ],
+              "candidate_resolution": null,
+              "expr": "potion,if=buff.shadow_blades.up|fight_remains<30"
+            },
+            {
+              "action_list": "item",
+              "list_line_index": 2,
+              "marker": "k",
+              "action": "use_items",
+              "mean_executions": 3.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "community_baseline:item"
+              ],
+              "candidate_resolution": null,
+              "expr": "use_items,slots=trinket1,if=(variable.trinket_sync_slot=1&(buff.shadow_blades.up|fight_remains<=20)|(variable.trinket_sync_slot=2&(!trinket.2.cooldown.ready&cooldown.shadow_blades.remains>20))|!variable.trinket_sync_slot)"
+            }
+          ]
+        }
+      },
+      "smoke_100m_hp": {
+        "effective_iterations": 50,
+        "dps_mean": 232746.68,
+        "ttk_mean_sec": 430.283,
+        "ttk_max_sec": 461.479
+      },
+      "parity_1iter_240s": null
+    },
+    "research_minimal_fallback": {
+      "profile_path": "research/rotation-apl/apls/research_minimal_fallback.simc",
+      "executable_apl_lines": 35,
+      "warnings_non_item": [],
+      "smoke_240s": {
+        "effective_iterations": 200,
+        "dps_mean": 191504.95,
+        "dps_std_dev": 10979.72,
+        "dps_ci95_half_width": 1521.71,
+        "attribution": {
+          "total_apl_rows_parsed": 35,
+          "folded_marker_rows_total": 0,
+          "folded_marker_rows_executed": 0,
+          "total_mean_core_gcd_casts": 223.94,
+          "total_mean_cooldown_casts": 15.85,
+          "total_mean_combat_casts": 239.79,
+          "core_gcd_by_provenance": {
+            "empirical_log": {
+              "mean_executions": 188.74,
+              "share_pct": 84.28
+            },
+            "minimal_fallback": {
+              "mean_executions": 35.2,
+              "share_pct": 15.72
+            }
+          },
+          "cooldown_by_provenance": {
+            "derived_launch_policy": {
+              "mean_executions": 15.85,
+              "share_pct": 100.0
+            }
+          },
+          "all_casts_by_provenance": {
+            "derived_launch_policy": {
+              "mean_executions": 15.85,
+              "share_pct": 6.61
+            },
+            "empirical_log": {
+              "mean_executions": 188.74,
+              "share_pct": 78.71
+            },
+            "minimal_fallback": {
+              "mean_executions": 35.2,
+              "share_pct": 14.68
+            }
+          },
+          "realtime_semantic_refinement_tagged_gcd_casts": {
+            "mean_executions": 37.52,
+            "share_of_core_gcd_pct": 16.75
+          },
+          "candidate_set_resolved_gcd_casts": {
+            "mean_executions": 12.63,
+            "share_of_core_gcd_pct": 5.64
+          },
+          "by_rule_id": {
+            "CD-010-MAJOR-BURST-SYNC-LAUNCH": 6.78,
+            "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.11,
+            "CD-030-SOLO-DANCE-SECRET-PREPARED": 1.63,
+            "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 5.33,
+            "GCD-010-EARLY-DANCE-SECRET": 7.25,
+            "GCD-015-ANY-DANCE-SECRET-READY": 1.85,
+            "GCD-020-DANCE-COUP-WITH-ART": 7.62,
+            "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 7.46,
+            "GCD-035-DANCE-FULL-CP-PREP-EARLY": 5.17,
+            "GCD-040-DANCE-SINGLE-EVIS-WITH-ART": 13.34,
+            "GCD-042-DANCE-SINGLE-EVIS-MID-LATE": 19.7,
+            "GCD-050-STEALTH-SINGLE-SHADOWSTRIKE": 25.5,
+            "GCD-055-ORDINARY-SINGLE-BACKSTAB": 72.82,
+            "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 17.26,
+            "GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS": 7.04,
+            "GCD-064-ORDINARY-FULL-CP-COUP-RECENT-SECRET": 1.24,
+            "GCD-065-ORDINARY-FULL-CP-EVIS-RECENT-SECRET": 2.49
+          },
+          "executed_lines": [
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 0,
+              "marker": "8",
+              "action": "shadow_blades",
+              "mean_executions": 2.26,
+              "rule_id": "CD-010-MAJOR-BURST-SYNC-LAUNCH",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-01",
+                "bundle_step:1/3"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_blades,if=!buff.shadow_blades.up&!buff.shadow_dance.up&cooldown.shadow_blades.ready&trinket.1.cooldown.ready&cooldown.secret_technique.ready&cooldown.shadow_dance.charges>=1&combo_points=cp_max_spend&buff.ancient_arts.up"
+            },
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 1,
+              "marker": "9",
+              "action": "use_item",
+              "mean_executions": 2.26,
+              "rule_id": "CD-010-MAJOR-BURST-SYNC-LAUNCH",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-01",
+                "bundle_step:2/3",
+                "unordered_window_ms:120"
+              ],
+              "candidate_resolution": null,
+              "expr": "use_item,slot=trinket1,if=buff.shadow_blades.up&buff.shadow_blades.elapsed<=0.12"
+            },
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 2,
+              "marker": "A",
+              "action": "shadow_dance",
+              "mean_executions": 2.26,
+              "rule_id": "CD-010-MAJOR-BURST-SYNC-LAUNCH",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-01",
+                "bundle_step:3/3",
+                "unordered_window_ms:120"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=buff.shadow_blades.up&buff.shadow_blades.elapsed<=0.12&!buff.shadow_dance.up&cooldown.shadow_dance.charges>=1&combo_points=cp_max_spend&buff.ancient_arts.up"
+            },
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 3,
+              "marker": "B",
+              "action": "shadow_dance",
+              "mean_executions": 2.11,
+              "rule_id": "CD-020-MAJOR-SECOND-DANCE-BRIDGE",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-02"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=buff.shadow_blades.up&!buff.shadow_dance.up&cooldown.shadow_dance.charges>=1&buff.shadow_blades.elapsed>0.5&(time-action.shadow_dance.last_used)>=(buff.shadow_blades.elapsed-0.5)&(time-action.shadow_dance.last_used)<=(buff.shadow_blades.elapsed+0.5)"
+            },
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 4,
+              "marker": "C",
+              "action": "shadow_dance",
+              "mean_executions": 1.63,
+              "rule_id": "CD-030-SOLO-DANCE-SECRET-PREPARED",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-03"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=!buff.shadow_dance.up&!buff.shadow_blades.up&!cooldown.shadow_blades.ready&cooldown.shadow_dance.charges>=1&cooldown.secret_technique.ready&combo_points=cp_max_spend&buff.ancient_arts.up"
+            },
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 5,
+              "marker": "D",
+              "action": "shadow_dance",
+              "mean_executions": 5.33,
+              "rule_id": "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-03"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=!buff.shadow_dance.up&!buff.shadow_blades.up&!cooldown.shadow_blades.ready&cooldown.shadow_dance.charges>=1&cooldown.secret_technique.ready&combo_points<=2"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 0,
+              "marker": "E",
+              "action": "secret_technique",
+              "mean_executions": 7.25,
+              "rule_id": "GCD-010-EARLY-DANCE-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement:secret_ready"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.shadow_dance.elapsed<=2.7&cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 1,
+              "marker": "F",
+              "action": "secret_technique",
+              "mean_executions": 1.85,
+              "rule_id": "GCD-015-ANY-DANCE-SECRET-READY",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement:secret_ready"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 2,
+              "marker": "G",
+              "action": "coup_de_grace",
+              "mean_executions": 7.62,
+              "rule_id": "GCD-020-DANCE-COUP-WITH-ART",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement:!secret_ready",
+                "known_mechanic:MECH-030"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack=4&!cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 3,
+              "marker": "H",
+              "action": "shadowstrike",
+              "mean_executions": 7.46,
+              "rule_id": "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement_hypothesis:dance_remains>=2",
+                "candidate_resolution:st->shadowstrike"
+              ],
+              "candidate_resolution": "ST(active_enemies=1)->shadowstrike (Phase 7 resolution of frozen [shadowstrike, shuriken_storm] candidate_set; not an empirically ranked Phase 4 claim)",
+              "expr": "shadowstrike,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 5,
+              "marker": "J",
+              "action": "shadowstrike",
+              "mean_executions": 5.17,
+              "rule_id": "GCD-035-DANCE-FULL-CP-PREP-EARLY",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "shared_timing:dance_elapsed<3.0",
+                "candidate_resolution:st->shadowstrike"
+              ],
+              "candidate_resolution": "ST(active_enemies=1)->shadowstrike (Phase 7 resolution of frozen [shadowstrike, shuriken_storm] candidate_set; not an empirically ranked Phase 4 claim)",
+              "expr": "shadowstrike,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 7,
+              "marker": "L",
+              "action": "eviscerate",
+              "mean_executions": 13.34,
+              "rule_id": "GCD-040-DANCE-SINGLE-EVIS-WITH-ART",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1",
+                "realtime_semantic_refinement:!secret_ready"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack<4&active_enemies=1&!cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 8,
+              "marker": "M",
+              "action": "eviscerate",
+              "mean_executions": 19.7,
+              "rule_id": "GCD-042-DANCE-SINGLE-EVIS-MID-LATE",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1",
+                "shared_timing:dance_elapsed>=3.0"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=3&active_enemies=1&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 10,
+              "marker": "O",
+              "action": "shadowstrike",
+              "mean_executions": 25.5,
+              "rule_id": "GCD-050-STEALTH-SINGLE-SHADOWSTRIKE",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1",
+                "known_mechanic:MECH-020"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadowstrike,if=combo_points<cp_max_spend&(buff.shadow_dance.up|(buff.vanish.up|buff.stealth.up|buff.shadowmeld.up))&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 11,
+              "marker": "P",
+              "action": "backstab",
+              "mean_executions": 72.82,
+              "rule_id": "GCD-055-ORDINARY-SINGLE-BACKSTAB",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 13,
+              "marker": "R",
+              "action": "backstab",
+              "mean_executions": 17.26,
+              "rule_id": "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "low_confidence_ablation_toggle",
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack=4&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 14,
+              "marker": "S",
+              "action": "eviscerate",
+              "mean_executions": 7.04,
+              "rule_id": "GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack<4&((prev_gcd.1.eviscerate&(time-action.eviscerate.last_used)>0&(time-action.eviscerate.last_used)<=1.6)|(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)|(prev_gcd.1.coup_de_grace&(time-action.coup_de_grace.last_used)>0&(time-action.coup_de_grace.last_used)<=1.6))&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 15,
+              "marker": "T",
+              "action": "coup_de_grace",
+              "mean_executions": 1.24,
+              "rule_id": "GCD-064-ORDINARY-FULL-CP-COUP-RECENT-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "shared_timing:secret_since_last<12.0",
+                "observability_upgrade:active_enemies=1",
+                "known_mechanic:MECH-030"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack=4&(time-action.secret_technique.last_used)<12&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 16,
+              "marker": "U",
+              "action": "eviscerate",
+              "mean_executions": 2.49,
+              "rule_id": "GCD-065-ORDINARY-FULL-CP-EVIS-RECENT-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "shared_timing:secret_since_last<12.0",
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack<4&(time-action.secret_technique.last_used)<12&active_enemies=1"
+            },
+            {
+              "action_list": "p3_fallback_min",
+              "list_line_index": 0,
+              "marker": "V",
+              "action": "coup_de_grace",
+              "mean_executions": 1.72,
+              "rule_id": null,
+              "provenance": "minimal_fallback",
+              "sub_provenance": [
+                "anti_deadlock:full_cp_edge4",
+                "known_mechanic:MECH-030"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=combo_points>=cp_max_spend&buff.escalating_blade.stack=4"
+            },
+            {
+              "action_list": "p3_fallback_min",
+              "list_line_index": 1,
+              "marker": "W",
+              "action": "eviscerate",
+              "mean_executions": 33.48,
+              "rule_id": null,
+              "provenance": "minimal_fallback",
+              "sub_provenance": [
+                "anti_deadlock:full_cp_basic_finisher"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points>=cp_max_spend"
+            }
+          ]
+        }
+      },
+      "smoke_100m_hp": {
+        "effective_iterations": 50,
+        "dps_mean": 191131.92,
+        "ttk_mean_sec": 524.738,
+        "ttk_max_sec": 577.856
+      },
+      "parity_1iter_240s": {
+        "strategy": "research_minimal_fallback",
+        "trace_actions_aligned": 241,
+        "core_gcd": {
+          "total_core_gcd_casts": 225,
+          "phase4_decided": 194,
+          "phase4_abstain": 31,
+          "phase4_unresolved": 0,
+          "phase4_coverage_pct": 86.22,
+          "single_action_total": 186,
+          "single_action_exact_match": 186,
+          "single_action_rule_and_action_match": 186,
+          "single_action_exact_parity_pct": 100.0,
+          "single_action_rule_parity_pct": 100.0,
+          "candidate_set_total": 8,
+          "candidate_set_member_match": 8,
+          "candidate_set_rule_and_member_match": 8,
+          "candidate_set_parity_pct": 100.0,
+          "candidate_resolutions": {
+            "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET->shadowstrike": 5,
+            "GCD-035-DANCE-FULL-CP-PREP-EARLY->shadowstrike": 3
+          },
+          "overall_decided_parity_pct": 100.0,
+          "mismatch_count": 0,
+          "mismatch_categories": {},
+          "mismatches_sample": [],
+          "uncovered_reasons": {
+            "GAP-D1:dance_full_cp_no_art_edge4": 1,
+            "GAP-O3:ordinary_full_cp_no_art_edge<4_after_builder": 28,
+            "UNCOV-04:ordinary_full_cp_art_far_from_secret(>=12s)": 2
+          },
+          "uncovered_actions": {
+            "coup_de_grace": 2,
+            "eviscerate": 29
+          },
+          "uncovered_provenance": {
+            "minimal_fallback": 31
+          },
+          "simulator_state_notes": {
+            "pull_stealth_mapped_to_vanish_active": 1,
+            "simc_json_constant_buff_quirk_escalating_blade": 16
+          }
+        },
+        "cooldown_launch": {
+          "total_cooldown_casts": 14,
+          "from_derived_launch_hyp": 14,
+          "from_fallback": 0,
+          "derived_launch_verified": 14,
+          "derived_launch_parity_pct": 100.0,
+          "cd010_bundle_sync_gaps_ms": [
+            0,
+            0
+          ],
+          "derived_launch_mismatches": []
+        }
+      }
+    },
+    "research_empirical_only_minimal": {
+      "profile_path": "research/rotation-apl/apls/research_empirical_only_minimal.simc",
+      "executable_apl_lines": 28,
+      "warnings_non_item": [],
+      "smoke_240s": {
+        "effective_iterations": 200,
+        "dps_mean": 67243.71,
+        "dps_std_dev": 2465.36,
+        "dps_ci95_half_width": 341.68,
+        "attribution": {
+          "total_apl_rows_parsed": 28,
+          "folded_marker_rows_total": 0,
+          "folded_marker_rows_executed": 0,
+          "total_mean_core_gcd_casts": 202.02,
+          "total_mean_cooldown_casts": 0,
+          "total_mean_combat_casts": 202.02,
+          "core_gcd_by_provenance": {
+            "empirical_log": {
+              "mean_executions": 148.35,
+              "share_pct": 73.43
+            },
+            "minimal_fallback": {
+              "mean_executions": 53.67,
+              "share_pct": 26.57
+            }
+          },
+          "cooldown_by_provenance": {},
+          "all_casts_by_provenance": {
+            "empirical_log": {
+              "mean_executions": 148.35,
+              "share_pct": 73.43
+            },
+            "minimal_fallback": {
+              "mean_executions": 53.67,
+              "share_pct": 26.57
+            }
+          },
+          "realtime_semantic_refinement_tagged_gcd_casts": {
+            "mean_executions": 0,
+            "share_of_core_gcd_pct": 0.0
+          },
+          "candidate_set_resolved_gcd_casts": {
+            "mean_executions": 0,
+            "share_of_core_gcd_pct": 0.0
+          },
+          "by_rule_id": {
+            "GCD-050-STEALTH-SINGLE-SHADOWSTRIKE": 1.0,
+            "GCD-055-ORDINARY-SINGLE-BACKSTAB": 121.56,
+            "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 19.91,
+            "GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS": 5.88
+          },
+          "executed_lines": [
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 10,
+              "marker": "H",
+              "action": "shadowstrike",
+              "mean_executions": 1.0,
+              "rule_id": "GCD-050-STEALTH-SINGLE-SHADOWSTRIKE",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1",
+                "known_mechanic:MECH-020"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadowstrike,if=combo_points<cp_max_spend&(buff.shadow_dance.up|(buff.vanish.up|buff.stealth.up|buff.shadowmeld.up))&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 11,
+              "marker": "I",
+              "action": "backstab",
+              "mean_executions": 121.56,
+              "rule_id": "GCD-055-ORDINARY-SINGLE-BACKSTAB",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 13,
+              "marker": "K",
+              "action": "backstab",
+              "mean_executions": 19.91,
+              "rule_id": "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "low_confidence_ablation_toggle",
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack=4&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 14,
+              "marker": "L",
+              "action": "eviscerate",
+              "mean_executions": 5.88,
+              "rule_id": "GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack<4&((prev_gcd.1.eviscerate&(time-action.eviscerate.last_used)>0&(time-action.eviscerate.last_used)<=1.6)|(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)|(prev_gcd.1.coup_de_grace&(time-action.coup_de_grace.last_used)>0&(time-action.coup_de_grace.last_used)<=1.6))&active_enemies=1"
+            },
+            {
+              "action_list": "p3_fallback_min",
+              "list_line_index": 0,
+              "marker": "O",
+              "action": "coup_de_grace",
+              "mean_executions": 7.19,
+              "rule_id": null,
+              "provenance": "minimal_fallback",
+              "sub_provenance": [
+                "anti_deadlock:full_cp_edge4",
+                "known_mechanic:MECH-030"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=combo_points>=cp_max_spend&buff.escalating_blade.stack=4"
+            },
+            {
+              "action_list": "p3_fallback_min",
+              "list_line_index": 1,
+              "marker": "P",
+              "action": "eviscerate",
+              "mean_executions": 46.48,
+              "rule_id": null,
+              "provenance": "minimal_fallback",
+              "sub_provenance": [
+                "anti_deadlock:full_cp_basic_finisher"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points>=cp_max_spend"
+            }
+          ]
+        }
+      },
+      "smoke_100m_hp": {
+        "effective_iterations": 50,
+        "dps_mean": 64542.78,
+        "ttk_mean_sec": 1550.114,
+        "ttk_max_sec": 1621.701
+      },
+      "parity_1iter_240s": {
+        "strategy": "research_empirical_only_minimal",
+        "trace_actions_aligned": 205,
+        "core_gcd": {
+          "total_core_gcd_casts": 205,
+          "phase4_decided": 150,
+          "phase4_abstain": 55,
+          "phase4_unresolved": 0,
+          "phase4_coverage_pct": 73.17,
+          "single_action_total": 150,
+          "single_action_exact_match": 150,
+          "single_action_rule_and_action_match": 150,
+          "single_action_exact_parity_pct": 100.0,
+          "single_action_rule_parity_pct": 100.0,
+          "candidate_set_total": 0,
+          "candidate_set_member_match": 0,
+          "candidate_set_rule_and_member_match": 0,
+          "candidate_set_parity_pct": 100.0,
+          "candidate_resolutions": {},
+          "overall_decided_parity_pct": 100.0,
+          "mismatch_count": 0,
+          "mismatch_categories": {},
+          "mismatches_sample": [],
+          "uncovered_reasons": {
+            "GAP-O3:ordinary_full_cp_no_art_edge<4_after_builder": 48,
+            "UNCOV-04:ordinary_full_cp_art_far_from_secret(>=12s)": 7
+          },
+          "uncovered_actions": {
+            "coup_de_grace": 7,
+            "eviscerate": 48
+          },
+          "uncovered_provenance": {
+            "minimal_fallback": 55
+          },
+          "simulator_state_notes": {
+            "pull_stealth_mapped_to_vanish_active": 1,
+            "simc_json_constant_buff_quirk_escalating_blade": 12
+          }
+        },
+        "cooldown_launch": {
+          "total_cooldown_casts": 0,
+          "from_derived_launch_hyp": 0,
+          "from_fallback": 0,
+          "derived_launch_verified": 0,
+          "derived_launch_parity_pct": 100.0,
+          "cd010_bundle_sync_gaps_ms": [],
+          "derived_launch_mismatches": []
+        }
+      }
+    },
+    "research_community_fallback": {
+      "profile_path": "research/rotation-apl/apls/research_community_fallback.simc",
+      "executable_apl_lines": 80,
+      "warnings_non_item": [],
+      "smoke_240s": {
+        "effective_iterations": 200,
+        "dps_mean": 227887.8,
+        "dps_std_dev": 7054.67,
+        "dps_ci95_half_width": 977.73,
+        "attribution": {
+          "total_apl_rows_parsed": 71,
+          "folded_marker_rows_total": 0,
+          "folded_marker_rows_executed": 0,
+          "total_mean_core_gcd_casts": 224.47,
+          "total_mean_cooldown_casts": 19.96,
+          "total_mean_combat_casts": 244.43,
+          "core_gcd_by_provenance": {
+            "community_fallback": {
+              "mean_executions": 42.36,
+              "share_pct": 18.87
+            },
+            "empirical_log": {
+              "mean_executions": 182.11,
+              "share_pct": 81.13
+            }
+          },
+          "cooldown_by_provenance": {
+            "community_fallback": {
+              "mean_executions": 5.49,
+              "share_pct": 27.51
+            },
+            "derived_launch_policy": {
+              "mean_executions": 14.47,
+              "share_pct": 72.49
+            }
+          },
+          "all_casts_by_provenance": {
+            "community_fallback": {
+              "mean_executions": 47.85,
+              "share_pct": 19.58
+            },
+            "derived_launch_policy": {
+              "mean_executions": 14.47,
+              "share_pct": 5.92
+            },
+            "empirical_log": {
+              "mean_executions": 182.11,
+              "share_pct": 74.5
+            }
+          },
+          "realtime_semantic_refinement_tagged_gcd_casts": {
+            "mean_executions": 41.18,
+            "share_of_core_gcd_pct": 18.35
+          },
+          "candidate_set_resolved_gcd_casts": {
+            "mean_executions": 10.44,
+            "share_of_core_gcd_pct": 4.65
+          },
+          "by_rule_id": {
+            "CD-010-MAJOR-BURST-SYNC-LAUNCH": 8.78,
+            "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.78,
+            "CD-030-SOLO-DANCE-SECRET-PREPARED": 2.91,
+            "GCD-010-EARLY-DANCE-SECRET": 7.67,
+            "GCD-015-ANY-DANCE-SECRET-READY": 0.83,
+            "GCD-020-DANCE-COUP-WITH-ART": 9.19,
+            "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 5.28,
+            "GCD-035-DANCE-FULL-CP-PREP-EARLY": 5.16,
+            "GCD-040-DANCE-SINGLE-EVIS-WITH-ART": 18.21,
+            "GCD-042-DANCE-SINGLE-EVIS-MID-LATE": 24.93,
+            "GCD-050-STEALTH-SINGLE-SHADOWSTRIKE": 29.24,
+            "GCD-055-ORDINARY-SINGLE-BACKSTAB": 54.71,
+            "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 13.6,
+            "GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS": 7.97,
+            "GCD-064-ORDINARY-FULL-CP-COUP-RECENT-SECRET": 2.46,
+            "GCD-065-ORDINARY-FULL-CP-EVIS-RECENT-SECRET": 2.86
+          },
+          "executed_lines": [
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 0,
+              "marker": "G",
+              "action": "shadow_blades",
+              "mean_executions": 2.82,
+              "rule_id": "CD-010-MAJOR-BURST-SYNC-LAUNCH",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-01",
+                "bundle_step:1/3"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_blades,if=!buff.shadow_blades.up&!buff.shadow_dance.up&cooldown.shadow_blades.ready&trinket.1.cooldown.ready&cooldown.secret_technique.ready&cooldown.shadow_dance.charges>=1&combo_points=cp_max_spend&buff.ancient_arts.up"
+            },
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 1,
+              "marker": "H",
+              "action": "use_item",
+              "mean_executions": 3.0,
+              "rule_id": "CD-010-MAJOR-BURST-SYNC-LAUNCH",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-01",
+                "bundle_step:2/3",
+                "unordered_window_ms:120"
+              ],
+              "candidate_resolution": null,
+              "expr": "use_item,slot=trinket1,if=buff.shadow_blades.up&buff.shadow_blades.elapsed<=0.12"
+            },
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 2,
+              "marker": "I",
+              "action": "shadow_dance",
+              "mean_executions": 2.96,
+              "rule_id": "CD-010-MAJOR-BURST-SYNC-LAUNCH",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-01",
+                "bundle_step:3/3",
+                "unordered_window_ms:120"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=buff.shadow_blades.up&buff.shadow_blades.elapsed<=0.12&!buff.shadow_dance.up&cooldown.shadow_dance.charges>=1&combo_points=cp_max_spend&buff.ancient_arts.up"
+            },
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 3,
+              "marker": "J",
+              "action": "shadow_dance",
+              "mean_executions": 2.78,
+              "rule_id": "CD-020-MAJOR-SECOND-DANCE-BRIDGE",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-02"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=buff.shadow_blades.up&!buff.shadow_dance.up&cooldown.shadow_dance.charges>=1&buff.shadow_blades.elapsed>0.5&(time-action.shadow_dance.last_used)>=(buff.shadow_blades.elapsed-0.5)&(time-action.shadow_dance.last_used)<=(buff.shadow_blades.elapsed+0.5)"
+            },
+            {
+              "action_list": "p1_launch_hyp",
+              "list_line_index": 4,
+              "marker": "K",
+              "action": "shadow_dance",
+              "mean_executions": 2.91,
+              "rule_id": "CD-030-SOLO-DANCE-SECRET-PREPARED",
+              "provenance": "derived_launch_policy",
+              "sub_provenance": [
+                "OBS-BURST-03"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=!buff.shadow_dance.up&!buff.shadow_blades.up&!cooldown.shadow_blades.ready&cooldown.shadow_dance.charges>=1&cooldown.secret_technique.ready&combo_points=cp_max_spend&buff.ancient_arts.up"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 0,
+              "marker": "M",
+              "action": "secret_technique",
+              "mean_executions": 7.67,
+              "rule_id": "GCD-010-EARLY-DANCE-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement:secret_ready"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.shadow_dance.elapsed<=2.7&cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 1,
+              "marker": "N",
+              "action": "secret_technique",
+              "mean_executions": 0.83,
+              "rule_id": "GCD-015-ANY-DANCE-SECRET-READY",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement:secret_ready"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 2,
+              "marker": "O",
+              "action": "coup_de_grace",
+              "mean_executions": 9.19,
+              "rule_id": "GCD-020-DANCE-COUP-WITH-ART",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement:!secret_ready",
+                "known_mechanic:MECH-030"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack=4&!cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 3,
+              "marker": "P",
+              "action": "shadowstrike",
+              "mean_executions": 5.28,
+              "rule_id": "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement_hypothesis:dance_remains>=2",
+                "candidate_resolution:st->shadowstrike"
+              ],
+              "candidate_resolution": "ST(active_enemies=1)->shadowstrike (Phase 7 resolution of frozen [shadowstrike, shuriken_storm] candidate_set; not an empirically ranked Phase 4 claim)",
+              "expr": "shadowstrike,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 5,
+              "marker": "R",
+              "action": "shadowstrike",
+              "mean_executions": 5.16,
+              "rule_id": "GCD-035-DANCE-FULL-CP-PREP-EARLY",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "shared_timing:dance_elapsed<3.0",
+                "candidate_resolution:st->shadowstrike"
+              ],
+              "candidate_resolution": "ST(active_enemies=1)->shadowstrike (Phase 7 resolution of frozen [shadowstrike, shuriken_storm] candidate_set; not an empirically ranked Phase 4 claim)",
+              "expr": "shadowstrike,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 7,
+              "marker": "T",
+              "action": "eviscerate",
+              "mean_executions": 18.21,
+              "rule_id": "GCD-040-DANCE-SINGLE-EVIS-WITH-ART",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1",
+                "realtime_semantic_refinement:!secret_ready"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack<4&active_enemies=1&!cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 8,
+              "marker": "U",
+              "action": "eviscerate",
+              "mean_executions": 24.93,
+              "rule_id": "GCD-042-DANCE-SINGLE-EVIS-MID-LATE",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1",
+                "shared_timing:dance_elapsed>=3.0"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=3&active_enemies=1&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 10,
+              "marker": "W",
+              "action": "shadowstrike",
+              "mean_executions": 29.24,
+              "rule_id": "GCD-050-STEALTH-SINGLE-SHADOWSTRIKE",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1",
+                "known_mechanic:MECH-020"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadowstrike,if=combo_points<cp_max_spend&(buff.shadow_dance.up|(buff.vanish.up|buff.stealth.up|buff.shadowmeld.up))&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 11,
+              "marker": "X",
+              "action": "backstab",
+              "mean_executions": 54.71,
+              "rule_id": "GCD-055-ORDINARY-SINGLE-BACKSTAB",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 13,
+              "marker": "Z",
+              "action": "backstab",
+              "mean_executions": 13.6,
+              "rule_id": "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "low_confidence_ablation_toggle",
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack=4&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 14,
+              "marker": "a",
+              "action": "eviscerate",
+              "mean_executions": 7.97,
+              "rule_id": "GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack<4&((prev_gcd.1.eviscerate&(time-action.eviscerate.last_used)>0&(time-action.eviscerate.last_used)<=1.6)|(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)|(prev_gcd.1.black_powder&(time-action.black_powder.last_used)>0&(time-action.black_powder.last_used)<=1.6)|(prev_gcd.1.coup_de_grace&(time-action.coup_de_grace.last_used)>0&(time-action.coup_de_grace.last_used)<=1.6))&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 15,
+              "marker": "b",
+              "action": "coup_de_grace",
+              "mean_executions": 2.46,
+              "rule_id": "GCD-064-ORDINARY-FULL-CP-COUP-RECENT-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "shared_timing:secret_since_last<12.0",
+                "observability_upgrade:active_enemies=1",
+                "known_mechanic:MECH-030"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack=4&(time-action.secret_technique.last_used)<12&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 16,
+              "marker": "c",
+              "action": "eviscerate",
+              "mean_executions": 2.86,
+              "rule_id": "GCD-065-ORDINARY-FULL-CP-EVIS-RECENT-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "shared_timing:secret_since_last<12.0",
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack<4&(time-action.secret_technique.last_used)<12&active_enemies=1"
+            },
+            {
+              "action_list": "z_comm_build",
+              "list_line_index": 4,
+              "marker": "h",
+              "action": "backstab",
+              "mean_executions": 15.53,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_build"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=variable.targets<2&!variable.stealth"
+            },
+            {
+              "action_list": "z_comm_cds",
+              "list_line_index": 0,
+              "marker": "i",
+              "action": "goremaws_bite",
+              "mean_executions": 3.06,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "goremaws_bite,if=buff.shadow_dance.up&!buff.ancient_arts.up|fight_remains<=14"
+            },
+            {
+              "action_list": "z_comm_cds",
+              "list_line_index": 1,
+              "marker": "j",
+              "action": "shadow_blades",
+              "mean_executions": 0.18,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_blades,if=variable.dance_condition&cooldown.shadow_dance.charges_fractional>=1+0.8*talent.deathstalkers_mark&(buff.ancient_arts.up|!talent.unseen_blade)|(fight_remains<=20|target.time_to_die.remains<=20)"
+            },
+            {
+              "action_list": "z_comm_cds",
+              "list_line_index": 2,
+              "marker": "k",
+              "action": "shadow_dance",
+              "mean_executions": 0.41,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=variable.dance_condition&talent.deathstalkers_mark&(variable.targets<=3&(buff.darkest_night.up|cooldown.secret_technique.ready&debuff.deathstalkers_mark.stack<=1)|variable.targets>3&debuff.deathstalkers_mark.stack>=2)&(cooldown.shadow_blades.remains>=35-cooldown.secret_technique.duration)|(fight_remains<=10|target.time_to_die-remains<=9)"
+            },
+            {
+              "action_list": "z_comm_cds",
+              "list_line_index": 3,
+              "marker": "l",
+              "action": "shadow_dance",
+              "mean_executions": 3.78,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=variable.dance_condition&talent.unseen_blade&(cooldown.secret_technique.ready&(cooldown.shadow_blades.remains>=25-cooldown.secret_technique.duration))|(fight_remains<=10|target.time_to_die-remains<=9)"
+            },
+            {
+              "action_list": "z_comm_cds",
+              "list_line_index": 4,
+              "marker": "m",
+              "action": "shadow_dance",
+              "mean_executions": 0.13,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=buff.shadow_blades.up&(talent.unseen_blade|variable.targets>=3)"
+            },
+            {
+              "action_list": "z_comm_entry",
+              "list_line_index": 5,
+              "marker": "u",
+              "action": "shadowstrike",
+              "mean_executions": 0.17,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_entry"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadowstrike,if=variable.build_at_max_for_apex&variable.targets<=2&(buff.darkest_night.up|(talent.unseen_blade&buff.supercharge_1.up)|cooldown.secret_technique.ready)"
+            },
+            {
+              "action_list": "z_comm_finish",
+              "list_line_index": 0,
+              "marker": "}",
+              "action": "eviscerate",
+              "mean_executions": 1.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=buff.darkest_night.up|!buff.slice_and_dice.up"
+            },
+            {
+              "action_list": "z_comm_finish",
+              "list_line_index": 1,
+              "marker": "~",
+              "action": "secret_technique",
+              "mean_executions": 1.92,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=buff.shadow_dance.up"
+            },
+            {
+              "action_list": "z_comm_finish",
+              "list_line_index": 2,
+              "marker": "!",
+              "action": "secret_technique",
+              "mean_executions": 1.81,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=talent.unseen_blade&cooldown.secret_technique.duration<18&!cooldown.shadow_dance.ready"
+            },
+            {
+              "action_list": "z_comm_finish",
+              "list_line_index": 3,
+              "marker": "\"",
+              "action": "coup_de_grace",
+              "mean_executions": 0.95,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=cooldown.secret_technique.remains>=3|buff.shadow_dance.up"
+            },
+            {
+              "action_list": "z_comm_finish",
+              "list_line_index": 6,
+              "marker": "%",
+              "action": "eviscerate",
+              "mean_executions": 17.92,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=cooldown.secret_technique.remains>=3&talent.unseen_blade|buff.shadow_dance.up|buff.shadow_blades.up|debuff.deathstalkers_mark.stack>1|debuff.deathstalkers_mark.stack=1&buff.shadow_techniques.stack>=5"
+            },
+            {
+              "action_list": "z_comm_item",
+              "list_line_index": 0,
+              "marker": "&",
+              "action": "potion",
+              "mean_executions": 0.99,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_item"
+              ],
+              "candidate_resolution": null,
+              "expr": "potion,if=buff.shadow_blades.up|fight_remains<30"
+            }
+          ]
+        }
+      },
+      "smoke_100m_hp": {
+        "effective_iterations": 50,
+        "dps_mean": 213638.64,
+        "ttk_mean_sec": 468.951,
+        "ttk_max_sec": 497.623
+      },
+      "parity_1iter_240s": {
+        "strategy": "research_community_fallback",
+        "trace_actions_aligned": 242,
+        "core_gcd": {
+          "total_core_gcd_casts": 222,
+          "phase4_decided": 179,
+          "phase4_abstain": 43,
+          "phase4_unresolved": 0,
+          "phase4_coverage_pct": 80.63,
+          "single_action_total": 168,
+          "single_action_exact_match": 168,
+          "single_action_rule_and_action_match": 168,
+          "single_action_exact_parity_pct": 100.0,
+          "single_action_rule_parity_pct": 100.0,
+          "candidate_set_total": 11,
+          "candidate_set_member_match": 11,
+          "candidate_set_rule_and_member_match": 11,
+          "candidate_set_parity_pct": 100.0,
+          "candidate_resolutions": {
+            "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET->shadowstrike": 6,
+            "GCD-035-DANCE-FULL-CP-PREP-EARLY->shadowstrike": 5
+          },
+          "overall_decided_parity_pct": 100.0,
+          "mismatch_count": 0,
+          "mismatch_categories": {},
+          "mismatches_sample": [],
+          "uncovered_reasons": {
+            "GAP-D1:dance_full_cp_no_art_edge4": 1,
+            "GAP-D2:dance_early_full_cp_no_art_sht<5": 3,
+            "GAP-O3:ordinary_full_cp_no_art_edge<4_after_builder": 31,
+            "UNCOV-04:ordinary_full_cp_art_far_from_secret(>=12s)": 8
+          },
+          "uncovered_actions": {
+            "backstab": 21,
+            "coup_de_grace": 2,
+            "eviscerate": 15,
+            "goremaws_bite": 3,
+            "secret_technique": 2
+          },
+          "uncovered_provenance": {
+            "community_fallback": 43
+          },
+          "simulator_state_notes": {
+            "pull_stealth_mapped_to_vanish_active": 1,
+            "simc_json_constant_buff_quirk_escalating_blade": 14
+          }
+        },
+        "cooldown_launch": {
+          "total_cooldown_casts": 17,
+          "from_derived_launch_hyp": 11,
+          "from_fallback": 6,
+          "derived_launch_verified": 11,
+          "derived_launch_parity_pct": 100.0,
+          "cd010_bundle_sync_gaps_ms": [
+            0,
+            0,
+            0
+          ],
+          "derived_launch_mismatches": []
+        }
+      }
+    },
+    "research_empirical_community_fallback": {
+      "profile_path": "research/rotation-apl/apls/research_empirical_community_fallback.simc",
+      "executable_apl_lines": 73,
+      "warnings_non_item": [],
+      "smoke_240s": {
+        "effective_iterations": 200,
+        "dps_mean": 231330.45,
+        "dps_std_dev": 7295.67,
+        "dps_ci95_half_width": 1011.13,
+        "attribution": {
+          "total_apl_rows_parsed": 64,
+          "folded_marker_rows_total": 0,
+          "folded_marker_rows_executed": 0,
+          "total_mean_core_gcd_casts": 223.36,
+          "total_mean_cooldown_casts": 19.93,
+          "total_mean_combat_casts": 243.29,
+          "core_gcd_by_provenance": {
+            "community_fallback": {
+              "mean_executions": 41.77,
+              "share_pct": 18.7
+            },
+            "empirical_log": {
+              "mean_executions": 181.59,
+              "share_pct": 81.3
+            }
+          },
+          "cooldown_by_provenance": {
+            "community_fallback": {
+              "mean_executions": 19.93,
+              "share_pct": 100.0
+            }
+          },
+          "all_casts_by_provenance": {
+            "community_fallback": {
+              "mean_executions": 61.7,
+              "share_pct": 25.36
+            },
+            "empirical_log": {
+              "mean_executions": 181.59,
+              "share_pct": 74.64
+            }
+          },
+          "realtime_semantic_refinement_tagged_gcd_casts": {
+            "mean_executions": 41.42,
+            "share_of_core_gcd_pct": 18.54
+          },
+          "candidate_set_resolved_gcd_casts": {
+            "mean_executions": 11.03,
+            "share_of_core_gcd_pct": 4.94
+          },
+          "by_rule_id": {
+            "GCD-010-EARLY-DANCE-SECRET": 7.6,
+            "GCD-015-ANY-DANCE-SECRET-READY": 0.81,
+            "GCD-020-DANCE-COUP-WITH-ART": 9.08,
+            "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 5.71,
+            "GCD-035-DANCE-FULL-CP-PREP-EARLY": 5.32,
+            "GCD-040-DANCE-SINGLE-EVIS-WITH-ART": 18.22,
+            "GCD-042-DANCE-SINGLE-EVIS-MID-LATE": 25.04,
+            "GCD-050-STEALTH-SINGLE-SHADOWSTRIKE": 28.96,
+            "GCD-055-ORDINARY-SINGLE-BACKSTAB": 52.83,
+            "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 14.43,
+            "GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS": 8.18,
+            "GCD-064-ORDINARY-FULL-CP-COUP-RECENT-SECRET": 2.58,
+            "GCD-065-ORDINARY-FULL-CP-EVIS-RECENT-SECRET": 2.83
+          },
+          "executed_lines": [
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 0,
+              "marker": "F",
+              "action": "secret_technique",
+              "mean_executions": 7.6,
+              "rule_id": "GCD-010-EARLY-DANCE-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement:secret_ready"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.shadow_dance.elapsed<=2.7&cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 1,
+              "marker": "G",
+              "action": "secret_technique",
+              "mean_executions": 0.81,
+              "rule_id": "GCD-015-ANY-DANCE-SECRET-READY",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement:secret_ready"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 2,
+              "marker": "H",
+              "action": "coup_de_grace",
+              "mean_executions": 9.08,
+              "rule_id": "GCD-020-DANCE-COUP-WITH-ART",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement:!secret_ready",
+                "known_mechanic:MECH-030"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack=4&!cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 3,
+              "marker": "I",
+              "action": "shadowstrike",
+              "mean_executions": 5.71,
+              "rule_id": "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "realtime_semantic_refinement_hypothesis:dance_remains>=2",
+                "candidate_resolution:st->shadowstrike"
+              ],
+              "candidate_resolution": "ST(active_enemies=1)->shadowstrike (Phase 7 resolution of frozen [shadowstrike, shuriken_storm] candidate_set; not an empirically ranked Phase 4 claim)",
+              "expr": "shadowstrike,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 5,
+              "marker": "K",
+              "action": "shadowstrike",
+              "mean_executions": 5.32,
+              "rule_id": "GCD-035-DANCE-FULL-CP-PREP-EARLY",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "shared_timing:dance_elapsed<3.0",
+                "candidate_resolution:st->shadowstrike"
+              ],
+              "candidate_resolution": "ST(active_enemies=1)->shadowstrike (Phase 7 resolution of frozen [shadowstrike, shuriken_storm] candidate_set; not an empirically ranked Phase 4 claim)",
+              "expr": "shadowstrike,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 7,
+              "marker": "M",
+              "action": "eviscerate",
+              "mean_executions": 18.22,
+              "rule_id": "GCD-040-DANCE-SINGLE-EVIS-WITH-ART",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1",
+                "realtime_semantic_refinement:!secret_ready"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack<4&active_enemies=1&!cooldown.secret_technique.ready"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 8,
+              "marker": "N",
+              "action": "eviscerate",
+              "mean_executions": 25.04,
+              "rule_id": "GCD-042-DANCE-SINGLE-EVIS-MID-LATE",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1",
+                "shared_timing:dance_elapsed>=3.0"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=3&active_enemies=1&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 10,
+              "marker": "P",
+              "action": "shadowstrike",
+              "mean_executions": 28.96,
+              "rule_id": "GCD-050-STEALTH-SINGLE-SHADOWSTRIKE",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1",
+                "known_mechanic:MECH-020"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadowstrike,if=combo_points<cp_max_spend&(buff.shadow_dance.up|(buff.vanish.up|buff.stealth.up|buff.shadowmeld.up))&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 11,
+              "marker": "Q",
+              "action": "backstab",
+              "mean_executions": 52.83,
+              "rule_id": "GCD-055-ORDINARY-SINGLE-BACKSTAB",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 13,
+              "marker": "S",
+              "action": "backstab",
+              "mean_executions": 14.43,
+              "rule_id": "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "low_confidence_ablation_toggle",
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack=4&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 14,
+              "marker": "T",
+              "action": "eviscerate",
+              "mean_executions": 8.18,
+              "rule_id": "GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack<4&((prev_gcd.1.eviscerate&(time-action.eviscerate.last_used)>0&(time-action.eviscerate.last_used)<=1.6)|(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)|(prev_gcd.1.black_powder&(time-action.black_powder.last_used)>0&(time-action.black_powder.last_used)<=1.6)|(prev_gcd.1.coup_de_grace&(time-action.coup_de_grace.last_used)>0&(time-action.coup_de_grace.last_used)<=1.6))&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 15,
+              "marker": "U",
+              "action": "coup_de_grace",
+              "mean_executions": 2.58,
+              "rule_id": "GCD-064-ORDINARY-FULL-CP-COUP-RECENT-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "shared_timing:secret_since_last<12.0",
+                "observability_upgrade:active_enemies=1",
+                "known_mechanic:MECH-030"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack=4&(time-action.secret_technique.last_used)<12&active_enemies=1"
+            },
+            {
+              "action_list": "p2_research_gcd",
+              "list_line_index": 16,
+              "marker": "V",
+              "action": "eviscerate",
+              "mean_executions": 2.83,
+              "rule_id": "GCD-065-ORDINARY-FULL-CP-EVIS-RECENT-SECRET",
+              "provenance": "empirical_log",
+              "sub_provenance": [
+                "shared_timing:secret_since_last<12.0",
+                "observability_upgrade:active_enemies=1"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack<4&(time-action.secret_technique.last_used)<12&active_enemies=1"
+            },
+            {
+              "action_list": "z_comm_build",
+              "list_line_index": 4,
+              "marker": "a",
+              "action": "backstab",
+              "mean_executions": 15.73,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_build"
+              ],
+              "candidate_resolution": null,
+              "expr": "backstab,if=variable.targets<2&!variable.stealth"
+            },
+            {
+              "action_list": "z_comm_cds",
+              "list_line_index": 0,
+              "marker": "b",
+              "action": "goremaws_bite",
+              "mean_executions": 3.06,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "goremaws_bite,if=buff.shadow_dance.up&!buff.ancient_arts.up|fight_remains<=14"
+            },
+            {
+              "action_list": "z_comm_cds",
+              "list_line_index": 1,
+              "marker": "c",
+              "action": "shadow_blades",
+              "mean_executions": 3.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_blades,if=variable.dance_condition&cooldown.shadow_dance.charges_fractional>=1+0.8*talent.deathstalkers_mark&(buff.ancient_arts.up|!talent.unseen_blade)|(fight_remains<=20|target.time_to_die.remains<=20)"
+            },
+            {
+              "action_list": "z_comm_cds",
+              "list_line_index": 2,
+              "marker": "d",
+              "action": "shadow_dance",
+              "mean_executions": 0.73,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=variable.dance_condition&talent.deathstalkers_mark&(variable.targets<=3&(buff.darkest_night.up|cooldown.secret_technique.ready&debuff.deathstalkers_mark.stack<=1)|variable.targets>3&debuff.deathstalkers_mark.stack>=2)&(cooldown.shadow_blades.remains>=35-cooldown.secret_technique.duration)|(fight_remains<=10|target.time_to_die-remains<=9)"
+            },
+            {
+              "action_list": "z_comm_cds",
+              "list_line_index": 3,
+              "marker": "e",
+              "action": "shadow_dance",
+              "mean_executions": 9.2,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=variable.dance_condition&talent.unseen_blade&(cooldown.secret_technique.ready&(cooldown.shadow_blades.remains>=25-cooldown.secret_technique.duration))|(fight_remains<=10|target.time_to_die-remains<=9)"
+            },
+            {
+              "action_list": "z_comm_cds",
+              "list_line_index": 4,
+              "marker": "f",
+              "action": "shadow_dance",
+              "mean_executions": 3.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_cds"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadow_dance,if=buff.shadow_blades.up&(talent.unseen_blade|variable.targets>=3)"
+            },
+            {
+              "action_list": "z_comm_entry",
+              "list_line_index": 5,
+              "marker": "n",
+              "action": "shadowstrike",
+              "mean_executions": 0.15,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_entry"
+              ],
+              "candidate_resolution": null,
+              "expr": "shadowstrike,if=variable.build_at_max_for_apex&variable.targets<=2&(buff.darkest_night.up|(talent.unseen_blade&buff.supercharge_1.up)|cooldown.secret_technique.ready)"
+            },
+            {
+              "action_list": "z_comm_finish",
+              "list_line_index": 0,
+              "marker": "v",
+              "action": "eviscerate",
+              "mean_executions": 1.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=buff.darkest_night.up|!buff.slice_and_dice.up"
+            },
+            {
+              "action_list": "z_comm_finish",
+              "list_line_index": 1,
+              "marker": "w",
+              "action": "secret_technique",
+              "mean_executions": 1.88,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=buff.shadow_dance.up"
+            },
+            {
+              "action_list": "z_comm_finish",
+              "list_line_index": 2,
+              "marker": "x",
+              "action": "secret_technique",
+              "mean_executions": 1.89,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "secret_technique,if=talent.unseen_blade&cooldown.secret_technique.duration<18&!cooldown.shadow_dance.ready"
+            },
+            {
+              "action_list": "z_comm_finish",
+              "list_line_index": 3,
+              "marker": "y",
+              "action": "coup_de_grace",
+              "mean_executions": 0.94,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "coup_de_grace,if=cooldown.secret_technique.remains>=3|buff.shadow_dance.up"
+            },
+            {
+              "action_list": "z_comm_finish",
+              "list_line_index": 6,
+              "marker": "|",
+              "action": "eviscerate",
+              "mean_executions": 17.12,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_finish"
+              ],
+              "candidate_resolution": null,
+              "expr": "eviscerate,if=cooldown.secret_technique.remains>=3&talent.unseen_blade|buff.shadow_dance.up|buff.shadow_blades.up|debuff.deathstalkers_mark.stack>1|debuff.deathstalkers_mark.stack=1&buff.shadow_techniques.stack>=5"
+            },
+            {
+              "action_list": "z_comm_item",
+              "list_line_index": 0,
+              "marker": "}",
+              "action": "potion",
+              "mean_executions": 1.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_item"
+              ],
+              "candidate_resolution": null,
+              "expr": "potion,if=buff.shadow_blades.up|fight_remains<30"
+            },
+            {
+              "action_list": "z_comm_item",
+              "list_line_index": 2,
+              "marker": "!",
+              "action": "use_items",
+              "mean_executions": 3.0,
+              "rule_id": null,
+              "provenance": "community_fallback",
+              "sub_provenance": [
+                "verbatim_rogue_subtlety:z_comm_item"
+              ],
+              "candidate_resolution": null,
+              "expr": "use_items,slots=trinket1,if=(variable.trinket_sync_slot=1&(buff.shadow_blades.up|fight_remains<=20)|(variable.trinket_sync_slot=2&(!trinket.2.cooldown.ready&cooldown.shadow_blades.remains>20))|!variable.trinket_sync_slot)"
+            }
+          ]
+        }
+      },
+      "smoke_100m_hp": {
+        "effective_iterations": 50,
+        "dps_mean": 220652.38,
+        "ttk_mean_sec": 453.81,
+        "ttk_max_sec": 471.091
+      },
+      "parity_1iter_240s": {
+        "strategy": "research_empirical_community_fallback",
+        "trace_actions_aligned": 245,
+        "core_gcd": {
+          "total_core_gcd_casts": 225,
+          "phase4_decided": 175,
+          "phase4_abstain": 50,
+          "phase4_unresolved": 0,
+          "phase4_coverage_pct": 77.78,
+          "single_action_total": 160,
+          "single_action_exact_match": 160,
+          "single_action_rule_and_action_match": 160,
+          "single_action_exact_parity_pct": 100.0,
+          "single_action_rule_parity_pct": 100.0,
+          "candidate_set_total": 15,
+          "candidate_set_member_match": 15,
+          "candidate_set_rule_and_member_match": 15,
+          "candidate_set_parity_pct": 100.0,
+          "candidate_resolutions": {
+            "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET->shadowstrike": 7,
+            "GCD-035-DANCE-FULL-CP-PREP-EARLY->shadowstrike": 8
+          },
+          "overall_decided_parity_pct": 100.0,
+          "mismatch_count": 0,
+          "mismatch_categories": {},
+          "mismatches_sample": [],
+          "uncovered_reasons": {
+            "GAP-D1:dance_full_cp_no_art_edge4": 2,
+            "GAP-D2:dance_early_full_cp_no_art_sht<5": 4,
+            "GAP-D3b:dance_after_secret_no_art_remains<2s": 1,
+            "GAP-O1:blades_active_outside_dance_full_cp": 3,
+            "GAP-O3:ordinary_full_cp_no_art_edge<4_after_builder": 33,
+            "UNCOV-04:ordinary_full_cp_art_far_from_secret(>=12s)": 7
+          },
+          "uncovered_actions": {
+            "backstab": 18,
+            "coup_de_grace": 4,
+            "eviscerate": 24,
+            "goremaws_bite": 3,
+            "secret_technique": 1
+          },
+          "uncovered_provenance": {
+            "community_fallback": 50
+          },
+          "simulator_state_notes": {
+            "pull_stealth_mapped_to_vanish_active": 1,
+            "simc_json_constant_buff_quirk_escalating_blade": 12
+          }
+        },
+        "cooldown_launch": {
+          "total_cooldown_casts": 20,
+          "from_derived_launch_hyp": 0,
+          "from_fallback": 20,
+          "derived_launch_verified": 0,
+          "derived_launch_parity_pct": 100.0,
+          "cd010_bundle_sync_gaps_ms": [],
+          "derived_launch_mismatches": []
+        }
+      }
+    }
+  },
+  "unguarded_fallback_energy_degradation_check": {
+    "strategy": "research_minimal_fallback_unguarded",
+    "trace_actions_aligned": 234,
+    "core_gcd": {
+      "total_core_gcd_casts": 219,
+      "phase4_decided": 187,
+      "phase4_abstain": 32,
+      "phase4_unresolved": 0,
+      "phase4_coverage_pct": 85.39,
+      "single_action_total": 176,
+      "single_action_exact_match": 176,
+      "single_action_rule_and_action_match": 176,
+      "single_action_exact_parity_pct": 100.0,
+      "single_action_rule_parity_pct": 100.0,
+      "candidate_set_total": 11,
+      "candidate_set_member_match": 9,
+      "candidate_set_rule_and_member_match": 9,
+      "candidate_set_parity_pct": 81.82,
+      "candidate_resolutions": {
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET->shadowstrike": 7,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY->shadowstrike": 2
+      },
+      "overall_decided_parity_pct": 98.93,
+      "mismatch_count": 2,
+      "mismatch_categories": {
+        "legal_degradation:insufficient_energy": 2
+      },
+      "mismatches_sample": [
+        {
+          "index": 104,
+          "time": 103.202,
+          "category": "legal_degradation:insufficient_energy",
+          "expected_rule": "GCD-035-DANCE-FULL-CP-PREP-EARLY",
+          "expected_candidates": [
+            "shadowstrike",
+            "shuriken_storm"
+          ],
+          "actual_action": "eviscerate",
+          "actual_list": "p3_fallback_min",
+          "actual_rule": null,
+          "state_brief": {
+            "cp": 7,
+            "energy": 36,
+            "dance_active": true,
+            "art_active": false,
+            "shadow_techniques_stacks": 5,
+            "dance_elapsed_ms": 1574,
+            "dance_remaining_ms": 5743,
+            "prior_action": "shadowstrike",
+            "prior_action_gap_ms": 1131
+          }
+        },
+        {
+          "index": 214,
+          "time": 219.7,
+          "category": "legal_degradation:insufficient_energy",
+          "expected_rule": "GCD-035-DANCE-FULL-CP-PREP-EARLY",
+          "expected_candidates": [
+            "shadowstrike",
+            "shuriken_storm"
+          ],
+          "actual_action": "coup_de_grace",
+          "actual_list": "p3_fallback_min",
+          "actual_rule": null,
+          "state_brief": {
+            "cp": 7,
+            "energy": 39,
+            "dance_active": true,
+            "art_active": false,
+            "shadow_techniques_stacks": 8,
+            "dance_elapsed_ms": 1600,
+            "dance_remaining_ms": 5717,
+            "prior_action": "shadowstrike",
+            "prior_action_gap_ms": 1181
+          }
+        }
+      ],
+      "uncovered_reasons": {
+        "GAP-D1:dance_full_cp_no_art_edge4": 1,
+        "GAP-D2:dance_early_full_cp_no_art_sht<5": 1,
+        "GAP-O3:ordinary_full_cp_no_art_edge<4_after_builder": 27,
+        "UNCOV-04:ordinary_full_cp_art_far_from_secret(>=12s)": 3
+      },
+      "uncovered_actions": {
+        "coup_de_grace": 1,
+        "eviscerate": 31
+      },
+      "uncovered_provenance": {
+        "minimal_fallback": 32
+      },
+      "simulator_state_notes": {
+        "pull_stealth_mapped_to_vanish_active": 1,
+        "simc_json_constant_buff_quirk_escalating_blade": 16
+      }
+    },
+    "cooldown_launch": {
+      "total_cooldown_casts": 13,
+      "from_derived_launch_hyp": 13,
+      "from_fallback": 0,
+      "derived_launch_verified": 13,
+      "derived_launch_parity_pct": 100.0,
+      "cd010_bundle_sync_gaps_ms": [
+        0,
+        0
+      ],
+      "derived_launch_mismatches": []
+    }
+  },
+  "marker_cap_86_audit": {
+    "total_executable_lines": 96,
+    "predicted_folded_lines_sep1": 10,
+    "observed_html_rows_sep1": 87,
+    "observed_folded_rows_sep1": 5,
+    "observed_folded_lists_sep1": [
+      "z_comm_finish",
+      "z_comm_item"
+    ],
+    "observed_folded_research_rows_sep1": 0,
+    "observed_json_dot_stats_sep1": [
+      "eviscerate__.",
+      "potion__."
+    ],
+    "observed_folded_rows_sep0": 0,
+    "observed_unique_markers_allocated_sep0": 49,
+    "html_per_line_counts_identical_sep1_vs_sep0": true,
+    "dps_sep1": 229612.9164,
+    "dps_sep0": 229612.9164,
+    "dps_exact_bit_match_sep1_vs_sep0": true
+  },
+  "phase8_ablation_toggle_smoke": [
+    {
+      "toggle_case": "full_cp_prep_off",
+      "overrides": {
+        "full_cp_prep": "off"
+      },
+      "executable_apl_lines": 31,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 186826.46,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 6.27,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.09,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 5.55,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 5.55,
+        "GCD-015-ANY-DANCE-SECRET-READY": 2.55,
+        "GCD-020-DANCE-COUP-WITH-ART": 3.0,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 0.0,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 0.0,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 19.27
+      }
+    },
+    {
+      "toggle_case": "full_cp_prep_after_secret_only",
+      "overrides": {
+        "full_cp_prep": "after_secret_only"
+      },
+      "executable_apl_lines": 33,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 186390.46,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 6.81,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.0,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 5.0,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 5.91,
+        "GCD-015-ANY-DANCE-SECRET-READY": 2.73,
+        "GCD-020-DANCE-COUP-WITH-ART": 6.09,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 5.36,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 0.0,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 19.09
+      }
+    },
+    {
+      "toggle_case": "full_cp_prep_always_prep",
+      "overrides": {
+        "full_cp_prep": "always_prep"
+      },
+      "executable_apl_lines": 33,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 192611.32,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 7.08,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.27,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 5.0,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 6.91,
+        "GCD-015-ANY-DANCE-SECRET-READY": 2.82,
+        "GCD-020-DANCE-COUP-WITH-ART": 9.45,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 38.09,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 0.0,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 13.64
+      }
+    },
+    {
+      "toggle_case": "secret_priority_below_coup",
+      "overrides": {
+        "secret_priority": "below_coup"
+      },
+      "executable_apl_lines": 35,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 187891.67,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 6.27,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.0,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 5.27,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 5.0,
+        "GCD-015-ANY-DANCE-SECRET-READY": 3.55,
+        "GCD-020-DANCE-COUP-WITH-ART": 7.64,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 7.36,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 7.09,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 18.45
+      }
+    },
+    {
+      "toggle_case": "secret_priority_early_only",
+      "overrides": {
+        "secret_priority": "early_only"
+      },
+      "executable_apl_lines": 34,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 187472.12,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 7.08,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.09,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 6.0,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 7.45,
+        "GCD-015-ANY-DANCE-SECRET-READY": 0.0,
+        "GCD-020-DANCE-COUP-WITH-ART": 6.36,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 6.45,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 6.36,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 15.09
+      }
+    },
+    {
+      "toggle_case": "secret_priority_off",
+      "overrides": {
+        "secret_priority": "off"
+      },
+      "executable_apl_lines": 33,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 155483.88,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 6.81,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.27,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 6.0,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 0.0,
+        "GCD-015-ANY-DANCE-SECRET-READY": 0.0,
+        "GCD-020-DANCE-COUP-WITH-ART": 0.0,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 0.0,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 9.0,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 14.73
+      }
+    },
+    {
+      "toggle_case": "double_dance_off",
+      "overrides": {
+        "double_dance": "off"
+      },
+      "executable_apl_lines": 34,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 178598.22,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 6.54,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 0.0,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 6.0,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 7.09,
+        "GCD-015-ANY-DANCE-SECRET-READY": 2.36,
+        "GCD-020-DANCE-COUP-WITH-ART": 7.55,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 8.0,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 3.36,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 16.27
+      }
+    },
+    {
+      "toggle_case": "double_dance_wait_full_cp",
+      "overrides": {
+        "double_dance": "wait_full_cp"
+      },
+      "executable_apl_lines": 35,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 193376.05,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 7.08,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.18,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 5.45,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 7.09,
+        "GCD-015-ANY-DANCE-SECRET-READY": 2.09,
+        "GCD-020-DANCE-COUP-WITH-ART": 8.18,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 7.64,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 4.73,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 16.64
+      }
+    },
+    {
+      "toggle_case": "gcd060_off",
+      "overrides": {
+        "gcd060": "off"
+      },
+      "executable_apl_lines": 34,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 65769.76,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 0.0,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 0.0,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 0.0,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 0.0,
+        "GCD-015-ANY-DANCE-SECRET-READY": 0.0,
+        "GCD-020-DANCE-COUP-WITH-ART": 0.0,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 0.0,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 0.0,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 0.0
+      }
+    },
+    {
+      "toggle_case": "launch_prepared_only",
+      "overrides": {
+        "launch_mode": "derived_prepared_only"
+      },
+      "executable_apl_lines": 34,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 172315.39,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 7.65,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.36,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 0.0,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 6.82,
+        "GCD-015-ANY-DANCE-SECRET-READY": 0.55,
+        "GCD-020-DANCE-COUP-WITH-ART": 7.27,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 6.09,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 2.64,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 22.0
+      }
+    },
+    {
+      "toggle_case": "launch_with_hyp040",
+      "overrides": {
+        "launch_mode": "derived_with_hyp040"
+      },
+      "executable_apl_lines": 36,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 186771.81,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 6.54,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.09,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 4.82,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.18,
+        "GCD-010-EARLY-DANCE-SECRET": 6.45,
+        "GCD-015-ANY-DANCE-SECRET-READY": 2.36,
+        "GCD-020-DANCE-COUP-WITH-ART": 7.64,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 7.0,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 5.0,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 17.55
+      }
+    },
+    {
+      "toggle_case": "realtime_secret_proxy_ablation",
+      "overrides": {
+        "realtime_secret_ready": false
+      },
+      "executable_apl_lines": 35,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 192800.08,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 6.81,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.18,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 5.45,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 8.0,
+        "GCD-015-ANY-DANCE-SECRET-READY": 0.55,
+        "GCD-020-DANCE-COUP-WITH-ART": 7.18,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 7.27,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 5.45,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 18.36
+      }
+    },
+    {
+      "toggle_case": "realtime_gcd030_elapsed_proxy_ablation",
+      "overrides": {
+        "realtime_gcd030_remains": false
+      },
+      "executable_apl_lines": 35,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 186723.2,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 6.81,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.09,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 4.45,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 7.18,
+        "GCD-015-ANY-DANCE-SECRET-READY": 1.45,
+        "GCD-020-DANCE-COUP-WITH-ART": 7.64,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 6.64,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 3.91,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 18.91
+      }
+    },
+    {
+      "toggle_case": "gcd030_candidate_shuriken_storm",
+      "overrides": {
+        "gcd030_candidate": "shuriken_storm",
+        "gcd035_candidate": "shuriken_storm"
+      },
+      "executable_apl_lines": 33,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 198484.81,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 7.65,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.36,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 5.0,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 7.0,
+        "GCD-015-ANY-DANCE-SECRET-READY": 2.45,
+        "GCD-020-DANCE-COUP-WITH-ART": 8.73,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 6.91,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 6.0,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 15.55
+      }
+    },
+    {
+      "toggle_case": "guard_fallback_off",
+      "overrides": {
+        "guard_fallback": false
+      },
+      "executable_apl_lines": 34,
+      "runtime_warnings": [],
+      "smoke_dps_10iter": 189085.21,
+      "key_rule_counts": {
+        "CD-010-MAJOR-BURST-SYNC-LAUNCH": 6.27,
+        "CD-020-MAJOR-SECOND-DANCE-BRIDGE": 2.0,
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED": 5.55,
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP": 0.0,
+        "GCD-010-EARLY-DANCE-SECRET": 6.45,
+        "GCD-015-ANY-DANCE-SECRET-READY": 2.09,
+        "GCD-020-DANCE-COUP-WITH-ART": 6.82,
+        "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET": 6.36,
+        "GCD-035-DANCE-FULL-CP-PREP-EARLY": 2.45,
+        "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4": 16.91
+      }
+    }
+  ]
+}

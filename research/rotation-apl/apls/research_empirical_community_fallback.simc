@@ -1,0 +1,189 @@
+# Phase 7 Rotation APL Strategy: research_empirical_community_fallback
+# Generated deterministically by research/rotation-apl/generate_apl.py
+# Frozen Policy: trickster-subtlety-rogue-gold-serpent v1.0.0 (SHA-256: 4f34c60a5e35208be3360fb9242fa7bd69d8da7f9d53e08f74602b7e58d2ffab)
+# SimC Target: SimulationCraft 1210-01 for World of Warcraft 12.1.7.71319 Live (commit 98b7c5e)
+# Config: fallback_mode=community, launch_mode=none, full_cp_prep=on, secret_priority=default, double_dance=derived, gcd060=on, realtime_secret_ready=True, realtime_gcd030_remains=True, guard_fallback=True
+# Executable APL Lines: 73 (SimC separate_stats_by_actions marker cap = 86)
+# Active Phase 4 Decision Rules (15): GCD-010-EARLY-DANCE-SECRET, GCD-015-ANY-DANCE-SECRET-READY, GCD-020-DANCE-COUP-WITH-ART, GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET, GCD-035-DANCE-FULL-CP-PREP-EARLY, GCD-040-DANCE-SINGLE-EVIS-WITH-ART, GCD-042-DANCE-SINGLE-EVIS-MID-LATE, GCD-045-DANCE-LATE-MULTI-FINISHER, GCD-050-STEALTH-SINGLE-SHADOWSTRIKE, GCD-055-ORDINARY-SINGLE-BACKSTAB, GCD-056-ORDINARY-MULTI-SHURIKEN-STORM, GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4, GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS, GCD-064-ORDINARY-FULL-CP-COUP-RECENT-SECRET, GCD-065-ORDINARY-FULL-CP-EVIS-RECENT-SECRET
+
+fight_style=Patchwerk
+desired_targets=1
+fixed_time=1
+max_time=240
+vary_combat_length=0
+iterations=201
+seed=20261206
+deterministic=1
+threads=1
+report_iteration_data=0.5
+report_details=1
+separate_stats_by_actions=1
+optimal_raid=1
+
+input=research/simc-feasibility/profiles/didada_base.simc
+
+# === Action List: precombat (6 lines) ===
+# [precombat][known_mechanic]
+actions.precombat=apply_poison
+# [precombat][known_mechanic]
+actions.precombat+=/snapshot_stats
+# [precombat][community_fallback]
+actions.precombat+=/variable,name=priority_rotation,value=priority_rotation
+# [precombat][community_fallback]
+actions.precombat+=/variable,name=trinket_sync_slot,value=1,if=trinket.1.has_use_buff&(!trinket.2.has_use_buff|trinket.1.cooldown.duration>=trinket.2.cooldown.duration)
+# [precombat][community_fallback]
+actions.precombat+=/variable,name=trinket_sync_slot,value=2,if=trinket.2.has_use_buff&(!trinket.1.has_use_buff|trinket.2.cooldown.duration>trinket.1.cooldown.duration)
+# [precombat][known_mechanic]
+actions.precombat+=/stealth
+
+# === Action List: default (9 lines) ===
+# [community_fallback] verbatim SimC default APL helper variable
+actions=variable,name=stealth,value=buff.shadow_dance.up|buff.stealth.up|buff.vanish.up
+# [community_fallback] verbatim SimC default APL helper variable
+actions+=/variable,name=targets,value=spell_targets.shuriken_storm
+# [community_fallback] verbatim SimC default APL helper variable
+actions+=/variable,name=racial_sync,value=(buff.shadow_blades.up&buff.shadow_dance.up)|fight_remains<20
+# [community_fallback] verbatim SimC default APL helper variable
+actions+=/variable,name=dance_condition,value=!variable.stealth&energy>=30&buff.slice_and_dice.up&(combo_points<=2&talent.deathstalkers_mark|combo_points>=6)
+# [community_fallback] verbatim SimC default APL helper variable
+actions+=/variable,name=build_at_max_for_apex,value=talent.ancient_arts_3&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5
+# [dispatch][known_mechanic] prevent fallback from hijacking research-covered states on low energy
+actions+=/variable,name=research_gcd_covered,value=(combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.shadow_dance.elapsed<=2.7&cooldown.secret_technique.ready)|(combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&cooldown.secret_technique.ready)|(combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack=4&!cooldown.secret_technique.ready)|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies=1)|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies>=2)|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies=1)|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies>=2)|(combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack<4&active_enemies=1&!cooldown.secret_technique.ready)|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=3&active_enemies=1&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6))|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=6.5&active_enemies>=2&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6))|(combo_points<cp_max_spend&(buff.shadow_dance.up|(buff.vanish.up|buff.stealth.up|buff.shadowmeld.up))&active_enemies=1)|(combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies=1)|(combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies>=2)|(combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack=4&active_enemies=1)|(combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack<4&((prev_gcd.1.eviscerate&(time-action.eviscerate.last_used)>0&(time-action.eviscerate.last_used)<=1.6)|(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)|(prev_gcd.1.black_powder&(time-action.black_powder.last_used)>0&(time-action.black_powder.last_used)<=1.6)|(prev_gcd.1.coup_de_grace&(time-action.coup_de_grace.last_used)>0&(time-action.coup_de_grace.last_used)<=1.6))&active_enemies=1)|(combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack=4&(time-action.secret_technique.last_used)<12&active_enemies=1)|(combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack<4&(time-action.secret_technique.last_used)<12&active_enemies=1)
+# [dispatch][known_mechanic] maintain stealth if out of combat
+actions+=/stealth
+# [dispatch] evaluate Phase 4 frozen empirical core_gcd rules
+actions+=/call_action_list,name=p2_research_gcd
+# [dispatch] intact SimC community APL fallback (offgcd_mode=always)
+actions+=/call_action_list,name=z_comm_entry,if=!variable.research_gcd_covered|gcd.remains>0
+
+# === Action List: p2_research_gcd (17 lines) ===
+# [GCD-010][empirical_log] early dance (<=2.7s) full CP + art -> secret_technique
+actions.p2_research_gcd=secret_technique,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.shadow_dance.elapsed<=2.7&cooldown.secret_technique.ready
+# [GCD-015][empirical_log] any dance stage full CP + art + secret ready -> secret_technique
+actions.p2_research_gcd+=/secret_technique,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&cooldown.secret_technique.ready
+# [GCD-020][empirical_log] dance full CP + art + 4-stack escalating_blade -> coup_de_grace
+actions.p2_research_gcd+=/coup_de_grace,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack=4&!cooldown.secret_technique.ready
+# [GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET][empirical_log + candidate_resolution:ST->shadowstrike] after secret (<=1.6s) full CP !art sht>=5 -> builder prep
+actions.p2_research_gcd+=/shadowstrike,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies=1
+# [GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET][empirical_log + candidate_resolution:MT->shuriken_storm] after secret (<=1.6s) full CP !art sht>=5 -> builder prep
+actions.p2_research_gcd+=/shuriken_storm,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies>=2
+# [GCD-035-DANCE-FULL-CP-PREP-EARLY][empirical_log + candidate_resolution:ST->shadowstrike] early dance (<3.0s, not after secret) full CP !art sht>=5 -> builder prep
+actions.p2_research_gcd+=/shadowstrike,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies=1
+# [GCD-035-DANCE-FULL-CP-PREP-EARLY][empirical_log + candidate_resolution:MT->shuriken_storm] early dance (<3.0s, not after secret) full CP !art sht>=5 -> builder prep
+actions.p2_research_gcd+=/shuriken_storm,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies>=2
+# [GCD-040][empirical_log] dance ST full CP + art + edge<4 + !secret -> eviscerate
+actions.p2_research_gcd+=/eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack<4&active_enemies=1&!cooldown.secret_technique.ready
+# [GCD-042][empirical_log] dance mid/late (>=3.0s) ST full CP !art edge<4 -> eviscerate
+actions.p2_research_gcd+=/eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=3&active_enemies=1&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)
+# [GCD-045][empirical_log + candidate_resolution:eviscerate] late dance (>=6.5s) MT finisher
+actions.p2_research_gcd+=/eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=6.5&active_enemies>=2&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)
+# [GCD-050][empirical_log] stealth/dance ST <7 CP -> shadowstrike
+actions.p2_research_gcd+=/shadowstrike,if=combo_points<cp_max_spend&(buff.shadow_dance.up|(buff.vanish.up|buff.stealth.up|buff.shadowmeld.up))&active_enemies=1
+# [GCD-055][empirical_log] ordinary ST <7 CP -> backstab
+actions.p2_research_gcd+=/backstab,if=combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies=1
+# [GCD-056][empirical_log] ordinary MT <7 CP -> shuriken_storm
+actions.p2_research_gcd+=/shuriken_storm,if=combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies>=2
+# [GCD-060][empirical_log:low_confidence] ordinary full CP !art 4-stack edge -> backstab
+actions.p2_research_gcd+=/backstab,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack=4&active_enemies=1
+# [GCD-062][empirical_log] ordinary full CP !art edge<4 chain after finisher -> eviscerate
+actions.p2_research_gcd+=/eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack<4&((prev_gcd.1.eviscerate&(time-action.eviscerate.last_used)>0&(time-action.eviscerate.last_used)<=1.6)|(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)|(prev_gcd.1.black_powder&(time-action.black_powder.last_used)>0&(time-action.black_powder.last_used)<=1.6)|(prev_gcd.1.coup_de_grace&(time-action.coup_de_grace.last_used)>0&(time-action.coup_de_grace.last_used)<=1.6))&active_enemies=1
+# [GCD-064][empirical_log] ordinary full CP + art + edge=4 + recent secret (<12s) -> coup_de_grace
+actions.p2_research_gcd+=/coup_de_grace,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack=4&(time-action.secret_technique.last_used)<12&active_enemies=1
+# [GCD-065][empirical_log] ordinary full CP + art + edge<4 + recent secret (<12s) -> eviscerate
+actions.p2_research_gcd+=/eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack<4&(time-action.secret_technique.last_used)<12&active_enemies=1
+
+# === Action List: z_comm_entry (9 lines) ===
+# [community_fallback][z_comm_entry] verbatim SimC default APL line
+actions.z_comm_entry=call_action_list,name=z_comm_race
+# [community_fallback][z_comm_entry] verbatim SimC default APL line
+actions.z_comm_entry+=/call_action_list,name=z_comm_item
+# [community_fallback][z_comm_entry] verbatim SimC default APL line
+actions.z_comm_entry+=/call_action_list,name=z_comm_cds
+# [community_fallback][z_comm_entry] verbatim SimC default APL line
+actions.z_comm_entry+=/shuriken_storm,if=variable.build_at_max_for_apex&variable.targets>=3&(buff.supercharge_1.up|cooldown.secret_technique.ready)
+# [community_fallback][z_comm_entry] verbatim SimC default APL line
+actions.z_comm_entry+=/gloomblade,if=variable.build_at_max_for_apex&variable.targets<=2&(buff.darkest_night.up|(talent.unseen_blade&buff.supercharge_1.up)|cooldown.secret_technique.ready)&buff.lingering_shadow.stack>=35
+# [community_fallback][z_comm_entry] verbatim SimC default APL line
+actions.z_comm_entry+=/shadowstrike,if=variable.build_at_max_for_apex&variable.targets<=2&(buff.darkest_night.up|(talent.unseen_blade&buff.supercharge_1.up)|cooldown.secret_technique.ready)
+# [community_fallback][z_comm_entry] verbatim SimC default APL line
+actions.z_comm_entry+=/call_action_list,name=z_comm_finish,if=combo_points>=cp_max_spend-!buff.darkest_night.up
+# [community_fallback][z_comm_entry] verbatim SimC default APL line
+actions.z_comm_entry+=/call_action_list,name=z_comm_build,if=variable.stealth|energy>60
+# [community_fallback][z_comm_entry] verbatim SimC default APL line
+actions.z_comm_entry+=/call_action_list,name=z_comm_fill,if=!variable.stealth
+
+# === Action List: z_comm_build (5 lines) ===
+# [community_fallback][z_comm_build] verbatim SimC default APL line
+actions.z_comm_build=shuriken_storm,if=buff.shadow_dance.up&buff.premeditation.up&(debuff.deathstalkers_mark.up|buff.darkest_night.up|!talent.deathstalkers_mark)
+# [community_fallback][z_comm_build] verbatim SimC default APL line
+actions.z_comm_build+=/shadowstrike,if=!debuff.deathstalkers_mark.up&talent.deathstalkers_mark&!buff.darkest_night.up|variable.targets<=2-set_bonus.midnight_season_2_2pc|variable.priority_rotation
+# [community_fallback][z_comm_build] verbatim SimC default APL line
+actions.z_comm_build+=/shuriken_storm,if=variable.targets>1
+# [community_fallback][z_comm_build] verbatim SimC default APL line
+actions.z_comm_build+=/gloomblade,if=variable.targets<2&!variable.stealth
+# [community_fallback][z_comm_build] verbatim SimC default APL line
+actions.z_comm_build+=/backstab,if=variable.targets<2&!variable.stealth
+
+# === Action List: z_comm_cds (7 lines) ===
+# [community_fallback][z_comm_cds] verbatim SimC default APL line
+actions.z_comm_cds=goremaws_bite,if=buff.shadow_dance.up&!buff.ancient_arts.up|fight_remains<=14
+# [community_fallback][z_comm_cds] verbatim SimC default APL line
+actions.z_comm_cds+=/shadow_blades,if=variable.dance_condition&cooldown.shadow_dance.charges_fractional>=1+0.8*talent.deathstalkers_mark&(buff.ancient_arts.up|!talent.unseen_blade)|(fight_remains<=20|target.time_to_die.remains<=20)
+# [community_fallback][z_comm_cds] verbatim SimC default APL line
+actions.z_comm_cds+=/shadow_dance,if=variable.dance_condition&talent.deathstalkers_mark&(variable.targets<=3&(buff.darkest_night.up|cooldown.secret_technique.ready&debuff.deathstalkers_mark.stack<=1)|variable.targets>3&debuff.deathstalkers_mark.stack>=2)&(cooldown.shadow_blades.remains>=35-cooldown.secret_technique.duration)|(fight_remains<=10|target.time_to_die-remains<=9)
+# [community_fallback][z_comm_cds] verbatim SimC default APL line
+actions.z_comm_cds+=/shadow_dance,if=variable.dance_condition&talent.unseen_blade&(cooldown.secret_technique.ready&(cooldown.shadow_blades.remains>=25-cooldown.secret_technique.duration))|(fight_remains<=10|target.time_to_die-remains<=9)
+# [community_fallback][z_comm_cds] verbatim SimC default APL line
+actions.z_comm_cds+=/shadow_dance,if=buff.shadow_blades.up&(talent.unseen_blade|variable.targets>=3)
+# [community_fallback][z_comm_cds] verbatim SimC default APL line
+actions.z_comm_cds+=/vanish,if=!variable.stealth&energy>=50&!buff.subterfuge.up&combo_points<=2
+# [community_fallback][z_comm_cds] verbatim SimC default APL line
+actions.z_comm_cds+=/shadowmeld,if=energy>=50&!variable.stealth&combo_points.deficit>=2
+
+# === Action List: z_comm_fill (4 lines) ===
+# [community_fallback][z_comm_fill] verbatim SimC default APL line
+actions.z_comm_fill=arcane_torrent,if=energy.deficit>=15+energy.regen
+# [community_fallback][z_comm_fill] verbatim SimC default APL line
+actions.z_comm_fill+=/arcane_pulse
+# [community_fallback][z_comm_fill] verbatim SimC default APL line
+actions.z_comm_fill+=/lights_judgment
+# [community_fallback][z_comm_fill] verbatim SimC default APL line
+actions.z_comm_fill+=/bag_of_tricks
+
+# === Action List: z_comm_finish (7 lines) ===
+# [community_fallback][z_comm_finish] verbatim SimC default APL line
+actions.z_comm_finish=eviscerate,if=buff.darkest_night.up|!buff.slice_and_dice.up
+# [community_fallback][z_comm_finish] verbatim SimC default APL line
+actions.z_comm_finish+=/secret_technique,if=buff.shadow_dance.up
+# [community_fallback][z_comm_finish] verbatim SimC default APL line
+actions.z_comm_finish+=/secret_technique,if=talent.unseen_blade&cooldown.secret_technique.duration<18&!cooldown.shadow_dance.ready
+# [community_fallback][z_comm_finish] verbatim SimC default APL line
+actions.z_comm_finish+=/coup_de_grace,if=cooldown.secret_technique.remains>=3|buff.shadow_dance.up
+# [community_fallback][z_comm_finish] verbatim SimC default APL line
+actions.z_comm_finish+=/black_powder,if=talent.unseen_blade&variable.targets>=(3-talent.potent_powder)&(cooldown.secret_technique.remains>=3|buff.shadow_dance.up|buff.shadow_blades.up)
+# [community_fallback][z_comm_finish] verbatim SimC default APL line
+actions.z_comm_finish+=/black_powder,if=talent.deathstalkers_mark&variable.targets>=2
+# [community_fallback][z_comm_finish] verbatim SimC default APL line
+actions.z_comm_finish+=/eviscerate,if=cooldown.secret_technique.remains>=3&talent.unseen_blade|buff.shadow_dance.up|buff.shadow_blades.up|debuff.deathstalkers_mark.stack>1|debuff.deathstalkers_mark.stack=1&buff.shadow_techniques.stack>=5
+
+# === Action List: z_comm_item (4 lines) ===
+# [community_fallback][z_comm_item] verbatim SimC default APL line
+actions.z_comm_item=potion,if=buff.shadow_blades.up|fight_remains<30
+# [community_fallback][z_comm_item] verbatim SimC default APL line
+actions.z_comm_item+=/use_item,name=algethar_puzzle_box,if=cooldown.shadow_blades.ready&cooldown.secret_technique.remains<=2&combo_points>=6
+# [community_fallback][z_comm_item] verbatim SimC default APL line
+actions.z_comm_item+=/use_items,slots=trinket1,if=(variable.trinket_sync_slot=1&(buff.shadow_blades.up|fight_remains<=20)|(variable.trinket_sync_slot=2&(!trinket.2.cooldown.ready&cooldown.shadow_blades.remains>20))|!variable.trinket_sync_slot)
+# [community_fallback][z_comm_item] verbatim SimC default APL line
+actions.z_comm_item+=/use_items,slots=trinket2,if=(variable.trinket_sync_slot=2&(buff.shadow_blades.up|fight_remains<=20)|(variable.trinket_sync_slot=1&(!trinket.1.cooldown.ready&cooldown.shadow_blades.remains>20))|!variable.trinket_sync_slot)
+
+# === Action List: z_comm_race (5 lines) ===
+# [community_fallback][z_comm_race] verbatim SimC default APL line
+actions.z_comm_race=blood_fury,if=variable.racial_sync
+# [community_fallback][z_comm_race] verbatim SimC default APL line
+actions.z_comm_race+=/berserking,if=variable.racial_sync
+# [community_fallback][z_comm_race] verbatim SimC default APL line
+actions.z_comm_race+=/fireblood,if=variable.racial_sync
+# [community_fallback][z_comm_race] verbatim SimC default APL line
+actions.z_comm_race+=/ancestral_call,if=buff.shadow_blades.up
+# [community_fallback][z_comm_race] verbatim SimC default APL line
+actions.z_comm_race+=/invoke_external_buff,name=power_infusion,if=variable.racial_sync

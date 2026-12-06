@@ -1,0 +1,103 @@
+# Phase 7 Rotation APL Strategy: research_minimal_fallback
+# Generated deterministically by research/rotation-apl/generate_apl.py
+# Frozen Policy: trickster-subtlety-rogue-gold-serpent v1.0.0 (SHA-256: 4f34c60a5e35208be3360fb9242fa7bd69d8da7f9d53e08f74602b7e58d2ffab)
+# SimC Target: SimulationCraft 1210-01 for World of Warcraft 12.1.7.71319 Live (commit 98b7c5e)
+# Config: fallback_mode=minimal, launch_mode=derived_all, full_cp_prep=on, secret_priority=default, double_dance=derived, gcd060=on, realtime_secret_ready=True, realtime_gcd030_remains=True, guard_fallback=True
+# Executable APL Lines: 35 (SimC separate_stats_by_actions marker cap = 86)
+# Active Phase 4 Decision Rules (19): CD-010-MAJOR-BURST-SYNC-LAUNCH, CD-020-MAJOR-SECOND-DANCE-BRIDGE, CD-030-SOLO-DANCE-SECRET-PREPARED, CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED, GCD-010-EARLY-DANCE-SECRET, GCD-015-ANY-DANCE-SECRET-READY, GCD-020-DANCE-COUP-WITH-ART, GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET, GCD-035-DANCE-FULL-CP-PREP-EARLY, GCD-040-DANCE-SINGLE-EVIS-WITH-ART, GCD-042-DANCE-SINGLE-EVIS-MID-LATE, GCD-045-DANCE-LATE-MULTI-FINISHER, GCD-050-STEALTH-SINGLE-SHADOWSTRIKE, GCD-055-ORDINARY-SINGLE-BACKSTAB, GCD-056-ORDINARY-MULTI-SHURIKEN-STORM, GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4, GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS, GCD-064-ORDINARY-FULL-CP-COUP-RECENT-SECRET, GCD-065-ORDINARY-FULL-CP-EVIS-RECENT-SECRET
+
+fight_style=Patchwerk
+desired_targets=1
+fixed_time=1
+max_time=240
+vary_combat_length=0
+iterations=201
+seed=20261206
+deterministic=1
+threads=1
+report_iteration_data=0.5
+report_details=1
+separate_stats_by_actions=1
+optimal_raid=1
+
+input=research/simc-feasibility/profiles/didada_base.simc
+
+# === Action List: precombat (3 lines) ===
+# [precombat][known_mechanic] baseline combat prep
+actions.precombat=apply_poison
+# [precombat][known_mechanic] baseline combat prep
+actions.precombat+=/snapshot_stats
+# [precombat][known_mechanic] baseline combat prep
+actions.precombat+=/stealth
+
+# === Action List: default (5 lines) ===
+# [dispatch][known_mechanic] prevent fallback from hijacking research-covered states on low energy
+actions=variable,name=research_gcd_covered,value=(combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.shadow_dance.elapsed<=2.7&cooldown.secret_technique.ready)|(combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&cooldown.secret_technique.ready)|(combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack=4&!cooldown.secret_technique.ready)|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies=1)|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies>=2)|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies=1)|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies>=2)|(combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack<4&active_enemies=1&!cooldown.secret_technique.ready)|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=3&active_enemies=1&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6))|(combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=6.5&active_enemies>=2&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6))|(combo_points<cp_max_spend&(buff.shadow_dance.up|(buff.vanish.up|buff.stealth.up|buff.shadowmeld.up))&active_enemies=1)|(combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies=1)|(combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies>=2)|(combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack=4&active_enemies=1)|(combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack<4&((prev_gcd.1.eviscerate&(time-action.eviscerate.last_used)>0&(time-action.eviscerate.last_used)<=1.6)|(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)|(prev_gcd.1.coup_de_grace&(time-action.coup_de_grace.last_used)>0&(time-action.coup_de_grace.last_used)<=1.6))&active_enemies=1)|(combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack=4&(time-action.secret_technique.last_used)<12&active_enemies=1)|(combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack<4&(time-action.secret_technique.last_used)<12&active_enemies=1)
+# [dispatch][known_mechanic] maintain stealth if out of combat
+actions+=/stealth
+# [dispatch] evaluate derived burst launch hypotheses first
+actions+=/call_action_list,name=p1_launch_hyp
+# [dispatch] evaluate Phase 4 frozen empirical core_gcd rules
+actions+=/call_action_list,name=p2_research_gcd
+# [dispatch] minimal anti-deadlock fallback only for research-uncovered states
+actions+=/call_action_list,name=p3_fallback_min,if=!variable.research_gcd_covered
+
+# === Action List: p1_launch_hyp (6 lines) ===
+# [CD-010][derived_launch_policy] major burst sync launch 1/3 (blades)
+actions.p1_launch_hyp=shadow_blades,if=!buff.shadow_blades.up&!buff.shadow_dance.up&cooldown.shadow_blades.ready&trinket.1.cooldown.ready&cooldown.secret_technique.ready&cooldown.shadow_dance.charges>=1&combo_points=cp_max_spend&buff.ancient_arts.up
+# [CD-010][derived_launch_policy] major burst sync launch 2/3 (trinket within 120ms)
+actions.p1_launch_hyp+=/use_item,slot=trinket1,if=buff.shadow_blades.up&buff.shadow_blades.elapsed<=0.12
+# [CD-010][derived_launch_policy] major burst sync launch 3/3 (dance 1 within 120ms)
+actions.p1_launch_hyp+=/shadow_dance,if=buff.shadow_blades.up&buff.shadow_blades.elapsed<=0.12&!buff.shadow_dance.up&cooldown.shadow_dance.charges>=1&combo_points=cp_max_spend&buff.ancient_arts.up
+# [CD-020][derived_launch_policy] second shadow dance bridge during shadow blades
+actions.p1_launch_hyp+=/shadow_dance,if=buff.shadow_blades.up&!buff.shadow_dance.up&cooldown.shadow_dance.charges>=1&buff.shadow_blades.elapsed>0.5&(time-action.shadow_dance.last_used)>=(buff.shadow_blades.elapsed-0.5)&(time-action.shadow_dance.last_used)<=(buff.shadow_blades.elapsed+0.5)
+# [CD-030][derived_launch_policy] solo shadow dance prepared (full CP + ancient_arts + secret ready)
+actions.p1_launch_hyp+=/shadow_dance,if=!buff.shadow_dance.up&!buff.shadow_blades.up&!cooldown.shadow_blades.ready&cooldown.shadow_dance.charges>=1&cooldown.secret_technique.ready&combo_points=cp_max_spend&buff.ancient_arts.up
+# [CD-035][derived_launch_policy] solo shadow dance low-CP premeditation branch
+actions.p1_launch_hyp+=/shadow_dance,if=!buff.shadow_dance.up&!buff.shadow_blades.up&!cooldown.shadow_blades.ready&cooldown.shadow_dance.charges>=1&cooldown.secret_technique.ready&combo_points<=2
+
+# === Action List: p2_research_gcd (17 lines) ===
+# [GCD-010][empirical_log] early dance (<=2.7s) full CP + art -> secret_technique
+actions.p2_research_gcd=secret_technique,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.shadow_dance.elapsed<=2.7&cooldown.secret_technique.ready
+# [GCD-015][empirical_log] any dance stage full CP + art + secret ready -> secret_technique
+actions.p2_research_gcd+=/secret_technique,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&cooldown.secret_technique.ready
+# [GCD-020][empirical_log] dance full CP + art + 4-stack escalating_blade -> coup_de_grace
+actions.p2_research_gcd+=/coup_de_grace,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack=4&!cooldown.secret_technique.ready
+# [GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET][empirical_log + candidate_resolution:ST->shadowstrike] after secret (<=1.6s) full CP !art sht>=5 -> builder prep
+actions.p2_research_gcd+=/shadowstrike,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies=1
+# [GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET][empirical_log + candidate_resolution:MT->shuriken_storm] after secret (<=1.6s) full CP !art sht>=5 -> builder prep
+actions.p2_research_gcd+=/shuriken_storm,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6&buff.shadow_dance.remains>=2&active_enemies>=2
+# [GCD-035-DANCE-FULL-CP-PREP-EARLY][empirical_log + candidate_resolution:ST->shadowstrike] early dance (<3.0s, not after secret) full CP !art sht>=5 -> builder prep
+actions.p2_research_gcd+=/shadowstrike,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies=1
+# [GCD-035-DANCE-FULL-CP-PREP-EARLY][empirical_log + candidate_resolution:MT->shuriken_storm] early dance (<3.0s, not after secret) full CP !art sht>=5 -> builder prep
+actions.p2_research_gcd+=/shuriken_storm,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5&buff.shadow_dance.elapsed<3&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)&active_enemies>=2
+# [GCD-040][empirical_log] dance ST full CP + art + edge<4 + !secret -> eviscerate
+actions.p2_research_gcd+=/eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&buff.ancient_arts.up&buff.escalating_blade.stack<4&active_enemies=1&!cooldown.secret_technique.ready
+# [GCD-042][empirical_log] dance mid/late (>=3.0s) ST full CP !art edge<4 -> eviscerate
+actions.p2_research_gcd+=/eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=3&active_enemies=1&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)
+# [GCD-045][empirical_log + candidate_resolution:eviscerate] late dance (>=6.5s) MT finisher
+actions.p2_research_gcd+=/eviscerate,if=combo_points=cp_max_spend&buff.shadow_dance.up&!buff.ancient_arts.up&buff.escalating_blade.stack<4&buff.shadow_dance.elapsed>=6.5&active_enemies>=2&!(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)
+# [GCD-050][empirical_log] stealth/dance ST <7 CP -> shadowstrike
+actions.p2_research_gcd+=/shadowstrike,if=combo_points<cp_max_spend&(buff.shadow_dance.up|(buff.vanish.up|buff.stealth.up|buff.shadowmeld.up))&active_enemies=1
+# [GCD-055][empirical_log] ordinary ST <7 CP -> backstab
+actions.p2_research_gcd+=/backstab,if=combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies=1
+# [GCD-056][empirical_log] ordinary MT <7 CP -> shuriken_storm
+actions.p2_research_gcd+=/shuriken_storm,if=combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&active_enemies>=2
+# [GCD-060][empirical_log:low_confidence] ordinary full CP !art 4-stack edge -> backstab
+actions.p2_research_gcd+=/backstab,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack=4&active_enemies=1
+# [GCD-062][empirical_log] ordinary full CP !art edge<4 chain after finisher -> eviscerate
+actions.p2_research_gcd+=/eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&!buff.ancient_arts.up&buff.escalating_blade.stack<4&((prev_gcd.1.eviscerate&(time-action.eviscerate.last_used)>0&(time-action.eviscerate.last_used)<=1.6)|(prev_gcd.1.secret_technique&(time-action.secret_technique.last_used)>0&(time-action.secret_technique.last_used)<=1.6)|(prev_gcd.1.coup_de_grace&(time-action.coup_de_grace.last_used)>0&(time-action.coup_de_grace.last_used)<=1.6))&active_enemies=1
+# [GCD-064][empirical_log] ordinary full CP + art + edge=4 + recent secret (<12s) -> coup_de_grace
+actions.p2_research_gcd+=/coup_de_grace,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack=4&(time-action.secret_technique.last_used)<12&active_enemies=1
+# [GCD-065][empirical_log] ordinary full CP + art + edge<4 + recent secret (<12s) -> eviscerate
+actions.p2_research_gcd+=/eviscerate,if=combo_points=cp_max_spend&!buff.shadow_dance.up&!buff.shadow_blades.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)&buff.ancient_arts.up&buff.escalating_blade.stack<4&(time-action.secret_technique.last_used)<12&active_enemies=1
+
+# === Action List: p3_fallback_min (4 lines) ===
+# [minimal_fallback] spend full CP on 4-stack coup_de_grace in uncovered states
+actions.p3_fallback_min=coup_de_grace,if=combo_points>=cp_max_spend&buff.escalating_blade.stack=4
+# [minimal_fallback] spend full CP on basic eviscerate in uncovered states
+actions.p3_fallback_min+=/eviscerate,if=combo_points>=cp_max_spend
+# [minimal_fallback] basic stealth builder in uncovered states (e.g. dance MT)
+actions.p3_fallback_min+=/shadowstrike,if=combo_points<cp_max_spend&(buff.shadow_dance.up|(buff.vanish.up|buff.stealth.up|buff.shadowmeld.up))
+# [minimal_fallback] basic non-stealth builder in uncovered states
+actions.p3_fallback_min+=/backstab,if=combo_points<cp_max_spend&!buff.shadow_dance.up&(!buff.vanish.up&!buff.stealth.up&!buff.shadowmeld.up)
