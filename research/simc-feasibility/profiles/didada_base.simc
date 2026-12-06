@@ -1,0 +1,53 @@
+# Sample-faithful Trickster Subtlety Rogue profile for Phase 6 feasibility audit
+# Source WCL sample: Didada (格瑞姆巴托), Report kbFvg7yYjaTh3zAr, Fight 8, Actor 34 (+24 Golden Serpent)
+# Reference files:
+#   - research/rotation-discovery/observability.md
+#   - research/rotation-discovery/mechanic-tables.json (build 12.1.5.70961)
+#   - Raw CombatantInfo: results/rotation-discovery/raw/kbFvg7yYjaTh3zAr-8-2-34/page-01.json#/data/reportData/report/combatant/data/0
+#
+# Notes on WCL -> SimC translation:
+#   - All 77 tree entries (32 class + 31 spec + 14 hero) map 1:1 from CombatantInfo.talentTree (entryID:rank).
+#     Entry 123370 (nodeID 99842) is the Hero Tree selection node (Trickster), handled implicitly by hero_talents.
+#   - Race is not present in CombatantInfo and no racial cast occurred in fight 8; set to night_elf as a neutral baseline
+#     (shadowmeld is excluded in custom smoke APL; default APL uses shadowmeld only outside stealth at <=5 CP).
+#   - Consumables match WCL combatant auras/casts except augmentation: WCL had Tidesworn Augment Rune (1295329), which is not
+#     registered in SimC engine/player/consumable.cpp (only void_touched / 1264426 is registered for Midnight).
+#   - Midnight S2 Omnium Core Rune talents are omitted here because CombatantInfo.talentTree does not record them
+#     (runtime buffs 1287665 / 1287771 appeared in WCL). Keep omnium_talents fixed/controlled in Phase 8 A/B runs.
+
+rogue="Didada_Sample_Subtlety"
+spec=subtlety
+level=90
+race=night_elf
+role=attack
+position=back
+
+# Exact WCL CombatantInfo talentTree (entry_id:rank)
+class_talents=112521:1/112523:1/112525:2/112572:1/112574:1/112575:1/112580:1/112583:1/112526:1/112630:1/112632:1/112633:1/112635:1/112636:1/112638:1/112639:1/112640:2/112642:1/112643:2/112644:1/112646:1/112650:1/112652:1/112654:1/112655:1/112657:1/117145:1/125615:1/136881:1/136882:1/112585:1/136883:1
+spec_talents=112578:1/112588:1/112591:1/112594:2/112592:1/112597:1/112598:1/112603:1/112604:1/112606:1/112609:1/112610:1/112611:1/112612:1/112614:1/112615:1/112618:1/112619:1/112620:2/112621:1/112623:1/112625:1/112628:1/112629:1/117168:1/117170:1/125619:1/137062:1/137063:2/137064:1/112586:1
+hero_talents=117708:1/117712:1/117713:1/117715:1/117718:1/117725:1/117730:1/117731:1/117734:1/117738:1/136021:1/136022:1/136023:1/117737:1
+
+# Exact WCL CombatantInfo gear (16 combat slots; Midnight S2 4pc setID=2064)
+head=,id=271510,enchant_id=8017,gem_id=240898,bonus_id=6652/13335/13696/13847/13848/13692/13698/1597/13695,ilevel=344
+neck=,id=268265,gem_id=240983/240898,bonus_id=6652/13668/13335/13848/13987,ilevel=344
+shoulders=,id=244572,enchant_id=8001,bonus_id=12214/13667/12497/13751/14001/8960/12384/8791/13836,ilevel=331
+chest=,id=271513,enchant_id=7987,bonus_id=6652/13335/14049/13690/13698/12854,ilevel=334
+waist=,id=268256,gem_id=240908,bonus_id=6652/13696/13662/13335/13848/13695,ilevel=344
+legs=,id=271509,enchant_id=8159,bonus_id=13335/41/13848/13693/13698/1597,ilevel=344
+feet=,id=244569,enchant_id=7963,bonus_id=12214/13667/12497/13751/14001/8960/12384/8791/13836,ilevel=331
+wrists=,id=272246,gem_id=240908,bonus_id=13696/13662/12854/13695,ilevel=334
+hands=,id=271511,enchant_id=8727,bonus_id=13335/13691/6652/13697/12854,ilevel=334
+finger1=,id=268249,enchant_id=7967,gem_id=240908,bonus_id=6652/13668/13335/12854,ilevel=334
+finger2=,id=281029,enchant_id=7967,gem_id=240908,bonus_id=42/13668/13334/12854,ilevel=334
+trinket1=,id=270175,bonus_id=6652/13335/13848,ilevel=344
+trinket2=,id=281215,bonus_id=6652/13334/12856,ilevel=341
+back=,id=268253,bonus_id=6652/13662/13335/13848,ilevel=344
+main_hand=,id=271093,enchant_id=8689,bonus_id=6652/13335/13848,ilevel=344
+off_hand=,id=275070,enchant_id=8689,bonus_id=6652/12856,ilevel=341
+
+# Consumables (matching Didada WCL except void_touched fallback for Tidesworn Augment Rune)
+potion=potion_of_recklessness_2
+flask=flask_of_the_magisters_2
+food=harandar_celebration
+augmentation=void_touched
+temporary_enchant=main_hand:thalassian_phoenix_oil_2/off_hand:thalassian_phoenix_oil_2

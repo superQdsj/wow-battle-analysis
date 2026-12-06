@@ -1,0 +1,51 @@
+# Benchmark 03: Minimal custom APL smoke test (pure technical verification of APL override & state expressions)
+# NOT Phase 7 rotation theory — intentionally minimal skeleton exercising required SimC expressions
+# and per-APL-rule JSON attribution (separate_stats_by_actions=1).
+# Run from repo root:
+#   simc research/simc-feasibility/profiles/03_custom_apl_smoke.simc \
+#     json2=results/simc-feasibility/03_custom_apl_smoke.json,full_states=1 \
+#     html=results/simc-feasibility/03_custom_apl_smoke.html \
+#     output=results/simc-feasibility/03_custom_apl_smoke.txt
+
+fight_style=Patchwerk
+desired_targets=1
+fixed_time=1
+max_time=240
+vary_combat_length=0
+iterations=201
+seed=20261206
+deterministic=1
+threads=1
+report_iteration_data=0.5
+report_details=1
+separate_stats_by_actions=1
+
+input=research/simc-feasibility/profiles/didada_base.simc
+
+actions.precombat=apply_poison
+actions.precombat+=/snapshot_stats
+actions.precombat+=/stealth
+
+# Technical probes exercising all required Subtlety state expressions (zero gameplay side effect)
+actions=variable,name=probe_cp,value=combo_points+cp_max_spend+effective_combo_points+combo_points.deficit
+actions+=/variable,name=probe_energy,value=energy+energy.max+energy.deficit+energy.regen
+actions+=/variable,name=probe_buffs,value=buff.shadow_dance.up+buff.shadow_dance.elapsed+buff.shadow_dance.remains+buff.shadow_techniques.stack+buff.ancient_arts.up+buff.ancient_arts.remains+buff.escalating_blade.stack+buff.silent_storm.up+buff.supercharge_1.up+buff.supercharge_2.up+buff.premeditation.up
+actions+=/variable,name=probe_cds,value=cooldown.secret_technique.ready+cooldown.secret_technique.remains+cooldown.secret_technique.duration+cooldown.shadow_dance.charges+cooldown.shadow_dance.charges_fractional+cooldown.shadow_dance.remains+cooldown.shadow_blades.ready+cooldown.shadow_blades.remains+trinket.1.cooldown.ready+trinket.1.cooldown.remains
+actions+=/variable,name=probe_context,value=prev_gcd.1.secret_technique+(time-action.secret_technique.last_used)+active_enemies+spell_targets.shuriken_storm+target.health.pct+target.time_to_die+time+fight_remains+set_bonus.midnight_season_2_2pc+set_bonus.midnight_season_2_4pc+stealthed.rogue
+
+# Minimal functional Subtlety smoke loop
+actions+=/use_item,slot=trinket1,if=buff.shadow_blades.up|fight_remains<=20
+actions+=/shadow_blades,if=combo_points>=6&cooldown.shadow_dance.charges>=1
+actions+=/shadow_dance,if=!stealthed.rogue&combo_points>=6&(cooldown.secret_technique.ready|buff.shadow_blades.up)
+actions+=/call_action_list,name=smoke_finisher,if=combo_points>=cp_max_spend
+actions+=/call_action_list,name=smoke_builder
+
+actions.smoke_finisher=secret_technique,if=buff.shadow_dance.up
+actions.smoke_finisher+=/coup_de_grace,if=buff.escalating_blade.stack>=4
+actions.smoke_finisher+=/black_powder,if=active_enemies>=3
+actions.smoke_finisher+=/eviscerate
+
+actions.smoke_builder=goremaws_bite,if=buff.shadow_dance.up&!buff.ancient_arts.up
+actions.smoke_builder+=/shuriken_storm,if=active_enemies>=2&buff.silent_storm.up
+actions.smoke_builder+=/shadowstrike,if=stealthed.rogue
+actions.smoke_builder+=/backstab

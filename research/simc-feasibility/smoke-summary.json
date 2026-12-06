@@ -1,0 +1,457 @@
+{
+  "simc": {
+    "version": "1210-01",
+    "report_version": "2.0.0",
+    "git_branch": "midnight",
+    "git_revision": "98b7c5e",
+    "build_date": "Dec  6 2026",
+    "no_networking": true,
+    "dbc_version_used": "Live",
+    "wow_version": "12.1.7.71319",
+    "live_dbc": {
+      "build_level": 71319,
+      "wow_version": "12.1.7.71319",
+      "hotfix_date": "2026-12-05",
+      "hotfix_build": 71319,
+      "hotfix_hash": "5a896343e4675b1721c8683a260812bd2301f9fa827b399cc0f3d59bb2f57286"
+    }
+  },
+  "profile": {
+    "name": "Didada_Sample_Subtlety",
+    "source_wcl": "kbFvg7yYjaTh3zAr#fight=8 (Didada, Actor 34, +24 Golden Serpent)",
+    "level": 90,
+    "race": "night_elf",
+    "specialization": "Subtlety Rogue",
+    "exported_talent_string": "CUQAAAAAAAAAAAAAAAAAAAAAAAgx2MAAAAAwsMGLTjxyYMDzYYmZmxMz2MmZsMmZmZmxgxMbDAAAADGDYMLGGYgZRL0iNMDYmBzMDA",
+    "buffed_stats": {
+      "agility": 2824.0,
+      "stamina": 47617.0,
+      "crit_rating": 1068.0,
+      "crit_pct": 35.22,
+      "haste_rating": 644.0,
+      "haste_pct": 19.26,
+      "mastery_rating": 1528.0,
+      "mastery_pct": 105.09,
+      "versatility_rating": 176.0,
+      "versatility_pct": 6.26,
+      "speed_rating": 69.0,
+      "leech_rating": 90.0,
+      "avoidance_rating": 167.0
+    },
+    "warnings": [
+      "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+      "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+    ]
+  },
+  "benchmarks": {
+    "01_default_fixed_time_240s": {
+      "profile": "research/simc-feasibility/profiles/01_default_fixed_time_240s.simc",
+      "seed_configured": 20261206,
+      "seed_final_iteration": 84217032845202533,
+      "iterations_requested": 501,
+      "fixed_time": true,
+      "max_time": 240.0,
+      "vary_combat_length": 0.0,
+      "dps": {
+        "count": 500,
+        "mean": 240452.92,
+        "median": 240195.52,
+        "std_dev": 7107.74,
+        "mean_std_dev": 317.87,
+        "ci95_half_width": 623.02,
+        "min": 219778.47,
+        "max": 262243.89
+      },
+      "dps_quantiles": {
+        "sample_count": 500,
+        "p05": 228700.03,
+        "p25": 235520.48,
+        "p50": 240336.26,
+        "p75": 245185.44,
+        "p95": 252483.05
+      },
+      "fight_length": {
+        "count": 500,
+        "mean": 240.0,
+        "min": 240.0,
+        "max": 240.0,
+        "median": 240.0,
+        "std_dev": 0.0,
+        "mean_std_dev": 0.0,
+        "ci95_half_width": 0.0
+      }
+    },
+    "02_default_fixed_100m_hp": {
+      "profile": "research/simc-feasibility/profiles/02_default_fixed_100m_hp.simc",
+      "seed_configured": 20261206,
+      "seed_final_iteration": 5223844087591197934,
+      "iterations_requested": 501,
+      "fixed_time": false,
+      "target_health": [
+        100000000
+      ],
+      "vary_combat_length": 0.0,
+      "dps": {
+        "count": 500,
+        "mean": 223834.14,
+        "median": 223303.42,
+        "std_dev": 6544.01,
+        "mean_std_dev": 292.66,
+        "ci95_half_width": 573.61,
+        "min": 205647.71,
+        "max": 245403.91
+      },
+      "dps_quantiles": {
+        "sample_count": 500,
+        "p05": 213758.77,
+        "p25": 220005.76,
+        "p50": 223333.31,
+        "p75": 228571.84,
+        "p95": 234296.22
+      },
+      "time_to_kill_sec": {
+        "count": 500,
+        "mean": 447.489,
+        "min": 407.597,
+        "max": 487.482,
+        "median": 448.043,
+        "std_dev": 13.05,
+        "mean_std_dev": 0.584,
+        "ci95_half_width": 1.144
+      },
+      "total_damage": {
+        "min": 100000050.8,
+        "mean": 100078151.2,
+        "max": 101634386.6
+      }
+    },
+    "03_custom_apl_smoke": {
+      "profile": "research/simc-feasibility/profiles/03_custom_apl_smoke.simc",
+      "seed_configured": 20261206,
+      "seed_final_iteration": 15165036240596237143,
+      "iterations_requested": 201,
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "dps": {
+        "count": 200,
+        "mean": 220152.81,
+        "median": 219853.71,
+        "std_dev": 6491.53,
+        "mean_std_dev": 459.02,
+        "ci95_half_width": 899.68,
+        "min": 204420.86,
+        "max": 244823.68
+      },
+      "dps_quantiles": {
+        "sample_count": 200,
+        "p05": 209937.63,
+        "p25": 215296.09,
+        "p50": 219892.81,
+        "p75": 224092.12,
+        "p95": 231129.77
+      },
+      "separate_action_stats": [
+        {
+          "name": "backstab__G",
+          "executes_mean": 83.81,
+          "damage_pct": 4.31
+        },
+        {
+          "name": "coup_de_grace__I",
+          "executes_mean": 14.19,
+          "damage_pct": 5.52
+        },
+        {
+          "name": "eviscerate__K",
+          "executes_mean": 84.48,
+          "damage_pct": 13.31
+        },
+        {
+          "name": "goremaws_bite__D",
+          "executes_mean": 5.01,
+          "damage_pct": 0.0
+        },
+        {
+          "name": "secret_technique__H",
+          "executes_mean": 12.68,
+          "damage_pct": 0.0
+        },
+        {
+          "name": "shadow_blades__9",
+          "executes_mean": 2.99,
+          "damage_pct": 0.0
+        },
+        {
+          "name": "shadow_dance__A",
+          "executes_mean": 13.0,
+          "damage_pct": 0.0
+        },
+        {
+          "name": "shadowstrike__F",
+          "executes_mean": 34.47,
+          "damage_pct": 5.23
+        },
+        {
+          "name": "stealth__2",
+          "executes_mean": 1.0,
+          "damage_pct": 0.0
+        }
+      ],
+      "html_apl_legend": [
+        {
+          "action_list": "smoke_builder",
+          "marker": "G",
+          "mean_count": 83.82,
+          "condition": ""
+        },
+        {
+          "action_list": "smoke_finisher",
+          "marker": "I",
+          "mean_count": 14.18,
+          "condition": "if_expr: buff.escalating_blade.stack>=4"
+        },
+        {
+          "action_list": "smoke_finisher",
+          "marker": "K",
+          "mean_count": 84.47,
+          "condition": ""
+        },
+        {
+          "action_list": "smoke_builder",
+          "marker": "D",
+          "mean_count": 5.01,
+          "condition": "if_expr: buff.shadow_dance.up&!buff.ancient_arts.up"
+        },
+        {
+          "action_list": "smoke_finisher",
+          "marker": "H",
+          "mean_count": 12.68,
+          "condition": "if_expr: buff.shadow_dance.up"
+        },
+        {
+          "action_list": "default",
+          "marker": "9",
+          "mean_count": 2.99,
+          "condition": "if_expr: combo_points>=6&cooldown.shadow_dance.charges>=1"
+        },
+        {
+          "action_list": "smoke_builder",
+          "marker": "F",
+          "mean_count": 34.46,
+          "condition": "if_expr: stealthed.rogue"
+        },
+        {
+          "action_list": "default",
+          "marker": "A",
+          "mean_count": 13.0,
+          "condition": "if_expr: !stealthed.rogue&combo_points>=6&(cooldown.secret_technique.ready|buff.shadow_blades.up)"
+        }
+      ]
+    },
+    "04_trace_1iter_seed": {
+      "profile": "research/simc-feasibility/profiles/04_trace_1iter_seed.simc",
+      "seed_configured": 20261206,
+      "seed_final_iteration": 11623708504511320624,
+      "max_time": 180.0,
+      "log_lines": 10488,
+      "dps": 243073.67,
+      "mechanisms_audit": {
+        "max_combo_points_cap": 7,
+        "max_combo_points_observed": 7,
+        "shadow_dance": {
+          "count": 10,
+          "min_actual_duration_sec": 7.317,
+          "max_actual_duration_sec": 8.202,
+          "min_gap_sec": 9.2,
+          "first_three_windows": [
+            {
+              "start": 4.0,
+              "end": 12.088,
+              "initial_duration": 7.317,
+              "actual_duration": 8.088
+            },
+            {
+              "start": 13.2,
+              "end": 21.288,
+              "initial_duration": 8.088,
+              "actual_duration": 8.088
+            },
+            {
+              "start": 32.4,
+              "end": 40.602,
+              "initial_duration": 8.202,
+              "actual_duration": 8.202
+            }
+          ]
+        },
+        "secret_technique": {
+          "cast_count": 10,
+          "bloodlust_cooldowns_sec": [
+            14.513,
+            14.513,
+            13.365
+          ],
+          "non_bloodlust_cooldowns_sec": [
+            18.866,
+            18.866,
+            18.866,
+            18.866,
+            18.866,
+            17.554,
+            17.375
+          ]
+        },
+        "shadow_techniques": {
+          "gain_events": 286,
+          "max_stacks_observed": 14,
+          "shadowcraft_plus2_jumps": 104
+        },
+        "ancient_arts": {
+          "buff_gains": 32,
+          "buff_consumes_or_expires": 32,
+          "combo_points_refunded": 219.0,
+          "refund_triggers": 32,
+          "shadow_clone_triggers": 72
+        },
+        "coup_de_grace": {
+          "escalating_blade_4stack_events": 11,
+          "coup_de_grace_casts": 11,
+          "relentless_strikes_energy_refunds": [
+            48.0,
+            48.0,
+            48.17,
+            35.0,
+            37.73
+          ]
+        },
+        "silent_storm_events": 14,
+        "supercharger": {
+          "supercharge_1_gains": 10,
+          "supercharge_2_gains": 10
+        },
+        "shadow_blades": {
+          "activations": 2,
+          "observed_durations_sec": [
+            16.0,
+            16.0
+          ]
+        },
+        "trinkets": {
+          "voracious_heart_of_ulatek_uses": 2,
+          "devour_morsel_hits": 16,
+          "devoured_strength_max_stacks": 9,
+          "twisted_horrors_tendril_pull_stacks": 3,
+          "twisted_horrors_tendril_max_stacks": 8
+        },
+        "midnight_s2_tier_set": {
+          "2pc_active": true,
+          "4pc_active": true
+        },
+        "action_source_attribution": {
+          "json_action_sequence_len": 189,
+          "html_combat_sequence_len": 189,
+          "html_attributed_combat_len": 189,
+          "html_apl_legend_rules": 15,
+          "json_separate_action_stats_count": 16,
+          "sample_attributed_casts": [
+            {
+              "time": "0:00.000",
+              "marker": "M",
+              "action": "shadowstrike",
+              "note": "",
+              "action_list": "build"
+            },
+            {
+              "time": "0:01.000",
+              "marker": "b",
+              "action": "eviscerate",
+              "note": "",
+              "action_list": "finish"
+            },
+            {
+              "time": "0:02.000",
+              "marker": "V",
+              "action": "vanish",
+              "note": "",
+              "action_list": "cds"
+            },
+            {
+              "time": "0:02.000",
+              "marker": "M",
+              "action": "shadowstrike",
+              "note": "",
+              "action_list": "build"
+            },
+            {
+              "time": "0:03.000",
+              "marker": "P",
+              "action": "backstab",
+              "note": "",
+              "action_list": "build"
+            },
+            {
+              "time": "0:04.000",
+              "marker": "R",
+              "action": "shadow_blades",
+              "note": "",
+              "action_list": "cds"
+            },
+            {
+              "time": "0:04.000",
+              "marker": "i",
+              "action": "potion",
+              "note": "",
+              "action_list": "item"
+            },
+            {
+              "time": "0:04.000",
+              "marker": "k",
+              "action": "use_items",
+              "note": "",
+              "action_list": "item"
+            }
+          ]
+        }
+      }
+    },
+    "05_determinism_check": {
+      "runs": {
+        "threads1_det1_a": {
+          "count": 100,
+          "mean": 240281.1263503628,
+          "std_dev": 7405.951550499234
+        },
+        "threads1_det1_b": {
+          "count": 100,
+          "mean": 240281.1263503628,
+          "std_dev": 7405.951550499234
+        },
+        "threads4_det0_a": {
+          "count": 100,
+          "mean": 240397.53804231118,
+          "std_dev": 6550.44103549379
+        },
+        "threads4_det0_b": {
+          "count": 100,
+          "mean": 240397.53804231118,
+          "std_dev": 6550.44103549379
+        },
+        "threads4_det1_a": {
+          "count": 97,
+          "mean": 239805.56581142123,
+          "std_dev": 6562.486898737253
+        },
+        "threads4_det1_b": {
+          "count": 97,
+          "mean": 239805.56581142123,
+          "std_dev": 6562.486898737253
+        }
+      },
+      "threads1_det1_exact_match": true,
+      "threads4_det0_exact_match": true,
+      "threads4_det1_abs_diff": 0.0
+    }
+  }
+}
