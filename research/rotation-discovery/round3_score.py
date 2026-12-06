@@ -125,11 +125,15 @@ def single_sample(pull):
             mark(f"A.{phase}.major{bool(row['blades'])}.builder", not finisher)
             mark(f"A.{phase}.target.{row['target_context']}.builder", not finisher)
             mark(f"A.{phase}.stack_ge7{(row['stacks'] or 0) >= 7}.builder", not finisher)
-            mark(f"A.{phase}.energy_cap{row['energy'] == row['energy_cap']}.builder", not finisher)
+            at_energy_cap = (None if row["energy"] is None or row["energy_cap"] is None
+                             else row["energy"] == row["energy_cap"])
+            if at_energy_cap is not None:
+                mark(f"A.{phase}.energy_cap{at_energy_cap}.builder", not finisher)
             if phase != "unknown":
                 predict_builder = phase in ("after-secret", "early")
                 mark("A.phase_rule", predict_builder == (not finisher), (ref,))
-            mark("A.energy_rule", (row["energy"] == row["energy_cap"]) == (not finisher))
+            if at_energy_cap is not None:
+                mark("A.energy_rule", at_energy_cap == (not finisher))
             if not {ARTS, 196911, 441786}.intersection(row["ties"]):
                 mark(f"A.sensitivity.{phase}.builder", not finisher)
             if phase == "after-secret" and not finisher:
