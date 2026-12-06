@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+from hashlib import sha256
 import json
 import sys
 import unittest
@@ -45,12 +46,16 @@ from policy_adapter import (  # noqa: E402
     SHADOW_BLADES,
     SHADOW_DANCE,
     SHADOWSTRIKE,
+    SHURIKEN_STORM,
     CallablePolicyAdapter,
     Decision,
     MockStage5APolicy,
     StateFingerprintPolicy,
+    build_phase4_policy_adapter,
+    causal_state_to_phase4_state,
 )
 from replay import (  # noqa: E402
+    _classify_mode_a,
     evaluate_cast_aligned,
     evaluate_time_stepped,
 )
@@ -859,25 +864,321 @@ class AntiLeakageTests(unittest.TestCase):
                 assert_metadata_only_query(bad_query)
 
         self.assertTrue(HOLDOUT_MANIFEST.is_file())
-        manifest = json.loads(HOLDOUT_MANIFEST.read_bytes())
+        manifest_bytes = HOLDOUT_MANIFEST.read_bytes()
+        self.assertEqual(
+            sha256(manifest_bytes).hexdigest(),
+            "3408ce022c12e7356229d587f0192a7913556be4e6fb8a9a72bd97da70f27fc2",
+            "Frozen Stage 5A holdout-manifest.json was unexpectedly modified!",
+        )
+        manifest = json.loads(manifest_bytes)
         self.assertEqual(manifest["stage"], "5A-frozen-metadata-only")
         self.assertFalse(manifest["event_streams_read_during_freeze"])
         samples = manifest["samples"]
-        self.assertGreaterEqual(len(samples), 12)
+        self.assertEqual(len(samples), 16)
 
         prior, prior_counts = load_prior_samples()
         self.assertEqual(prior_counts["total_prior"], 59)
         dedup = verify_deduplication(samples, prior)
         self.assertTrue(dedup["zero_overlap_passed"], f"Holdout overlaps detected: {dedup['overlaps']}")
 
+        policy_path = paths.REPO_ROOT / "research" / "rotation-policy" / "policy.json"
+        phase4_frozen = (
+            policy_path.is_file() and json.loads(policy_path.read_bytes()).get("freeze_status") == "frozen"
+        )
+
         for row in samples:
             self.assertIn(row["key"], (23, 24))
             self.assertTrue("2026-11-15" <= row["date_utc"] <= "2026-12-06", row)
             self.assertEqual((row["game_version"], row["log_version"]), (1, 17))
-            self.assertFalse(
-                stage5b_cache_dir(row, RAW_DIR).exists(),
-                f"Stage 5A anti-leakage violation: raw event cache exists for holdout sample {row['code']}",
-            )
+            if not phase4_frozen:
+                self.assertFalse(
+                    stage5b_cache_dir(row, RAW_DIR).exists(),
+                    f"Stage 5A anti-leakage violation: raw event cache exists before Phase 4 freeze for {row['code']}",
+                )
+
+    def test_phase4_freeze_metadata_and_sha256(self) -> None:
+        """Verify Gate 1 frozen Phase 4 v1.0.0 metadata, hashes, and default rule counts."""
+        adapter = build_phase4_policy_adapter()
+        meta = adapter.policy_metadata
+        self.assertEqual(meta["policy_id"], "trickster-subtlety-rogue-gold-serpent")
+        self.assertEqual(meta["policy_version"], "1.0.0")
+        self.assertEqual(meta["freeze_status"], "frozen")
+        self.assertEqual(
+            meta["policy_json_sha256"],
+            "4f34c60a5e35208be3360fb9242fa7bd69d8da7f9d53e08f74602b7e58d2ffab",
+        )
+        self.assertEqual(
+            meta["engine_py_sha256"],
+            "5a7e205819752db6f36f5d6f0ba69dbba6feb83cf584888b4f0fbeb64262c6db",
+        )
+        self.assertTrue(meta["default_frozen_baseline"])
+        self.assertEqual(meta["observation_mode"], "log_proxy")
+        self.assertEqual(len(meta["enabled_core_gcd_rules"]), 15)
+        self.assertEqual(meta["enabled_cooldown_launch_rules"], [])
+        self.assertFalse(adapter.supports_timing_decisions)
+
+    def test_phase4_abstain_unresolved_inversion_and_reason_preservation(self) -> None:
+        """Gate 1 semantic mapping:
+        - Phase 4 `unresolved` (missing state) -> Phase 5A `abstain` (insufficient_state)
+        - Phase 4 `abstain` (theory uncovered / out-of-scope build) -> Phase 5A `unresolved` (theory_uncovered)
+        - Preserve original `abstain_reason`; NEVER misclassify theory_uncovered as insufficient_state.
+        """
+        adapter = build_phase4_policy_adapter()
+
+        # 1. Missing core CP -> Phase 4 unresolved(missing_core_state) -> Phase 5A abstain
+        state_no_cp = {
+            "cp": None,
+            "cp_cap": 7,
+            "dance": 0,
+            "blades": 0,
+            "art": 0,
+            "edge": 2,
+            "vanish": False,
+            "target_context": "boss",
+            "observability": {"build_matched": True, "prior_action_confirmed_none": True},
+        }
+        dec_no_cp = adapter.decide_action(state_no_cp)
+        self.assertEqual(dec_no_cp.decision_kind, "abstain")
+        self.assertEqual(dec_no_cp.reason, "missing_core_state")
+        self.assertEqual(dec_no_cp.metadata["phase4_status"], "unresolved")
+        self.assertEqual(dec_no_cp.metadata["phase4_abstain_reason"], "missing_core_state")
+        ev_no_cp = _classify_mode_a(dec_no_cp, BACKSTAB, state_no_cp)
+        self.assertEqual(ev_no_cp["unpredictable_kind"], "insufficient_state")
+        self.assertEqual(ev_no_cp["subreason"], "missing_core_state")
+
+        # 2. Missing required state blocking higher-priority rule -> Phase 4 unresolved(missing_required_state) -> abstain
+        state_req = {
+            "cp": 7,
+            "cp_cap": 7,
+            "dance": 1,
+            "blades": 0,
+            "art": 1,
+            "edge": 4,
+            "vanish": False,
+            "dance_age_ms": 1000,
+            "secret_age_ms": None,
+            "target_context": "boss",
+            "observability": {"build_matched": True, "prior_action_confirmed_none": True},
+        }
+        dec_req = adapter.decide_action(state_req)
+        self.assertEqual(dec_req.decision_kind, "abstain")
+        self.assertEqual(dec_req.reason, "missing_required_state")
+        self.assertEqual(dec_req.metadata["phase4_status"], "unresolved")
+        self.assertEqual(dec_req.metadata["phase4_abstain_reason"], "missing_required_state")
+        self.assertIn("secret_since_last_ms", dec_req.metadata["phase4_missing_fields"])
+        ev_req = _classify_mode_a(dec_req, SECRET, state_req)
+        self.assertEqual(ev_req["unpredictable_kind"], "insufficient_state")
+        self.assertEqual(ev_req["subreason"], "missing_required_state")
+
+        # 3. Theory uncovered (UNCOV-04: ordinary full CP + art + secret_age>=12s), even when unrelated
+        #    fields (edge=None, target_context="unknown", downtime_unobservable=True) are missing/unknown!
+        #    MUST map to Phase 5A `unresolved` AND classify as `theory_uncovered` (NEVER `insufficient_state`!).
+        state_uncov = {
+            "cp": 7,
+            "cp_cap": 7,
+            "dance": 0,
+            "blades": 0,
+            "art": 1,
+            "edge": None,
+            "vanish": False,
+            "secret_age_ms": 20_000,
+            "target_context": "unknown",
+            "observability": {
+                "build_matched": True,
+                "prior_action_confirmed_none": True,
+                "downtime_unobservable": True,
+            },
+        }
+        dec_uncov = adapter.decide_action(state_uncov)
+        self.assertEqual(dec_uncov.decision_kind, "unresolved")
+        self.assertEqual(dec_uncov.reason, "uncovered_state")
+        self.assertEqual(dec_uncov.metadata["phase4_status"], "abstain")
+        self.assertEqual(dec_uncov.metadata["phase4_abstain_reason"], "uncovered_state")
+        ev_uncov = _classify_mode_a(dec_uncov, EVISCERATE, state_uncov)
+        self.assertEqual(ev_uncov["unpredictable_kind"], "theory_uncovered")
+        self.assertEqual(ev_uncov["subreason"], "uncovered_state")
+
+        # 4. Out-of-scope build guard (MECH-010) -> Phase 4 abstain(out_of_scope_build) -> Phase 5A unresolved,
+        #    preserving `out_of_scope_build` distinctly from `uncovered_state`!
+        state_oob = {
+            "cp": None,
+            "cp_cap": 6,
+            "dance": None,
+            "art": None,
+            "edge": None,
+            "target_context": "unknown",
+            "observability": {"build_matched": False, "prior_action_confirmed_none": False},
+        }
+        dec_oob = adapter.decide_action(state_oob)
+        self.assertEqual(dec_oob.decision_kind, "unresolved")
+        self.assertEqual(dec_oob.rule_id, "MECH-010-BUILD-SCOPE-GUARD")
+        self.assertEqual(dec_oob.reason, "out_of_scope_build")
+        self.assertEqual(dec_oob.metadata["phase4_abstain_reason"], "out_of_scope_build")
+        ev_oob = _classify_mode_a(dec_oob, BACKSTAB, state_oob)
+        self.assertEqual(ev_oob["unpredictable_kind"], "theory_uncovered")
+        self.assertEqual(ev_oob["subreason"], "out_of_scope_build")
+
+        # 5. Exact single_action (GCD-010) vs candidate_set (GCD-030) granularity separation
+        state_secret = {
+            "cp": 7,
+            "cp_cap": 7,
+            "dance": 1,
+            "blades": 0,
+            "art": 1,
+            "edge": 4,
+            "vanish": False,
+            "dance_age_ms": 1200,
+            "secret_age_ms": 20_000,
+            "target_context": "boss",
+            "observability": {"build_matched": True, "prior_action_confirmed_none": True},
+        }
+        dec_secret = adapter.decide_action(state_secret)
+        self.assertEqual(dec_secret.decision_kind, "cast")
+        self.assertEqual(dec_secret.granularity, "exact_spell")
+        self.assertEqual(dec_secret.action, SECRET)
+        self.assertEqual(dec_secret.rule_id, "GCD-010-EARLY-DANCE-SECRET")
+
+        state_prep = {
+            "cp": 7,
+            "cp_cap": 7,
+            "dance": 1,
+            "blades": 1,
+            "art": 0,
+            "stacks": 8,
+            "edge": 2,
+            "vanish": False,
+            "dance_age_ms": 1100,
+            "secret_age_ms": 1000,
+            "prior_action": SECRET,
+            "prior_gap_ms": 1000,
+            "target_context": "boss",
+            "observability": {"build_matched": True, "prior_action_confirmed_none": False},
+        }
+        dec_prep = adapter.decide_action(state_prep)
+        self.assertEqual(dec_prep.decision_kind, "cast")
+        self.assertEqual(dec_prep.granularity, "candidate_set")
+        self.assertIsNone(dec_prep.action)
+        self.assertEqual(dec_prep.candidate_actions, (SHADOWSTRIKE, SHURIKEN_STORM))
+        self.assertEqual(dec_prep.action_category, "builder")
+        self.assertEqual(dec_prep.rule_id, "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET")
+
+    def test_phase4_prior_action_none_vs_unknown_semantics(self) -> None:
+        """prior_action=None becomes 'none' ONLY when confirmed absent; missing log keeps None (unknown)."""
+        adapter = build_phase4_policy_adapter()
+        base_state = {
+            "cp": 7,
+            "cp_cap": 7,
+            "dance": 1,
+            "blades": 0,
+            "art": 0,
+            "stacks": 3,
+            "edge": 2,
+            "vanish": False,
+            "dance_age_ms": 3500,
+            "secret_age_ms": 5000,
+            "target_context": "boss",
+            "prior_action": None,
+            "prior_gap_ms": None,
+        }
+
+        # Case 1: Confirmed no prior core action -> prior_action="none" -> GCD-042 fires Eviscerate
+        confirmed_state = {**base_state, "observability": {"build_matched": True, "prior_action_confirmed_none": True}}
+        p4_confirmed = causal_state_to_phase4_state(confirmed_state)
+        self.assertEqual(p4_confirmed["prior_action"], "none")
+        dec_confirmed = adapter.decide_action(confirmed_state)
+        self.assertEqual(dec_confirmed.decision_kind, "cast")
+        self.assertEqual(dec_confirmed.action, EVISCERATE)
+        self.assertEqual(dec_confirmed.rule_id, "GCD-042-DANCE-SINGLE-EVIS-MID-LATE")
+
+        # Case 2: Unknown prior action (missing/unverified casts log) -> prior_action=None -> blocked as abstain!
+        unknown_state = {**base_state, "observability": {"build_matched": True, "prior_action_confirmed_none": False}}
+        p4_unknown = causal_state_to_phase4_state(unknown_state)
+        self.assertIsNone(p4_unknown["prior_action"])
+        dec_unknown = adapter.decide_action(unknown_state)
+        self.assertEqual(dec_unknown.decision_kind, "abstain")
+        self.assertEqual(dec_unknown.reason, "missing_required_state")
+        self.assertIn("prior_action", dec_unknown.metadata["phase4_missing_fields"])
+
+        # Case 3: Omitted confirmation flag defaults safely to unknown (None)
+        omitted_state = {**base_state, "observability": {"build_matched": True}}
+        self.assertIsNone(causal_state_to_phase4_state(omitted_state)["prior_action"])
+
+        # Case 4: Verify CausalTimeline sets prior_action_confirmed_none accurately
+        sample, streams = _synthetic_pull()
+        streams_empty_casts = {**streams, "casts": []}
+        tl_complete = CausalTimeline(sample, streams_empty_casts)
+        st_complete, _, _ = tl_complete.state_at(10_500, mode="time_stepped")
+        self.assertIsNone(st_complete["prior_action"])
+        self.assertTrue(st_complete["observability"]["prior_action_confirmed_none"])
+
+        streams_missing_casts = {k: v for k, v in streams.items() if k != "casts"}
+        tl_missing = CausalTimeline(sample, streams_missing_casts)
+        st_missing, _, _ = tl_missing.state_at(10_500, mode="time_stepped")
+        self.assertIsNone(st_missing["prior_action"])
+        self.assertFalse(st_missing["observability"]["prior_action_confirmed_none"])
+
+    def test_phase4_mode_b_default_timing_undefined_and_no_core_gcd_fallback(self) -> None:
+        """Default frozen Phase 4 has NO active timing rules: Mode B must report theory_timing_undefined,
+        never treat core_gcd action selection as timing casts, and never emit explicit wait."""
+        sample, streams = _synthetic_pull()
+        tl = CausalTimeline(sample, streams)
+        adapter = build_phase4_policy_adapter()
+
+        # Verify on a state where decide_action returns cast (GCD-010/055), decide_timing STILL returns unresolved!
+        st_cast, _, _ = tl.state_at(11_500, mode="cast_aligned")
+        st_cast["vanish"] = False
+        self.assertEqual(adapter.decide_action(st_cast).decision_kind, "cast")
+        timing_dec = adapter.decide_timing(st_cast)
+        self.assertEqual(timing_dec.decision_kind, "unresolved")
+        self.assertEqual(timing_dec.reason, "theory_timing_undefined")
+        self.assertEqual(timing_dec.metadata["phase4_abstain_reason"], "uncovered_state")
+
+        for strategy in ("gcd-aligned", "fixed-grid"):
+            res = evaluate_time_stepped(tl, adapter, step_strategy=strategy, gcd_ms=1000, match_window_ms=1000)
+            self.assertFalse(res["methodology_disclosures"]["policy_supports_timing_decisions"])
+            wl = res["window_level"]
+            total = wl["all_ticks"]["total_ticks"]
+            self.assertGreater(total, 0)
+            self.assertEqual(wl["theory_timing_undefined"]["total_ticks"], total)
+            self.assertEqual(wl["all_ticks"]["explicit_wait"]["predicted_waits"], 0)
+            self.assertEqual(res["event_level_one_to_one"]["gcd_core"]["predicted_cast_ticks"], 0)
+            self.assertEqual(res["event_level_one_to_one"]["off_gcd_burst"]["predicted_cast_ticks"], 0)
+
+        # Independent hypothesis probe (CD-010..HYP-040 enabled): in log_proxy mode, missing realtime
+        # cooldown fields MUST cause `abstain` -> `unverifiable_state`, NEVER fabricated burst casts!
+        hyp_adapter = build_phase4_policy_adapter(include_hypotheses=True)
+        self.assertTrue(hyp_adapter.supports_timing_decisions)
+        res_hyp = evaluate_time_stepped(tl, hyp_adapter, step_strategy="fixed-grid", gcd_ms=1000, match_window_ms=1000)
+        self.assertEqual(res_hyp["event_level_one_to_one"]["off_gcd_burst"]["predicted_cast_ticks"], 0)
+        self.assertGreater(res_hyp["window_level"]["unverifiable_state"]["total_ticks"], 0)
+
+    def test_phase4_anti_leakage_future_mutation_invariance(self) -> None:
+        """Frozen Phase 4 adapter must have 0 drift under aggressive future mutations in Mode A & Mode B."""
+        sample, streams = _synthetic_pull()
+        adapter = build_phase4_policy_adapter()
+
+        base_a = evaluate_cast_aligned(CausalTimeline(sample, streams), adapter)["records"]
+        for cutoff in (10_500, 12_600, 16_000):
+            mutated = _mutate_future(streams, cutoff, sample["actor"], sample["boss"], sample["fight"])
+            mut_a = evaluate_cast_aligned(CausalTimeline(sample, mutated), adapter)["records"]
+            b_pre = [r for r in base_a if r["timestamp"] <= cutoff]
+            m_pre = [r for r in mut_a if r["timestamp"] <= cutoff]
+            self.assertEqual(len(b_pre), len(m_pre))
+            for b, m in zip(b_pre, m_pre, strict=True):
+                self.assertEqual(b["input_state"], m["input_state"])
+                self.assertEqual(b["prediction"], m["prediction"])
+
+        for strategy in ("gcd-aligned", "fixed-grid"):
+            base_b = evaluate_time_stepped(CausalTimeline(sample, streams), adapter, step_strategy=strategy)["records"]
+            for cutoff in (11_000, 14_000):
+                mutated = _mutate_future(streams, cutoff, sample["actor"], sample["boss"], sample["fight"])
+                mut_b = evaluate_time_stepped(CausalTimeline(sample, mutated), adapter, step_strategy=strategy)["records"]
+                b_pre = [r for r in base_b if r["timestamp"] <= cutoff]
+                m_pre = [r for r in mut_b if r["timestamp"] <= cutoff]
+                self.assertEqual([r["timestamp"] for r in b_pre], [r["timestamp"] for r in m_pre])
+                for b, m in zip(b_pre, m_pre, strict=True):
+                    self.assertEqual(b["input_state"], m["input_state"])
+                    self.assertEqual(b["prediction"], m["prediction"])
 
 
 if __name__ == "__main__":

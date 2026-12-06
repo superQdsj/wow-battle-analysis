@@ -14,8 +14,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from hashlib import sha256
+import importlib.util
 import json
-from typing import Any, Callable, Protocol
+from pathlib import Path
+from typing import Any, Callable, Iterable, Protocol
 
 # Core Subtlety Rogue spell IDs (constants for typing/mock/metrics only)
 BACKSTAB = 53
@@ -298,11 +300,17 @@ class CallablePolicyAdapter:
         name: str,
         action_fn: Callable[[dict[str, Any]], Decision | dict[str, Any] | None],
         timing_fn: Callable[[dict[str, Any]], Decision | dict[str, Any] | None] | None = None,
+        *,
+        supports_timing_decisions: bool | None = None,
+        policy_metadata: dict[str, Any] | None = None,
     ) -> None:
         self.name = name
         self._action_fn = action_fn
         self._timing_fn = timing_fn
-        self.supports_timing_decisions = timing_fn is not None
+        self.supports_timing_decisions = (
+            supports_timing_decisions if supports_timing_decisions is not None else (timing_fn is not None)
+        )
+        self.policy_metadata: dict[str, Any] = dict(policy_metadata or {})
 
     def decide_action(self, state: dict[str, Any]) -> Decision:
         return coerce_decision(self._action_fn(state))
@@ -505,3 +513,293 @@ class StateFingerprintPolicy:
 
     def decide_timing(self, state: dict[str, Any]) -> Decision:
         return self._decide(state)
+
+
+PHASE4_FAMILY_TO_CATEGORY: dict[str, str] = {
+    "builder": "builder",
+    "finisher": "finisher",
+    "cooldown": "burst_opener",
+    "trinket": "burst_opener",
+}
+
+
+def causal_state_to_phase4_state(state: dict[str, Any]) -> dict[str, Any]:
+    """Convert a strictly causal Phase 5A state into a Phase 4 CombatState (log_proxy).
+
+    Semantics enforced by Gate 1 interface audit:
+    - Never coerce unobserved tri-state auras (`None`) into `False` or `0`.
+    - Convert `prior_action=None` to `"none"` ONLY when the causal timeline confirms
+      no prior core action occurred (`observability["prior_action_confirmed_none"] is True`).
+      If `prior_action` is `None` due to missing/unverified logs, preserve `None` (unknown).
+    - Always enforce `observation_mode="log_proxy"` so Phase 4 never reads realtime fields.
+    """
+    obs = state.get("observability") or {}
+
+    prior_raw = state.get("prior_action")
+    if prior_raw is not None:
+        prior_action: Any = prior_raw
+    elif obs.get("prior_action_confirmed_none") is True:
+        prior_action = "none"
+    else:
+        prior_action = None
+
+    def _tri_bool(val: Any) -> bool | None:
+        if val is None:
+            return None
+        return bool(val)
+
+    return {
+        "cp": state.get("cp"),
+        "cp_cap": state.get("cp_cap"),
+        "energy": state.get("energy"),
+        "energy_cap": state.get("energy_cap"),
+        "dance_active": _tri_bool(state.get("dance")),
+        "blades_active": _tri_bool(state.get("blades")),
+        "art_active": _tri_bool(state.get("art")),
+        "shadow_techniques_stacks": state.get("stacks"),
+        "escalating_blade_stacks": state.get("edge"),
+        "silent_storm_active": _tri_bool(state.get("silent")),
+        "premeditation_active": _tri_bool(state.get("pre")),
+        "vanish_active": state.get("vanish"),  # already tri-state bool | None
+        "dance_elapsed_ms": state.get("dance_age_ms"),
+        "secret_since_last_ms": state.get("secret_age_ms"),
+        "dance_since_last_ms": state.get("dance_age_ms"),
+        "blades_since_last_ms": state.get("blades_age_ms"),
+        "goremaw_since_last_ms": state.get("gore_age_ms"),
+        "target_context": state.get("target_context"),
+        "prior_action": prior_action,
+        "prior_action_gap_ms": state.get("prior_gap_ms"),
+        "prior_refill_cp": state.get("prior_refill_observed"),
+        "build_matched": obs.get("build_matched"),
+        "observation_mode": "log_proxy",
+    }
+
+
+def phase4_decision_to_replay_decision(p4_decision: Any, *, for_timing: bool = False) -> Decision:
+    """Translate a Phase 4 Decision into a Phase 5A Decision without losing semantics.
+
+    Gate 1 terminology inversion (MUST be preserved):
+    - Phase 4 `status == "unresolved"` (missing state / constraint violation)
+      -> Phase 5A `decision_kind == "abstain"` (insufficient state / blocked).
+    - Phase 4 `status == "abstain"` (theory uncovered / out-of-scope build)
+      -> Phase 5A `decision_kind == "unresolved"` (theory has no rule).
+    - Original `abstain_reason` is ALWAYS preserved in both `reason` and `metadata`.
+    - Neither `abstain` nor `unresolved` is ever turned into `wait`.
+    """
+    status = p4_decision.status
+    abstain_reason = p4_decision.abstain_reason
+    meta = {
+        "phase4_status": status,
+        "phase4_scope": p4_decision.scope,
+        "phase4_decision_type": p4_decision.decision_type,
+        "phase4_abstain_reason": abstain_reason,
+        "phase4_confidence": p4_decision.confidence,
+        "phase4_reason_detail": p4_decision.reason,
+        "phase4_missing_fields": list(p4_decision.missing_fields),
+        "phase4_blocked_rules": list(p4_decision.blocked_rules),
+        "phase4_used_proxies": list(p4_decision.used_proxies),
+        "phase4_warnings": list(p4_decision.warnings),
+        "phase4_observation_mode": p4_decision.observation_mode,
+        "phase4_policy_version": p4_decision.policy_version,
+        "authoritative_three_valued_logic": True,
+    }
+
+    if status == "decided":
+        category = PHASE4_FAMILY_TO_CATEGORY.get(p4_decision.action_family)
+        if p4_decision.decision_type == "single_action":
+            return Decision(
+                decision_kind="cast",
+                action=p4_decision.spell_id,
+                rule_id=p4_decision.rule_id,
+                rule_source=p4_decision.source_type or "phase4",
+                reason=p4_decision.reason,
+                action_category=category,
+                metadata=meta,
+            )
+        if p4_decision.decision_type == "candidate_set":
+            cand_ids = tuple(int(c["spell_id"]) for c in p4_decision.candidates if c.get("spell_id") is not None)
+            return Decision(
+                decision_kind="cast",
+                action=None,
+                candidate_actions=cand_ids,
+                rule_id=p4_decision.rule_id,
+                rule_source=p4_decision.source_type or "phase4",
+                reason=p4_decision.reason,
+                action_category=category,
+                metadata=meta,
+            )
+        if p4_decision.decision_type == "launch_bundle":
+            bundle_ids = tuple(int(sid) for sid in p4_decision.spell_ids)
+            return Decision(
+                decision_kind="cast",
+                action=None,
+                candidate_actions=bundle_ids,
+                rule_id=p4_decision.rule_id,
+                rule_source=p4_decision.source_type or "phase4",
+                reason=p4_decision.reason,
+                action_category=category or "burst_opener",
+                metadata=meta,
+            )
+        raise ValueError(f"Unsupported Phase 4 decided decision_type: {p4_decision.decision_type!r}")
+
+    if status == "unresolved":
+        # Phase 4 unresolved (missing_core_state / missing_required_state / mechanic_constraint_violation)
+        # -> Phase 5A abstain (insufficient state / constraint blocked).
+        return Decision(
+            decision_kind="abstain",
+            rule_id=p4_decision.rule_id,
+            rule_source=p4_decision.source_type or "phase4_unresolved",
+            reason=abstain_reason or "missing_required_state",
+            metadata=meta,
+        )
+
+    if status == "abstain":
+        # Phase 4 abstain (uncovered_state / out_of_scope_build)
+        # -> Phase 5A unresolved (theory does not cover this state or build is out of scope).
+        if for_timing and abstain_reason == "uncovered_state":
+            mapped_reason = "theory_timing_undefined"
+        else:
+            mapped_reason = abstain_reason or "uncovered_state"
+        return Decision(
+            decision_kind="unresolved",
+            rule_id=p4_decision.rule_id,
+            rule_source=p4_decision.source_type or "phase4_abstain",
+            reason=mapped_reason,
+            metadata=meta,
+        )
+
+    raise ValueError(f"Unsupported Phase 4 decision status: {status!r}")
+
+
+def _load_phase4_engine_module(policy_dir: Path):
+    engine_path = policy_dir / "engine.py"
+    if not engine_path.is_file():
+        raise FileNotFoundError(f"Phase 4 engine not found at {engine_path}")
+    spec = importlib.util.spec_from_file_location("_phase4_rotation_policy_engine", engine_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load Phase 4 engine spec from {engine_path}")
+    module = importlib.util.module_from_spec(spec)
+    # Register in sys.modules before exec so dataclass/type resolution works cleanly on Python 3.10+.
+    import sys
+
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def build_phase4_policy_adapter(
+    policy_dir: Path | None = None,
+    *,
+    include_hypotheses: bool = False,
+    enable_rules: Iterable[str] | None = None,
+    disable_rules: Iterable[str] | None = None,
+    require_frozen: bool = True,
+) -> CallablePolicyAdapter:
+    """Wrap Phase 4's frozen PolicyEngine into CallablePolicyAdapter for Stage 5B.
+
+    - Mode A (`decide_action`) calls `engine.decide(state, scope="core_gcd", mode="log_proxy")`.
+    - Mode B (`decide_timing`) calls `engine.decide(state, scope="cooldown_launch", mode="log_proxy")`
+      and NEVER treats `core_gcd` action-selection rules as active cast-timing decisions,
+      nor interprets `uncovered_state` as `wait`.
+    """
+    base_dir = (
+        Path(policy_dir)
+        if policy_dir is not None
+        else Path(__file__).resolve().parent.parent / "rotation-policy"
+    )
+    policy_path = base_dir / "policy.json"
+    engine_path = base_dir / "engine.py"
+    module = _load_phase4_engine_module(base_dir)
+    engine = module.PolicyEngine.from_file(policy_path)
+
+    freeze_status = engine.policy.get("freeze_status")
+    if require_frozen and freeze_status != "frozen":
+        raise RuntimeError(
+            f"Refusing to run Stage 5B with non-frozen Phase 4 policy (freeze_status={freeze_status!r})"
+        )
+
+    enable_list = list(enable_rules or ())
+    disable_list = list(disable_rules or ())
+    # Validate rule toggles eagerly so invalid rule IDs fail fast before replay starts.
+    engine._resolve_rule_toggles(enable_list, disable_list)
+
+    enabled_core_rules: list[str] = []
+    enabled_timing_rules: list[str] = []
+    for rule in engine.list_rules(rule_kind="decision"):
+        rid = rule["rule_id"]
+        if rid in disable_list:
+            continue
+        is_enabled = (
+            rid in enable_list
+            or rule.get("enabled_by_default", True)
+            or (include_hypotheses and rule["source_type"] == "unverified_hypothesis")
+        )
+        if not is_enabled:
+            continue
+        if rule["scope"] == "core_gcd":
+            enabled_core_rules.append(rid)
+        elif rule["scope"] == "cooldown_launch":
+            enabled_timing_rules.append(rid)
+
+    policy_sha = sha256(policy_path.read_bytes()).hexdigest()
+    engine_sha = sha256(engine_path.read_bytes()).hexdigest()
+
+    suffix_parts: list[str] = []
+    if include_hypotheses:
+        suffix_parts.append("hypotheses")
+    if enable_list:
+        suffix_parts.append("enable=" + ",".join(sorted(enable_list)))
+    if disable_list:
+        suffix_parts.append("disable=" + ",".join(sorted(disable_list)))
+    name_suffix = ("+" + "+".join(suffix_parts)) if suffix_parts else ""
+    adapter_name = f"phase4-{engine.policy['policy_id']}@{engine.version}{name_suffix}"
+
+    def action_fn(state: dict[str, Any]) -> Decision:
+        p4_state = causal_state_to_phase4_state(state)
+        p4_dec = engine.decide(
+            p4_state,
+            scope="core_gcd",
+            mode="log_proxy",
+            include_hypotheses=include_hypotheses,
+            enable_rules=enable_list,
+            disable_rules=disable_list,
+        )
+        return phase4_decision_to_replay_decision(p4_dec, for_timing=False)
+
+    def timing_fn(state: dict[str, Any]) -> Decision:
+        p4_state = causal_state_to_phase4_state(state)
+        p4_dec = engine.decide(
+            p4_state,
+            scope="cooldown_launch",
+            mode="log_proxy",
+            include_hypotheses=include_hypotheses,
+            enable_rules=enable_list,
+            disable_rules=disable_list,
+        )
+        return phase4_decision_to_replay_decision(p4_dec, for_timing=True)
+
+    metadata = {
+        "policy_id": engine.policy["policy_id"],
+        "policy_version": engine.version,
+        "freeze_status": freeze_status,
+        "frozen_at_utc": engine.policy.get("frozen_at_utc"),
+        "frozen_from_commit": engine.policy.get("frozen_from_commit"),
+        "policy_json_sha256": policy_sha,
+        "engine_py_sha256": engine_sha,
+        "observation_mode": "log_proxy",
+        "include_hypotheses": include_hypotheses,
+        "enable_rules": enable_list,
+        "disable_rules": disable_list,
+        "enabled_core_gcd_rules": enabled_core_rules,
+        "enabled_cooldown_launch_rules": enabled_timing_rules,
+        "enabled_decision_rule_count": len(enabled_core_rules) + len(enabled_timing_rules),
+        "default_frozen_baseline": (not include_hypotheses and not enable_list and not disable_list),
+    }
+
+    return CallablePolicyAdapter(
+        name=adapter_name,
+        action_fn=action_fn,
+        timing_fn=timing_fn,
+        supports_timing_decisions=bool(enabled_timing_rules),
+        policy_metadata=metadata,
+    )

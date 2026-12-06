@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from hashlib import sha256
 import json
 from pathlib import Path
 from typing import Any
@@ -49,6 +50,7 @@ from policy_adapter import (
     Decision,
     MockStage5APolicy,
     PolicyProtocol,
+    build_phase4_policy_adapter,
     spell_category,
 )
 
@@ -107,7 +109,12 @@ def _classify_mode_a(decision: Decision, actual_action: int, state: dict[str, An
     granularity = decision.granularity
 
     if decision.decision_kind == "abstain":
-        reason = decision.reason or _state_insufficiency_reason(state) or "policy_abstain_insufficient_state"
+        reason = (
+            decision.metadata.get("phase4_abstain_reason")
+            or decision.reason
+            or _state_insufficiency_reason(state)
+            or "policy_abstain_insufficient_state"
+        )
         return {
             "classification": "unpredictable",
             "unpredictable_kind": "insufficient_state",
@@ -119,21 +126,26 @@ def _classify_mode_a(decision: Decision, actual_action: int, state: dict[str, An
         }
 
     if decision.decision_kind in ("unresolved", "wait"):
-        state_gap = _state_insufficiency_reason(state)
-        if state_gap is not None:
-            return {
-                "classification": "unpredictable",
-                "unpredictable_kind": "insufficient_state",
-                "subreason": state_gap,
-                "granularity": "none",
-                "exact_hit": None,
-                "candidate_set_hit": None,
-                "category_hit": None,
-            }
+        # If the policy itself uses authoritative three-valued logic (e.g., Phase 4 engine),
+        # `unresolved` (Phase 4 `abstain`) means every enabled rule evaluated to definitively False
+        # (or a guard rejected the build). NEVER reclassify it into `insufficient_state`!
+        authoritative_tvl = bool(decision.metadata.get("authoritative_three_valued_logic"))
+        if not authoritative_tvl:
+            state_gap = _state_insufficiency_reason(state)
+            if state_gap is not None:
+                return {
+                    "classification": "unpredictable",
+                    "unpredictable_kind": "insufficient_state",
+                    "subreason": state_gap,
+                    "granularity": "none",
+                    "exact_hit": None,
+                    "candidate_set_hit": None,
+                    "category_hit": None,
+                }
         return {
             "classification": "unpredictable",
             "unpredictable_kind": "theory_uncovered",
-            "subreason": decision.reason or "rule_uncovered",
+            "subreason": decision.metadata.get("phase4_abstain_reason") or decision.reason or "rule_uncovered",
             "granularity": "none",
             "exact_hit": None,
             "candidate_set_hit": None,
@@ -315,6 +327,7 @@ def _summarize_mode_a_records(records: list[dict[str, Any]]) -> dict[str, Any]:
     class_counts: Counter[str] = Counter()
     insuff_reasons: Counter[str] = Counter()
     uncov_reasons: Counter[str] = Counter()
+    missing_fields_counts: Counter[str] = Counter()
 
     exact_cov = exact_hits = 0
     cand_cov = cand_hits = 0
@@ -332,6 +345,8 @@ def _summarize_mode_a_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             if ev["unpredictable_kind"] == "insufficient_state":
                 insuff_count += 1
                 insuff_reasons[rec["subreason"]] += 1
+                for mf in rec["prediction"].get("metadata", {}).get("phase4_missing_fields", ()):
+                    missing_fields_counts[mf] += 1
             else:
                 uncov_count += 1
                 uncov_reasons[rec["subreason"]] += 1
@@ -392,6 +407,7 @@ def _summarize_mode_a_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             "theory_uncovered_count": uncov_count,
             "theory_uncovered_rate": safe_rate(uncov_count, total),
             "insufficient_state_breakdown": dict(sorted(insuff_reasons.items())),
+            "insufficient_state_missing_fields": dict(sorted(missing_fields_counts.items())),
             "theory_uncovered_breakdown": dict(sorted(uncov_reasons.items())),
         },
         "error_classification": {
@@ -900,7 +916,14 @@ def _match_burst_launches(
     preds = [
         r
         for r in predicted_ticks
-        if r["prediction"]["decision_kind"] == "cast" and r["prediction"]["action"] == spell_id
+        if r["prediction"]["decision_kind"] == "cast"
+        and (
+            r["prediction"]["action"] == spell_id
+            or (
+                r["prediction"].get("metadata", {}).get("phase4_decision_type") == "launch_bundle"
+                and spell_id in r["prediction"].get("candidate_actions", ())
+            )
+        )
     ]
     actuals = [c for c in actual_casts if c["abilityGameID"] == spell_id]
 
@@ -1321,6 +1344,7 @@ def aggregate_mode_a(per_pull: list[dict[str, Any]]) -> dict[str, Any]:
 
     err_totals: Counter[str] = Counter()
     insuff_bd: Counter[str] = Counter()
+    insuff_mf_bd: Counter[str] = Counter()
     uncov_bd: Counter[str] = Counter()
     by_rule: dict[str, Counter[str]] = defaultdict(Counter)
     by_source: dict[str, Counter[str]] = defaultdict(Counter)
@@ -1348,6 +1372,7 @@ def aggregate_mode_a(per_pull: list[dict[str, Any]]) -> dict[str, Any]:
 
         err_totals.update(m["error_classification"])
         insuff_bd.update(m["coverage_and_gaps"]["insufficient_state_breakdown"])
+        insuff_mf_bd.update(m["coverage_and_gaps"].get("insufficient_state_missing_fields", {}))
         uncov_bd.update(m["coverage_and_gaps"]["theory_uncovered_breakdown"])
         snapshot_audit.update(p["snapshot_audit"])
         burst_counts.update(p["burst_structure"]["counts"])
@@ -1416,6 +1441,7 @@ def aggregate_mode_a(per_pull: list[dict[str, Any]]) -> dict[str, Any]:
             "theory_uncovered_count": uncov_total,
             "theory_uncovered_rate": safe_rate(uncov_total, total_actions),
             "insufficient_state_breakdown": dict(sorted(insuff_bd.items())),
+            "insufficient_state_missing_fields": dict(sorted(insuff_mf_bd.items())),
             "theory_uncovered_breakdown": dict(sorted(uncov_bd.items())),
         },
         "per_player_distributions": {
@@ -1622,6 +1648,7 @@ def run_replay(
     scorecard: dict[str, Any] = {
         "schema_version": 2,
         "policy_name": policy.name,
+        "policy_metadata": getattr(policy, "policy_metadata", {}),
         "mode_requested": mode,
         "sample_count": len(samples),
         "round3_baseline": load_round3_baseline(),
@@ -1651,18 +1678,21 @@ def run_replay(
     return scorecard
 
 
-def _resolve_policy(name: str) -> PolicyProtocol:
+def _resolve_policy(
+    name: str,
+    *,
+    include_hypotheses: bool = False,
+    enable_rules: list[str] | None = None,
+    disable_rules: list[str] | None = None,
+) -> PolicyProtocol:
     if name == "mock":
         return MockStage5APolicy()
     if name == "phase4":
-        policy_engine = paths.REPO_ROOT / "research" / "rotation-policy" / "engine.py"
-        if not policy_engine.is_file():
-            raise SystemExit(
-                "Phase 4 frozen policy (`research/rotation-policy/engine.py`) is not yet present on this branch. "
-                "Stage 5B must wait until Phase 4 is frozen and merged into integrate/rotation-validation."
-            )
-        raise SystemExit(
-            "Phase 4 engine detected; wire its exact frozen interface into CallablePolicyAdapter in Stage 5B."
+        return build_phase4_policy_adapter(
+            include_hypotheses=include_hypotheses,
+            enable_rules=enable_rules,
+            disable_rules=disable_rules,
+            require_frozen=True,
         )
     raise ValueError(f"Unknown policy: {name!r}")
 
@@ -1673,7 +1703,10 @@ def main() -> None:
     parser.add_argument("--manifest", default=paths.display(DEFAULT_MANIFEST))
     parser.add_argument("--raw-root", default=paths.display(DEFAULT_RAW_ROOT))
     parser.add_argument("--probes-root", default=paths.display(DEFAULT_PROBES_ROOT))
-    parser.add_argument("--policy", choices=("mock", "phase4"), default="mock")
+    parser.add_argument("--policy", choices=("mock", "phase4"), default="phase4")
+    parser.add_argument("--include-hypotheses", action="store_true", help="Independent sensitivity ONLY: enable Phase 4 unverified_hypothesis rules")
+    parser.add_argument("--enable-rule", action="append", default=[], help="Independent sensitivity ONLY: enable specific Phase 4 rule_id")
+    parser.add_argument("--disable-rule", action="append", default=[], help="Independent sensitivity ONLY: disable specific Phase 4 rule_id")
     parser.add_argument("--step-strategy", choices=("gcd-aligned", "fixed-grid", "both"), default="both")
     parser.add_argument("--gcd-ms", type=int, default=1000)
     parser.add_argument("--idle-step-ms", type=int, default=1000)
@@ -1683,7 +1716,7 @@ def main() -> None:
     parser.add_argument("--no-same-ms-dance", action="store_true")
     parser.add_argument("--out-dir", default=paths.display(OUTPUT / "dev-run"))
     parser.add_argument("--save-traces", action="store_true")
-    parser.add_argument("--limit", type=int, default=None, help="optional max sample count for Stage 5A dev smoke tests")
+    parser.add_argument("--limit", type=int, default=None, help="optional max sample count for dev smoke tests")
     args = parser.parse_args()
 
     manifest_path = paths.resolve(args.manifest)
@@ -1701,7 +1734,12 @@ def main() -> None:
     out_dir = paths.resolve(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    policy = _resolve_policy(args.policy)
+    policy = _resolve_policy(
+        args.policy,
+        include_hypotheses=args.include_hypotheses,
+        enable_rules=args.enable_rule,
+        disable_rules=args.disable_rule,
+    )
     scorecard = run_replay(
         samples,
         raw_root,
@@ -1718,6 +1756,10 @@ def main() -> None:
         out_dir=out_dir,
         save_traces=args.save_traces,
     )
+    scorecard["manifest"] = {
+        "path": paths.display(manifest_path),
+        "sha256": sha256(manifest_path.read_bytes()).hexdigest(),
+    }
     out_file = out_dir / "scorecard.json"
     paths.write_json(out_file, scorecard)
 
