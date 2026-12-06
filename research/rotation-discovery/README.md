@@ -22,6 +22,14 @@
 - [第二轮优先级研究与复现](priority-findings.md)
 - [站位、充能和天赋补采](supplemental-observability.md)
 
+## 第三轮完整输出手法
+
+复用原 47 场，再以 12 名新玩家检验逐招条件，从满点分歧延伸到完整的双舞、小舞和普通阶段。
+
+- [第三轮报告与离线复算](round3-findings.md)
+- [玩家输出手法与完整回放](player-guide.md)
+- [冻结判据](round3-hypotheses.md) · [新样本](round3-validation.json) · [逐玩家结果](round3-scorecard.json) · [带原始事件的时序案例](round3-cases.json)
+
 ## 如何复现
 
 在仓库根目录运行。脚本通过 `battle_analysis.paths` 使用共享主 worktree 的 `data/`，或使用 `WOW_DATA_ROOT` 指向已有数据。Boss 元数据和敌方施法需要 `samples.json` 所列的原始缓存。WCL 源文件、查询、逐场明细都走 `results/rotation-discovery/`。本分支包含样本标识、统计结果、证据指针和输入哈希。离线可复算所需的原始 WCL 响应保留在本 worktree 的 `results/`。

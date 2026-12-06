@@ -44,11 +44,67 @@ def plot_priority(destination):
     fig.savefig(destination, dpi=150)
 
 
+def plot_round3(destination):
+    data = json.loads((OUTPUT / "round3" / "round3-scorecard.json").read_bytes())
+    discovery = data["exploration"]
+    holdout = data["validation"]["groups"]["all"]
+
+    def proportion(group, name):
+        counts = group["counts"]
+        hit = counts.get(f"{name}.yes", 0)
+        total = hit + counts.get(f"{name}.no", 0)
+        return 100 * hit / total, hit, total
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.6), layout="constrained", width_ratios=(1.25, 1))
+    stage_axis, score_axis = axes
+    stages = ["after-secret", "early", "middle", "late"]
+    labels = ["After Secret Technique", "Other early Dance", "Mid-Dance", "Late Dance"]
+    for group, label, offset, color in ((discovery, "47 explored", -0.18, "#64748b"),
+                                       (holdout, "12 new players", 0.18, "#007f77")):
+        heights = [proportion(group, f"A.{phase}.builder") for phase in stages]
+        for index, (rate, yes, total) in enumerate(heights):
+            stage_axis.barh(index + offset, rate, height=0.29, color=color,
+                            label=label if index == 0 else None)
+            stage_axis.text(rate + 2, index + offset, f"{yes}/{total}", va="center", fontsize=9)
+    stage_axis.set_title("Full points, no Ancient Arts: chooses a builder", fontsize=10.5)
+    stage_axis.set_yticks(range(4), labels)
+    stage_axis.invert_yaxis()
+    stage_axis.set_xlim(0, 117)
+    stage_axis.set_xticks([0, 25, 50, 75, 100])
+    stage_axis.set_xlabel("Observed builder choice (%)")
+    stage_axis.legend(loc="lower right", frameon=False, fontsize=8)
+
+    for index, (rule, label, color) in enumerate((("old", "Round 2", "#64748b"),
+                                                  ("new", "Round 3", "#007f77"))):
+        rate, yes, total = proportion(holdout, f"C.{rule}.total")
+        coverage = 100 * total / holdout["actions"]
+        score_axis.barh(index * 1.15 - 0.18, coverage, height=0.3, color=color, alpha=0.45)
+        score_axis.barh(index * 1.15 + 0.18, rate, height=0.3, color=color)
+        score_axis.text(coverage + 2, index * 1.15 - 0.18, f"Coverage {coverage:.1f}%", va="center", fontsize=9)
+        score_axis.text(rate + 2, index * 1.15 + 0.18, f"{rate:.1f}%", va="center", fontsize=9)
+    score_axis.set_title("Exact spell rules on the new holdout", fontsize=10.5)
+    score_axis.set_yticks([0, 1.15], ["Round 2", "Round 3"])
+    score_axis.invert_yaxis()
+    score_axis.set_xlim(0, 113)
+    score_axis.set_xticks([0, 25, 50, 75, 100])
+    score_axis.set_xlabel("Coverage or accuracy among covered actions (%)")
+    for axis in axes:
+        axis.grid(axis="x", color="#e2e8f0", linewidth=0.6)
+        axis.spines[["top", "right", "left"]].set_visible(False)
+        axis.set_axisbelow(True)
+    fig.savefig(destination, dpi=150)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output")
-    parser.add_argument("--priority", action="store_true", help="plot exact actions in the new holdout")
+    figure = parser.add_mutually_exclusive_group()
+    figure.add_argument("--priority", action="store_true", help="plot round-two exact actions")
+    figure.add_argument("--round3", action="store_true", help="plot round-three decisions and coverage")
     args = parser.parse_args()
+    if args.round3:
+        plot_round3(paths.resolve(args.output) if args.output else OUTPUT / "round3" / "round3-validation.png")
+        return
     if args.priority:
         plot_priority(paths.resolve(args.output) if args.output else OUTPUT / "priority-by-player.png")
         return

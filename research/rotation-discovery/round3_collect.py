@@ -6,7 +6,7 @@ import json
 from urllib.error import HTTPError
 
 from battle_analysis import collector, events, paths
-from cohort import ENCOUNTER
+from cohort import ENCOUNTER, OUTPUT
 from collect import SUPPLEMENT, cache_dir, collect, read_bundle
 from priority_metadata import QUERY as RECHECK, read_checked_metadata
 from round3_states import DESTINATION, HOLDOUT, samples
@@ -111,11 +111,23 @@ def collect_holdout(client):
         for sample, status in zip(rows, statuses, strict=True):
             print(sample["code"], status, flush=True)
     for sample in rows:
-        _, revision, receipts = read_bundle(sample)
+        bundle, revision, receipts = read_bundle(sample)
         if sample["revision"] != revision:
             file = cache_dir(sample) / "priority-metadata.json"
             save_request(client, file, RECHECK, {"code": sample["code"], "fight": sample["fight"]})
             read_checked_metadata(sample, revision, receipts)
+        if not bundle["combatant"]:
+            probe = OUTPUT / "probes" / f"{sample['code']}.json"
+            probe.parent.mkdir(parents=True, exist_ok=True)
+            query = ("query($code:String!){reportData{report(code:$code){code revision "
+                     f"allSource:events(fightIDs:[{sample['fight']}],startTime:{sample['start']},"
+                     f"endTime:{sample['start'] + 3000},dataType:All,sourceID:{sample['actor']},"
+                     "includeResources:true,useActorIDs:true,useAbilityIDs:true,limit:2500)"
+                     "{data nextPageTimestamp}}}}")
+            report = save_request(client, probe, query, {"code": sample["code"]})
+            candidates = [e for e in report["allSource"]["data"]
+                          if e["type"] == "combatantinfo" and e["sourceID"] == sample["actor"]]
+            print(sample["code"], "CombatantInfo in All:", len(candidates), flush=True)
 
 
 if __name__ == "__main__":
