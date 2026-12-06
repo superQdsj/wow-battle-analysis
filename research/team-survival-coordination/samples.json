@@ -1,0 +1,527 @@
+{
+  "encounterId": 2139,
+  "encounterName": "The Golden Serpent",
+  "encounterNameZh": "黄金风蛇",
+  "season": "Midnight Season 2",
+  "cohorts": {
+    "cohort_a_full_meta": {
+      "description": "18 full 5-stream +24 pulls with exact meta comp (Blood DK / Holy Pal / Sub Rogue / Ele Sham / Arms War), supplemented with pre-pull survival CD casts and CombatantInfo",
+      "count": 18,
+      "pulls": [
+        {
+          "id": "189gnHqXw3rWC4Qa-F20",
+          "keystone": 24,
+          "duration_s": 247.64,
+          "prepull_s": 187.97,
+          "healer": "河豚制氧仪",
+          "soulcoiler_equip": "not_equipped",
+          "dir": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto"
+        },
+        {
+          "id": "1b9v7Z4FqkCwxpdX-F7",
+          "keystone": 24,
+          "duration_s": 256.44,
+          "prepull_s": 179.85,
+          "healer": "快乐阳阳",
+          "soulcoiler_equip": "not_equipped",
+          "dir": "data/wcl/1b9v7Z4FqkCwxpdX-7-2139-auto"
+        },
+        {
+          "id": "1fPnAdcbGTBJk28C-F11",
+          "keystone": 24,
+          "duration_s": 242.53,
+          "prepull_s": 192.58,
+          "healer": "呆呆骑丶",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/1fPnAdcbGTBJk28C-11-2139-auto"
+        },
+        {
+          "id": "3RqCaFm7fhDWQjcK-F6",
+          "keystone": 24,
+          "duration_s": 235.81,
+          "prepull_s": 202.87,
+          "healer": "冷冷如秋",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/3RqCaFm7fhDWQjcK-6-2139-auto"
+        },
+        {
+          "id": "6Fvn7bLgTdaGpyD1-F14",
+          "keystone": 24,
+          "duration_s": 245.76,
+          "prepull_s": 199.99,
+          "healer": "Bbpaladin",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/6Fvn7bLgTdaGpyD1-14-2139-auto"
+        },
+        {
+          "id": "AF7PD3HBZJvGLxRY-F6",
+          "keystone": 24,
+          "duration_s": 246.53,
+          "prepull_s": 191.56,
+          "healer": "白白月光",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/AF7PD3HBZJvGLxRY-6-2139-auto"
+        },
+        {
+          "id": "DTNp3wMR7jdCnKWr-F18",
+          "keystone": 24,
+          "duration_s": 239.98,
+          "prepull_s": 194.39,
+          "healer": "Bbpaladin",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/DTNp3wMR7jdCnKWr-18-2139-auto"
+        },
+        {
+          "id": "GJgWMpTVHcwqkYtA-F1",
+          "keystone": 24,
+          "duration_s": 244.56,
+          "prepull_s": 203.35,
+          "healer": "白白月光",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/GJgWMpTVHcwqkYtA-1-2139-auto"
+        },
+        {
+          "id": "N4Zq8TgJhBajdDAy-F7",
+          "keystone": 24,
+          "duration_s": 248.78,
+          "prepull_s": 187.9,
+          "healer": "冷冷如秋",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/N4Zq8TgJhBajdDAy-7-2139-auto"
+        },
+        {
+          "id": "Wvkyb1AVZpm26tHa-F8",
+          "keystone": 24,
+          "duration_s": 255.2,
+          "prepull_s": 187.56,
+          "healer": "哎呀进度不够",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/Wvkyb1AVZpm26tHa-8-2139-auto"
+        },
+        {
+          "id": "ZjgCNa2kAH7GLvrw-F1",
+          "keystone": 24,
+          "duration_s": 250.65,
+          "prepull_s": 203.01,
+          "healer": "Smalln",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/ZjgCNa2kAH7GLvrw-1-2139-auto"
+        },
+        {
+          "id": "cXbdMFxawr7qDRtT-F6",
+          "keystone": 24,
+          "duration_s": 248.64,
+          "prepull_s": 183.0,
+          "healer": "Devilgui",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/cXbdMFxawr7qDRtT-6-2139-auto"
+        },
+        {
+          "id": "hLDXVWNBCwaR3j6r-F39",
+          "keystone": 24,
+          "duration_s": 258.01,
+          "prepull_s": 191.67,
+          "healer": "Telespal",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/hLDXVWNBCwaR3j6r-39-2139-auto"
+        },
+        {
+          "id": "jm7nPhK9VCx1y2tk-F52",
+          "keystone": 24,
+          "duration_s": 255.15,
+          "prepull_s": 201.85,
+          "healer": "哎呀进度不够",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/jm7nPhK9VCx1y2tk-52-2139-auto"
+        },
+        {
+          "id": "kbFvg7yYjaTh3zAr-F8",
+          "keystone": 24,
+          "duration_s": 247.22,
+          "prepull_s": 199.47,
+          "healer": "Bbpaladin",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/kbFvg7yYjaTh3zAr-8-2139-auto"
+        },
+        {
+          "id": "qPA7pCNtzcwF29YM-F9",
+          "keystone": 24,
+          "duration_s": 243.78,
+          "prepull_s": 192.91,
+          "healer": "Solvark",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/qPA7pCNtzcwF29YM-9-2139-auto"
+        },
+        {
+          "id": "tBqcKNg7W96nFGHr-F22",
+          "keystone": 24,
+          "duration_s": 248.33,
+          "prepull_s": 197.24,
+          "healer": "冷冷如秋",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/tBqcKNg7W96nFGHr-22-2139-auto"
+        },
+        {
+          "id": "vNHF8mLjBPwn16ah-F12",
+          "keystone": 24,
+          "duration_s": 246.46,
+          "prepull_s": 193.23,
+          "healer": "小马驹蹲蹲",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/vNHF8mLjBPwn16ah-12-2139-auto"
+        }
+      ]
+    },
+    "cohort_b_extended_meta": {
+      "description": "26 issue-18 3-stream +23/+24 pulls with exact meta comp (casts + enemy casts + damage-taken with HP & buffs), supplemented with pre-pull survival CD casts and CombatantInfo",
+      "count": 26,
+      "pulls": [
+        {
+          "id": "1MFyXncVjKG94tYZ-F7",
+          "keystone": 23,
+          "duration_s": 228.03,
+          "prepull_s": 181.91,
+          "healer": "蜡笔奶骑",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/1MFyXncVjKG94tYZ-7/1MFyXncVjKG94tYZ-7-2139-2"
+        },
+        {
+          "id": "1PYxd8KL36QpjXMH-F2",
+          "keystone": 24,
+          "duration_s": 236.58,
+          "prepull_s": 195.59,
+          "healer": "呆呆骑丶",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/1PYxd8KL36QpjXMH-2/1PYxd8KL36QpjXMH-2-2139-2"
+        },
+        {
+          "id": "2BpPZ6hTRkdbjDm7-F43",
+          "keystone": 24,
+          "duration_s": 251.06,
+          "prepull_s": 183.09,
+          "healer": "快乐朵朵",
+          "soulcoiler_equip": "not_equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/2BpPZ6hTRkdbjDm7-43/2BpPZ6hTRkdbjDm7-43-2139-2"
+        },
+        {
+          "id": "2j3BhZcH6A8Yz9Lk-F8",
+          "keystone": 23,
+          "duration_s": 220.32,
+          "prepull_s": 183.62,
+          "healer": "Palalurch",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/2j3BhZcH6A8Yz9Lk-8/2j3BhZcH6A8Yz9Lk-8-2139-2"
+        },
+        {
+          "id": "3GnHXjcMmp2ktvTL-F10",
+          "keystone": 23,
+          "duration_s": 225.9,
+          "prepull_s": 173.88,
+          "healer": "Тееомаатр",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/3GnHXjcMmp2ktvTL-10/3GnHXjcMmp2ktvTL-10-2139-2"
+        },
+        {
+          "id": "4wfJVaQbBF3Hj9Mk-F5",
+          "keystone": 23,
+          "duration_s": 226.43,
+          "prepull_s": 195.57,
+          "healer": "奈齐",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/4wfJVaQbBF3Hj9Mk-5/4wfJVaQbBF3Hj9Mk-5-2139-2"
+        },
+        {
+          "id": "BhV8czHGAvdNPLFm-F6",
+          "keystone": 23,
+          "duration_s": 225.85,
+          "prepull_s": 191.83,
+          "healer": "苦瓜老陈醋",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/BhV8czHGAvdNPLFm-6/BhV8czHGAvdNPLFm-6-2139-2"
+        },
+        {
+          "id": "Cgavhpqr36KYxJn1-F5",
+          "keystone": 23,
+          "duration_s": 249.86,
+          "prepull_s": 190.57,
+          "healer": "丶小月光",
+          "soulcoiler_equip": "not_equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/Cgavhpqr36KYxJn1-5/Cgavhpqr36KYxJn1-5-2139-2"
+        },
+        {
+          "id": "PCbRW6ZQ1fMYN3JA-F1",
+          "keystone": 23,
+          "duration_s": 230.4,
+          "prepull_s": 185.83,
+          "healer": "Aemeth",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/PCbRW6ZQ1fMYN3JA-1/PCbRW6ZQ1fMYN3JA-1-2139-2"
+        },
+        {
+          "id": "PYHMJXFqgpNcGaBk-F11",
+          "keystone": 23,
+          "duration_s": 225.98,
+          "prepull_s": 183.23,
+          "healer": "焚决丶相惜",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/PYHMJXFqgpNcGaBk-11/PYHMJXFqgpNcGaBk-11-2139-2"
+        },
+        {
+          "id": "RYZqvjQTyhV9Kp87-F10",
+          "keystone": 23,
+          "duration_s": 232.99,
+          "prepull_s": 178.12,
+          "healer": "Covenant",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/RYZqvjQTyhV9Kp87-10/RYZqvjQTyhV9Kp87-10-2139-2"
+        },
+        {
+          "id": "VkxY47ZBpc1MJqby-F5",
+          "keystone": 23,
+          "duration_s": 249.13,
+          "prepull_s": 176.46,
+          "healer": "Stomplee",
+          "soulcoiler_equip": "not_equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/VkxY47ZBpc1MJqby-5/VkxY47ZBpc1MJqby-5-2139-2"
+        },
+        {
+          "id": "WjcwktdRfb7LnFYz-F1",
+          "keystone": 23,
+          "duration_s": 237.9,
+          "prepull_s": 199.41,
+          "healer": "西元前的风",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/WjcwktdRfb7LnFYz-1/WjcwktdRfb7LnFYz-1-2139-2"
+        },
+        {
+          "id": "at2R4N9TZBdLwkz1-F9",
+          "keystone": 24,
+          "duration_s": 243.48,
+          "prepull_s": 190.8,
+          "healer": "Telespal",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/at2R4N9TZBdLwkz1-9/at2R4N9TZBdLwkz1-9-2139-2"
+        },
+        {
+          "id": "c1B7NARG4FYL8K9D-F16",
+          "keystone": 23,
+          "duration_s": 229.98,
+          "prepull_s": 168.59,
+          "healer": "百里东君",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/c1B7NARG4FYL8K9D-16/c1B7NARG4FYL8K9D-16-2139-2"
+        },
+        {
+          "id": "cwaGCq1BWzP468m7-F37",
+          "keystone": 24,
+          "duration_s": 239.44,
+          "prepull_s": 191.76,
+          "healer": "Sharonqs",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/cwaGCq1BWzP468m7-37/cwaGCq1BWzP468m7-37-2139-2"
+        },
+        {
+          "id": "fap9JHybDMvNTcgZ-F21",
+          "keystone": 24,
+          "duration_s": 251.1,
+          "prepull_s": 198.9,
+          "healer": "Tianzuipal",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/fap9JHybDMvNTcgZ-21/fap9JHybDMvNTcgZ-21-2139-2"
+        },
+        {
+          "id": "jgc6YzqMKhbxwT7V-F13",
+          "keystone": 24,
+          "duration_s": 241.03,
+          "prepull_s": 194.87,
+          "healer": "开心叶叶",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/jgc6YzqMKhbxwT7V-13/jgc6YzqMKhbxwT7V-13-2139-2"
+        },
+        {
+          "id": "kBWJHbfMZx4rgQaL-F12",
+          "keystone": 23,
+          "duration_s": 227.36,
+          "prepull_s": 191.33,
+          "healer": "Dandelo",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/kBWJHbfMZx4rgQaL-12/kBWJHbfMZx4rgQaL-12-2139-2"
+        },
+        {
+          "id": "kz4tcJpTnNVYDRXd-F1",
+          "keystone": 24,
+          "duration_s": 251.74,
+          "prepull_s": 187.76,
+          "healer": "蒓汉",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/kz4tcJpTnNVYDRXd-1/kz4tcJpTnNVYDRXd-1-2139-2"
+        },
+        {
+          "id": "nVG82kQTgPaDXbvh-F31",
+          "keystone": 23,
+          "duration_s": 228.33,
+          "prepull_s": 177.02,
+          "healer": "欧豪",
+          "soulcoiler_equip": "not_equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/nVG82kQTgPaDXbvh-31/nVG82kQTgPaDXbvh-31-2139-2"
+        },
+        {
+          "id": "qwXvFN8ham621TZC-F11",
+          "keystone": 24,
+          "duration_s": 241.62,
+          "prepull_s": 192.81,
+          "healer": "虎嗷嗷",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/qwXvFN8ham621TZC-11/qwXvFN8ham621TZC-11-2139-2"
+        },
+        {
+          "id": "ryNX234TDAZxdnCP-F49",
+          "keystone": 23,
+          "duration_s": 230.41,
+          "prepull_s": 195.61,
+          "healer": "沉星丶",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/ryNX234TDAZxdnCP-49/ryNX234TDAZxdnCP-49-2139-2"
+        },
+        {
+          "id": "v8RwTaQVj6D4xYqz-F9",
+          "keystone": 24,
+          "duration_s": 242.11,
+          "prepull_s": 189.66,
+          "healer": "尤诺丶丶",
+          "soulcoiler_equip": "not_equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/v8RwTaQVj6D4xYqz-9/v8RwTaQVj6D4xYqz-9-2139-2"
+        },
+        {
+          "id": "z6qchQLFAa9dNxRW-F9",
+          "keystone": 24,
+          "duration_s": 250.77,
+          "prepull_s": 198.12,
+          "healer": "香蕉橘子梨丶",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/z6qchQLFAa9dNxRW-9/z6qchQLFAa9dNxRW-9-2139-2"
+        },
+        {
+          "id": "z8hyd16gFwaQvCLb-F264",
+          "keystone": 23,
+          "duration_s": 220.93,
+          "prepull_s": 188.72,
+          "healer": "吉化凶逢",
+          "soulcoiler_equip": "equipped",
+          "dir": "data/wcl/issue-18-party-timelines/runs/z8hyd16gFwaQvCLb-264/z8hyd16gFwaQvCLb-264-2139-2"
+        }
+      ]
+    },
+    "cohort_c_resto_shaman": {
+      "description": "8 cross-healer comparison +23/+24 pulls with Restoration Shaman (4 full 5-stream with pre-pull supplement + 4 issue-18)",
+      "count": 8,
+      "pulls": [
+        {
+          "id": "JNkarzYMmDxAw3Wh-F8",
+          "keystone": 24,
+          "duration_s": 223.23,
+          "healer": "傻狗菜",
+          "party": [
+            "DeathKnight:Frost",
+            "Paladin:Retribution",
+            "Rogue:Subtlety",
+            "Shaman:Restoration",
+            "Warrior:Protection"
+          ]
+        },
+        {
+          "id": "b39pVTZhqM1QFxK2-F9",
+          "keystone": 24,
+          "duration_s": 233.47,
+          "healer": "桃君呐",
+          "party": [
+            "DeathKnight:Blood",
+            "Hunter:Survival",
+            "Paladin:Retribution",
+            "Shaman:Restoration",
+            "Warrior:Arms"
+          ]
+        },
+        {
+          "id": "fAvBRtjbKxGqdMWL-F289",
+          "keystone": 24,
+          "duration_s": 237.57,
+          "healer": "桃君呐",
+          "party": [
+            "DeathKnight:Blood",
+            "Paladin:Retribution",
+            "Rogue:Subtlety",
+            "Shaman:Restoration",
+            "Warrior:Arms"
+          ]
+        },
+        {
+          "id": "p4wfvDc728qnW1yY-F1",
+          "keystone": 24,
+          "duration_s": 237.7,
+          "healer": "牢三",
+          "party": [
+            "Druid:Feral",
+            "Paladin:Retribution",
+            "Rogue:Subtlety",
+            "Shaman:Restoration",
+            "Warrior:Protection"
+          ]
+        },
+        {
+          "id": "3RYfjNXnZFJdb7Q2-F6",
+          "keystone": 23,
+          "duration_s": 206.24,
+          "healer": "Pookiexo",
+          "party": [
+            "DemonHunter:Havoc",
+            "Druid:Guardian",
+            "Rogue:Subtlety",
+            "Shaman:Restoration",
+            "Warrior:Arms"
+          ]
+        },
+        {
+          "id": "HGBvLD7nwQhVrjcT-F17",
+          "keystone": 24,
+          "duration_s": 233.91,
+          "healer": "桃君呐",
+          "party": [
+            "DeathKnight:Blood",
+            "Paladin:Retribution",
+            "Rogue:Subtlety",
+            "Shaman:Restoration",
+            "Warrior:Arms"
+          ]
+        },
+        {
+          "id": "PDgqncz2jhyaLHpW-F44",
+          "keystone": 24,
+          "duration_s": 245.29,
+          "healer": "Vashezzo",
+          "party": [
+            "DeathKnight:Frost",
+            "Druid:Guardian",
+            "Rogue:Subtlety",
+            "Shaman:Restoration",
+            "Warrior:Arms"
+          ]
+        },
+        {
+          "id": "WJMDjn6f1XmbNQx3-F16",
+          "keystone": 23,
+          "duration_s": 211.28,
+          "healer": "Laren",
+          "party": [
+            "DemonHunter:Vengeance",
+            "Paladin:Retribution",
+            "Rogue:Subtlety",
+            "Shaman:Restoration",
+            "Warrior:Arms"
+          ]
+        }
+      ]
+    }
+  },
+  "supplementCache": "data/experiments/team-survival-coordination/"
+}
