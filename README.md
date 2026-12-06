@@ -1,47 +1,25 @@
 # WoW 战斗分析
 
-从 Warcraft Logs（WCL v2）的原始事件重建大秘境（Mythic+）Boss 战，生成攻略蓝图所需的数据：Boss 技能与 Wowhead 对照、释放时间轴与循环、各专精的防御资源排轴、技能门道雷达和单 Boss 卡片。每条结论都能回查到原始事件。
+从 Warcraft Logs（WCL v2）的原始事件重建大秘境（Mythic+）Boss 战：Boss 技能与 Wowhead 对照、释放时间轴与循环、各专精的防御资源排轴。每条结论都能回查到原始事件。
 
 需要 Python 3.10 或更新版本，仅使用标准库。分析只读 `data/`（或 `WOW_DATA_ROOT`）下的离线缓存，见 [数据目录与缓存](docs/data.md)。
 
-## 生成蓝图
+## 运行分析
 
-```sh
-make blueprint
-```
+| 入口 | 产物 |
+| --- | --- |
+| `python3 -m battle_analysis.boss_timeline` | `results/boss-<encounter>/`：Boss 技能发现、Wowhead 对照、时间轴与循环 |
+| `python3 -m battle_analysis.defensive_strategy` | `results/defensives/`：多专精防御排轴 |
 
-一条命令重建整条链路，产物都写到 `results/`（Git 忽略，可随时清空重跑）：
-
-| 步骤 | 命令 | 产物 |
-| --- | --- | --- |
-| 1. Boss 时间轴与循环（11 个 Boss） | `python3 -m battle_analysis.boss_timeline` | `results/boss-<encounter>/`：`discovery.json`、`wowhead-crosswalk.json`、`timelines.json`、`cycles.json`、`report.md` |
-| 2. 多专精防御排轴 | `python3 -m battle_analysis.defensive_strategy` | `results/defensives/`：`summary.json`、`events.json`、`report.md` |
-| 3. 技能门道雷达 | `python3 prototype/tech_radar.py` | `results/tech-radar/` |
-| 4. 单 Boss 卡片 | `python3 prototype/build_playbook_cards.py` | `results/playbook/<副本>/<boss>.json` |
-
-每一步的具体参数见 [Makefile](Makefile) 的 `blueprint` 目标，各入口都支持 `--help`。
+各入口都支持 `--help`，常用参数见 [Makefile](Makefile) 的 `blueprint` 目标。产物写到 `results/`（Git 忽略，可随时清空重跑）。
 
 覆盖范围：诸王之眠（2139、2142、2140、2143）、红玉新生法池（2609、2606、2623）、塞塔里斯神庙（2124、2125、2126、2127）。
-
-## 写攻略
-
-[prototype/](prototype) 下的两份蓝图是之后沉淀"攻略写作 Skill"的样板：[黄金风蛇](prototype/golden-serpent-wireframe.md)（单阶段规整循环）和 [部族议会](prototype/council-of-tribes-wireframe.md)（多阶段返场、逃课、打断）。
-
-写某个 Boss × 专精时，先切一份写作线索：
-
-```sh
-python3 prototype/build_playbook_cards.py --list-specs 2139          # 该 Boss 可切的专精
-python3 prototype/build_playbook_cards.py --brief 2139 --spec 武器战  # 约 30 行写作线索
-python3 prototype/tech_radar.py --query 23920                         # 按技能反查全部 Boss 的用法
-```
-
-写作宗旨见 [prototype/README.md](prototype/README.md)。
 
 ## 目录
 
 - [battle_analysis/](battle_analysis)：生产流水线（`boss_discovery`、`boss_cycles`、`boss_timeline`、`defensive_strategy`）和底层模块（`paths`、`collector`、`events`、`buffs`、`skills`）。
 - [knowledge/](knowledge)：Boss 技能目录（`boss-abilities.json`）和防御技能目录（`defensive-skills.json`），分析结论直接取决于这里。
-- [prototype/](prototype)：攻略蓝图样板、门道雷达和卡片生成器。
+- [prototype/](prototype)：实验中的攻略蓝图、门道雷达和卡片生成器（`make blueprint` 重建整条链路），见其 README。
 - [tests/](tests)、[tools/](tools)：测试与离线回归。
 - [docs/wow-client.md](docs/wow-client.md)：查本机游戏客户端的官方中文原文（参考资料，`tools/wow_client_grep.py`）。
 - `data/`：原始缓存；`results/`：生成产物。两者都由 Git 忽略。
