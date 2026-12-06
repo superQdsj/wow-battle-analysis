@@ -240,6 +240,11 @@ class CausalTimeline:
         self.receipts: dict[str, str] = dict(receipts or {})
         self.revision = revision if revision is not None else sample.get("revision")
         self.talents = extract_talents(sample, streams)
+        self.casts_stream_complete: bool = isinstance(streams.get("casts"), list)
+        self._combatant_events: list[dict[str, Any]] = sorted(
+            [e for e in streams.get("combatant", []) if e.get("sourceID") == self.actor],
+            key=lambda e: e["timestamp"],
+        )
 
         # Build ref -> timestamp index across all streams for strict anti-leakage audits.
         self.event_timestamps: dict[str, int] = {}
@@ -388,7 +393,24 @@ class CausalTimeline:
             raise ValueError(f"Unsupported replay mode: {mode!r}")
 
         allowed_same_ms_refs: set[str] = set()
-        state_refs: dict[str, Any] = {"cp": [], "auras": {}, "clocks": {}, "targets": [], "energy": None, "prior": None}
+        state_refs: dict[str, Any] = {
+            "cp": [],
+            "auras": {},
+            "clocks": {},
+            "targets": [],
+            "energy": None,
+            "prior": None,
+            "combatant": None,
+        }
+
+        prior_combatants = [e for e in self._combatant_events if e["timestamp"] < timestamp]
+        if len(prior_combatants) == 1:
+            combatant_ev = prior_combatants[0]
+            entry_map = {item["id"]: item["rank"] for item in combatant_ev.get("talentTree", [])}
+            build_matched: bool | None = all(entry_map.get(tid) == rank for tid, rank in REQUIRED_TALENTS.items())
+            state_refs["combatant"] = combatant_ev.get("ref")
+        else:
+            build_matched = None
 
         # 1. Combo points: strictly from prior spender anchor (< timestamp) + gains in (anchor, timestamp).
         cp_val: int | None = None
@@ -569,6 +591,8 @@ class CausalTimeline:
             "secret_cd_exact": False,
             "blades_cd_verifiable": blades_age is None or blades_age >= 90000,
             "downtime_unobservable": downtime_unobservable,
+            "build_matched": build_matched,
+            "prior_action_confirmed_none": bool(self.casts_stream_complete and prior_core is None),
         }
 
         state: dict[str, Any] = {
