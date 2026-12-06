@@ -1,0 +1,18 @@
+# Benchmark 01: Single-target Patchwerk, fixed 240s duration, community default Subtlety APL
+# Run from repo root:
+#   simc research/simc-feasibility/profiles/01_default_fixed_time_240s.simc \
+#     json2=results/simc-feasibility/01_default_fixed_time_240s.json \
+#     output=results/simc-feasibility/01_default_fixed_time_240s.txt
+
+fight_style=Patchwerk
+desired_targets=1
+fixed_time=1
+max_time=240
+vary_combat_length=0
+iterations=501
+seed=20261206
+deterministic=1
+threads=1
+report_iteration_data=0.5
+
+input=research/simc-feasibility/profiles/didada_base.simc

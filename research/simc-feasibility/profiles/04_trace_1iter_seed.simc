@@ -1,0 +1,21 @@
+# Benchmark 04: Single-iteration deterministic trace with combat log, full_states JSON, HTML, and per-APL-rule stats
+# Run from repo root:
+#   simc research/simc-feasibility/profiles/04_trace_1iter_seed.simc \
+#     json2=results/simc-feasibility/04_trace_1iter_seed.json,full_states=1 \
+#     html=results/simc-feasibility/04_trace_1iter_seed.html \
+#     output=results/simc-feasibility/04_trace_1iter_seed.log
+
+fight_style=Patchwerk
+desired_targets=1
+fixed_time=1
+max_time=180
+vary_combat_length=0
+iterations=1
+seed=20261206
+deterministic=1
+threads=1
+log=1
+report_details=1
+separate_stats_by_actions=1
+
+input=research/simc-feasibility/profiles/didada_base.simc
