@@ -4,6 +4,7 @@ Every causal state snapshot passed to a decision policy is validated against:
 1. A strict allowlist of causal pre-decision state keys.
 2. An explicit denylist of forbidden outcome / future keys.
 3. Timestamp causality checks on every attached raw-event JSON Pointer ref.
+4. Mode-specific snapshot rules (Mode B never receives cast-aligned energy).
 """
 from __future__ import annotations
 
@@ -60,6 +61,7 @@ ALLOWED_STATE_KEYS = frozenset(
         "cp_cap",
         "energy",
         "energy_cap",
+        "energy_source",
         "last_observed_energy",
         "last_observed_energy_cap",
         "last_energy_age_ms",
@@ -85,6 +87,7 @@ ALLOWED_STATE_KEYS = frozenset(
         "prior_gap_ms",
         "prior_refill_observed",
         "time_since_last_cast_ms",
+        "time_since_last_gcd_cast_ms",
         "same_ms_dance_applied",
         "observability",
     }
@@ -100,6 +103,7 @@ NON_NEGATIVE_AGE_KEYS = (
     "prior_gap_ms",
     "last_energy_age_ms",
     "time_since_last_cast_ms",
+    "time_since_last_gcd_cast_ms",
 )
 
 

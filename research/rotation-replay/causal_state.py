@@ -2,8 +2,10 @@
 
 Separates two responsibilities with a hard architectural boundary:
 1. `CausalTimeline.state_at(t, ...)`: builds ONLY strictly pre-decision causal
-   state from events `< t` (with explicit, audited same-ms preceding Dance handling
-   in Mode A only) and validates every field and evidence ref via `leakage.py`.
+   state from events `< t` (with explicit, audited, toggleable same-ms preceding
+   Dance handling in Mode A only), preserves tri-state auras (`None` = unobserved,
+   `0` = observed inactive, `>=1` = active), and validates every field and
+   evidence ref via `leakage.py`.
 2. `extract_posthoc_windows(timeline)`: reconstructs complete Shadow Dance and
    Shadow Blades windows ONLY for post-hoc evaluation/scoring (never visible to
    any policy during prediction).
@@ -47,12 +49,25 @@ PREMED = 343173
 
 STACK_AURAS = frozenset({ESCALATING, SHADOW_STACK})
 TRACKED_AURAS = frozenset({DANCE_AURA, BLADES, SILENT, ESCALATING, SHADOW_STACK, ARTS, PREMED, VANISH_AURA})
+AURA_FIELD_NAMES = {
+    DANCE_AURA: "dance",
+    BLADES: "blades",
+    ARTS: "art",
+    SHADOW_STACK: "stacks",
+    ESCALATING: "edge",
+    SILENT: "silent",
+    PREMED: "pre",
+    VANISH_AURA: "vanish",
+}
 CLOCK_SPELLS = frozenset({DANCE, SECRET, BLADES, GOREMAW, VANISH, TRINKET})
 BURST_OPENERS = frozenset({DANCE, BLADES, TRINKET})
 OFF_GCD_SPELLS = frozenset({DANCE, BLADES, TRINKET, VANISH})
+# Known Rogue spells that consume the 1.0s Global Cooldown (avoid treating off-GCD
+# utilities like Kick/Shadowstep/Sprint/Cloak/Potion as triggering a 1.0s GCD).
+KNOWN_GCD_UTILITIES = frozenset({1966, 185311, 408, 1833, 2094, 1943, 315496, 57934})
+KNOWN_GCD_SPELLS = CORE_ACTIONS | KNOWN_GCD_UTILITIES
 
 REQUIRED_TALENTS = {112642: 1, 112610: 1, 125619: 1, 137062: 1, 117712: 1}
-MAIN_TALENT_IDS = frozenset({112642, 112610, 125619, 137062, 117712, 112609, 112647, 112650, 112639, 137060})
 
 STAGE5B_STREAMS_SPEC = {
     "casts": ("Casts", "sourceID", True),
@@ -77,6 +92,27 @@ def pre_cast_energy_snapshot(event: dict[str, Any]) -> tuple[int | None, int | N
     if not power:
         return None, None
     return power.get("amount"), power.get("max")
+
+
+def posthoc_energy_snapshot_audit(event: dict[str, Any]) -> dict[str, bool]:
+    """Post-hoc ONLY audit of whether WCL's cast energy snapshot is >= listed cost.
+
+    Never called to construct CausalState; used solely to audit pre-action snapshot
+    semantics (matching round3-findings.md's `energy_below_listed_cost` check).
+    """
+    if event.get("resourceActor") != 1:
+        return {"present": False, "ge_cost": False, "below_cost": False}
+    power = resource_of_type(event, 3)
+    if not power or power.get("amount") is None:
+        return {"present": False, "ge_cost": False, "below_cost": False}
+    cost = power.get("cost")
+    if cost is None:
+        return {"present": True, "ge_cost": True, "below_cost": False}
+    return {
+        "present": True,
+        "ge_cost": power["amount"] >= cost,
+        "below_cost": power["amount"] < cost,
+    }
 
 
 class EventSeries:
@@ -152,7 +188,6 @@ def read_raw_bundle(sample: dict[str, Any], raw_root: Path, probes_root: Path | 
     for series in result.values():
         series.sort(key=lambda event: event["timestamp"])
 
-    # Optional fallback CombatantInfo probe (matches rotation-discovery convention)
     if not result["combatant"] and probes_root is not None:
         probe = probes_root / f"{sample['code']}.json"
         if probe.is_file():
@@ -224,7 +259,8 @@ class CausalTimeline:
         self.cast_series = EventSeries(self.casts)
 
         self.core_casts = EventSeries([c for c in self.casts if c["abilityGameID"] in CORE_ACTIONS])
-        self.gcd_casts = EventSeries([c for c in self.casts if c["abilityGameID"] not in OFF_GCD_SPELLS])
+        self.gcd_casts = EventSeries([c for c in self.casts if c["abilityGameID"] in KNOWN_GCD_SPELLS])
+        self.off_gcd_casts = EventSeries([c for c in self.casts if c["abilityGameID"] in OFF_GCD_SPELLS])
 
         # Spenders with observed CP cost > 0 serve as causal CP ledger anchors.
         anchors = []
@@ -297,6 +333,7 @@ class CausalTimeline:
         return cls(sample, streams, receipts=receipts, revision=revision)
 
     def _aura_state(self, ability: int, timestamp: int, *, inclusive: bool = False) -> tuple[int | None, str | None]:
+        """Return tri-state aura observation: `None` (unobserved), `0` (observed removed), `>=1` (active)."""
         series = self.aura_series[ability]
         latest = series.previous(timestamp, inclusive=inclusive)
         if latest is None:
@@ -322,7 +359,6 @@ class CausalTimeline:
     ) -> dict[str, Any] | None:
         if not allow_same_ms or cast_order_limit is None:
             return series.previous(timestamp, inclusive=False)
-        # Include same-ms casts ONLY if they appeared strictly earlier in the cast stream.
         idx = bisect_right(series.timestamps, timestamp) - 1
         while idx >= 0:
             candidate = series.events[idx]
@@ -339,6 +375,8 @@ class CausalTimeline:
         cast_order_limit: int | None = None,
         cast_pre_energy: int | None = None,
         cast_pre_energy_cap: int | None = None,
+        include_current_cast_energy: bool = True,
+        allow_same_ms_dance: bool = True,
         downtime_threshold_ms: int = 2500,
     ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         """Reconstruct strictly causal pre-decision state at `timestamp`.
@@ -351,7 +389,6 @@ class CausalTimeline:
 
         allowed_same_ms_refs: set[str] = set()
         state_refs: dict[str, Any] = {"cp": [], "auras": {}, "clocks": {}, "targets": [], "energy": None, "prior": None}
-        audit_meta: dict[str, Any] = {}
 
         # 1. Combo points: strictly from prior spender anchor (< timestamp) + gains in (anchor, timestamp).
         cp_val: int | None = None
@@ -371,15 +408,16 @@ class CausalTimeline:
                     cp_cap = anchor["max_cp"]
                     state_refs["cp"] = [anchor["ref"], *(g["ref"] for g in gains)]
 
-        # 2. Clocks: strictly prior casts (< timestamp), plus audited same-ms Dance in cast_aligned mode.
+        # 2. Clocks: strictly prior casts (< timestamp), plus audited same-ms Dance in Mode A only.
+        use_same_ms_dance = mode == "cast_aligned" and allow_same_ms_dance
         last_dance = self._prior_cast_in_series(
             self.clock_series[DANCE],
             timestamp,
             cast_order_limit=cast_order_limit,
-            allow_same_ms=(mode == "cast_aligned"),
+            allow_same_ms=use_same_ms_dance,
         )
         same_ms_dance = (
-            mode == "cast_aligned"
+            use_same_ms_dance
             and last_dance is not None
             and last_dance["timestamp"] == timestamp
         )
@@ -398,7 +436,7 @@ class CausalTimeline:
             if ev is not None:
                 state_refs["clocks"][str(spell)] = ev["ref"]
 
-        # 3. Auras: strictly `< timestamp`, except DANCE_AURA when same-ms Dance preceded this cast.
+        # 3. Auras: strictly `< timestamp`, preserving `None` for unobserved buffs.
         aura_values: dict[int, int | None] = {}
         for ability in TRACKED_AURAS:
             inclusive = ability == DANCE_AURA and same_ms_dance
@@ -409,7 +447,7 @@ class CausalTimeline:
                 if inclusive and self.event_timestamps.get(ref) == timestamp:
                     allowed_same_ms_refs.add(ref)
 
-        # 4. Prior core cast & prior cast timing (strictly before current decision).
+        # 4. Prior casts & GCD readiness (strictly before current decision).
         prior_core = self._prior_cast_in_series(
             self.core_casts,
             timestamp,
@@ -439,13 +477,28 @@ class CausalTimeline:
         )
         time_since_last_cast = (timestamp - last_any_cast["timestamp"]) if last_any_cast is not None else None
 
+        last_gcd_cast = self._prior_cast_in_series(
+            self.gcd_casts,
+            timestamp,
+            cast_order_limit=cast_order_limit,
+            allow_same_ms=(mode == "cast_aligned"),
+        )
+        time_since_last_gcd = (timestamp - last_gcd_cast["timestamp"]) if last_gcd_cast is not None else None
+
+        # Tri-state Vanish: True (active / fresh cast), False (observed removed), None (unobserved).
         last_vanish = clocks[VANISH]
         fresh_vanish = (
             last_vanish is not None
             and timestamp - last_vanish["timestamp"] <= 1300
             and (prior_core is None or prior_core["timestamp"] < last_vanish["timestamp"])
         )
-        vanish_active = bool(aura_values[VANISH_AURA]) or fresh_vanish
+        vanish_aura = aura_values[VANISH_AURA]
+        if fresh_vanish or (vanish_aura is not None and vanish_aura > 0):
+            vanish_state: bool | None = True
+        elif vanish_aura == 0:
+            vanish_state = False
+        else:
+            vanish_state = None
 
         # 5. Target context: strictly damage in [timestamp - 1500, timestamp).
         recent_hits = self.damage.between(timestamp - 1500, timestamp)
@@ -461,15 +514,29 @@ class CausalTimeline:
         auto_hits = [e for e in recent_hits if e.get("abilityGameID") == 1]
         last_auto_target_is_boss = (auto_hits[-1]["targetID"] == self.boss) if auto_hits else None
 
-        # 6. Energy: strictly prior observation always; pre-cast snapshot in Mode A only.
+        # 6. Energy: strictly prior observation always; pre-cast snapshot in Mode A only when enabled.
         last_energy = self.energy_series.previous(timestamp, inclusive=False)
         if last_energy is not None:
             state_refs["energy"] = last_energy["ref"]
 
-        mode_energy = cast_pre_energy if mode == "cast_aligned" else None
-        mode_energy_cap = cast_pre_energy_cap if mode == "cast_aligned" else None
+        if mode == "time_stepped":
+            mode_energy = None
+            mode_energy_cap = None
+            energy_source = "unavailable_in_time_stepped"
+        elif not include_current_cast_energy:
+            mode_energy = None
+            mode_energy_cap = None
+            energy_source = "excluded_by_strict_mode"
+        elif cast_pre_energy is not None:
+            mode_energy = cast_pre_energy
+            mode_energy_cap = cast_pre_energy_cap
+            energy_source = "cast_aligned_pre_action_snapshot"
+        else:
+            mode_energy = None
+            mode_energy_cap = None
+            energy_source = "missing_on_cast"
 
-        # 7. Observability flags (strictly computed from `< timestamp` evidence).
+        # 7. Observability metadata (strictly computed from `< timestamp` evidence).
         recent_dmg_gap = self.damage.between(timestamp - downtime_threshold_ms, timestamp)
         downtime_unobservable = (
             (time_since_last_cast is None or time_since_last_cast >= downtime_threshold_ms)
@@ -478,10 +545,26 @@ class CausalTimeline:
         )
         blades_age = (timestamp - clocks[BLADES]["timestamp"]) if clocks[BLADES] is not None else None
 
+        unobserved_auras = sorted(
+            name
+            for ability, name in AURA_FIELD_NAMES.items()
+            if (vanish_state is None if ability == VANISH_AURA else aura_values[ability] is None)
+        )
+        if time_since_last_gcd is None:
+            gcd_state = "unknown"
+        elif time_since_last_gcd < 1000:
+            gcd_state = "on_gcd"
+        else:
+            gcd_state = "inferred_ready"
+
         observability = {
             "cp_known": cp_val is not None,
             "target_known": target_context != "unknown",
+            "target_attackability": "recent_hit_proxy" if target_context != "unknown" else "unknown",
+            "gcd_state": gcd_state,
             "energy_exact": mode_energy is not None,
+            "energy_source": energy_source,
+            "unobserved_auras": unobserved_auras,
             "dance_charge_exact": False,
             "secret_cd_exact": False,
             "blades_cd_verifiable": blades_age is None or blades_age >= 90000,
@@ -496,6 +579,7 @@ class CausalTimeline:
             "cp_cap": cp_cap,
             "energy": mode_energy,
             "energy_cap": mode_energy_cap,
+            "energy_source": energy_source,
             "last_observed_energy": last_energy["amount"] if last_energy is not None else None,
             "last_observed_energy_cap": last_energy["max"] if last_energy is not None else None,
             "last_energy_age_ms": (timestamp - last_energy["timestamp"]) if last_energy is not None else None,
@@ -506,7 +590,7 @@ class CausalTimeline:
             "edge": aura_values[ESCALATING],
             "silent": aura_values[SILENT],
             "pre": aura_values[PREMED],
-            "vanish": vanish_active,
+            "vanish": vanish_state,
             "dance_age_ms": (timestamp - clocks[DANCE]["timestamp"]) if clocks[DANCE] is not None else None,
             "secret_age_ms": (timestamp - clocks[SECRET]["timestamp"]) if clocks[SECRET] is not None else None,
             "blades_age_ms": blades_age,
@@ -521,11 +605,11 @@ class CausalTimeline:
             "prior_gap_ms": (timestamp - prior_core["timestamp"]) if prior_core is not None else None,
             "prior_refill_observed": prior_refill_observed,
             "time_since_last_cast_ms": time_since_last_cast,
+            "time_since_last_gcd_cast_ms": time_since_last_gcd,
             "same_ms_dance_applied": same_ms_dance,
             "observability": observability,
         }
 
-        # Runtime anti-leakage assertion on every constructed causal state!
         validate_causal_state(
             state,
             timestamp,
@@ -537,13 +621,21 @@ class CausalTimeline:
         # Audit metadata (NEVER passed into `state` / policy!).
         same_ms_aura_ties = sorted(
             ability
-            for ability in (ESCALATING, SHADOW_STACK, ARTS, SILENT, DANCE_AURA, BLADES)
+            for ability in (ESCALATING, SHADOW_STACK, ARTS, SILENT, DANCE_AURA, BLADES, PREMED, VANISH_AURA)
             if self.aura_series[ability].between(timestamp, timestamp + 1)
         )
         same_ms_cp_gains = len(self.cp_gains.between(timestamp, timestamp + 1))
+        same_ms_damage_events = len(self.damage.between(timestamp, timestamp + 1))
+        same_ms_casts_total = len(self.cast_series.between(timestamp, timestamp + 1))
+        same_ms_state_tie = bool(same_ms_aura_ties or same_ms_cp_gains or same_ms_dance)
+        same_ms_cross_stream_ambiguous = bool(same_ms_state_tie or same_ms_damage_events)
         audit_meta = {
             "same_ms_aura_ties": same_ms_aura_ties,
             "same_ms_cp_gains": same_ms_cp_gains,
+            "same_ms_damage_events": same_ms_damage_events,
+            "same_ms_casts_total": same_ms_casts_total,
+            "same_ms_state_tie": same_ms_state_tie,
+            "same_ms_cross_stream_ambiguous": same_ms_cross_stream_ambiguous,
             "allowed_same_ms_refs": sorted(allowed_same_ms_refs),
         }
         return state, state_refs, audit_meta
