@@ -1,6 +1,6 @@
 # 战斗状态与决策输出 Schema 规范
 
-本文档定义 `research/rotation-policy`（版本 `1.0.0-rc2`）的输入战斗状态、实时状态 vs WCL 日志代理语义边界、规则谓词格式、三值逻辑与未知状态安全降级规范，供 **Phase 5（真实战斗日志回放）** 与 **Phase 7（SimC APL 转换）** 直接对接。
+本文档定义 `research/rotation-policy`（版本 `1.0.0`，Gate 1 正式冻结版）的输入战斗状态、实时状态 vs WCL 日志代理语义边界、规则谓词格式、三值逻辑与未知状态安全降级规范，供 **Phase 5（真实战斗日志回放）** 与 **Phase 7（SimC APL 转换）** 直接对接。
 
 ---
 

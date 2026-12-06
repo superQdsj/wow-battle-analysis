@@ -1,8 +1,11 @@
 {
   "schema_version": "1.0.0",
   "policy_id": "trickster-subtlety-rogue-gold-serpent",
-  "policy_version": "1.0.0-rc2",
-  "freeze_status": "candidate_for_gate1",
+  "policy_version": "1.0.0",
+  "freeze_status": "frozen",
+  "frozen_at_utc": "2026-12-06T14:44:55Z",
+  "frozen_from_commit": "730e85327f5be4f40093e2e6d65e7faea38d70ed",
+  "freeze_gate": "Gate 1 (#31 / #32)",
   "base_commit": "dbb7823",
   "base_branch": "integrate/rotation-validation",
   "client_build_reference": "12.1.5.70961",

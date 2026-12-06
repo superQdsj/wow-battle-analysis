@@ -1,4 +1,4 @@
-"""Automated test suite for research/rotation-policy (Phase 4, v1.0.0-rc2).
+"""Automated test suite for research/rotation-policy (Phase 4, v1.0.0 frozen).
 
 Covers:
   - policy.json schema, provenance tags, observed_burst_structures, and isolation invariants
@@ -133,9 +133,10 @@ class PolicySchemaAndProvenanceTests(unittest.TestCase):
             self.assertEqual(rule["source_type"], "unverified_hypothesis", rule["rule_id"])
             self.assertFalse(rule["enabled_by_default"], rule["rule_id"])
 
-    def test_freeze_candidate_metadata_and_isolation(self):
-        self.assertEqual(self.raw_policy["policy_version"], "1.0.0-rc2")
-        self.assertEqual(self.raw_policy["freeze_status"], "candidate_for_gate1")
+    def test_freeze_metadata_and_isolation(self):
+        self.assertEqual(self.raw_policy["policy_version"], "1.0.0")
+        self.assertEqual(self.raw_policy["freeze_status"], "frozen")
+        self.assertEqual(self.raw_policy["frozen_from_commit"], "730e85327f5be4f40093e2e6d65e7faea38d70ed")
         self.assertEqual(self.raw_policy["base_commit"], "dbb7823")
         self.assertIn("未参考", self.raw_policy["isolation_statement"])
 
@@ -746,7 +747,8 @@ class BatchAndCliTests(unittest.TestCase):
         val_proc = subprocess.run(cli + ["--validate"], capture_output=True, text=True, check=True)
         val_json = json.loads(val_proc.stdout)
         self.assertTrue(val_json["valid"])
-        self.assertEqual(val_json["policy_version"], "1.0.0-rc2")
+        self.assertEqual(val_json["policy_version"], "1.0.0")
+        self.assertEqual(val_json["freeze_status"], "frozen")
         self.assertEqual(val_json["counts"]["by_source_type"]["empirical_log"], 15)
         self.assertEqual(val_json["counts"]["by_source_type"]["unverified_hypothesis"], 8)
 

@@ -1,6 +1,6 @@
 # 规则来源、证据矩阵与历史一致性核对（Provenance）
 
-本文档记录 `research/rotation-policy/policy.json`（版本 `1.0.0-rc2`，基线 `integrate/rotation-validation@dbb7823`）中全部 **27 条结构化规则**、**3 组已验证爆发结构观察（`observed_burst_structures`）** 与 **11 类显式故意留白场景（`uncovered_scenarios`）** 的证据来源，并按严格分离粒度给出 59 场历史数据的一致性核对结果。
+本文档记录 `research/rotation-policy/policy.json`（版本 `1.0.0`，由 `1.0.0-rc2@730e853` 经 Gate 1 正式冻结，研究基线 `integrate/rotation-validation@dbb7823`）中全部 **27 条结构化规则**、**3 组已验证爆发结构观察（`observed_burst_structures`）** 与 **11 类显式故意留白场景（`uncovered_scenarios`）** 的证据来源，并按严格分离粒度给出 59 场历史数据的一致性核对结果。
 
 > **严格信息隔离声明**：本规则集完全源于 `research/rotation-discovery` 前三轮（59 场 +23/+24 诸王之眠黄金风蛇击杀、11,471 个核心输出动作）的独立日志研究，以及本机 `12.1.5.70961` 客户端 DB2 静态表核实（`mechanic-tables.json`、`SpellName fdid=1990283`、`SpellDescription fdid=1140089`）。未参考任何社区默认 APL（包括 SimC 默认敏锐 APL、Wowhead / Icy Veins / Method 优先级列表）或 Phase 6 调查结果。
 
