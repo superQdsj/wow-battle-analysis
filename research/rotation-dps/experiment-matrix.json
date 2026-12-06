@@ -1,0 +1,1574 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "Phase 8 (Issue #36)",
+  "frozen_policy_version": "1.0.0",
+  "frozen_policy_sha256": "4f34c60a5e35208be3360fb9242fa7bd69d8da7f9d53e08f74602b7e58d2ffab",
+  "frozen_holdout_manifest_sha256": "3408ce022c12e7356229d587f0192a7913556be4e6fb8a9a72bd97da70f27fc2",
+  "build_guard": {
+    "rule_id": "MECH-010-BUILD-SCOPE-GUARD",
+    "base_profile": "research/simc-feasibility/profiles/didada_base.simc",
+    "all_required_talents_matched": true,
+    "expected_cp_cap": 7,
+    "talent_checks": [
+      {
+        "entry_id": 112642,
+        "spell_id": 193531,
+        "name_zh": "深邃诡计",
+        "required_rank": 1,
+        "observed_rank": 1,
+        "matched": true
+      },
+      {
+        "entry_id": 112610,
+        "spell_id": 394320,
+        "name_zh": "隐秘诡计",
+        "required_rank": 1,
+        "observed_rank": 1,
+        "matched": true
+      },
+      {
+        "entry_id": 125619,
+        "spell_id": 394930,
+        "name_zh": "舞影成双",
+        "required_rank": 1,
+        "observed_rank": 1,
+        "matched": true
+      },
+      {
+        "entry_id": 137062,
+        "spell_id": 1268939,
+        "name_zh": "诡谋承袭",
+        "required_rank": 1,
+        "observed_rank": 1,
+        "matched": true
+      },
+      {
+        "entry_id": 117712,
+        "spell_id": 441423,
+        "name_zh": "致命一击",
+        "required_rank": 1,
+        "observed_rank": 1,
+        "matched": true
+      }
+    ]
+  },
+  "simc": {
+    "binary": "/Users/xialiqun/.local/src/simc/build/simc",
+    "locked_version": "SimulationCraft 1210-01 for World of Warcraft 12.1.7.71319 Live",
+    "locked_commit": "98b7c5e0d0598af4299c36b9dca1d89b25095914"
+  },
+  "protocol": {
+    "primary_seed": 20261206,
+    "benchmark_seeds": [
+      20261206,
+      20261213,
+      20261220
+    ],
+    "exploration_seed": 20261299,
+    "confirmation_seeds": [
+      20261206,
+      20261213
+    ],
+    "formal_iterations_arg": 1001,
+    "formal_effective_iterations": 1000,
+    "exploration_effective_iterations": 500,
+    "scenarios": [
+      {
+        "scenario_id": "fixed_240s",
+        "label": "固定 240 秒单目标战斗",
+        "fixed_time": true,
+        "max_time": 240,
+        "target_health": null
+      },
+      {
+        "scenario_id": "fixed_100m_hp",
+        "label": "固定一亿血量单目标战斗",
+        "fixed_time": false,
+        "max_time": 2400,
+        "target_health": 100000000
+      }
+    ],
+    "simc_flags": {
+      "fight_style": "Patchwerk",
+      "desired_targets": 1,
+      "vary_combat_length": 0,
+      "optimal_raid": 1,
+      "deterministic": 1,
+      "threads": 1,
+      "report_iteration_data": 0.5,
+      "report_details": 1,
+      "separate_stats_by_actions": 1
+    }
+  },
+  "benchmarks": [
+    {
+      "exp_id": "B0_community_baseline",
+      "group": "benchmark",
+      "label": "社区默认 APL（基线）",
+      "description": "SimC 内置 ActionPriorityLists/default/rogue_subtlety.simc（53 行，零修改）",
+      "builder_kind": "phase7_preset",
+      "provenance_note": "100% community_fallback",
+      "ref_exp_id": null,
+      "run_100m": true,
+      "params": {
+        "preset": "community_baseline"
+      }
+    },
+    {
+      "exp_id": "B1_empirical_only_minimal",
+      "group": "benchmark",
+      "label": "独立研究规则 + 最小兜底（无主动爆发，A0）",
+      "description": "Phase 4 冻结默认基线（15 empirical_log + 4 known_mechanic）+ 4 行最小兜底，零主动爆发启动",
+      "builder_kind": "phase7_preset",
+      "provenance_note": "empirical_log + minimal_fallback (0 launch hypotheses)",
+      "ref_exp_id": "B0_community_baseline",
+      "run_100m": true,
+      "params": {
+        "preset": "research_empirical_only_minimal"
+      }
+    },
+    {
+      "exp_id": "B2_research_minimal",
+      "group": "benchmark",
+      "label": "独立研究规则 + 推导爆发启动 + 最小兜底（策略 A）",
+      "description": "Phase 4 冻结 15 条实证规则 + 推导爆发启动假设 CD-010/020/030/035 + 4 行最小兜底",
+      "builder_kind": "phase7_preset",
+      "provenance_note": "empirical_log + derived_launch_policy + minimal_fallback",
+      "ref_exp_id": "B0_community_baseline",
+      "run_100m": true,
+      "params": {
+        "preset": "research_minimal_fallback"
+      }
+    },
+    {
+      "exp_id": "B3_empirical_community",
+      "group": "benchmark",
+      "label": "独立研究规则 + 社区兜底（无推导爆发启动，B0）",
+      "description": "Phase 4 冻结 15 条实证规则 + 100% 完整社区默认 APL 兜底（由社区处理爆发启动与未覆盖态）",
+      "builder_kind": "phase7_preset",
+      "provenance_note": "empirical_log + community_fallback",
+      "ref_exp_id": "B0_community_baseline",
+      "run_100m": true,
+      "params": {
+        "preset": "research_empirical_community_fallback"
+      }
+    },
+    {
+      "exp_id": "B4_research_community",
+      "group": "benchmark",
+      "label": "独立研究规则 + 推导爆发启动 + 社区兜底（策略 B）",
+      "description": "Phase 4 冻结 15 条实证规则 + 推导爆发启动假设 CD-010/020/030/035 + 100% 完整社区默认 APL 兜底",
+      "builder_kind": "phase7_preset",
+      "provenance_note": "empirical_log + derived_launch_policy + community_fallback",
+      "ref_exp_id": "B0_community_baseline",
+      "run_100m": true,
+      "params": {
+        "preset": "research_community_fallback"
+      }
+    }
+  ],
+  "exploration_sweeps": [
+    {
+      "exp_id": "EXP_EXPL_A_rem_0",
+      "group": "explore_a",
+      "label": "探索 A：GCD-030 舞余量 >=0s（策略 A）",
+      "description": "探索种子扫描 GCD-030 剩余舞时间阈值 >=0s",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:gcd030_remains>=0",
+      "ref_exp_id": "EXP_EXPL_A_rem_2",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "gcd030_min_remains": 0.0
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_A_rem_1",
+      "group": "explore_a",
+      "label": "探索 A：GCD-030 舞余量 >=1s（策略 A）",
+      "description": "探索种子扫描 GCD-030 剩余舞时间阈值 >=1s",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:gcd030_remains>=1",
+      "ref_exp_id": "EXP_EXPL_A_rem_2",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "gcd030_min_remains": 1.0
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_A_rem_1p5",
+      "group": "explore_a",
+      "label": "探索 A：GCD-030 舞余量 >=1.5s（策略 A）",
+      "description": "探索种子扫描 GCD-030 剩余舞时间阈值 >=1.5s",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:gcd030_remains>=1.5",
+      "ref_exp_id": "EXP_EXPL_A_rem_2",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "gcd030_min_remains": 1.5
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_A_rem_2",
+      "group": "explore_a",
+      "label": "探索 A：GCD-030 舞余量 >=2s（策略 A）",
+      "description": "探索种子扫描 GCD-030 剩余舞时间阈值 >=2s",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:gcd030_remains>=2",
+      "ref_exp_id": "EXP_EXPL_A_rem_2",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "gcd030_min_remains": 2.0
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_A_rem_2p5",
+      "group": "explore_a",
+      "label": "探索 A：GCD-030 舞余量 >=2.5s（策略 A）",
+      "description": "探索种子扫描 GCD-030 剩余舞时间阈值 >=2.5s",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:gcd030_remains>=2.5",
+      "ref_exp_id": "EXP_EXPL_A_rem_2",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "gcd030_min_remains": 2.5
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_A_rem_3",
+      "group": "explore_a",
+      "label": "探索 A：GCD-030 舞余量 >=3s（策略 A）",
+      "description": "探索种子扫描 GCD-030 剩余舞时间阈值 >=3s",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:gcd030_remains>=3",
+      "ref_exp_id": "EXP_EXPL_A_rem_2",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "gcd030_min_remains": 3.0
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_D_res_none",
+      "group": "explore_d",
+      "label": "探索 D：独立小舞预留条件 none（禁 CD-035）",
+      "description": "探索种子扫描 CD-030 对暗影之刃的冷却预留条件 (无预留)",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "derived_launch_policy",
+      "ref_exp_id": "EXP_EXPL_D_res_none",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_D_res_rem10",
+      "group": "explore_d",
+      "label": "探索 D：独立小舞预留条件 rem10（禁 CD-035）",
+      "description": "探索种子扫描 CD-030 对暗影之刃的冷却预留条件 (cooldown.shadow_blades.remains>=10)",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:rem10",
+      "ref_exp_id": "EXP_EXPL_D_res_none",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=10",
+          "solo_dance_reserve_label": "rem10"
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_D_res_rem15",
+      "group": "explore_d",
+      "label": "探索 D：独立小舞预留条件 rem15（禁 CD-035）",
+      "description": "探索种子扫描 CD-030 对暗影之刃的冷却预留条件 (cooldown.shadow_blades.remains>=15)",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:rem15",
+      "ref_exp_id": "EXP_EXPL_D_res_none",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=15",
+          "solo_dance_reserve_label": "rem15"
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_D_res_rem20",
+      "group": "explore_d",
+      "label": "探索 D：独立小舞预留条件 rem20（禁 CD-035）",
+      "description": "探索种子扫描 CD-030 对暗影之刃的冷却预留条件 (cooldown.shadow_blades.remains>=20)",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:rem20",
+      "ref_exp_id": "EXP_EXPL_D_res_none",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=20",
+          "solo_dance_reserve_label": "rem20"
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_D_res_rem25",
+      "group": "explore_d",
+      "label": "探索 D：独立小舞预留条件 rem25（禁 CD-035）",
+      "description": "探索种子扫描 CD-030 对暗影之刃的冷却预留条件 (cooldown.shadow_blades.remains>=25)",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:rem25",
+      "ref_exp_id": "EXP_EXPL_D_res_none",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=25",
+          "solo_dance_reserve_label": "rem25"
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_D_res_dyn_sec_dur",
+      "group": "explore_d",
+      "label": "探索 D：独立小舞预留条件 dyn_sec_dur（禁 CD-035）",
+      "description": "探索种子扫描 CD-030 对暗影之刃的冷却预留条件 (cooldown.shadow_blades.remains>=cooldown.secret_technique.duration)",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:dyn_sec_dur",
+      "ref_exp_id": "EXP_EXPL_D_res_none",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=cooldown.secret_technique.duration",
+          "solo_dance_reserve_label": "dyn_sec_dur"
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_D_res_dyn_25m_sec",
+      "group": "explore_d",
+      "label": "探索 D：独立小舞预留条件 dyn_25m_sec（禁 CD-035）",
+      "description": "探索种子扫描 CD-030 对暗影之刃的冷却预留条件 (cooldown.shadow_blades.remains>=25-cooldown.secret_technique.duration)",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:dyn_25m_sec",
+      "ref_exp_id": "EXP_EXPL_D_res_none",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=25-cooldown.secret_technique.duration",
+          "solo_dance_reserve_label": "dyn_25m_sec"
+        }
+      }
+    },
+    {
+      "exp_id": "EXP_EXPL_D_res_rem20_or_2chg",
+      "group": "explore_d",
+      "label": "探索 D：独立小舞预留条件 rem20_or_2chg（禁 CD-035）",
+      "description": "探索种子扫描 CD-030 对暗影之刃的冷却预留条件 (cooldown.shadow_blades.remains>=20|cooldown.shadow_dance.charges_fractional>=1.7)",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis:rem20_or_2chg",
+      "ref_exp_id": "EXP_EXPL_D_res_none",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=20|cooldown.shadow_dance.charges_fractional>=1.7",
+          "solo_dance_reserve_label": "rem20_or_2chg"
+        }
+      }
+    }
+  ],
+  "ablations": [
+    {
+      "exp_id": "A1_min_prep_off",
+      "group": "exp_a",
+      "label": "实验 A（策略 A）：关闭满点补生成（GCD-030/035 OFF）",
+      "description": "关闭 GCD-030 与 GCD-035，舞内满点缺诡谋承袭时直接终结",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "empirical_log ablation (full_cp_prep=off)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "full_cp_prep": "off"
+        }
+      }
+    },
+    {
+      "exp_id": "A2_min_after_secret_only",
+      "group": "exp_a",
+      "label": "实验 A（策略 A）：仅影分身后补生成（GCD-030 ON, GCD-035 OFF）",
+      "description": "保留 GCD-030（影分身后补生成），关闭 GCD-035（其他舞初补生成）",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "empirical_log ablation (full_cp_prep=after_secret_only)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "full_cp_prep": "after_secret_only"
+        }
+      }
+    },
+    {
+      "exp_id": "A3_min_always_prep",
+      "group": "exp_a",
+      "label": "实验 A（策略 A）：全舞段满点补生成（always_prep）",
+      "description": "不论舞早/中/尾段，只要满点且 !ancient_arts 且 sht>=5 即补生成",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "simulation_experiment_hypothesis (full_cp_prep=always_prep)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "full_cp_prep": "always_prep"
+        }
+      }
+    },
+    {
+      "exp_id": "A4_min_cand_shuriken_storm",
+      "group": "exp_a",
+      "label": "实验 A（策略 A）：候选生成技改用袖剑风暴",
+      "description": "GCD-030/035 单目标候选落点从 shadowstrike 替换为 shuriken_storm",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "candidate_resolution ablation (shuriken_storm)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "gcd030_candidate": "shuriken_storm",
+          "gcd035_candidate": "shuriken_storm"
+        }
+      }
+    },
+    {
+      "exp_id": "A5_min_cand_silent_storm",
+      "group": "exp_a",
+      "label": "实验 A（策略 A）：静默风暴时用袖剑风暴补生成",
+      "description": "GCD-030/035 候选落点在 silent_storm 在场时用 shuriken_storm，否则 shadowstrike",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "candidate_resolution ablation (silent_storm_shuriken)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "gcd030_candidate": "silent_storm_shuriken",
+          "gcd035_candidate": "silent_storm_shuriken"
+        }
+      }
+    },
+    {
+      "exp_id": "A6_min_rem_0s",
+      "group": "exp_a",
+      "label": "实验 A（策略 A）：GCD-030 无剩余舞时间限制（remains>=0）",
+      "description": "移除 GCD-030 的 buff.shadow_dance.remains>=2 条件",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (gcd030_remains>=0)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "gcd030_min_remains": 0.0
+        }
+      }
+    },
+    {
+      "exp_id": "A7_min_rem_1s",
+      "group": "exp_a",
+      "label": "实验 A（策略 A）：GCD-030 舞余量 >=1.0s",
+      "description": "将 GCD-030 剩余舞时间条件改为 buff.shadow_dance.remains>=1",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (gcd030_remains>=1)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "gcd030_min_remains": 1.0
+        }
+      }
+    },
+    {
+      "exp_id": "A8_min_rem_3s",
+      "group": "exp_a",
+      "label": "实验 A（策略 A）：GCD-030 舞余量 >=3.0s",
+      "description": "将 GCD-030 剩余舞时间条件改为 buff.shadow_dance.remains>=3",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (gcd030_remains>=3)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "gcd030_min_remains": 3.0
+        }
+      }
+    },
+    {
+      "exp_id": "A9_ctrl_prep_off",
+      "group": "exp_a",
+      "label": "实验 A（控冷却 E3）：关闭满点补生成（GCD-030/035 OFF）",
+      "description": "在锁定社区全冷却控制组 E3 上关闭满点补生成，检验结论是否独立于爆发启动器",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "empirical_log ablation under controlled community CDs",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "full_cp_prep": "off"
+        }
+      }
+    },
+    {
+      "exp_id": "A10_ctrl_after_secret_only",
+      "group": "exp_a",
+      "label": "实验 A（控冷却 E3）：仅影分身后补生成（GCD-030 ON, GCD-035 OFF）",
+      "description": "在锁定社区全冷却控制组 E3 上仅保留影分身后补生成",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "empirical_log ablation under controlled community CDs",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "full_cp_prep": "after_secret_only"
+        }
+      }
+    },
+    {
+      "exp_id": "A11_ctrl_always_prep",
+      "group": "exp_a",
+      "label": "实验 A（控冷却 E3）：全舞段满点补生成（always_prep）",
+      "description": "在锁定社区全冷却控制组 E3 上启用全舞段满点补生成",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "simulation_experiment_hypothesis under controlled community CDs",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "full_cp_prep": "always_prep"
+        }
+      }
+    },
+    {
+      "exp_id": "B_min_secret_below_coup",
+      "group": "exp_b",
+      "label": "实验 B（策略 A）：4 层致命一击优先于影分身（below_coup）",
+      "description": "将 GCD-020 置于 GCD-010/015 之前，检验 4 层锋化竞争下影分身优先的收益",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "empirical_log priority ablation (secret_priority=below_coup)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "secret_priority": "below_coup"
+        }
+      }
+    },
+    {
+      "exp_id": "B_min_secret_early_only",
+      "group": "exp_b",
+      "label": "实验 B（策略 A）：仅早舞影分身（GCD-015 OFF）",
+      "description": "关闭晚舞影分身规则 GCD-015，仅保留 <=2.7s 早舞影分身 GCD-010",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "empirical_log ablation (secret_priority=early_only)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "secret_priority": "early_only"
+        }
+      }
+    },
+    {
+      "exp_id": "B_min_secret_off",
+      "group": "exp_b",
+      "label": "实验 B（策略 A）：完全关闭影分身（secret_priority=off）",
+      "description": "关闭 GCD-010 与 GCD-015，量化影分身本身对循环的整体贡献",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "empirical_log ablation (secret_priority=off)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "secret_priority": "off"
+        }
+      }
+    },
+    {
+      "exp_id": "B_ctrl_secret_below_coup",
+      "group": "exp_b",
+      "label": "实验 B（控冷却 E3）：4 层致命一击优先于影分身（below_coup）",
+      "description": "在锁定社区全冷却控制组 E3 上将 4 层致命一击置于影分身之前",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "empirical_log priority ablation under controlled community CDs",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "secret_priority": "below_coup"
+        }
+      }
+    },
+    {
+      "exp_id": "B_ctrl_secret_early_only",
+      "group": "exp_b",
+      "label": "实验 B（控冷却 E3）：仅早舞影分身（GCD-015 OFF）",
+      "description": "在锁定社区全冷却控制组 E3 上关闭晚舞影分身 GCD-015",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "empirical_log ablation under controlled community CDs",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "secret_priority": "early_only"
+        }
+      }
+    },
+    {
+      "exp_id": "C1_min_gcd060_off_deadlock",
+      "group": "exp_c",
+      "label": "实验 C（策略 A）：关闭 GCD-060（复现启动死锁）",
+      "description": "直接关闭 GCD-060，复现干净起手下 ancient_arts 无法触发导致 CD-010 全程死锁",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "empirical_log ablation (gcd060=off; exposes CD-010 launch deadlock)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "gcd060": "off"
+        }
+      }
+    },
+    {
+      "exp_id": "C2_min_gcd060_sht5",
+      "group": "exp_c",
+      "label": "实验 C（策略 A）：GCD-060 增加暗影技巧 >=5 条件",
+      "description": "保留 4 层锋化条件并新增 buff.shadow_techniques.stack>=5，消除低层空转背刺",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (gcd060 + sht>=5)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "gcd060_require_sht5": true
+        }
+      }
+    },
+    {
+      "exp_id": "C3_min_gcd060_off_antideadlock_cd",
+      "group": "exp_c",
+      "label": "实验 C（策略 A）：关闭 GCD-060 + 独立防死锁准备（冷却就绪且 sht>=5）",
+      "description": "关闭 GCD-060，加入明确标注来源的防启动死锁规则：舞外满点无诡谋且 sht>=5 且（刃或影分身就绪）时背刺",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (anti_deadlock_cd_ready_sht5, gcd060=off)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "gcd060": "off"
+        },
+        "variant_ops": {
+          "antideadlock_prep": "cd_ready_sht5"
+        }
+      }
+    },
+    {
+      "exp_id": "C4_min_gcd060_off_antideadlock_any",
+      "group": "exp_c",
+      "label": "实验 C（策略 A）：关闭 GCD-060 + 无条件舞外 sht>=5 补诡谋",
+      "description": "关闭 GCD-060，舞外满点无诡谋且 sht>=5（不限锋化层数与冷却）时打背刺触发诡谋承袭",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (anti_deadlock_any_sht5, gcd060=off)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "gcd060": "off"
+        },
+        "variant_ops": {
+          "antideadlock_prep": "any_sht5"
+        }
+      }
+    },
+    {
+      "exp_id": "C5_ctrl_gcd060_off",
+      "group": "exp_c",
+      "label": "实验 C（控冷却 E3）：关闭 GCD-060（无死锁纯直接效应）",
+      "description": "在锁定社区全冷却控制组 E3 上关闭 GCD-060，严格剥离爆发死锁后测算规则自身直接收益",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "empirical_log ablation (pure direct effect without launch deadlock)",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "gcd060": "off"
+        }
+      }
+    },
+    {
+      "exp_id": "C6_ctrl_gcd060_sht5",
+      "group": "exp_c",
+      "label": "实验 C（控冷却 E3）：GCD-060 增加暗影技巧 >=5 条件",
+      "description": "在锁定社区全冷却控制组 E3 上为 GCD-060 增加 sht>=5 前置条件",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "simulation_experiment_hypothesis under controlled community CDs",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "variant_ops": {
+          "gcd060_require_sht5": true
+        }
+      }
+    },
+    {
+      "exp_id": "C7_b0_gcd060_off",
+      "group": "exp_c",
+      "label": "实验 C（对照 B0）：关闭 GCD-060",
+      "description": "在 Phase 7 中间对照 B0（实证 GCD + 社区兜底）上关闭 GCD-060 交叉核验",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "empirical_log ablation on B0",
+      "ref_exp_id": "B3_empirical_community",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_empirical_community_fallback",
+        "overrides": {
+          "gcd060": "off"
+        }
+      }
+    },
+    {
+      "exp_id": "C8_min_gcd060_off_hold_for_art",
+      "group": "exp_c",
+      "label": "实验 C（策略 A）：关闭 GCD-060 + 防死锁持续蓄层（冷却就绪不限 sht）",
+      "description": "关闭 GCD-060，舞外满点无诡谋且（刃或影分身就绪）时持续打背刺蓄暗影技巧直至触发诡谋，验证死锁解除机制",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (anti_deadlock_hold_for_art_cd_ready, gcd060=off)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "gcd060": "off"
+        },
+        "variant_ops": {
+          "antideadlock_prep": "hold_for_art_cd_ready"
+        }
+      }
+    },
+    {
+      "exp_id": "C9_e4_gcd060_off",
+      "group": "exp_c",
+      "label": "实验 C（无死锁 E4）：关闭 GCD-060（纯直接收益对照）",
+      "description": "在无爆发死锁且冷却完全解耦的 E4 上关闭 GCD-060，测量该条规则自身纯粹的直接 DPS 效应",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "empirical_log ablation (pure direct effect on E4, zero deadlock)",
+      "ref_exp_id": "E4_commfull_rescomm",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_comm_fb",
+        "cfg_overrides": {
+          "gcd060": "off"
+        }
+      }
+    },
+    {
+      "exp_id": "C10_e4_gcd060_sht5",
+      "group": "exp_c",
+      "label": "实验 C（无死锁 E4）：GCD-060 增加暗影技巧 >=5 条件",
+      "description": "在无爆发死锁的 E4 上为 GCD-060 增加 sht>=5 前置条件，对比原始 GCD-060 与关闭",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "simulation_experiment_hypothesis (gcd060 + sht>=5 on E4)",
+      "ref_exp_id": "E4_commfull_rescomm",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_comm_fb",
+        "variant_ops": {
+          "gcd060_require_sht5": true
+        }
+      }
+    },
+    {
+      "exp_id": "D1_no_cd035",
+      "group": "exp_d",
+      "label": "实验 D（策略 A）：禁用低点独立小舞（CD-035 OFF）",
+      "description": "关闭 CD-035，仅保留 CD-010/020/030（满点带诡谋才开独立小舞）",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "derived_launch_policy ablation (launch_mode=derived_prepared_only)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        }
+      }
+    },
+    {
+      "exp_id": "D2_with_hyp040",
+      "group": "exp_d",
+      "label": "实验 D（策略 A）：启用 HYP-040（2 层舞充能防溢出）",
+      "description": "在默认推导启动上叠加未验证假设 HYP-040（无影分身但满 2 层舞充能时开小舞）",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "derived_launch_policy + unverified_timing_hypothesis (HYP-040)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_with_hyp040"
+        }
+      }
+    },
+    {
+      "exp_id": "D3_res_blades_with_cd035",
+      "group": "exp_d",
+      "label": "实验 D（策略 A）：保留 CD-035 + 暗影之刃动态冷却预留（模拟假设）",
+      "description": "为 CD-030/CD-035 增加模拟实验假设：blades.remains >= secret.duration 时才开独立小舞",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (solo_dance blades reserve with CD-035)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=cooldown.secret_technique.duration",
+          "solo_dance_reserve_label": "blades_ge_secret_dur"
+        }
+      }
+    },
+    {
+      "exp_id": "D4_res_blades_no_cd035_dyn",
+      "group": "exp_d",
+      "label": "实验 D（策略 A）：禁 CD-035 + 暗影之刃动态预留（blades>=secret.dur）",
+      "description": "关闭 CD-035，且 CD-030 仅在 blades.remains >= secret.duration 时开启，避免抢占下一轮大爆发",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (no CD-035 + blades>=secret.dur)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=cooldown.secret_technique.duration",
+          "solo_dance_reserve_label": "blades_ge_secret_dur"
+        }
+      }
+    },
+    {
+      "exp_id": "D5_res_blades_no_cd035_fixed20",
+      "group": "exp_d",
+      "label": "实验 D（策略 A）：禁 CD-035 + 暗影之刃固定 20s 预留",
+      "description": "关闭 CD-035，且 CD-030 仅在 cooldown.shadow_blades.remains>=20 时开启",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (no CD-035 + blades>=20s)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=20",
+          "solo_dance_reserve_label": "blades_ge_20"
+        }
+      }
+    },
+    {
+      "exp_id": "D6_res_no_cd035_plus_hyp030",
+      "group": "exp_d",
+      "label": "实验 D（策略 A）：D4 预留策略 + HYP-030 舞前保留诡谋承袭",
+      "description": "在 D4 基础上启用 Phase 4 未验证假设 HYP-030（影分身临近 <=3s 时舞外保诡谋打背刺）",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (D4 + HYP-030)",
+      "ref_exp_id": "D4_res_blades_no_cd035_dyn",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only",
+          "enable_rules": [
+            "HYP-030-ORDINARY-HOLD-ART-BEFORE-DANCE"
+          ]
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=cooldown.secret_technique.duration",
+          "solo_dance_reserve_label": "blades_ge_secret_dur"
+        }
+      }
+    },
+    {
+      "exp_id": "D7_bridge_wait_full_cp_orig",
+      "group": "exp_d",
+      "label": "实验 D（策略 A）：第二舞等待满点+诡谋（原启动器）",
+      "description": "CD-020 改为等待 7 点+诡谋承袭或暗影之刃剩余 <=6s 再续第二舞",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "derived_launch_policy variant (double_dance=wait_full_cp)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "double_dance": "wait_full_cp"
+        }
+      }
+    },
+    {
+      "exp_id": "D8_bridge_off_orig",
+      "group": "exp_d",
+      "label": "实验 D（策略 A）：关闭第二舞桥接（CD-020 OFF）",
+      "description": "完全关闭 CD-020，检验暗影之刃双舞桥接本身的伤害收益",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "derived_launch_policy ablation (double_dance=off)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "double_dance": "off"
+        }
+      }
+    },
+    {
+      "exp_id": "D9_bridge_wait_full_cp_on_D4",
+      "group": "exp_d",
+      "label": "实验 D（无饿死 D4）：第二舞等待满点+诡谋",
+      "description": "在解决大爆发饿死后的 D4 上对照第二舞立即衔接 vs 等待满点+诡谋",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (D4 + wait_full_cp)",
+      "ref_exp_id": "D4_res_blades_no_cd035_dyn",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only",
+          "double_dance": "wait_full_cp"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=cooldown.secret_technique.duration",
+          "solo_dance_reserve_label": "blades_ge_secret_dur"
+        }
+      }
+    },
+    {
+      "exp_id": "D10_bridge_wait_cp_only_on_D4",
+      "group": "exp_d",
+      "label": "实验 D（无饿死 D4）：第二舞仅等满点（不要求诡谋）",
+      "description": "在 D4 上测试第二舞仅等待 7 点（或刃余量 <=6s）再开舞",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (D4 + bridge_wait_full_cp_only)",
+      "ref_exp_id": "D4_res_blades_no_cd035_dyn",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=cooldown.secret_technique.duration",
+          "solo_dance_reserve_label": "blades_ge_secret_dur",
+          "bridge_wait_mode": "wait_full_cp_only"
+        }
+      }
+    },
+    {
+      "exp_id": "D11_d6_plus_hold_for_art",
+      "group": "exp_d",
+      "label": "实验 D（策略 A 补充）：D6（禁 CD-035+刃预留+HYP-030）+ 冷却就绪蓄诡谋",
+      "description": "在 D6 基础上补齐舞外冷却就绪蓄诡谋准备，检验补齐资源准备后的完整预留爆发表现",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (D6 + hold_for_art_cd_ready)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only",
+          "enable_rules": [
+            "HYP-030-ORDINARY-HOLD-ART-BEFORE-DANCE"
+          ]
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=cooldown.secret_technique.duration",
+          "solo_dance_reserve_label": "blades_ge_secret_dur",
+          "antideadlock_prep": "hold_for_art_cd_ready"
+        }
+      }
+    },
+    {
+      "exp_id": "D12_b4_no_cd035_res",
+      "group": "exp_d",
+      "label": "实验 D（策略 B 补充）：禁 CD-035 + 暗影之刃动态预留",
+      "description": "在具备社区保诡谋兜底的策略 B 上测试禁 CD-035 + 刃预留，验证资源准备存在时的冷却预留效应",
+      "builder_kind": "phase8_variant",
+      "provenance_note": "simulation_experiment_hypothesis (Strategy B + no CD-035 + blades reserve)",
+      "ref_exp_id": "B4_research_community",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_community_fallback",
+        "overrides": {
+          "launch_mode": "derived_prepared_only"
+        },
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=cooldown.secret_technique.duration",
+          "solo_dance_reserve_label": "blades_ge_secret_dur"
+        }
+      }
+    },
+    {
+      "exp_id": "D13_orig_plus_hyp030",
+      "group": "exp_d",
+      "label": "实验 D（策略 A 补充）：原始启动器 + HYP-030（不关 CD-035、不加预留）",
+      "description": "单独量化 HYP-030（舞前保诡谋）对原始推导启动器的贡献",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "unverified_timing_hypothesis (HYP-030 on Strategy A)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "enable_rules": [
+            "HYP-030-ORDINARY-HOLD-ART-BEFORE-DANCE"
+          ]
+        }
+      }
+    },
+    {
+      "exp_id": "E1_commfull_naive_min",
+      "group": "exp_e",
+      "label": "实验 E：社区全冷却 + 朴素最小 GCD（无影分身）",
+      "description": "相同顶层社区冷却（刃/舞/饰品/药水/消失/影遁/赤喉），仅使用 4 行朴素最小 GCD",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial control: comm_full_cds + naive_min_only",
+      "ref_exp_id": "E5_commfull_commgcd",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "naive_min_only"
+      }
+    },
+    {
+      "exp_id": "E2_commfull_naive_secret",
+      "group": "exp_e",
+      "label": "实验 E：社区全冷却 + 朴素最小 GCD 含基础影分身",
+      "description": "相同顶层社区冷却，使用 5 行朴素 GCD（舞内满点打影分身 + 4 行最小兜底），用于剥离研究优先级净增值",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial control: comm_full_cds + naive_min_plus_secret",
+      "ref_exp_id": "E5_commfull_commgcd",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "naive_min_plus_secret"
+      }
+    },
+    {
+      "exp_id": "E3_commfull_resmin",
+      "group": "exp_e",
+      "label": "实验 E：社区全冷却 + 独立研究 GCD + 最小兜底",
+      "description": "相同顶层社区冷却 + Phase 4 冻结 15 条实证 GCD + 4 行最小兜底（零社区 GCD 逻辑）",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial control: comm_full_cds + research_min_fb",
+      "ref_exp_id": "E5_commfull_commgcd",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb"
+      }
+    },
+    {
+      "exp_id": "E4_commfull_rescomm",
+      "group": "exp_e",
+      "label": "实验 E：社区全冷却 + 独立研究 GCD + 社区 GCD 兜底",
+      "description": "相同顶层社区冷却 + Phase 4 冻结 15 条实证 GCD + 社区未覆盖 GCD 兜底（消除 Phase 7 冷却时机干扰）",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial control: comm_full_cds + research_comm_fb",
+      "ref_exp_id": "E5_commfull_commgcd",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_comm_fb"
+      }
+    },
+    {
+      "exp_id": "E5_commfull_commgcd",
+      "group": "exp_e",
+      "label": "实验 E：社区全冷却 + 社区 GCD（等价验证组）",
+      "description": "解耦重构后的社区全冷却 + 社区 GCD，用于核验与 B0_community_baseline 逐位等价",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial equivalence check vs B0_community_baseline",
+      "ref_exp_id": "B0_community_baseline",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "community_gcd"
+      }
+    },
+    {
+      "exp_id": "E6_commcore_resmin",
+      "group": "exp_e",
+      "label": "实验 E（差距拆解）：仅社区核心冷却（刃+舞+饰品）+ 研究 GCD",
+      "description": "剥离药水/消失/影遁/赤喉，仅比较社区核心爆发启动 vs 推导启动（策略 A）",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial bridge: comm_core_cds (no potion/vanish/meld/goremaw) + research_min_fb",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_core_cds",
+        "gcd_mode": "research_min_fb"
+      }
+    },
+    {
+      "exp_id": "E7_commcore_pot_resmin",
+      "group": "exp_e",
+      "label": "实验 E（差距拆解）：社区核心冷却 + 药水 + 研究 GCD",
+      "description": "在 E6 基础上仅增加社区爆发药水，量化药水贡献",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial bridge: comm_core_plus_potion + research_min_fb",
+      "ref_exp_id": "E6_commcore_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_core_plus_potion",
+        "gcd_mode": "research_min_fb"
+      }
+    },
+    {
+      "exp_id": "E8_commoffgcd_resmin",
+      "group": "exp_e",
+      "label": "实验 E（差距拆解）：社区全部非 GCD 冷却（含消失/影遁，无赤喉）+ 研究 GCD",
+      "description": "在 E7 基础上增加消失/影遁/种族，仍不含赤喉之咬，量化潜行类冷却贡献",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial bridge: comm_offgcd_all (no goremaw) + research_min_fb",
+      "ref_exp_id": "E7_commcore_pot_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_offgcd_all",
+        "gcd_mode": "research_min_fb"
+      }
+    },
+    {
+      "exp_id": "E9_derived_commgcd",
+      "group": "exp_e",
+      "label": "实验 E（交互项）：推导爆发启动 + 社区 GCD",
+      "description": "将社区 GCD 与我方推导启动器 CD-010/020/030/035 组合，测定启动器与 GCD 的交互效应",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial interaction: derived_launch_policy + community_gcd",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "derived",
+        "gcd_mode": "community_gcd"
+      }
+    },
+    {
+      "exp_id": "E10_derivedres_commgcd",
+      "group": "exp_e",
+      "label": "实验 E（交互项）：预留改进推导启动 + 社区 GCD",
+      "description": "将社区 GCD 与 D4 改进启动器（禁 CD-035 + 刃预留）组合，对比 D4",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial interaction: derived_res + community_gcd",
+      "ref_exp_id": "D4_res_blades_no_cd035_dyn",
+      "run_100m": false,
+      "params": {
+        "cd_mode": "derived_res",
+        "gcd_mode": "community_gcd",
+        "variant_ops": {
+          "solo_dance_reserve_expr": "cooldown.shadow_blades.remains>=cooldown.secret_technique.duration",
+          "solo_dance_reserve_label": "blades_ge_secret_dur"
+        }
+      }
+    },
+    {
+      "exp_id": "E11_derived_naive_secret",
+      "group": "exp_e",
+      "label": "实验 E（交互项）：推导爆发启动 + 朴素含影分身 GCD",
+      "description": "相同推导启动器下，对比研究 GCD（策略 A）与朴素含影分身 GCD",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "factorial interaction: derived_launch_policy + naive_min_plus_secret",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": false,
+      "params": {
+        "cd_mode": "derived",
+        "gcd_mode": "naive_min_plus_secret"
+      }
+    },
+    {
+      "exp_id": "F1_min_proxy_secret",
+      "group": "exp_f",
+      "label": "实验 F（策略 A）：影分身就绪退回历史间隔代理（>=18s/25s）",
+      "description": "关闭 realtime_secret_ready，退回 Phase 4 日志间隔代理条件",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "realtime_semantic_refinement ablation (realtime_secret_ready=off)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "realtime_secret_ready": false
+        }
+      }
+    },
+    {
+      "exp_id": "F2_min_proxy_gcd030_elapsed",
+      "group": "exp_f",
+      "label": "实验 F（策略 A）：GCD-030 舞余量退回已持续代理（elapsed<6.5s）",
+      "description": "关闭 realtime_gcd030_remains，退回 Phase 4 日志代理 buff.shadow_dance.elapsed<6.5",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "realtime_semantic_refinement ablation (realtime_gcd030_remains=off)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "realtime_gcd030_remains": false
+        }
+      }
+    },
+    {
+      "exp_id": "F3_min_unguarded",
+      "group": "exp_f",
+      "label": "实验 F（策略 A）：关闭防能量抢占守卫（guard_fallback=off）",
+      "description": "允许低能量时直接降级落入低能耗兜底终结技，不等待回能",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "energy waiting guard ablation (guard_fallback=off)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "guard_fallback": false
+        }
+      }
+    },
+    {
+      "exp_id": "F4_min_all_proxy_unguarded",
+      "group": "exp_f",
+      "label": "实验 F（策略 A）：全退回日志代理 + 关闭能量等待守卫",
+      "description": "同时关闭两项实时语义改进与兜底防抢占守卫，量化 Phase 7 工程语义改进的合计影响",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "combined realtime + energy guard ablation",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "realtime_secret_ready": false,
+          "realtime_gcd030_remains": false,
+          "guard_fallback": false
+        }
+      }
+    },
+    {
+      "exp_id": "F5_ctrl_proxy_secret",
+      "group": "exp_f",
+      "label": "实验 F（控冷却 E3）：影分身就绪退回历史间隔代理",
+      "description": "在控冷却 E3 上验证影分身实时就绪 vs 历史间隔代理",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "realtime_semantic_refinement ablation on E3",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "realtime_secret_ready": false
+        }
+      }
+    },
+    {
+      "exp_id": "F6_ctrl_proxy_gcd030",
+      "group": "exp_f",
+      "label": "实验 F（控冷却 E3）：GCD-030 舞余量退回 elapsed<6.5s",
+      "description": "在控冷却 E3 上验证 GCD-030 剩余舞时间 vs 已持续时间代理",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "realtime_semantic_refinement ablation on E3",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "realtime_gcd030_remains": false
+        }
+      }
+    },
+    {
+      "exp_id": "F7_ctrl_unguarded",
+      "group": "exp_f",
+      "label": "实验 F（控冷却 E3）：关闭防能量抢占守卫",
+      "description": "在控冷却 E3 上关闭能量等待守卫，对比等待时间、施法数与 DPS",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "energy waiting guard ablation on E3",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "guard_fallback": false
+        }
+      }
+    },
+    {
+      "exp_id": "F8_b_unguarded",
+      "group": "exp_f",
+      "label": "实验 F（策略 B）：关闭防能量抢占守卫",
+      "description": "在策略 B（社区兜底）上关闭守卫，检验低能量时落入社区兜底的抢占效应",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "energy waiting guard ablation on Strategy B",
+      "ref_exp_id": "B4_research_community",
+      "run_100m": false,
+      "params": {
+        "base_preset": "research_community_fallback",
+        "overrides": {
+          "guard_fallback": false
+        }
+      }
+    },
+    {
+      "exp_id": "F9_e4_unguarded",
+      "group": "exp_f",
+      "label": "实验 F（解耦 E4）：关闭防能量抢占守卫（剥离冷却阻塞混淆）",
+      "description": "在冷却已顶置的 E4 上关闭守卫，纯测量社区 GCD 兜底在低能量下抢占研究规则的效应",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "energy waiting guard ablation on E4 (decoupled CDs)",
+      "ref_exp_id": "E4_commfull_rescomm",
+      "run_100m": false,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_comm_fb",
+        "cfg_overrides": {
+          "guard_fallback": false
+        }
+      }
+    },
+    {
+      "exp_id": "G1_min_hyp020",
+      "group": "exp_g",
+      "label": "实验 G（策略 A）：启用 HYP-020（静默风暴打袖剑风暴）",
+      "description": "单目标舞内低点且静默风暴在场时用 shuriken_storm 替代 shadowstrike",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "unverified_variant_hypothesis (HYP-020 on Strategy A)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "enable_rules": [
+            "HYP-020-DANCE-SINGLE-SILENT-STORM-CANDIDATE"
+          ]
+        }
+      }
+    },
+    {
+      "exp_id": "G2_min_hyp020_plus_prep_ss",
+      "group": "exp_g",
+      "label": "实验 G（策略 A）：HYP-020 + 满点补生成静默风暴用袖剑风暴",
+      "description": "低点与满点补生成均在静默风暴在场时消费袖剑风暴",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "unverified_variant_hypothesis (HYP-020 + silent_storm_shuriken)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "enable_rules": [
+            "HYP-020-DANCE-SINGLE-SILENT-STORM-CANDIDATE"
+          ],
+          "gcd030_candidate": "silent_storm_shuriken",
+          "gcd035_candidate": "silent_storm_shuriken"
+        }
+      }
+    },
+    {
+      "exp_id": "G3_min_hyp010_toss",
+      "group": "exp_g",
+      "label": "实验 G（策略 A）：启用 HYP-010（4 层影分身后飞镖投掷）",
+      "description": "影分身后满点 4 层锋化缺诡谋时用 shuriken_toss（40 能量）替代 shadowstrike（50 能量）",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "unverified_variant_hypothesis (HYP-010 shuriken_toss on Strategy A)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "enable_rules": [
+            "HYP-010-AFTER-SECRET-EDGE4-FLEX-BUILDER"
+          ],
+          "hyp010_action": "shuriken_toss"
+        }
+      }
+    },
+    {
+      "exp_id": "G4_min_hyp010_shiv",
+      "group": "exp_g",
+      "label": "实验 G（策略 A）：启用 HYP-010（4 层影分身后毒刃）",
+      "description": "影分身后满点 4 层锋化缺诡谋时用 shiv（10 能量，25s CD）替代 shadowstrike",
+      "builder_kind": "phase7_custom",
+      "provenance_note": "unverified_variant_hypothesis (HYP-010 shiv on Strategy A)",
+      "ref_exp_id": "B2_research_minimal",
+      "run_100m": true,
+      "params": {
+        "base_preset": "research_minimal_fallback",
+        "overrides": {
+          "enable_rules": [
+            "HYP-010-AFTER-SECRET-EDGE4-FLEX-BUILDER"
+          ],
+          "hyp010_action": "shiv"
+        }
+      }
+    },
+    {
+      "exp_id": "G5_ctrl_hyp020",
+      "group": "exp_g",
+      "label": "实验 G（控冷却 E3）：启用 HYP-020（静默风暴打袖剑风暴）",
+      "description": "在控冷却 E3 上独立检验 HYP-020 的单目标 DPS 净收益",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "unverified_variant_hypothesis (HYP-020 on E3)",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "enable_rules": [
+            "HYP-020-DANCE-SINGLE-SILENT-STORM-CANDIDATE"
+          ]
+        }
+      }
+    },
+    {
+      "exp_id": "G6_ctrl_hyp010_toss",
+      "group": "exp_g",
+      "label": "实验 G（控冷却 E3）：启用 HYP-010（飞镖投掷）",
+      "description": "在控冷却 E3 上独立检验 HYP-010（shuriken_toss）的单目标 DPS 净收益",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "unverified_variant_hypothesis (HYP-010 shuriken_toss on E3)",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "enable_rules": [
+            "HYP-010-AFTER-SECRET-EDGE4-FLEX-BUILDER"
+          ],
+          "hyp010_action": "shuriken_toss"
+        }
+      }
+    },
+    {
+      "exp_id": "G7_ctrl_hyp010_shiv",
+      "group": "exp_g",
+      "label": "实验 G（控冷却 E3）：启用 HYP-010（毒刃）",
+      "description": "在控冷却 E3 上独立检验 HYP-010（shiv）的单目标 DPS 净收益",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "unverified_variant_hypothesis (HYP-010 shiv on E3)",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "enable_rules": [
+            "HYP-010-AFTER-SECRET-EDGE4-FLEX-BUILDER"
+          ],
+          "hyp010_action": "shiv"
+        }
+      }
+    },
+    {
+      "exp_id": "G8_ctrl_hyp020_plus_prep_ss",
+      "group": "exp_g",
+      "label": "实验 G（控冷却 E3）：HYP-020 + 满点补生成静默风暴用袖剑风暴",
+      "description": "在控冷却 E3 上组合检验低点与满点补生成均消费静默风暴的单目标 DPS 收益",
+      "builder_kind": "isolated_factorial",
+      "provenance_note": "unverified_variant_hypothesis (HYP-020 + silent_storm_shuriken on E3)",
+      "ref_exp_id": "E3_commfull_resmin",
+      "run_100m": true,
+      "params": {
+        "cd_mode": "comm_full_cds",
+        "gcd_mode": "research_min_fb",
+        "cfg_overrides": {
+          "enable_rules": [
+            "HYP-020-DANCE-SINGLE-SILENT-STORM-CANDIDATE"
+          ],
+          "gcd030_candidate": "silent_storm_shuriken",
+          "gcd035_candidate": "silent_storm_shuriken"
+        }
+      }
+    }
+  ]
+}
