@@ -6,3 +6,4 @@
 - 查询或核对游戏内名词、技能、机制时，以本机客户端为第一手来源（与 Wowhead 不一致时以客户端为准），用法见 [docs/wow-client.md](docs/wow-client.md)。
 - 交付前必须通过 `make accept`，有任何跳过都算失败。结果有意变化时，先逐项核对差异，再运行 `python3 tools/regress.py --update-golden`。
 - 分支和 commit 可以推送，但未经明确要求不合并 `main`。
+- 开展实战策略研究或查阅历史研究成果时，先看 [research/README.md](research/README.md) 与 [docs/research-methodology.md](docs/research-methodology.md)。
