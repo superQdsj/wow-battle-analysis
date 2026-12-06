@@ -10,7 +10,7 @@ def main():
     destination = OUTPUT / "probes"
     destination.mkdir(parents=True, exist_ok=True)
     client = collector.WCL()
-    for code in ("kbFvg7yYjaTh3zAr", "1PYxd8KL36QpjXMH"):
+    for code in ("kbFvg7yYjaTh3zAr", "1PYxd8KL36QpjXMH", "PCbRW6ZQ1fMYN3JA"):
         row = next(sample for sample in rows if sample["code"] == code)
         file = destination / f"{code}.json"
         if file.exists():

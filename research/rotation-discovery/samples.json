@@ -57,7 +57,7 @@
     "log_version": 17,
     "game_version": 1,
     "revision": 1,
-    "excluded": "outside-date-window"
+    "cohort": "same-era"
   },
   {
     "code": "N4Zq8TgJhBajdDAy",
@@ -77,7 +77,7 @@
     "log_version": 17,
     "game_version": 1,
     "revision": 7,
-    "excluded": "outside-date-window"
+    "cohort": "same-era"
   },
   {
     "code": "qPA7pCNtzcwF29YM",
@@ -97,7 +97,7 @@
     "log_version": 17,
     "game_version": 1,
     "revision": 1,
-    "excluded": "outside-date-window"
+    "excluded": "repeat-character-name-or-fight"
   },
   {
     "code": "fAvBRtjbKxGqdMWL",
@@ -117,7 +117,7 @@
     "log_version": 17,
     "game_version": 1,
     "revision": 302,
-    "excluded": "outside-date-window"
+    "cohort": "same-era"
   },
   {
     "code": "3RqCaFm7fhDWQjcK",
@@ -137,7 +137,7 @@
     "log_version": 17,
     "game_version": 1,
     "revision": 15,
-    "excluded": "outside-date-window"
+    "excluded": "repeat-character-name-or-fight"
   },
   {
     "code": "6Fvn7bLgTdaGpyD1",
@@ -157,7 +157,7 @@
     "log_version": 17,
     "game_version": 1,
     "revision": 42,
-    "excluded": "outside-date-window"
+    "cohort": "same-era"
   },
   {
     "code": "CjrmV1Ht8MBLNAQZ",
@@ -177,7 +177,7 @@
     "log_version": 17,
     "game_version": 1,
     "revision": 71,
-    "excluded": "outside-date-window"
+    "excluded": "repeat-character-name-or-fight"
   },
   {
     "code": "tBqcKNg7W96nFGHr",
@@ -197,7 +197,7 @@
     "log_version": 17,
     "game_version": 1,
     "revision": 22,
-    "excluded": "outside-date-window"
+    "cohort": "same-era"
   },
   {
     "code": "JNkarzYMmDxAw3Wh",

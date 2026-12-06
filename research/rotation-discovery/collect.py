@@ -6,7 +6,7 @@ import json
 from tempfile import TemporaryDirectory
 
 from battle_analysis import collector, paths
-from cohort import MANIFEST, OUTPUT
+from cohort import COHORTS, MANIFEST, OUTPUT
 
 
 BOSS_STREAMS = {
@@ -119,7 +119,7 @@ def collect(client, sample):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cohort", choices=("discovery", "holdout", "transfer"))
+    parser.add_argument("cohort", choices=COHORTS)
     parser.add_argument("--check", action="store_true", help="verify cache without network access")
     args = parser.parse_args()
     rows = [row for row in json.loads(MANIFEST.read_bytes()) if row.get("cohort") == args.cohort]

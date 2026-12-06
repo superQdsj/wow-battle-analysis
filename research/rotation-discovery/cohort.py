@@ -9,6 +9,7 @@ PROJECT = paths.resolve("research/rotation-discovery")
 MANIFEST = PROJECT / "samples.json"
 OUTPUT = paths.resolve("results/rotation-discovery")
 ENCOUNTER = 2139
+COHORTS = ("discovery", "holdout", "transfer", "same-era")
 
 
 def inventory():
@@ -72,6 +73,22 @@ def assign(rows):
             seen_fights.add((row["code"], row["fight"]))
             continue
         row["excluded"] = reason
+    # Added after the forward holdout: verify on untouched, earlier +24 logs
+    # within the 12.1.5 release era, preferring the latest duplicate.
+    for row in reversed(rows):
+        if (row.get("excluded") != "outside-date-window" or row["key"] != 24
+                or not "2026-11-05" <= row["date_utc"] <= "2026-11-21"):
+            continue
+        name = row["player"].casefold()
+        fight = (row["code"], row["fight"])
+        if row["character"] in seen_ids or name in seen_names or fight in seen_fights:
+            row["excluded"] = "repeat-character-name-or-fight"
+            continue
+        del row["excluded"]
+        row["cohort"] = "same-era"
+        seen_ids.add(row["character"])
+        seen_names.add(name)
+        seen_fights.add(fight)
     return rows
 
 

@@ -8,7 +8,7 @@ import json
 
 from battle_analysis import collector, paths
 from collect import read_bundle
-from cohort import MANIFEST, OUTPUT
+from cohort import COHORTS, MANIFEST, OUTPUT
 
 
 BUILDERS = {53, 185438, 197835, 426591, 114014, 5938}
@@ -17,9 +17,6 @@ DANCE, DANCE_AURA, SECRET = 185313, 185422, 280719
 BLADES, TRINKET = 121471, 1297761
 SHADOW_STACK, REFILL, SILENT, ESCALATING = 196911, 426595, 385727, 441786
 ADD_CALL, GUARD, GOLD = 265923, 133935, 135406
-
-# Shuriken Storm has a separate cast/resource record; associate it with the manual cast.
-GAIN_IDS = {197835: {212743, 197835}, 426591: {426591, 426593}}
 
 
 def resource(event, resource_type):
@@ -31,7 +28,7 @@ def timed(sequence):
     return [event["timestamp"] for event in sequence]
 
 
-def siblings(path, alias, event, index):
+def with_ref(path, alias, event, index):
     return {**event, "ref": f"{paths.display(path)}#{collector.EVIDENCE_ROOT}/{alias}/data/{index}"}
 
 
@@ -43,7 +40,7 @@ def combatant(sample, data, revision, receipts):
         if raw["revision"] != revision or raw["code"] != sample["code"]:
             raise ValueError(f"Combatant probe revision mismatch: {probe}")
         receipts[paths.display(probe)] = sha256(probe.read_bytes()).hexdigest()
-        candidates = [siblings(probe, "allSource", event, index)
+        candidates = [with_ref(probe, "allSource", event, index)
                       for index, event in enumerate(raw["allSource"]["data"])
                       if event["type"] == "combatantinfo" and event["sourceID"] == sample["actor"]]
     if len(candidates) != 1:
@@ -109,6 +106,7 @@ def measure(sample):
 
     counts = Counter()
     evidence = {}
+
     def mark(key, *references):
         counts[key] += 1
         if key not in evidence:
@@ -225,6 +223,11 @@ def measure(sample):
             refill = [e for e in gains if e["abilityGameID"] == REFILL
                       and e["resourceChange"] > e["waste"]]
             mark("chain.refill" if refill else "chain.no_refill", before, *gains, after)
+            if not refill:
+                tied = [e for e in cp_gains.between(start_pair, start_pair + 1)
+                        if e["abilityGameID"] == REFILL and e["resourceChange"] > e["waste"]]
+                if tied:
+                    mark("chain.refill_same_ms_as_first_cast", before, *tied, after)
 
     return {
         "code": sample["code"], "fight": sample["fight"], "actor": actor, "player": sample["player"],
@@ -243,7 +246,7 @@ def measure(sample):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cohort", choices=("discovery", "holdout", "transfer"))
+    parser.add_argument("cohort", choices=COHORTS)
     args = parser.parse_args()
     rows = [row for row in json.loads(MANIFEST.read_bytes()) if row.get("cohort") == args.cohort]
     detail = [measure(sample) for sample in rows]
