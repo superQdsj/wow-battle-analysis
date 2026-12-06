@@ -27,5 +27,41 @@ class PathResolutionTests(unittest.TestCase):
         self.assertEqual(paths.resolve('/elsewhere/raw'), Path('/elsewhere/raw'))
 
 
+class WorktreeDataRootTests(unittest.TestCase):
+    """Without ``WOW_DATA_ROOT``, a linked worktree falls back to the main worktree's ``data/``."""
+
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name).resolve()
+        self.main = root/'main'
+        (self.main/'.git'/'worktrees'/'feature').mkdir(parents=True)
+        (self.main/'.git'/'worktrees'/'feature'/'commondir').write_text('../..\n')
+        self.worktree = root/'feature'
+        self.worktree.mkdir()
+        (self.worktree/'.git').write_text(f'gitdir: {self.main}/.git/worktrees/feature\n')
+        environment = patch.dict(os.environ)
+        environment.start()
+        self.addCleanup(environment.stop)
+        os.environ.pop('WOW_DATA_ROOT', None)
+
+    def test_linked_worktree_uses_main_data(self):
+        (self.main/'data').mkdir()
+        self.assertEqual(paths.main_worktree(self.worktree), self.main)
+        self.assertEqual(paths.data_root(self.worktree), self.main/'data')
+
+    def test_own_data_and_environment_take_precedence(self):
+        (self.main/'data').mkdir()
+        (self.worktree/'data').mkdir()
+        self.assertEqual(paths.data_root(self.worktree), self.worktree/'data')
+        os.environ['WOW_DATA_ROOT'] = str(self.main/'elsewhere')
+        self.assertEqual(paths.data_root(self.worktree), self.main/'elsewhere')
+
+    def test_without_any_data_stays_local(self):
+        self.assertEqual(paths.data_root(self.worktree), self.worktree/'data')
+        self.assertIsNone(paths.main_worktree(self.main))
+        self.assertEqual(paths.data_root(self.main), self.main/'data')
+
+
 if __name__ == '__main__':
     unittest.main()

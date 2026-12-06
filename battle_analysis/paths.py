@@ -4,8 +4,9 @@ Every module resolves files through this module instead of building paths from
 ``__file__``. Tracked knowledge configurations live under ``knowledge/``; raw
 WCL caches and derived inputs live under the untracked data root.
 
-The data root defaults to ``<repo>/data`` and can be moved with the
-``WOW_DATA_ROOT`` environment variable, so a git worktree can share one cache.
+The data root is, in order: the ``WOW_DATA_ROOT`` environment variable;
+``<repo>/data`` when it exists; in a linked git worktree without its own
+``data/``, the main worktree's ``data/``; otherwise ``<repo>/data``.
 Paths starting with ``data/`` resolve against the data root.
 """
 import json
@@ -26,9 +27,38 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def data_root():
+def main_worktree(repo=REPO_ROOT):
+    """Main worktree of a linked git worktree, or ``None``.
+
+    A linked worktree has a ``.git`` file pointing at
+    ``<main>/.git/worktrees/<name>``, whose ``commondir`` leads back to
+    ``<main>/.git``.
+    """
+    marker = Path(repo)/'.git'
+    if not marker.is_file():
+        return None
+    try:
+        key, _, value = marker.read_text(encoding='utf-8').strip().partition(':')
+        if key != 'gitdir':
+            return None
+        gitdir = Path(repo)/value.strip()
+        commondir = gitdir/'commondir'
+        common = gitdir/commondir.read_text(encoding='utf-8').strip() if commondir.is_file() else gitdir.parent.parent
+    except OSError:
+        return None
+    return common.resolve().parent
+
+
+def data_root(repo=REPO_ROOT):
     configured = os.environ.get('WOW_DATA_ROOT')
-    return Path(configured).expanduser().resolve() if configured else REPO_ROOT/DATA_PREFIX
+    if configured:
+        return Path(configured).expanduser().resolve()
+    local = Path(repo)/DATA_PREFIX
+    if not local.is_dir():
+        main = main_worktree(repo)
+        if main is not None and (main/DATA_PREFIX).is_dir():
+            return main/DATA_PREFIX
+    return local
 
 
 def data_path(*parts):
