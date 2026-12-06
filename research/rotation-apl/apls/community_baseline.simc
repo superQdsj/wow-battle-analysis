@@ -1,0 +1,25 @@
+# Phase 7 Rotation APL Strategy: community_baseline
+# Generated deterministically by research/rotation-apl/generate_apl.py
+# Frozen Policy: trickster-subtlety-rogue-gold-serpent v1.0.0 (SHA-256: 4f34c60a5e35208be3360fb9242fa7bd69d8da7f9d53e08f74602b7e58d2ffab)
+# SimC Target: SimulationCraft 1210-01 for World of Warcraft 12.1.7.71319 Live (commit 98b7c5e)
+# Config: fallback_mode=community_baseline, launch_mode=none, full_cp_prep=on, secret_priority=default, double_dance=derived, gcd060=on, realtime_secret_ready=True, realtime_gcd030_remains=True, guard_fallback=True
+# Executable APL Lines: 53 (SimC separate_stats_by_actions marker cap = 86)
+# Active Phase 4 Decision Rules (0): (SimC built-in community default APL)
+
+fight_style=Patchwerk
+desired_targets=1
+fixed_time=1
+max_time=240
+vary_combat_length=0
+iterations=201
+seed=20261206
+deterministic=1
+threads=1
+report_iteration_data=0.5
+report_details=1
+separate_stats_by_actions=1
+optimal_raid=1
+
+input=research/simc-feasibility/profiles/didada_base.simc
+
+# Uses SimC built-in ActionPriorityLists/default/rogue_subtlety.simc without modification.
