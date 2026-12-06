@@ -8,4 +8,4 @@
 | --- | --- | --- | --- | --- |
 | 黄金风蛇敏锐盗贼实战策略（Issue `#19–#28`） | 诸王之眠 黄金风蛇（Encounter `2139`）× 敏锐盗贼，+22–25 层 | 已完成 | [golden-serpent-subtlety/](golden-serpent-subtlety/README.md) | [攻略](golden-serpent-subtlety/guide/guide.md) |
 | 跨副本跨首领打法探索（Issue `#22`） | 诸王之眠、红玉新生法池、塞塔里斯神庙 11 个首领，74 场 +22/+24 击杀，多职业 | 已归档（探索报告，未经专项验证） | [strategy-discovery/](strategy-discovery/findings.md) | [findings.md](strategy-discovery/findings.md)（复现脚本 `prototype/strategy_probe.py`） |
-| 从实战日志发现职业输出手法 | 诸王之眠 黄金风蛇（Encounter `2139`）× 欺诈者敏锐盗贼，39 场 +23/+24 | 探索及留出验证完成 | [rotation-discovery/](rotation-discovery/README.md) | [发现与验证](rotation-discovery/findings.md) · [玩家要点](rotation-discovery/player-guide.md) |
+| 从实战日志发现职业输出手法 | 诸王之眠 黄金风蛇（Encounter `2139`）× 欺诈者敏锐盗贼，两轮共 47 场 +23/+24 | 探索及留出验证完成 | [rotation-discovery/](rotation-discovery/README.md) | [发现与验证](rotation-discovery/findings.md) · [玩家要点](rotation-discovery/player-guide.md) |

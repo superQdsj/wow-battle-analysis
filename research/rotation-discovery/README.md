@@ -15,6 +15,13 @@
 
 每行是一场，按首轮战内暗影之刃排序。横轴相对 WCL Boss 窗口起点，紫色范围为第一次卢彻的召唤前后约 5 秒。
 
+## 第二轮逐招验证
+
+追加 8 名独立玩家，验证了诡谋承袭准备、影分身与致命一击冲突时的选择，以及暗影之刃内的双舞节奏。另做了两场定向位置补采。
+
+- [第二轮优先级研究与复现](priority-findings.md)
+- [站位、充能和天赋补采](supplemental-observability.md)
+
 ## 如何复现
 
 在仓库根目录运行。脚本通过 `battle_analysis.paths` 使用共享主 worktree 的 `data/`，或使用 `WOW_DATA_ROOT` 指向已有数据。Boss 元数据和敌方施法需要 `samples.json` 所列的原始缓存。WCL 源文件、查询、逐场明细都走 `results/rotation-discovery/`。本分支包含样本标识、统计结果、证据指针和输入哈希。离线可复算所需的原始 WCL 响应保留在本 worktree 的 `results/`。

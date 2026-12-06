@@ -2,9 +2,11 @@
 from collections import defaultdict
 
 from analyze import (BLADES, BUILDERS, DANCE, DANCE_AURA, ESCALATING, FINISHERS,
-                     SECRET, SHADOW_STACK, SILENT, Series, observed_state, resource)
+                     SECRET, SHADOW_STACK, SILENT, Series, combatant, observed_state, resource)
 from battle_analysis.buffs import buff_intervals
 from collect import read_bundle
+from mechanic_tables import ENTRIES
+from priority_metadata import read_checked_metadata
 
 
 ARTS = 1269163
@@ -12,7 +14,8 @@ SUPERCHARGED = {470398, 470406, 470409, 470412, 470414, 470415, 470416}
 GLOOMBLADE = 200758
 CORE = BUILDERS | FINISHERS | {GLOOMBLADE}
 CLOCKS = {DANCE, SECRET, BLADES, 426591}
-AURAS = {185422, 121471, 385727, 441786, 196911, ARTS, 343173, 393969, 385960} | SUPERCHARGED
+AURAS = {DANCE_AURA, BLADES, SILENT, ESCALATING, SHADOW_STACK,
+         ARTS, 343173, 393969, 385960} | SUPERCHARGED
 
 
 def aura_detail(series, time, *, inclusive=False):
@@ -23,7 +26,7 @@ def aura_detail(series, time, *, inclusive=False):
 def pull_state(sample):
     data, revision, receipts = read_bundle(sample)
     if revision != sample["revision"]:
-        raise ValueError(f"Unexpected revision for {sample['code']}")
+        read_checked_metadata(sample, revision, receipts)
     actor, start, boss = (sample[key] for key in ("actor", "start", "boss"))
     auras = defaultdict(list)
     for event in data["buffs"]:
@@ -94,4 +97,7 @@ def pull_state(sample):
     blades = [interval for interval in buff_intervals(auras[BLADES])
               if interval["start"] is not None and interval["start"] >= start
               and interval["end"] is not None and interval["end"] <= sample["end"]]
-    return rows, blades, receipts
+    build = combatant(sample, data, revision, receipts)
+    talent_trace = {"ref": build["ref"], "entries": [entry for entry in build["talents"]
+                                                       if entry[0] in ENTRIES]} if build else None
+    return rows, blades, talent_trace, receipts

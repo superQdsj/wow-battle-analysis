@@ -158,11 +158,12 @@ def main():
     for group in dict.fromkeys(["discovery", *args.cohorts]):
         samples = []
         for sample in (r for r in manifests if r.get("cohort") == group):
-            rows, blades, receipts = pull_state(sample)
+            rows, blades, talent_trace, receipts = pull_state(sample)
             known = [row for row in rows if row["action"] in CORE and row["cp"] is not None]
             if group == "discovery":
                 training.extend(known)
             result = cases_for(sample, rows, blades)
+            result["talents"] = talent_trace
             samples.append((result, known, receipts))
         groups[group] = samples
     points, contextual = train(training, point_key), train(training, rotation_key)

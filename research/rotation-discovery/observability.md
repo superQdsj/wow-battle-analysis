@@ -13,6 +13,8 @@
 | 天赋、饰品、属性 | `CombatantInfo` 的 `talentTree` 是节点条目 ID 与等级，`gear` 提供装备、饰品和套装数据，属性为快照。一份报告在开钥匙后 120 秒内查该流为空，但 Boss 开头的 `All` 查询附带了一条角色快照。该时间戳需要结合实际事件核实，尤其不能用它证明玩家此后始终使用同一装备。 |
 | GCD、充能、实际按键 | 施法完成时间差可以识别约 1 秒的节奏和亚秒组合。等待、施法队列、失败按键、可见 GCD、充能剩余、减冷却生效时刻和技能可选集没有直接字段。`Deaths` 的目标筛选只作为探针保存。输出空档不拿来判定死亡、跑位或留技能的动机。 |
 
+第二轮已实测开启资源字段可以补获首领、小怪和玩家的位置，以及从固定客户端 build 解码天赋与基础冷却。分场覆盖率与边界见 [补采调查](supplemental-observability.md)。
+
 ## 关键原始行
 
 - [Didada，WCL fight 8](https://www.warcraftlogs.com/reports/kbFvg7yYjaTh3zAr#fight=8)。资源和施法主缓存为 `results/rotation-discovery/raw/kbFvg7yYjaTh3zAr-8-2-34/page-01.json`，指针 `/data/reportData/report/casts/data/0` 的能量为 100、成本 35，连击点为 7、成本 7。该动作在 Boss 起点前，也显示短取样窗会切掉上一波的一部分。
