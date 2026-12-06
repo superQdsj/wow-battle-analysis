@@ -20,8 +20,10 @@
 - [battle_analysis/](battle_analysis)：生产流水线（`boss_discovery`、`boss_cycles`、`boss_timeline`、`defensive_strategy`）和底层模块（`paths`、`collector`、`events`、`buffs`、`skills`）。
 - [knowledge/](knowledge)：Boss 技能目录（`boss-abilities.json`）和防御技能目录（`defensive-skills.json`），分析结论直接取决于这里。
 - [prototype/](prototype)：实验中的攻略蓝图、门道雷达和卡片生成器（`make blueprint` 重建整条链路），见其 README。
+- [research/](research/README.md)：研究项目索引，每个项目自带总览、成果与历史记录。
 - [tests/](tests)、[tools/](tools)：测试与离线回归。
 - [docs/wow-client.md](docs/wow-client.md)：查本机游戏客户端的官方中文原文（参考资料，`tools/wow_client_grep.py`）。
+- [docs/research-methodology.md](docs/research-methodology.md)：可选的实战研究经验参考（非必经流程）。
 - `data/`：原始缓存；`results/`：生成产物。两者都由 Git 忽略。
 
 旧的单机制、副本与队列分析已移除，需要时可 checkout tag `legacy-dungeon-pipelines`。
