@@ -1,0 +1,167 @@
+{
+  "build": "12.1.5.70961",
+  "input_sha256": {
+    "TraitNodeEntry": "1669666263c5df8e89f69648f1c6b3945b42ab51769a219b1ec59ced64250f57",
+    "TraitDefinition": "768081c65c26170b28e4a00afdd54e30e3d2b88ac1f7630f5f4da05e92b8cb1a",
+    "SpellCooldowns": "e89a46ad2405661fb49b2d568513dda3c0bff8d1065e0c32ad05b2b4261f8e8f",
+    "SpellCategories": "2ea9fa10cfec56161791682940b6feb029904d878c6c81903c9b9294663050ad",
+    "SpellCategory": "b7a4db7ca4538d372c22db2d07758f151c4d9d2b9b7cc0f7c735d39d4f579620"
+  },
+  "talent_entries": {
+    "112642": {
+      "definition": 117647,
+      "spell": 193531,
+      "max_rank": 1
+    },
+    "112610": {
+      "definition": 117615,
+      "spell": 394320,
+      "max_rank": 1
+    },
+    "112525": {
+      "definition": 117530,
+      "spell": 470347,
+      "max_rank": 2
+    },
+    "112523": {
+      "definition": 117528,
+      "spell": 470668,
+      "max_rank": 1
+    },
+    "112588": {
+      "definition": 117593,
+      "spell": 343160,
+      "max_rank": 1
+    },
+    "117145": {
+      "definition": 122157,
+      "spell": 1267216,
+      "max_rank": 1
+    },
+    "117168": {
+      "definition": 122180,
+      "spell": 426594,
+      "max_rank": 1
+    },
+    "117170": {
+      "definition": 122182,
+      "spell": 385722,
+      "max_rank": 1
+    },
+    "112625": {
+      "definition": 117630,
+      "spell": 185314,
+      "max_rank": 1
+    },
+    "125619": {
+      "definition": 130451,
+      "spell": 394930,
+      "max_rank": 1
+    },
+    "137062": {
+      "definition": 141825,
+      "spell": 1268939,
+      "max_rank": 1
+    },
+    "137063": {
+      "definition": 141826,
+      "spell": 1268936,
+      "max_rank": 2
+    },
+    "137064": {
+      "definition": 141827,
+      "spell": 1268932,
+      "max_rank": 1
+    },
+    "117712": {
+      "definition": 122724,
+      "spell": 441423,
+      "max_rank": 1
+    },
+    "112643": {
+      "definition": 117648,
+      "spell": 193539,
+      "max_rank": 2
+    },
+    "112603": {
+      "definition": 117608,
+      "spell": 1279444,
+      "max_rank": 1
+    },
+    "112614": {
+      "definition": 117619,
+      "spell": 121471,
+      "max_rank": 1
+    }
+  },
+  "cooldowns": [
+    {
+      "ID": "11068",
+      "DifficultyID": "0",
+      "CategoryRecoveryTime": "0",
+      "RecoveryTime": "90000",
+      "StartRecoveryTime": "0",
+      "AuraSpellID": "0",
+      "SpellID": "121471"
+    },
+    {
+      "ID": "57959",
+      "DifficultyID": "0",
+      "CategoryRecoveryTime": "0",
+      "RecoveryTime": "0",
+      "StartRecoveryTime": "1000",
+      "AuraSpellID": "0",
+      "SpellID": "280719"
+    },
+    {
+      "ID": "69582",
+      "DifficultyID": "0",
+      "CategoryRecoveryTime": "0",
+      "RecoveryTime": "6000",
+      "StartRecoveryTime": "0",
+      "AuraSpellID": "0",
+      "SpellID": "185313"
+    },
+    {
+      "ID": "87030",
+      "DifficultyID": "0",
+      "CategoryRecoveryTime": "0",
+      "RecoveryTime": "45000",
+      "StartRecoveryTime": "1000",
+      "AuraSpellID": "0",
+      "SpellID": "426591"
+    },
+    {
+      "ID": "89216",
+      "DifficultyID": "0",
+      "CategoryRecoveryTime": "0",
+      "RecoveryTime": "0",
+      "StartRecoveryTime": "1200",
+      "AuraSpellID": "0",
+      "SpellID": "441776"
+    }
+  ],
+  "charge_categories": {
+    "121471": null,
+    "185313": {
+      "ID": "1615",
+      "Name_lang": "Class - Rogue - Shadow Dance",
+      "Flags": "48",
+      "UsesPerWeek": "0",
+      "MaxCharges": "1",
+      "ChargeRecoveryTime": "20000",
+      "TypeMask": "1"
+    },
+    "280719": {
+      "ID": "2461",
+      "Name_lang": "Class - Rogue - Secret Technique",
+      "Flags": "48",
+      "UsesPerWeek": "0",
+      "MaxCharges": "1",
+      "ChargeRecoveryTime": "25000",
+      "TypeMask": "1"
+    },
+    "426591": null,
+    "441776": null
+  }
+}

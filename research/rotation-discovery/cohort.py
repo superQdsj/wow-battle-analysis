@@ -7,6 +7,7 @@ from battle_analysis import collector, events, paths
 
 PROJECT = paths.resolve("research/rotation-discovery")
 MANIFEST = PROJECT / "samples.json"
+PRIORITY_MANIFEST = PROJECT / "priority-validation.json"
 OUTPUT = paths.resolve("results/rotation-discovery")
 ENCOUNTER = 2139
 COHORTS = ("discovery", "holdout", "transfer", "same-era")

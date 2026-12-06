@@ -6,7 +6,7 @@ import json
 from tempfile import TemporaryDirectory
 
 from battle_analysis import collector, paths
-from cohort import COHORTS, MANIFEST, OUTPUT
+from cohort import COHORTS, MANIFEST, OUTPUT, PRIORITY_MANIFEST
 
 
 BOSS_STREAMS = {
@@ -119,10 +119,11 @@ def collect(client, sample):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cohort", choices=COHORTS)
+    parser.add_argument("cohort", choices=(*COHORTS, "priority-validation"))
     parser.add_argument("--check", action="store_true", help="verify cache without network access")
     args = parser.parse_args()
-    rows = [row for row in json.loads(MANIFEST.read_bytes()) if row.get("cohort") == args.cohort]
+    manifest = PRIORITY_MANIFEST if args.cohort == "priority-validation" else MANIFEST
+    rows = [row for row in json.loads(manifest.read_bytes()) if row.get("cohort") == args.cohort]
     if args.check or all(cache_dir(sample).is_dir() for sample in rows):
         for sample in rows:
             read_bundle(sample)
