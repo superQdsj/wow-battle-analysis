@@ -23,8 +23,8 @@ def aura_detail(series, time, *, inclusive=False):
     return value, event["ref"] if event else None
 
 
-def pull_state(sample):
-    data, revision, receipts = read_bundle(sample)
+def pull_state(sample, *, bundle=None):
+    data, revision, receipts = bundle if bundle is not None else read_bundle(sample)
     if revision != sample["revision"]:
         read_checked_metadata(sample, revision, receipts)
     actor, start, boss = (sample[key] for key in ("actor", "start", "boss"))
