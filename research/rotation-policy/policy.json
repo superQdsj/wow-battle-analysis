@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "policy_id": "trickster-subtlety-rogue-gold-serpent",
-  "policy_version": "1.0.0-rc1",
+  "policy_version": "1.0.0-rc2",
   "freeze_status": "candidate_for_gate1",
   "base_commit": "dbb7823",
   "base_branch": "integrate/rotation-validation",
@@ -58,14 +58,60 @@
       "effect_note": "锋化之刃达到 4 层后解锁终结技致命一击（441776）"
     }
   ],
-  "isolation_statement": "本规则集仅来源于 research/rotation-discovery 前三轮独立高层日志发现（59 场 +23/+24 黄金风蛇击杀）及本机 12.1.5.70961 客户端 DB2 静态机制核实（mechanic-tables.json、fdid=1990283、fdid=1140089）。未参考 SimulationCraft 默认敏锐盗贼 APL、Wowhead/Icy Veins/Method 优先级表或 Phase 6 社区 APL 调查结果；证据不足的场景显式保留为未覆盖或标注为未验证假设。",
+  "isolation_statement": "本规则集仅来源于 research/rotation-discovery 前三轮独立高层日志发现（59 场 +23/+24 黄金风蛇击杀）及本机 12.1.5.70961 客户端 DB2 静态机制核实（mechanic-tables.json、fdid=1990283、fdid=1140089）。未参考 SimulationCraft 默认敏锐盗贼 APL、Wowhead/Icy Veins/Method 优先级表或 Phase 6 社区 APL 调查结果；缺乏完整决策机会分母的爆发主动启动规则不混入已验证实证基线，证据不足的场景显式保留为未覆盖或标注为未验证假设。",
   "conflict_resolution_policy": {
     "evaluation_order": "先执行 rule_kind=guard（按 priority 降序），若命中直接返回 abstain；再在目标 scope 内按 priority 降序评估启用中的 decision 规则。",
     "three_valued_logic": "每个谓词求值为 True / False / Unknown（因字段为 None 或 unknown 导致）。all_of 遇 False 短路为 False，全 True 为 True，否则 Unknown；any_of 遇 True 短路为 True，全 False 为 False，否则 Unknown。",
     "higher_priority_unknown_blocking": "若某条高优先级规则求值为 Unknown 且 blocking_on_unknown=true，且后续匹配到的低优先级规则与该高优规则存在动作冲突，则引擎禁止静默降级，必须返回 status=unresolved（abstain_reason=missing_required_state）并列出 blocked_rules 与 missing_fields。",
-    "proxy_fallback": "prefer_exact 谓词在 auto 模式下优先使用实时精确字段；仅当实时字段为 None 时降级到日志可观测代理字段，并在 Decision.used_proxies 中显式记录。realtime 模式禁用代理，log_proxy 模式强制仅使用代理。",
-    "hypothesis_isolation": "source_type=unverified_hypothesis 的规则默认 enabled_by_default=false，仅当调用方显式传入 include_hypotheses=true（如 Phase 8 消融实验）时参与评估。"
+    "proxy_fallback": "优先在实时模式与日志代理模式共用与原始研究语义一致的字段（如 dance_elapsed_ms、secret_since_last_ms）。仅在确实存在观测能力差异的字段上使用 prefer_exact，并强制通过 mapping_relation 声明其属于 observability_upgrade、semantic_refinement 或 semantic_refinement_hypothesis，而非固定时长算术等价转换。realtime 模式严格禁用 proxy，log_proxy 模式严格禁用 exact。",
+    "hypothesis_isolation": "source_type=unverified_hypothesis 的规则（含由已验证爆发结构推导出的主动启动策略 CD-010/020/030/035 及未验证假设 HYP-010/020/030/040）默认 enabled_by_default=false，仅在显式开启 include_hypotheses=true 或通过 enable_rules 指定 rule_id 时参与评估。",
+    "rule_toggles": "支持通过 enable_rules / disable_rules 按 rule_id 独立开关任意决策规则（例如 Phase 8 消融实验独立关闭低置信度实证规则 GCD-060，或单独开启某条 CD-* 启动假设）。"
   },
+  "observed_burst_structures": [
+    {
+      "structure_id": "OBS-BURST-01-MAJOR-SYNC-AND-ENTRY",
+      "source_type": "empirical_log",
+      "confidence": "high",
+      "scope_note": "描述「玩家实际开启大爆发时具备的入场状态与窗口结构」（P(状态|开启)），不等价于「每当条件满足即应立刻开启」（P(开启|状态)）。",
+      "summary": "暗影之刃与乌拉特克贪婪之心在 ±100ms 内同用（116/116），与首舞在 ±120ms 内协同启动（探索 93/99，留出 20/24）；首舞满点且带诡谋承袭入场（探索 95/99，留出 24/24），前两招内施放影分身（探索 98/99，留出 24/24），前三招呈终结→生成→终结（探索 90/99，留出 24/24）；入场能量中位 79.5（留出最低 36、探索最低 20），不要求满能量。",
+      "derived_launch_hypothesis_ids": ["CD-010-MAJOR-BURST-SYNC-LAUNCH"],
+      "evidence_refs": [
+        "research/rotation-discovery/findings.md#留出结果",
+        "research/rotation-discovery/round3-findings.md#B-完整大爆发与小爆发",
+        "research/rotation-discovery/round3-cases.json#major-low-second"
+      ]
+    },
+    {
+      "structure_id": "OBS-BURST-02-MAJOR-DOUBLE-DANCE-BRIDGE",
+      "source_type": "empirical_log",
+      "confidence": "high",
+      "scope_note": "描述「完整暗影之刃窗口内的双舞结构与桥接间隔」，未在日志中建立每毫秒是否立即开第二舞的决策分母（留出中 10/24 零核心招桥接、9/24 一招、5/24 超过一招）。",
+      "summary": "完整暗影之刃窗口覆盖两次暗影之舞（探索 90/99，留出 24/24）；两舞间最多插一招核心动作占多数（探索 74/90，留出 19/24，空档中位 1033.5ms / 1228.5ms）；第二舞按入场资源展开（留出 6/24 低点≤2、17/24 满点带诡谋承袭），尾部常延伸至暗影之刃结束后（探索 73/90，留出 20/24）。",
+      "derived_launch_hypothesis_ids": ["CD-020-MAJOR-SECOND-DANCE-BRIDGE"],
+      "evidence_refs": [
+        "research/rotation-discovery/round3-findings.md#B-完整大爆发与小爆发",
+        "research/rotation-discovery/round3-scorecard.json"
+      ]
+    },
+    {
+      "structure_id": "OBS-BURST-03-SOLO-DANCE-ENTRY-BRANCHES",
+      "source_type": "empirical_log",
+      "confidence": "high",
+      "scope_note": "描述「已发生的独立小舞的入场资源分布与有/无影分身构成」，日志缺乏舞充能与影分身实时就绪分母，不能据此直接证实独立小舞的主动开启时机。",
+      "summary": "独立小舞绝大多数包含影分身（探索 357/368，留出 87/89），且前两招内施放影分身（探索 335/357，留出 82/87）；入场以满点带诡谋承袭为主（探索 281/357，留出 71/87），亦存在低点（≤2 点）借预谋先生成再打影分身的次分支（探索 60/357，留出 13/87）；另存在少量无影分身独立小舞（探索 11/368，留出 2/89，12/13 距上次影分身 <16s）。",
+      "derived_launch_hypothesis_ids": [
+        "CD-030-SOLO-DANCE-SECRET-PREPARED",
+        "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED",
+        "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP"
+      ],
+      "evidence_refs": [
+        "research/rotation-discovery/round3-findings.md#B-完整大爆发与小爆发",
+        "research/rotation-discovery/round3-cases.json#solo-prepared",
+        "research/rotation-discovery/round3-cases.json#solo-low-points",
+        "research/rotation-discovery/round3-cases.json#solo-without-secret"
+      ]
+    }
+  ],
   "actions": {
     "secret_technique": {
       "spell_id": 280719,
@@ -228,7 +274,7 @@
           "detail": "59 场样本全部满足 5 项核心天赋且连击点上限为 7"
         }
       ],
-      "simc_mapping_notes": "Phase 7 转换前需核验 SimC 角色天赋字符串包含上述 5 项天赋且 max_combo_points==7。"
+      "simc_mapping_notes": "Phase 7 转换前需核验 SimC 角色天赋配置包含上述 5 项天赋且 max_combo_points==7。"
     },
     {
       "rule_id": "MECH-020-SHADOWSTRIKE-STEALTH-CONSTRAINT",
@@ -303,7 +349,7 @@
           "detail": "第一轮 536/536 次致命一击均有 4 层锋化之刃的前序证据"
         }
       ],
-      "simc_mapping_notes": "SimC 技能前置校验：coup_de_grace 需 buff.escalating_blade.stack==4（或对应就绪光环）。"
+      "simc_mapping_notes": "SimC 技能前置校验：coup_de_grace 需锋化之刃达到 4 层。"
     },
     {
       "rule_id": "MECH-040-FINISHER-CP-ENERGY-CONSTRAINT",
@@ -349,7 +395,7 @@
       "scope": "cooldown_launch",
       "rule_kind": "decision",
       "priority": 100,
-      "enabled_by_default": true,
+      "enabled_by_default": false,
       "blocking_on_unknown": true,
       "decision_type": "launch_bundle",
       "action": "shadow_blades",
@@ -361,12 +407,14 @@
         { "action": "shadow_dance", "role": "bundle_member", "note": "首舞，在 ±120ms 内同步启动" }
       ],
       "action_family": "cooldown",
-      "source_type": "empirical_log",
-      "confidence": "high",
+      "source_type": "unverified_hypothesis",
+      "hypothesis_kind": "derived_launch_policy",
+      "derived_from_structure_id": "OBS-BURST-01-MAJOR-SYNC-AND-ENTRY",
+      "confidence": "low",
       "applicability": {
         "build": "主构筑且装备乌拉特克贪婪之心（1297761）",
         "observation_modes": ["auto", "realtime"],
-        "notes": "要求实时冷却/充能可见；WCL 纯日志回放中若冷却未知将返回 unresolved"
+        "notes": "默认关闭；由已验证爆发入场结构 OBS-BURST-01 推导的主动启动策略，因缺乏全战斗决策机会分母 P(开启|状态)，须在 Phase 7/8 显式启用并验证"
       },
       "condition": {
         "op": "all_of",
@@ -381,21 +429,21 @@
           { "op": "eq", "field": "art_active", "value": true }
         ]
       },
-      "rationale": "大爆发启动条件：暗影之刃、乌拉特克贪婪之心、影分身与暗影之舞均就绪，且已备好 7 连击点与诡谋承袭时，在 ±120ms 窗口内协同开启暗影之刃 + 饰品 + 第一舞（三者毫秒先后无严格固定顺序，不要求满能量）。",
+      "rationale": "由已验证爆发入场结构（OBS-BURST-01：开启大爆发时 116/116 刃与饰品同步、93/99 与 20/24 三技能 ±120ms 协同、95/99 与 24/24 满点带诡谋承袭入场）推导出的主动启动决策假设。日志尚未统计所有条件满足却刻意延迟开启的决策机会分母，因此不纳入默认已验证实证基线，留待 Phase 7/8 显式启用检验。",
       "evidence": [
         {
           "kind": "scorecard",
           "source": "research/rotation-discovery/round3-scorecard.json",
           "metrics": {
-            "B.major.launch_tied": { "exploration": "93/99 (93.9%)", "validation": "20/24 (83.3%)" },
-            "B.major-1.entry_cp7_art": { "exploration": "95/99 (96.0%)", "validation": "24/24 (100.0%)" },
-            "B.major-1.secret_first2": { "exploration": "98/99 (99.0%)", "validation": "24/24 (100.0%)" }
+            "B.major.launch_tied (P(同步|已开启))": { "exploration": "93/99 (93.9%)", "validation": "20/24 (83.3%)" },
+            "B.major-1.entry_cp7_art (P(满点诡谋|已开启))": { "exploration": "95/99 (96.0%)", "validation": "24/24 (100.0%)" },
+            "B.major-1.secret_first2 (P(前两招影分身|已开启))": { "exploration": "98/99 (99.0%)", "validation": "24/24 (100.0%)" }
           }
         },
         {
           "kind": "report",
           "source": "research/rotation-discovery/findings.md#留出结果",
-          "detail": "暗影之刃与乌拉特克贪婪之心在 ±100ms 内同用：发现 48/48，较早 14/14，前向 19/19，迁移 35/35（合计 116/116）"
+          "detail": "已开启大爆发中暗影之刃与乌拉特克贪婪之心 ±100ms 同用 116/116；缺少未开启时刻的冷却就绪分母"
         },
         {
           "kind": "case_ref",
@@ -405,28 +453,30 @@
           ]
         }
       ],
-      "simc_mapping_notes": "三个非 GCD 动作在同一条件块连续触发：shadow_blades -> use_item(heart_of_ulatrek) -> shadow_dance。"
+      "simc_mapping_notes": "Phase 7/8 显式启用本假设时，可映射为三个非 GCD 动作同步触发，并在转换记录中标注其属于 derived_launch_policy 假设。"
     },
     {
       "rule_id": "CD-020-MAJOR-SECOND-DANCE-BRIDGE",
       "scope": "cooldown_launch",
       "rule_kind": "decision",
       "priority": 90,
-      "enabled_by_default": true,
+      "enabled_by_default": false,
       "blocking_on_unknown": true,
       "decision_type": "single_action",
       "action": "shadow_dance",
       "actions": ["shadow_dance"],
       "candidates": [
-        { "action": "shadow_dance", "role": "primary", "note": "暗影之刃窗口内衔接第二舞" }
+        { "action": "shadow_dance", "role": "primary", "note": "暗影之刃首舞结束后立即衔接第二舞（推导启动假设）" }
       ],
       "action_family": "cooldown",
-      "source_type": "empirical_log",
-      "confidence": "high",
+      "source_type": "unverified_hypothesis",
+      "hypothesis_kind": "derived_launch_policy",
+      "derived_from_structure_id": "OBS-BURST-02-MAJOR-DOUBLE-DANCE-BRIDGE",
+      "confidence": "low",
       "applicability": {
         "build": "主构筑（舞影成双 394930）",
         "observation_modes": ["auto", "realtime"],
-        "notes": "要求处于暗影之刃首舞结束后桥接阶段（in_major_bridge=true 或 dance_index_in_blades=1）且有可用舞充能"
+        "notes": "默认关闭；日志证实完整暗影之刃必打双舞（OBS-BURST-02），但留出组有 14/24 在桥接中插入 ≥1 招核心动作，未证实「首舞结束立刻开第二舞」优于插一招再开"
       },
       "condition": {
         "op": "all_of",
@@ -443,13 +493,13 @@
           }
         ]
       },
-      "rationale": "完整暗影之刃窗口固定覆盖两次暗影之舞：第一舞结束后（中位空档 1.0–1.2s，最多插一招核心动作）即衔接第二舞，无需等待影分身或强制攒满连击点。",
+      "rationale": "由已验证双舞结构（OBS-BURST-02：完整暗影之刃覆盖两次舞探索 90/99、留出 24/24，桥接 ≤1 核心招占 74/90 与 19/24）推导出的立即续开第二舞策略假设。由于实录中留出组 10/24 零招衔接、9/24 插 1 招、5/24 超过 1 招，且日志不可见舞充能，立即启动时机归类为待验证假设供 Phase 7/8 测试。",
       "evidence": [
         {
           "kind": "scorecard",
           "source": "research/rotation-discovery/round3-scorecard.json",
           "metrics": {
-            "B.major.two": { "exploration": "90/99 (90.9%)", "validation": "24/24 (100.0%)" },
+            "B.major.two (P(双舞|完整刃))": { "exploration": "90/99 (90.9%)", "validation": "24/24 (100.0%)" },
             "B.bridge.max_one_core": { "exploration": "74/90 (82.2%)", "validation": "19/24 (79.2%)" },
             "B.major-2.entry_low_vs_full": { "exploration": "43 low / 34 full+art (of 90)", "validation": "6 low / 17 full+art (of 24)" }
           }
@@ -462,28 +512,30 @@
           ]
         }
       ],
-      "simc_mapping_notes": "buff.shadow_blades.up&!buff.shadow_dance.up&charges>=1 时立刻开第二舞（可允许桥接 0–1 个核心 GCD）。"
+      "simc_mapping_notes": "Phase 7/8 显式启用时用于验证「首舞结束立刻开第二舞」相对延迟 1 GCD 桥接的 DPS 影响。"
     },
     {
       "rule_id": "CD-030-SOLO-DANCE-SECRET-PREPARED",
       "scope": "cooldown_launch",
       "rule_kind": "decision",
       "priority": 80,
-      "enabled_by_default": true,
+      "enabled_by_default": false,
       "blocking_on_unknown": true,
       "decision_type": "single_action",
       "action": "shadow_dance",
       "actions": ["shadow_dance"],
       "candidates": [
-        { "action": "shadow_dance", "role": "primary", "note": "满点带诡谋承袭配合就绪影分身开启独立小舞" }
+        { "action": "shadow_dance", "role": "primary", "note": "满点带诡谋承袭且影分身就绪时立刻开独立小舞（推导启动假设）" }
       ],
       "action_family": "cooldown",
-      "source_type": "empirical_log",
-      "confidence": "high",
+      "source_type": "unverified_hypothesis",
+      "hypothesis_kind": "derived_launch_policy",
+      "derived_from_structure_id": "OBS-BURST-03-SOLO-DANCE-ENTRY-BRANCHES",
+      "confidence": "low",
       "applicability": {
         "build": "主构筑",
         "observation_modes": ["auto", "realtime"],
-        "notes": "非暗影之刃就绪窗口；若暗影之刃与饰品同就绪由 CD-010 优先接管"
+        "notes": "默认关闭；由已发生独立小舞的入场状态分布（OBS-BURST-03）推导，缺乏未开舞时刻的冷却就绪分母"
       },
       "condition": {
         "op": "all_of",
@@ -497,14 +549,14 @@
           { "op": "eq", "field": "art_active", "value": true }
         ]
       },
-      "rationale": "独立小舞主分支：暗影之刃未就绪，但影分身与暗影之舞充能均就绪且已备好 7 点与诡谋承袭时，直接开启独立小舞并在开舞首招打出影分身。",
+      "rationale": "由已观察到的独立小舞入场主分支（OBS-BURST-03：带影分身的独立舞中满点带诡谋入场探索 281/357、留出 71/87）推导出的主动开启策略假设。日志无法观测所有影分身与舞充能就绪但玩家选择延后开舞的决策机会分母，因此归类为待验证假设供 Phase 7/8 显式验证。",
       "evidence": [
         {
           "kind": "scorecard",
           "source": "research/rotation-discovery/round3-scorecard.json",
           "metrics": {
-            "B.solo-secret.entry_cp7_art": { "exploration": "281/357 (78.7%)", "validation": "71/87 (81.6%)" },
-            "B.solo-secret.secret_first2": { "exploration": "335/357 (93.8%)", "validation": "82/87 (94.3%)" }
+            "B.solo-secret.entry_cp7_art (P(满点诡谋|已开独立舞))": { "exploration": "281/357 (78.7%)", "validation": "71/87 (81.6%)" },
+            "B.solo-secret.secret_first2 (P(前两招影分身|已开独立舞))": { "exploration": "335/357 (93.8%)", "validation": "82/87 (94.3%)" }
           }
         },
         {
@@ -513,28 +565,30 @@
           "refs": []
         }
       ],
-      "simc_mapping_notes": "!buff.shadow_dance.up&!buff.shadow_blades.up&!cooldown.shadow_blades.ready&cooldown.secret_technique.ready&combo_points==combo_points.max&buff.art.up。"
+      "simc_mapping_notes": "Phase 7/8 显式启用本假设时须标注其属于 derived_launch_policy，不可与已验证核心 GCD 规则混同。"
     },
     {
       "rule_id": "CD-035-SOLO-DANCE-SECRET-LOW-CP-PREMED",
       "scope": "cooldown_launch",
       "rule_kind": "decision",
       "priority": 75,
-      "enabled_by_default": true,
+      "enabled_by_default": false,
       "blocking_on_unknown": true,
       "decision_type": "single_action",
       "action": "shadow_dance",
       "actions": ["shadow_dance"],
       "candidates": [
-        { "action": "shadow_dance", "role": "primary", "note": "低点借预谋开独立小舞，首招生成次招影分身" }
+        { "action": "shadow_dance", "role": "primary", "note": "低点借预谋立刻开独立小舞（推导启动假设）" }
       ],
       "action_family": "cooldown",
-      "source_type": "empirical_log",
-      "confidence": "medium",
+      "source_type": "unverified_hypothesis",
+      "hypothesis_kind": "derived_launch_policy",
+      "derived_from_structure_id": "OBS-BURST-03-SOLO-DANCE-ENTRY-BRANCHES",
+      "confidence": "low",
       "applicability": {
         "build": "主构筑（含预谋 343160）",
         "observation_modes": ["auto", "realtime"],
-        "notes": "日志证实低点入舞为真实可复现次分支，但未证明其相对满点入舞的 DPS 优劣"
+        "notes": "默认关闭；日志仅证实低点入舞为可复现次分支（OBS-BURST-03），未证明低点立即开舞优于先攒满点再开"
       },
       "condition": {
         "op": "all_of",
@@ -547,13 +601,13 @@
           { "op": "le", "field": "cp", "value": 2 }
         ]
       },
-      "rationale": "独立小舞次分支：影分身与暗影之舞就绪而当前处于低连击点（≤2 点）时，可直接开舞借预谋首招生成迅速填满，次招衔接影分身。",
+      "rationale": "由独立小舞低点入场次分支（OBS-BURST-03：探索 60/357、留出 13/87）推导出的主动启动假设；日志缺乏低点立刻开舞 vs 先补满点的因果收益与机会分母，归类为待验证假设供 Phase 7/8 消融对比。",
       "evidence": [
         {
           "kind": "scorecard",
           "source": "research/rotation-discovery/round3-scorecard.json",
           "metrics": {
-            "B.solo-secret.entry_low": { "exploration": "60/357 (16.8%)", "validation": "13/87 (14.9%)" }
+            "B.solo-secret.entry_low (P(≤2点|已开独立舞))": { "exploration": "60/357 (16.8%)", "validation": "13/87 (14.9%)" }
           }
         },
         {
@@ -562,7 +616,7 @@
           "refs": []
         }
       ],
-      "simc_mapping_notes": "Phase 8 消融实验可比较保留与关闭低点入舞分支（仅保留 CD-030 满点入舞）对 DPS 的影响。"
+      "simc_mapping_notes": "Phase 8 消融实验可对比开启/关闭低点入舞假设（对比仅保留 CD-030 满点入舞）对 DPS 的影响。"
     },
     {
       "rule_id": "HYP-040-SOLO-DANCE-NO-SECRET-CHARGE-CAP",
@@ -579,6 +633,8 @@
       ],
       "action_family": "cooldown",
       "source_type": "unverified_hypothesis",
+      "hypothesis_kind": "unverified_timing_hypothesis",
+      "derived_from_structure_id": "OBS-BURST-03-SOLO-DANCE-ENTRY-BRANCHES",
       "confidence": "low",
       "applicability": {
         "build": "主构筑（舞影成双 2 层上限）",
@@ -611,7 +667,7 @@
           "detail": "无影分身分支较少，日志不足以定刚性启动时刻"
         }
       ],
-      "simc_mapping_notes": "未验证假设，Phase 7 默认最小兜底 APL 不应隐式混入，需作为 Phase 8 显式消融项对比。"
+      "simc_mapping_notes": "未验证启动时机假设，Phase 7 默认最小兜底 APL 不应隐式混入，需作为 Phase 8 显式消融项对比。"
     },
     {
       "rule_id": "GCD-010-EARLY-DANCE-SECRET",
@@ -639,21 +695,18 @@
           { "op": "field_eq", "field": "cp", "other_field": "cp_cap" },
           { "op": "eq", "field": "dance_active", "value": true },
           { "op": "eq", "field": "art_active", "value": true },
+          { "op": "le", "field": "dance_elapsed_ms", "value": 2700 },
           {
             "op": "prefer_exact",
-            "exact": { "op": "ge", "field": "dance_remaining_ms", "value": 5300 },
-            "proxy": { "op": "le", "field": "dance_elapsed_ms", "value": 2700 },
-            "proxy_fields": ["dance_elapsed_ms"]
-          },
-          {
-            "op": "prefer_exact",
+            "mapping_relation": "semantic_refinement",
+            "mapping_note": "实时模式用实际冷却就绪 secret_ready=true 替代历史间隔代理 >=18s，属于实时观测能力带来的语义改进（可覆盖急速缩短至 <18s 的已就绪情况），而非固定时长等价转换。",
             "exact": { "op": "eq", "field": "secret_ready", "value": true },
             "proxy": { "op": "ge", "field": "secret_since_last_ms", "value": 18000 },
             "proxy_fields": ["secret_since_last_ms"]
           }
         ]
       },
-      "rationale": "早舞（开舞 ≤2.7s / 剩余 ≥5.3s）、满点、诡谋承袭已激活且影分身就绪（日志代理 ≥18s）时，无条件优先施放影分身；即便同时持有 4 层锋化之刃，仍优先影分身而非致命一击。",
+      "rationale": "早舞（开舞已持续 ≤2.7s，实时与日志共用 dance_elapsed_ms，不做固定 8s 倒减换算）、满点、诡谋承袭已激活且影分身就绪（实时 secret_ready=true；日志代理 ≥18s）时，无条件优先施放影分身；即便同时持有 4 层锋化之刃，仍优先影分身而非致命一击。",
       "evidence": [
         {
           "kind": "scorecard",
@@ -671,7 +724,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "最高优先级核心终结技：combo_points==combo_points.max&buff.shadow_dance.up&buff.art.up&cooldown.secret_technique.ready（与 GCD-015 在实时下可合并为全舞期判定，保留双规则便于对照日志代理口径）。"
+      "simc_mapping_notes": "实时模式共用 buff 已持续时间（dance_elapsed_ms <= 2700）与实际就绪状态（secret_ready），与 GCD-015 覆盖全舞期影分身就绪。"
     },
     {
       "rule_id": "GCD-015-ANY-DANCE-SECRET-READY",
@@ -701,13 +754,15 @@
           { "op": "eq", "field": "art_active", "value": true },
           {
             "op": "prefer_exact",
+            "mapping_relation": "semantic_refinement",
+            "mapping_note": "实时模式以精确就绪 secret_ready=true 替代 DB2 基础 25s 保守间隔代理，属于语义改进（兼容急速缩短冷却，如第二舞尾部 17.1s 转好），非固定 25s 等价关系。",
             "exact": { "op": "eq", "field": "secret_ready", "value": true },
             "proxy": { "op": "ge", "field": "secret_since_last_ms", "value": 25000 },
             "proxy_fields": ["secret_since_last_ms"]
           }
         ]
       },
-      "rationale": "不限于早舞：在暗影之舞任意阶段（包括第二舞尾部、暗影之刃结束后），只要满点、有诡谋承袭且影分身确认就绪（日志代理使用 DB2 基础充能恢复时间 ≥25s），均优先施放影分身。",
+      "rationale": "不限于早舞：在暗影之舞任意阶段（包括第二舞尾部、暗影之刃结束后），只要满点、有诡谋承袭且影分身确认就绪（实时 secret_ready=true；日志代理使用 DB2 基础充能恢复时间 ≥25s），均优先施放影分身。",
       "evidence": [
         {
           "kind": "scorecard",
@@ -720,7 +775,7 @@
         {
           "kind": "db2_client",
           "source": "research/rotation-discovery/mechanic-tables.json#charge_categories/280719",
-          "detail": "影分身基础 ChargeRecoveryTime = 25000ms"
+          "detail": "影分身基础 ChargeRecoveryTime = 25000ms（受急速缩放）"
         },
         {
           "kind": "event_ref",
@@ -731,7 +786,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "在 SimC 实时模式下 secret_ready 精确可见，与 GCD-010 自然统一；在 WCL 日志回放中采用 25s 保守代理，避免误判 18–25s 急速窗口。"
+      "simc_mapping_notes": "实时模式下 secret_ready 精确可见，可覆盖受急速缩短的舞中后段影分身就绪场景。"
     },
     {
       "rule_id": "GCD-020-DANCE-COUP-WITH-ART",
@@ -762,6 +817,8 @@
           { "op": "eq", "field": "escalating_blade_stacks", "value": 4 },
           {
             "op": "prefer_exact",
+            "mapping_relation": "semantic_refinement",
+            "mapping_note": "实时模式直接检验 secret_ready=false；日志模式因无法观测实时冷却，使用保守间隔代理（<25s 且非早舞 ≥16s），二者属于观测升级导致的语义改进而非算术等价。",
             "exact": { "op": "eq", "field": "secret_ready", "value": false },
             "proxy": {
               "op": "all_of",
@@ -802,7 +859,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "排在影分身之后：combo_points==combo_points.max&buff.shadow_dance.up&buff.art.up&buff.escalating_blade.stack==4&!cooldown.secret_technique.ready。"
+      "simc_mapping_notes": "排在影分身之后，且要求 !cooldown.secret_technique.ready。"
     },
     {
       "rule_id": "HYP-010-AFTER-SECRET-EDGE4-FLEX-BUILDER",
@@ -822,6 +879,7 @@
       ],
       "action_family": "builder",
       "source_type": "unverified_hypothesis",
+      "hypothesis_kind": "unverified_variant_hypothesis",
       "confidence": "low",
       "applicability": {
         "build": "主构筑",
@@ -841,6 +899,8 @@
           { "op": "le", "field": "prior_action_gap_ms", "value": 1600 },
           {
             "op": "prefer_exact",
+            "mapping_relation": "semantic_refinement_hypothesis",
+            "mapping_note": "实时模式以剩余舞时间 >=2000ms 落实 dbb7823「够打后续终结」前提，属于语义改进假设（2000ms 阈值待验证），而非固定舞时长换算；日志代理使用已持续 <6500ms（排除舞尾）。",
             "exact": { "op": "ge", "field": "dance_remaining_ms", "value": 2000 },
             "proxy": { "op": "lt", "field": "dance_elapsed_ms", "value": 6500 },
             "proxy_fields": ["dance_elapsed_ms"]
@@ -865,7 +925,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "Phase 8 可单独消融测试 4 层锋化下用 shuriken_toss/shiv 替代 shadowstrike 补诡谋承袭的 DPS 差异。"
+      "simc_mapping_notes": "Phase 8 可单独消融测试 4 层锋化下候选集合中不同生成技变体的 DPS 差异。"
     },
     {
       "rule_id": "GCD-030-DANCE-FULL-CP-PREP-AFTER-SECRET",
@@ -878,8 +938,8 @@
       "action": null,
       "actions": [],
       "candidates": [
-        { "action": "shadowstrike", "role": "primary_candidate", "note": "单目标/常规舞内首选补诡谋承袭生成技" },
-        { "action": "shuriken_storm", "role": "primary_candidate", "note": "多目标顺劈或静默风暴下常用生成技" }
+        { "action": "shadowstrike", "role": "primary_candidate", "note": "常规舞内生成技候选" },
+        { "action": "shuriken_storm", "role": "primary_candidate", "note": "顺劈或静默风暴下生成技候选" }
       ],
       "action_family": "builder",
       "source_type": "empirical_log",
@@ -887,7 +947,7 @@
       "applicability": {
         "build": "主构筑",
         "observation_modes": ["auto", "realtime", "log_proxy"],
-        "notes": "动作族（生成技）命中率 93/93 (100%)，不强行编造单体/多目标/4层锋化之间的唯一具体生成技排序"
+        "notes": "动作族（生成技）验证命中率 93/93 (100%)；仅冻结候选集合，不提前规定模拟单选哪一技能"
       },
       "condition": {
         "op": "all_of",
@@ -901,13 +961,15 @@
           { "op": "le", "field": "prior_action_gap_ms", "value": 1600 },
           {
             "op": "prefer_exact",
+            "mapping_relation": "semantic_refinement_hypothesis",
+            "mapping_note": "实时模式以剩余舞时间 >=2000ms 落实 dbb7823「剩余舞时间够打后续终结」前提，属于语义改进（且 2000ms 具体阈值待模拟验证，非固定 8s-2s 算术等价）；日志模式使用已持续 <6500ms（排除舞尾）。",
             "exact": { "op": "ge", "field": "dance_remaining_ms", "value": 2000 },
             "proxy": { "op": "lt", "field": "dance_elapsed_ms", "value": 6500 },
             "proxy_fields": ["dance_elapsed_ms"]
           }
         ]
       },
-      "rationale": "满点补生成核心发现：紧接影分身（≤1.6s）且满足舞内满点、诡谋承袭缺失、暗影技巧 ≥5 层且剩余舞时间够打后续终结（实时 ≥2.0s / 日志已开 <6.5s）时，先插一发生成技重新挂上诡谋承袭，为下一发终结技准备回补。",
+      "rationale": "满点补生成核心发现：紧接影分身（≤1.6s）且满足舞内满点、诡谋承袭缺失、暗影技巧 ≥5 层且舞尚未进入尾部/仍有足够剩余时间时，先插一发生成技重新挂上诡谋承袭，为下一发终结技准备回补。",
       "evidence": [
         {
           "kind": "scorecard",
@@ -927,7 +989,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "Phase 7 在单体 SimC 场景下可选用 candidates[0] shadowstrike（多目标选 shuriken_storm），并标注该规则原本为动作族候选集。"
+      "simc_mapping_notes": "本规则仅冻结候选动作集合 [shadowstrike, shuriken_storm] 与 builder 动作族语义；具体在模拟中如何从候选集合中选择技能留待 Phase 7 实现并标注来源（同时须注明 dance_remaining_ms>=2000 为实时语义改进）。"
     },
     {
       "rule_id": "GCD-035-DANCE-FULL-CP-PREP-EARLY",
@@ -940,15 +1002,16 @@
       "action": null,
       "actions": [],
       "candidates": [
-        { "action": "shadowstrike", "role": "primary_candidate", "note": "单目标早舞补诡谋承袭生成技" },
-        { "action": "shuriken_storm", "role": "primary_candidate", "note": "多目标早舞补诡谋承袭生成技" }
+        { "action": "shadowstrike", "role": "primary_candidate", "note": "舞初补诡谋承袭生成技候选" },
+        { "action": "shuriken_storm", "role": "primary_candidate", "note": "舞初补诡谋承袭生成技候选" }
       ],
       "action_family": "builder",
       "source_type": "empirical_log",
       "confidence": "medium",
       "applicability": {
         "build": "主构筑",
-        "observation_modes": ["auto", "realtime", "log_proxy"]
+        "observation_modes": ["auto", "realtime", "log_proxy"],
+        "notes": "实时与日志模式统一直接使用 dance_elapsed_ms < 3000（不做不严格的剩余时长倒减）；具体候选选择留待 Phase 7 标注"
       },
       "condition": {
         "op": "all_of",
@@ -957,6 +1020,7 @@
           { "op": "eq", "field": "dance_active", "value": true },
           { "op": "eq", "field": "art_active", "value": false },
           { "op": "ge", "field": "shadow_techniques_stacks", "value": 5 },
+          { "op": "lt", "field": "dance_elapsed_ms", "value": 3000 },
           {
             "op": "not",
             "item": {
@@ -967,16 +1031,10 @@
                 { "op": "le", "field": "prior_action_gap_ms", "value": 1600 }
               ]
             }
-          },
-          {
-            "op": "prefer_exact",
-            "exact": { "op": "gt", "field": "dance_remaining_ms", "value": 5000 },
-            "proxy": { "op": "lt", "field": "dance_elapsed_ms", "value": 3000 },
-            "proxy_fields": ["dance_elapsed_ms"]
           }
         ]
       },
-      "rationale": "非影分身后的其他舞初阶段（开舞 <3.0s / 剩余 >5.0s）满足满点、诡谋承袭缺失且暗影技巧 ≥5 层时，仍以补一发生成技触发诡谋承袭为主，但置信度低于影分身后分支（存在直接终结压伤害的实战变招）。",
+      "rationale": "非影分身后的其他舞初阶段（暗影之舞已持续 <3.0s，实时与日志共用 dance_elapsed_ms）满足满点、诡谋承袭缺失且暗影技巧 ≥5 层时，以补一发生成技触发诡谋承袭为主，但置信度低于影分身后分支（存在直接终结的实战变招）。",
       "evidence": [
         {
           "kind": "scorecard",
@@ -994,7 +1052,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "与 GCD-042 构成互斥阶段切分（dance_remaining_ms > 5000 vs <= 5000），可作为 Phase 8 消融实验独立验证其相对直接终结的收益。"
+      "simc_mapping_notes": "与 GCD-042 统一基于 Buff 已持续时间切分（dance_elapsed_ms < 3000 vs >= 3000）；候选技能具体落点留待 Phase 7 决定并标注来源。"
     },
     {
       "rule_id": "GCD-040-DANCE-SINGLE-EVIS-WITH-ART",
@@ -1025,12 +1083,16 @@
           { "op": "lt", "field": "escalating_blade_stacks", "value": 4 },
           {
             "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时精确目标数 active_targets==1 替代日志 1.5s 命中窗口代理 target_context=='single_boss'。",
             "exact": { "op": "eq", "field": "active_targets", "value": 1 },
             "proxy": { "op": "eq", "field": "target_context", "value": "single_boss" },
             "proxy_fields": ["target_context"]
           },
           {
             "op": "prefer_exact",
+            "mapping_relation": "semantic_refinement",
+            "mapping_note": "实时直接确认 secret_ready=false；日志代理使用非早舞 >=16s 且 <25s 排除影分身竞争。",
             "exact": { "op": "eq", "field": "secret_ready", "value": false },
             "proxy": {
               "op": "all_of",
@@ -1086,7 +1148,8 @@
       "confidence": "high",
       "applicability": {
         "build": "主构筑",
-        "observation_modes": ["auto", "realtime", "log_proxy"]
+        "observation_modes": ["auto", "realtime", "log_proxy"],
+        "notes": "实时与日志模式统一使用 dance_elapsed_ms >= 3000，不做固定 8s 剩余时长倒减换算"
       },
       "condition": {
         "op": "all_of",
@@ -1095,8 +1158,11 @@
           { "op": "eq", "field": "dance_active", "value": true },
           { "op": "eq", "field": "art_active", "value": false },
           { "op": "lt", "field": "escalating_blade_stacks", "value": 4 },
+          { "op": "ge", "field": "dance_elapsed_ms", "value": 3000 },
           {
             "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时精确目标数 active_targets==1 替代日志 1.5s 命中窗口代理。",
             "exact": { "op": "eq", "field": "active_targets", "value": 1 },
             "proxy": { "op": "eq", "field": "target_context", "value": "single_boss" },
             "proxy_fields": ["target_context"]
@@ -1111,16 +1177,10 @@
                 { "op": "le", "field": "prior_action_gap_ms", "value": 1600 }
               ]
             }
-          },
-          {
-            "op": "prefer_exact",
-            "exact": { "op": "le", "field": "dance_remaining_ms", "value": 5000 },
-            "proxy": { "op": "ge", "field": "dance_elapsed_ms", "value": 3000 },
-            "proxy_fields": ["dance_elapsed_ms"]
           }
         ]
       },
-      "rationale": "进入暗影之舞中后段（已开 ≥3.0s / 剩余 ≤5.0s）且非紧接影分身时，即便诡谋承袭缺失，在单目标且锋化未满 4 层场景下仍以直接终结刺骨为主（舞中 83.1% 终结、舞尾 88.3% 终结）。",
+      "rationale": "进入暗影之舞中后段（已持续 ≥3.0s，实时与日志共用 dance_elapsed_ms）且非紧接影分身时，即便诡谋承袭缺失，在单目标且锋化未满 4 层场景下仍以直接终结刺骨为主（舞中 83.1% 终结、舞尾 88.3% 终结）。",
       "evidence": [
         {
           "kind": "scorecard",
@@ -1139,7 +1199,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "与 GCD-035 对齐切分点（dance_remaining_ms <= 5000），避免与舞初补生成冲突。"
+      "simc_mapping_notes": "与 GCD-035 对齐切分点（dance_elapsed_ms >= 3000），避免与舞初补生成冲突。"
     },
     {
       "rule_id": "GCD-045-DANCE-LATE-MULTI-FINISHER",
@@ -1161,7 +1221,7 @@
       "applicability": {
         "build": "主构筑",
         "observation_modes": ["auto", "realtime", "log_proxy"],
-        "notes": "仅决定「应终结而非补生成」，刻意不编造刺骨 vs 黑火药的精确目标数阈值"
+        "notes": "实时与日志模式统一使用 dance_elapsed_ms >= 6500；仅决定应终结而非补生成，不编造刺骨 vs 黑火药精确目标数阈值"
       },
       "condition": {
         "op": "all_of",
@@ -1170,8 +1230,11 @@
           { "op": "eq", "field": "dance_active", "value": true },
           { "op": "eq", "field": "art_active", "value": false },
           { "op": "lt", "field": "escalating_blade_stacks", "value": 4 },
+          { "op": "ge", "field": "dance_elapsed_ms", "value": 6500 },
           {
             "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时多目标数 active_targets>=2 替代日志 1.5s 命中窗口代理 target_context=='multiple'。",
             "exact": { "op": "ge", "field": "active_targets", "value": 2 },
             "proxy": { "op": "eq", "field": "target_context", "value": "multiple" },
             "proxy_fields": ["target_context"]
@@ -1186,16 +1249,10 @@
                 { "op": "le", "field": "prior_action_gap_ms", "value": 1600 }
               ]
             }
-          },
-          {
-            "op": "prefer_exact",
-            "exact": { "op": "le", "field": "dance_remaining_ms", "value": 1500 },
-            "proxy": { "op": "ge", "field": "dance_elapsed_ms", "value": 6500 },
-            "proxy_fields": ["dance_elapsed_ms"]
           }
         ]
       },
-      "rationale": "舞尾（已开 ≥6.5s / 剩余 ≤1.5s）多目标满点时，玩家明确倾向于直接兑现终结技（探索 87/98，留出 22/25），但刺骨与黑火药的取舍取决于优先目标和实际顺劈范围，故返回候选集。",
+      "rationale": "舞尾（已持续 ≥6.5s，实时与日志共用 dance_elapsed_ms）多目标满点时，玩家明确倾向于直接兑现终结技（探索 87/98，留出 22/25），但刺骨与黑火药的取舍取决于优先目标和实际顺劈范围，故返回候选集。",
       "evidence": [
         {
           "kind": "scorecard",
@@ -1210,7 +1267,7 @@
           "detail": "多目标上下文里刺骨仍很常见，样本不能推出精确的黑火药目标数量阈值"
         }
       ],
-      "simc_mapping_notes": "单目标模拟（Patchwerk）不触发本规则；多目标模拟需在 Phase 7 中标注刺骨/黑火药取舍属于未覆盖决策。"
+      "simc_mapping_notes": "单目标模拟不触发本规则；多目标模拟中刺骨与黑火药的具体选择留待 Phase 7 标注为未覆盖决策。"
     },
     {
       "rule_id": "HYP-020-DANCE-SINGLE-SILENT-STORM-CANDIDATE",
@@ -1228,6 +1285,7 @@
       ],
       "action_family": "builder",
       "source_type": "unverified_hypothesis",
+      "hypothesis_kind": "unverified_variant_hypothesis",
       "confidence": "low",
       "applicability": {
         "build": "主构筑（含静默风暴 385722）",
@@ -1242,6 +1300,8 @@
           { "op": "eq", "field": "silent_storm_active", "value": true },
           {
             "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时精确目标数 active_targets==1 替代日志 1.5s 命中窗口代理。",
             "exact": { "op": "eq", "field": "active_targets", "value": 1 },
             "proxy": { "op": "eq", "field": "target_context", "value": "single_boss" },
             "proxy_fields": ["target_context"]
@@ -1291,6 +1351,8 @@
           },
           {
             "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时精确目标数 active_targets==1 替代日志 1.5s 命中窗口代理。",
             "exact": { "op": "eq", "field": "active_targets", "value": 1 },
             "proxy": { "op": "eq", "field": "target_context", "value": "single_boss" },
             "proxy_fields": ["target_context"]
@@ -1314,7 +1376,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "对应第三轮 wider_rule 的 stealth-builder 分支：combo_points<combo_points.max&(buff.shadow_dance.up|stealthed.all)&active_enemies==1。"
+      "simc_mapping_notes": "对应第三轮 wider_rule 的 stealth-builder 分支。"
     },
     {
       "rule_id": "GCD-055-ORDINARY-SINGLE-BACKSTAB",
@@ -1344,6 +1406,8 @@
           { "op": "eq", "field": "vanish_active", "value": false },
           {
             "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时精确目标数 active_targets==1 替代日志 1.5s 命中窗口代理。",
             "exact": { "op": "eq", "field": "active_targets", "value": 1 },
             "proxy": { "op": "eq", "field": "target_context", "value": "single_boss" },
             "proxy_fields": ["target_context"]
@@ -1367,7 +1431,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "对应第三轮 wider_rule 的 single-builder 分支：combo_points<combo_points.max&!buff.shadow_dance.up&!stealthed.all&active_enemies==1。"
+      "simc_mapping_notes": "对应第三轮 wider_rule 的 single-builder 分支。"
     },
     {
       "rule_id": "GCD-056-ORDINARY-MULTI-SHURIKEN-STORM",
@@ -1397,6 +1461,8 @@
           { "op": "eq", "field": "vanish_active", "value": false },
           {
             "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时多目标数 active_targets>=2 替代日志 1.5s 命中窗口代理 target_context=='multiple'。",
             "exact": { "op": "ge", "field": "active_targets", "value": 2 },
             "proxy": { "op": "eq", "field": "target_context", "value": "multiple" },
             "proxy_fields": ["target_context"]
@@ -1420,7 +1486,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "对应第三轮 wider_rule 的 cleave-builder 分支：combo_points<combo_points.max&!buff.shadow_dance.up&!stealthed.all&active_enemies>=2。"
+      "simc_mapping_notes": "对应第三轮 wider_rule 的 cleave-builder 分支。"
     },
     {
       "rule_id": "HYP-030-ORDINARY-HOLD-ART-BEFORE-DANCE",
@@ -1438,6 +1504,7 @@
       ],
       "action_family": "builder",
       "source_type": "unverified_hypothesis",
+      "hypothesis_kind": "unverified_timing_hypothesis",
       "confidence": "low",
       "applicability": {
         "build": "主构筑",
@@ -1455,6 +1522,8 @@
           { "op": "eq", "field": "next_dance_imminent", "value": true },
           {
             "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时精确目标数 active_targets==1 替代日志 1.5s 命中窗口代理。",
             "exact": { "op": "eq", "field": "active_targets", "value": 1 },
             "proxy": { "op": "eq", "field": "target_context", "value": "single_boss" },
             "proxy_fields": ["target_context"]
@@ -1479,7 +1548,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "Phase 7/8 可将 next_dance_imminent 映射为 cooldown.secret_technique.remains<=3&cooldown.shadow_dance.charges_fractional>=0.85 做独立消融验证。"
+      "simc_mapping_notes": "Phase 7/8 可定义 next_dance_imminent 的实时判据做独立消融验证，并在报告中标注该定义为待验证假设。"
     },
     {
       "rule_id": "GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4",
@@ -1487,6 +1556,7 @@
       "rule_kind": "decision",
       "priority": 55,
       "enabled_by_default": true,
+      "ablation_toggle": true,
       "blocking_on_unknown": true,
       "decision_type": "single_action",
       "action": "backstab",
@@ -1499,7 +1569,8 @@
       "confidence": "low",
       "applicability": {
         "build": "主构筑",
-        "observation_modes": ["auto", "realtime", "log_proxy"]
+        "observation_modes": ["auto", "realtime", "log_proxy"],
+        "notes": "保留为低置信度实证规则，支持通过 disable_rules=['GCD-060-ORDINARY-FULL-CP-PRIME-EDGE4'] 独立关闭供 Phase 8 对照消融"
       },
       "condition": {
         "op": "all_of",
@@ -1512,13 +1583,15 @@
           { "op": "eq", "field": "escalating_blade_stacks", "value": 4 },
           {
             "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时精确目标数 active_targets==1 替代日志 1.5s 命中窗口代理。",
             "exact": { "op": "eq", "field": "active_targets", "value": 1 },
             "proxy": { "op": "eq", "field": "target_context", "value": "single_boss" },
             "proxy_fields": ["target_context"]
           }
         ]
       },
-      "rationale": "普通阶段（舞外、非暗影之刃、非消失）单目标满点、锋化 4 层但诡谋承袭缺失时，日志中存在先打背刺准备诡谋承袭的行为（探索 76.6%，留出 64.9%）；因玩家个体差异明显，置信度标为低。",
+      "rationale": "普通阶段（舞外、非暗影之刃、非消失）单目标满点、锋化 4 层但诡谋承袭缺失时，日志中存在先打背刺准备诡谋承袭的行为（探索 76.6%，留出 64.9%）；因玩家个体差异明显，置信度标为低并支持独立开关供 Phase 8 消融。",
       "evidence": [
         {
           "kind": "scorecard",
@@ -1535,7 +1608,7 @@
           ]
         }
       ],
-      "simc_mapping_notes": "对应第三轮 wider_rule 的 ordinary-prime 分支；因留出命中率 64.9% 较低，建议纳入 Phase 8 消融评估。"
+      "simc_mapping_notes": "对应第三轮 wider_rule 的 ordinary-prime 分支；可通过 disable_rules 独立关闭做 Phase 8 消融对照。"
     },
     {
       "rule_id": "GCD-062-ORDINARY-FULL-CP-CHAIN-EVIS",
@@ -1575,6 +1648,8 @@
           { "op": "le", "field": "prior_action_gap_ms", "value": 1600 },
           {
             "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时精确目标数 active_targets==1 替代日志 1.5s 命中窗口代理。",
             "exact": { "op": "eq", "field": "active_targets", "value": 1 },
             "proxy": { "op": "eq", "field": "target_context", "value": "single_boss" },
             "proxy_fields": ["target_context"]
@@ -1611,14 +1686,15 @@
       "action": "coup_de_grace",
       "actions": ["coup_de_grace"],
       "candidates": [
-        { "action": "coup_de_grace", "role": "primary", "note": "距下一次影分身仍远时在舞外兑现带诡谋承袭的 4 层致命一击" }
+        { "action": "coup_de_grace", "role": "primary", "note": "距上次影分身不足 12 秒时在舞外兑现带诡谋承袭的 4 层致命一击" }
       ],
       "action_family": "finisher",
       "source_type": "empirical_log",
       "confidence": "medium",
       "applicability": {
         "build": "主构筑",
-        "observation_modes": ["auto", "realtime", "log_proxy"]
+        "observation_modes": ["auto", "realtime", "log_proxy"],
+        "notes": "实时与日志模式统一使用 secret_since_last_ms < 12000（因影分身受急速缩放，不转换为剩余冷却 >= 13s）"
       },
       "condition": {
         "op": "all_of",
@@ -1629,27 +1705,18 @@
           { "op": "eq", "field": "vanish_active", "value": false },
           { "op": "eq", "field": "art_active", "value": true },
           { "op": "eq", "field": "escalating_blade_stacks", "value": 4 },
+          { "op": "lt", "field": "secret_since_last_ms", "value": 12000 },
           {
             "op": "prefer_exact",
-            "exact": {
-              "op": "all_of",
-              "items": [
-                { "op": "eq", "field": "secret_ready", "value": false },
-                { "op": "ge", "field": "secret_cooldown_remaining_ms", "value": 13000 }
-              ]
-            },
-            "proxy": { "op": "lt", "field": "secret_since_last_ms", "value": 12000 },
-            "proxy_fields": ["secret_since_last_ms"]
-          },
-          {
-            "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时精确目标数 active_targets==1 替代日志 1.5s 命中窗口代理。",
             "exact": { "op": "eq", "field": "active_targets", "value": 1 },
             "proxy": { "op": "eq", "field": "target_context", "value": "single_boss" },
             "proxy_fields": ["target_context"]
           }
         ]
       },
-      "rationale": "普通阶段单目标满点、已有诡谋承袭、锋化 4 层且影分身刚用过不久（日志 <12s / 实时冷却剩余 ≥13s，下一轮小舞尚远）时，直接兑现致命一击。",
+      "rationale": "普通阶段单目标满点、已有诡谋承袭、锋化 4 层且距上次影分身不足 12 秒（实时与日志共用 secret_since_last_ms < 12000，不做受急速扭曲的剩余冷却倒减换算）时，直接兑现致命一击。",
       "evidence": [
         {
           "kind": "scorecard",
@@ -1659,7 +1726,7 @@
           }
         }
       ],
-      "simc_mapping_notes": "与 GCD-065 对应第三轮 wider_rule 的 ordinary-spend 近期影分身子分支。"
+      "simc_mapping_notes": "保持原始研究语义 secret_since_last_ms < 12000；若 Phase 7 希望改用剩余冷却表达式，须显式标注为待验证语义替换。"
     },
     {
       "rule_id": "GCD-065-ORDINARY-FULL-CP-EVIS-RECENT-SECRET",
@@ -1672,14 +1739,15 @@
       "action": "eviscerate",
       "actions": ["eviscerate"],
       "candidates": [
-        { "action": "eviscerate", "role": "primary", "note": "距下一次影分身仍远时在舞外兑现带诡谋承袭的刺骨" }
+        { "action": "eviscerate", "role": "primary", "note": "距上次影分身不足 12 秒时在舞外兑现带诡谋承袭的刺骨" }
       ],
       "action_family": "finisher",
       "source_type": "empirical_log",
       "confidence": "medium",
       "applicability": {
         "build": "主构筑",
-        "observation_modes": ["auto", "realtime", "log_proxy"]
+        "observation_modes": ["auto", "realtime", "log_proxy"],
+        "notes": "实时与日志模式统一使用 secret_since_last_ms < 12000（不做受急速扭曲的剩余冷却倒减换算）"
       },
       "condition": {
         "op": "all_of",
@@ -1690,27 +1758,18 @@
           { "op": "eq", "field": "vanish_active", "value": false },
           { "op": "eq", "field": "art_active", "value": true },
           { "op": "lt", "field": "escalating_blade_stacks", "value": 4 },
+          { "op": "lt", "field": "secret_since_last_ms", "value": 12000 },
           {
             "op": "prefer_exact",
-            "exact": {
-              "op": "all_of",
-              "items": [
-                { "op": "eq", "field": "secret_ready", "value": false },
-                { "op": "ge", "field": "secret_cooldown_remaining_ms", "value": 13000 }
-              ]
-            },
-            "proxy": { "op": "lt", "field": "secret_since_last_ms", "value": 12000 },
-            "proxy_fields": ["secret_since_last_ms"]
-          },
-          {
-            "op": "prefer_exact",
+            "mapping_relation": "observability_upgrade",
+            "mapping_note": "实时精确目标数 active_targets==1 替代日志 1.5s 命中窗口代理。",
             "exact": { "op": "eq", "field": "active_targets", "value": 1 },
             "proxy": { "op": "eq", "field": "target_context", "value": "single_boss" },
             "proxy_fields": ["target_context"]
           }
         ]
       },
-      "rationale": "普通阶段单目标满点、已有诡谋承袭、锋化未满 4 层且影分身刚用过不久（日志 <12s / 实时冷却剩余 ≥13s）时，直接兑现刺骨。",
+      "rationale": "普通阶段单目标满点、已有诡谋承袭、锋化未满 4 层且距上次影分身不足 12 秒（实时与日志共用 secret_since_last_ms < 12000）时，直接兑现刺骨。",
       "evidence": [
         {
           "kind": "scorecard",
@@ -1720,7 +1779,7 @@
           }
         }
       ],
-      "simc_mapping_notes": "与 GCD-064 对应第三轮 wider_rule 的 ordinary-spend 近期影分身子分支。"
+      "simc_mapping_notes": "保持原始研究语义 secret_since_last_ms < 12000；若 Phase 7 改用剩余冷却表达式须标注语义替换。"
     }
   ],
   "uncovered_scenarios": [
@@ -1801,9 +1860,17 @@
       "scenario_id": "UNCOV-10-DANCE-REFRESH-SPLIT-TIMING",
       "scope": "cooldown_launch",
       "description": "第一舞光环未结束前直接刷新续开第二舞的时机",
-      "expected_engine_behavior": "仅在第一舞结束后（dance_active=false）触发 CD-020",
+      "expected_engine_behavior": "仅在第一舞结束后（dance_active=false）且显式启用 CD-020 时触发",
       "reason": "直接刷新仅见探索 5 次、留出 2 次，样本过少不足以建立相对常规桥接的决策条件。",
       "evidence_ref": "research/rotation-discovery/round3-findings.md#B-完整大爆发与小爆发"
+    },
+    {
+      "scenario_id": "UNCOV-11-ACTIVE-BURST-LAUNCH-TIMING-DENOMINATOR",
+      "scope": "cooldown_launch",
+      "description": "默认实证基线下的主动爆发开启时机（大爆发启动、双舞桥接即时启动、独立小舞启动）",
+      "expected_engine_behavior": "默认（include_hypotheses=false 且未显式 enable_rules）返回 abstain (uncovered_state)；Phase 7/8 可显式启用 CD-010/020/030/035 进行模拟检验",
+      "reason": "前三轮日志证实了已开启爆发的入场状态与内部结构（OBS-BURST-01~03，即 P(状态|开启)），但因无法观测未开启时刻的冷却/充能就绪分母，尚未证实 P(立即开启|状态)。",
+      "evidence_ref": "research/rotation-policy/provenance.md#二-爆发结构观察-vs-主动启动决策假设"
     }
   ]
 }

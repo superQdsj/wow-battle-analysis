@@ -26,6 +26,12 @@ VALID_SOURCE_TYPES = frozenset({"empirical_log", "known_mechanic", "unverified_h
 VALID_RULE_KINDS = frozenset({"guard", "constraint", "decision"})
 VALID_CONFIDENCES = frozenset({"high", "medium", "low"})
 VALID_DECISION_TYPES = frozenset({"single_action", "candidate_set", "launch_bundle", "abstain", "none"})
+VALID_MAPPING_RELATIONS = frozenset({
+    "exact_equivalent",
+    "observability_upgrade",
+    "semantic_refinement",
+    "semantic_refinement_hypothesis",
+})
 
 KNOWN_STATE_FIELDS = frozenset({
     # Resources
@@ -107,6 +113,7 @@ class EvalResult:
     value: bool | None
     missing_fields: frozenset[str] = frozenset()
     used_proxies: frozenset[str] = frozenset()
+    used_refinements: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -269,6 +276,21 @@ def _collect_condition_fields(expr: Mapping[str, Any]) -> set[str]:
     return fields
 
 
+def _validate_condition_mappings(expr: Mapping[str, Any], rule_id: str, errors: list[str]) -> None:
+    op = expr.get("op")
+    if op in ("all_of", "any_of"):
+        for item in expr.get("items", ()):
+            _validate_condition_mappings(item, rule_id, errors)
+    elif op == "not":
+        _validate_condition_mappings(expr["item"], rule_id, errors)
+    elif op == "prefer_exact":
+        rel = expr.get("mapping_relation")
+        if rel not in VALID_MAPPING_RELATIONS:
+            errors.append(f"{rule_id}: prefer_exact missing valid mapping_relation ({rel!r})")
+        _validate_condition_mappings(expr["exact"], rule_id, errors)
+        _validate_condition_mappings(expr["proxy"], rule_id, errors)
+
+
 def validate_policy(policy: Mapping[str, Any]) -> list[str]:
     """Validate policy.json structure, references, enums, and provenance completeness."""
     errors: list[str] = []
@@ -278,6 +300,7 @@ def validate_policy(policy: Mapping[str, Any]) -> list[str]:
         "policy_version",
         "freeze_status",
         "isolation_statement",
+        "observed_burst_structures",
         "actions",
         "rules",
         "uncovered_scenarios",
@@ -364,6 +387,7 @@ def validate_policy(policy: Mapping[str, Any]) -> list[str]:
             unknown_fields = _collect_condition_fields(cond) - KNOWN_STATE_FIELDS
             if unknown_fields:
                 errors.append(f"{rule_id}: unknown state fields {sorted(unknown_fields)}")
+            _validate_condition_mappings(cond, rule_id, errors)
 
     return errors
 
@@ -410,60 +434,109 @@ def eval_condition(
         inner = eval_condition(expr["item"], state, mode=mode)
         if inner.value is None:
             return inner
-        return EvalResult(not inner.value, missing_fields=inner.missing_fields, used_proxies=inner.used_proxies)
+        return EvalResult(
+            not inner.value,
+            missing_fields=inner.missing_fields,
+            used_proxies=inner.used_proxies,
+            used_refinements=inner.used_refinements,
+        )
 
     if op == "all_of":
         missing_acc: set[str] = set()
         proxies_acc: set[str] = set()
+        refinements_acc: set[str] = set()
         saw_unknown = False
         for item in expr["items"]:
             res = eval_condition(item, state, mode=mode)
             if res.value is False:
-                return EvalResult(False, used_proxies=res.used_proxies)
+                return EvalResult(False, used_proxies=res.used_proxies, used_refinements=res.used_refinements)
             if res.value is None:
                 saw_unknown = True
                 missing_acc.update(res.missing_fields)
             proxies_acc.update(res.used_proxies)
+            refinements_acc.update(res.used_refinements)
         if saw_unknown:
-            return EvalResult(None, missing_fields=frozenset(missing_acc), used_proxies=frozenset(proxies_acc))
-        return EvalResult(True, used_proxies=frozenset(proxies_acc))
+            return EvalResult(
+                None,
+                missing_fields=frozenset(missing_acc),
+                used_proxies=frozenset(proxies_acc),
+                used_refinements=frozenset(refinements_acc),
+            )
+        return EvalResult(True, used_proxies=frozenset(proxies_acc), used_refinements=frozenset(refinements_acc))
 
     if op == "any_of":
         missing_acc = set()
         proxies_acc = set()
+        refinements_acc = set()
         saw_unknown = False
         for item in expr["items"]:
             res = eval_condition(item, state, mode=mode)
             if res.value is True:
-                return EvalResult(True, used_proxies=res.used_proxies)
+                return EvalResult(True, used_proxies=res.used_proxies, used_refinements=res.used_refinements)
             if res.value is None:
                 saw_unknown = True
                 missing_acc.update(res.missing_fields)
             proxies_acc.update(res.used_proxies)
+            refinements_acc.update(res.used_refinements)
         if saw_unknown:
-            return EvalResult(None, missing_fields=frozenset(missing_acc), used_proxies=frozenset(proxies_acc))
-        return EvalResult(False, used_proxies=frozenset(proxies_acc))
+            return EvalResult(
+                None,
+                missing_fields=frozenset(missing_acc),
+                used_proxies=frozenset(proxies_acc),
+                used_refinements=frozenset(refinements_acc),
+            )
+        return EvalResult(False, used_proxies=frozenset(proxies_acc), used_refinements=frozenset(refinements_acc))
 
     if op == "prefer_exact":
         proxy_fields = frozenset(expr.get("proxy_fields", ()))
+        mapping_rel = expr.get("mapping_relation", "exact_equivalent")
+        refinement_tag = (
+            frozenset({mapping_rel})
+            if mapping_rel in ("semantic_refinement", "semantic_refinement_hypothesis")
+            else frozenset()
+        )
         if mode == "realtime":
-            return eval_condition(expr["exact"], state, mode="realtime")
+            res = eval_condition(expr["exact"], state, mode="realtime")
+            if res.value is not None and refinement_tag:
+                return EvalResult(
+                    res.value,
+                    missing_fields=res.missing_fields,
+                    used_proxies=res.used_proxies,
+                    used_refinements=res.used_refinements | refinement_tag,
+                )
+            return res
         if mode == "log_proxy":
             res = eval_condition(expr["proxy"], state, mode="log_proxy")
             if res.value is not None:
-                return EvalResult(res.value, used_proxies=res.used_proxies | proxy_fields)
+                return EvalResult(
+                    res.value,
+                    used_proxies=res.used_proxies | proxy_fields,
+                    used_refinements=res.used_refinements,
+                )
             return res
         # mode == "auto"
         exact_res = eval_condition(expr["exact"], state, mode="auto")
         if exact_res.value is not None:
+            if refinement_tag:
+                return EvalResult(
+                    exact_res.value,
+                    missing_fields=exact_res.missing_fields,
+                    used_proxies=exact_res.used_proxies,
+                    used_refinements=exact_res.used_refinements | refinement_tag,
+                )
             return exact_res
         proxy_res = eval_condition(expr["proxy"], state, mode="auto")
         if proxy_res.value is not None:
-            return EvalResult(proxy_res.value, used_proxies=proxy_res.used_proxies | proxy_fields)
+            return EvalResult(
+                proxy_res.value,
+                used_proxies=proxy_res.used_proxies | proxy_fields,
+                used_refinements=proxy_res.used_refinements,
+            )
         return EvalResult(
             None,
             missing_fields=exact_res.missing_fields | proxy_res.missing_fields,
             used_proxies=exact_res.used_proxies | proxy_res.used_proxies,
+            used_refinements=exact_res.used_refinements | proxy_res.used_refinements,
         )
 
     raise ValueError(f"Unsupported predicate op: {op!r}")
@@ -499,6 +572,7 @@ class PolicyEngine:
             key=lambda r: (-int(r["priority"]), r["rule_id"]),
         )
         self.version: str = policy["policy_version"]
+        self._rule_by_id: dict[str, dict[str, Any]] = {r["rule_id"]: r for r in self.rules}
         self._guards = [r for r in self.rules if r["rule_kind"] == "guard"]
         self._constraints = [r for r in self.rules if r["rule_kind"] == "constraint"]
         self._decisions = [r for r in self.rules if r["rule_kind"] == "decision"]
@@ -535,6 +609,13 @@ class PolicyEngine:
             "by_source_type": dict(sorted(Counter(r["source_type"] for r in self.rules).items())),
             "by_rule_kind": dict(sorted(Counter(r["rule_kind"] for r in self.rules).items())),
             "by_scope": dict(sorted(Counter(r["scope"] for r in self.rules).items())),
+            "by_hypothesis_kind": dict(
+                sorted(Counter(r["hypothesis_kind"] for r in self.rules if r.get("hypothesis_kind")).items())
+            ),
+            "enabled_by_default": {
+                "enabled": sum(1 for r in self.rules if r.get("enabled_by_default", True)),
+                "disabled": sum(1 for r in self.rules if not r.get("enabled_by_default", True)),
+            },
             "total": {"rules": len(self.rules)},
         }
 
@@ -595,6 +676,21 @@ class PolicyEngine:
 
         return violations, advisories
 
+    def _resolve_rule_toggles(
+        self,
+        enable_rules: Iterable[str] | None,
+        disable_rules: Iterable[str] | None,
+    ) -> tuple[frozenset[str], frozenset[str]]:
+        enabled = frozenset(enable_rules or ())
+        disabled = frozenset(disable_rules or ())
+        unknown = (enabled | disabled) - self._rule_by_id.keys()
+        if unknown:
+            raise ValueError(f"Unknown rule_id(s) in toggles: {sorted(unknown)}")
+        overlap = enabled & disabled
+        if overlap:
+            raise ValueError(f"Rule_id(s) cannot be both enabled and disabled: {sorted(overlap)}")
+        return enabled, disabled
+
     def decide(
         self,
         raw_state: Mapping[str, Any],
@@ -602,10 +698,13 @@ class PolicyEngine:
         scope: str = "core_gcd",
         mode: str | None = None,
         include_hypotheses: bool = False,
+        enable_rules: Iterable[str] | None = None,
+        disable_rules: Iterable[str] | None = None,
     ) -> Decision:
         """Evaluate a combat state and return an explicit, traceable Decision."""
         if scope not in VALID_SCOPES:
             raise ValueError(f"Unsupported scope {scope!r}; expected one of {sorted(VALID_SCOPES)}")
+        enable_set, disable_set = self._resolve_rule_toggles(enable_rules, disable_rules)
 
         state = normalize_state(raw_state)
         resolved_mode = mode if mode is not None else (state.get("observation_mode") or "auto")
@@ -653,9 +752,13 @@ class PolicyEngine:
         for rule in self._decisions:
             if rule["scope"] != scope:
                 continue
-            if not rule.get("enabled_by_default", True):
-                if not (include_hypotheses and rule["source_type"] == "unverified_hypothesis"):
-                    continue
+            rule_id = rule["rule_id"]
+            if rule_id in disable_set:
+                continue
+            if rule_id not in enable_set:
+                if not rule.get("enabled_by_default", True):
+                    if not (include_hypotheses and rule["source_type"] == "unverified_hypothesis"):
+                        continue
 
             res = eval_condition(rule["condition"], state, mode=resolved_mode)
             if res.value is False:
@@ -711,6 +814,8 @@ class PolicyEngine:
 
             if res.used_proxies:
                 warnings.append("log_proxy_used")
+            for rel in sorted(res.used_refinements):
+                warnings.append(f"realtime_{rel}_used")
             if rule["source_type"] == "unverified_hypothesis":
                 warnings.append("hypothesis_rule_used")
 
@@ -790,9 +895,18 @@ class PolicyEngine:
         scope: str = "core_gcd",
         mode: str | None = None,
         include_hypotheses: bool = False,
+        enable_rules: Iterable[str] | None = None,
+        disable_rules: Iterable[str] | None = None,
     ) -> list[Decision]:
         return [
-            self.decide(state, scope=scope, mode=mode, include_hypotheses=include_hypotheses)
+            self.decide(
+                state,
+                scope=scope,
+                mode=mode,
+                include_hypotheses=include_hypotheses,
+                enable_rules=enable_rules,
+                disable_rules=disable_rules,
+            )
             for state in states
         ]
 
@@ -810,6 +924,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--scope", choices=sorted(VALID_SCOPES), default="core_gcd")
     parser.add_argument("--mode", choices=sorted(VALID_MODES), default=None)
     parser.add_argument("--include-hypotheses", action="store_true", help="Enable unverified_hypothesis rules")
+    parser.add_argument("--enable-rule", action="append", default=[], help="Explicitly enable a rule_id (repeatable)")
+    parser.add_argument("--disable-rule", action="append", default=[], help="Explicitly disable a rule_id (repeatable)")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--state", help="JSON object string or path to a JSON state file")
     group.add_argument("--round3-row", help="JSON object string or file in round3_states.py row format")
@@ -853,14 +969,28 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.state:
         raw = _load_json_arg(args.state)
-        decision = engine.decide(raw, scope=args.scope, mode=args.mode, include_hypotheses=args.include_hypotheses)
+        decision = engine.decide(
+            raw,
+            scope=args.scope,
+            mode=args.mode,
+            include_hypotheses=args.include_hypotheses,
+            enable_rules=args.enable_rule,
+            disable_rules=args.disable_rule,
+        )
         print(json.dumps(decision.to_dict(), ensure_ascii=False, indent=2))
         return 0
 
     if args.round3_row:
         raw = _load_json_arg(args.round3_row)
         state = state_from_round3_row(raw)
-        decision = engine.decide(state, scope=args.scope, mode=args.mode, include_hypotheses=args.include_hypotheses)
+        decision = engine.decide(
+            state,
+            scope=args.scope,
+            mode=args.mode,
+            include_hypotheses=args.include_hypotheses,
+            enable_rules=args.enable_rule,
+            disable_rules=args.disable_rule,
+        )
         print(json.dumps(decision.to_dict(), ensure_ascii=False, indent=2))
         return 0
 
@@ -876,6 +1006,8 @@ def main(argv: list[str] | None = None) -> int:
             scope=args.scope,
             mode=args.mode,
             include_hypotheses=args.include_hypotheses,
+            enable_rules=args.enable_rule,
+            disable_rules=args.disable_rule,
         )
         print(json.dumps([d.to_dict() for d in decisions], ensure_ascii=False, indent=2))
         return 0
