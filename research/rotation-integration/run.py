@@ -55,16 +55,19 @@ def arms():
 
 def render(scene, apl, seed, count):
     profile = PROFILE if scene.profile == "didada" else GPT / f"continuation/profiles/{scene.profile}.simc"
+    style = "DungeonRoute" if scene.route_health else "CastingPatchwerk" if scene.events else "Patchwerk"
     config = [
-        f"fight_style={'CastingPatchwerk' if scene.events else 'Patchwerk'}",
+        f"fight_style={style}",
         f"desired_targets={scene.targets}", f"max_time={scene.seconds}",
-        f"fixed_time={int(not scene.health)}", f"vary_combat_length={scene.vary}",
+        f"fixed_time={int(not (scene.health or scene.route_health))}", f"vary_combat_length={scene.vary}",
         "optimal_raid=1", "threads=1", "deterministic=1", "statistics_level=3",
         f"seed={seed}", f"iterations={count + 1}", "report_details=1",
         "report_iteration_data=0", "separate_stats_by_actions=0",
     ]
     if scene.events:
         config.append(f"raid_events={scene.events}")
+    if scene.route_health:
+        config.append("dungeon_route_smart_targeting=1")
     if scene.health:
         config.append(f"override.target_health={scene.health}")
     character = profile.read_text()
@@ -107,21 +110,31 @@ def run_one(binary, name, apl, case, scene, seed, count):
     for value in metrics.values():
         if value["count"] != count:
             raise ValueError(f"{tag}: unexpected effective iterations {value['count']}")
-    if scene.health:
-        if samples["compound_dmg"]["min"] < scene.health or metrics["duration"]["max"] >= 2 * scene.seconds - 1:
+    if scene.route_health:
+        metrics["duration"] = sim["statistics"]["simulation_length"]
+    if scene.health or scene.route_health:
+        if samples["compound_dmg"]["min"] < (scene.health or scene.route_health) - 1 or metrics["duration"]["max"] >= 2 * scene.seconds - 1:
             raise ValueError(f"{tag}: a fixed HP iteration did not complete")
     elif not scene.vary and abs(metrics["duration"]["min"] - scene.seconds) + abs(
         metrics["duration"]["max"] - scene.seconds
     ) > .001:
         raise ValueError(f"{tag}: fixed duration changed")
+    if scene.vary and (metrics["duration"]["min"] < scene.seconds * (1-scene.vary) - .001
+                       or metrics["duration"]["max"] > scene.seconds * (1+scene.vary) + .001):
+        raise ValueError(f"{tag}: randomized combat duration outside configured range")
     if scene.events:
         types = [event.partition(",")[0] for event in scene.events.split("/")]
-        if [event["type"] for event in sim.get("raid_events", [])] != types + ["casting"]:
+        if [event["type"] for event in sim.get("raid_events", [])] != types + ([] if scene.route_health else ["casting"]):
             raise ValueError(f"{tag}: SimC did not activate planned raid events")
     actor = {k: player.get(k) for k in ("race", "talents", "bugs", "gear", "potion", "flask", "food",
                                         "augmentation", "temporary_enchant")}
     options = {k: v for k, v in sim["options"].items() if k != "seed"}
-    environment = [options, sim["overrides"], sim.get("raid_events", []),
+    events = sim.get("raid_events", [])
+    if scene.route_health or "duration_stddev=" in scene.events:
+        # The most recent sampled duration is an outcome, unlike configured event timing.
+        events = [{key: value for key, value in event.items() if key != "saved_duration"}
+                  for event in events]
+    environment = [options, sim["overrides"], events,
                    [entry["name"] for entry in sim["targets"]], actor]
     return {
         "arm": name, "scene": case, "seed": seed, "input_sha256": digest(config),
@@ -144,7 +157,8 @@ def compare(left, right, metric, z):
     pairs = list(zip(left, right, strict=True))
     if any((a["seed"], a["environment_sha256"]) != (b["seed"], b["environment_sha256"])
            for a, b in pairs):
-        raise ValueError("Simulation environments differ")
+        raise ValueError(f"Simulation environments differ: {left[0]['scene']} "
+                         f"{left[0]['arm']} / {right[0]['arm']}")
     differences = [a[metric]["mean"] - b[metric]["mean"] for a, b in pairs]
     reference = mean(b[metric]["mean"] for b in right)
     delta = mean(differences)
@@ -167,7 +181,7 @@ def execute(binary, entries, scenes, seeds, count, jobs, pairings):
     by_arm = {case: {arm: [data[case, arm, seed] for seed in seeds] for arm in entries}
               for case in scenes}
     endpoints = {key: ["dps"] + (["priority"] if s.targets > 1 or s.events else [])
-                 + (["duration"] if s.health else []) for key, s in scenes.items()}
+                 + (["duration"] if s.health or s.route_health else []) for key, s in scenes.items()}
     family = len(pairings) * sum(map(len, endpoints.values()))
     z = NormalDist().inv_cdf(1 - .05 / (2 * max(1, family)))
     comparisons = {case: {f"{left}/{right}": {

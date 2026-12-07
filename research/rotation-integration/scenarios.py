@@ -11,6 +11,7 @@ class Scene:
     events: str = ""
     bugs: int = 1
     vary: float = 0
+    route_health: int = 0
 
 
 ACCEPTANCE = {

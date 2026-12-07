@@ -1,0 +1,131 @@
+{
+  "apl_sha256": {
+    "unified": "13c30dda913f94ca35091cd91df24270d9221f5df5aa32293fa1dbced7a305a1",
+    "community": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gpt": "31295fb37150e8e943fcf0ae36f697991868518577cd76977a88caecfda7fc7f",
+    "gemini": "40f155e779463d0e4d576a1fa319cf1f52886a69134dce5c84631f1b71e97966",
+    "gemini_practical": "67bede8836e3b49d9b925847f01eb492de6e0c222fce124a1c01f0edb3f2ce5a",
+    "community_no_end": "6090aadf201a363beefab5bc0152384572ddf87469a7e570ad43b3af77fc6239",
+    "gemini_no_end": "924e4afa520eb33b40be11f11ee52d992cb7f599721d495a20cbc20a79778686",
+    "gemini_practical_no_end": "69398ab732af0ec48816fc0764b164219e9e7750ac35e21185ae49c1717001b7"
+  },
+  "scenes": {
+    "brief": {
+      "seconds": 103,
+      "targets": 1,
+      "health": 0,
+      "profile": "exxiw",
+      "events": "",
+      "bugs": 1,
+      "vary": 0,
+      "route_health": 0
+    },
+    "single-var": {
+      "seconds": 257,
+      "targets": 1,
+      "health": 0,
+      "profile": "liaoluo",
+      "events": "",
+      "bugs": 1,
+      "vary": 0.17,
+      "route_health": 0
+    },
+    "hp103": {
+      "seconds": 1900,
+      "targets": 1,
+      "health": 103000000,
+      "profile": "didada",
+      "events": "",
+      "bugs": 1,
+      "vary": 0,
+      "route_health": 0
+    },
+    "duo-short": {
+      "seconds": 132,
+      "targets": 2,
+      "health": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": 1,
+      "vary": 0,
+      "route_health": 0
+    },
+    "duo-long": {
+      "seconds": 311,
+      "targets": 2,
+      "health": 0,
+      "profile": "exxiw",
+      "events": "",
+      "bugs": 1,
+      "vary": 0,
+      "route_health": 0
+    },
+    "sustained": {
+      "seconds": 236,
+      "targets": 4,
+      "health": 0,
+      "profile": "liaoluo",
+      "events": "",
+      "bugs": 1,
+      "vary": 0,
+      "route_health": 0
+    },
+    "wide": {
+      "seconds": 154,
+      "targets": 7,
+      "health": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": 1,
+      "vary": 0,
+      "route_health": 0
+    },
+    "waves-sudden": {
+      "seconds": 191,
+      "targets": 1,
+      "health": 0,
+      "profile": "didada",
+      "events": "adds,count=3,count_range=1,first=13,duration=8,duration_stddev=1.5,cooldown=34/adds,count=1,first=27,duration=12,cooldown=34",
+      "bugs": 1,
+      "vary": 0,
+      "route_health": 0
+    },
+    "waves-long": {
+      "seconds": 283,
+      "targets": 1,
+      "health": 0,
+      "profile": "exxiw",
+      "events": "adds,count=4,first=14,duration=25,cooldown=56/adds,count=2,first=31,duration=17,cooldown=56/invulnerable,first=50,duration=3,cooldown=56",
+      "bugs": 1,
+      "vary": 0,
+      "route_health": 0
+    },
+    "waves-long-bugs-off": {
+      "seconds": 283,
+      "targets": 1,
+      "health": 0,
+      "profile": "exxiw",
+      "events": "adds,count=4,first=14,duration=25,cooldown=56/adds,count=2,first=31,duration=17,cooldown=56/invulnerable,first=50,duration=3,cooldown=56",
+      "bugs": 0,
+      "vary": 0,
+      "route_health": 0
+    },
+    "route": {
+      "seconds": 1100,
+      "targets": 1,
+      "health": 0,
+      "profile": "liaoluo",
+      "events": "pull,pull=1,enemies=Captain:6500000|Scout:1700000|Attendant:1300000/pull,pull=2,delay=7,enemies=Enforcer:8100000|Guard:2100000:humanoid:4/pull,pull=3,delay=6,enemies=BOSS_Overseer:29200000|Adjunct:2100000/pull,pull=4,delay=9,enemies=Mender:4400000|Spark:2500000:humanoid:4",
+      "bugs": 1,
+      "vary": 0,
+      "route_health": 71700000
+    }
+  },
+  "seeds": [
+    3296771,
+    4990897,
+    7685077,
+    9811751
+  ],
+  "iterations_per_arm_seed": 1250
+}
