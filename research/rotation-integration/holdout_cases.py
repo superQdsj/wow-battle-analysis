@@ -24,3 +24,14 @@ HOLDOUT = {
 }
 HOLDOUT_SEEDS = (3296771, 4990897, 7685077, 9811751)
 HOLDOUT_ITERATIONS = 1250
+
+# Supplemental finite-health route, registered before route tests and candidate
+# selection. Boss-only priority DPS, with get-to-next-pull delays in route TTK.
+HOLDOUT["route"] = Scene(
+    1100, profile="liaoluo", route_health=71_700_000, events=(
+        "pull,pull=1,enemies=Captain:6500000|Scout:1700000|Attendant:1300000"
+        "/pull,pull=2,delay=7,enemies=Enforcer:8100000|Guard:2100000:humanoid:4"
+        "/pull,pull=3,delay=6,enemies=BOSS_Overseer:29200000|Adjunct:2100000"
+        "/pull,pull=4,delay=9,enemies=Mender:4400000|Spark:2500000:humanoid:4"
+    )
+)
