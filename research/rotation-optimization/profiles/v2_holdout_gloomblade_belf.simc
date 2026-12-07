@@ -1,0 +1,6 @@
+# V2 Holdout Profile 1: Blood Elf Gloomblade Trickster (swaps Improved Backstab 112629 -> Gloomblade 112587)
+# Brand-new unseen talent/race build for V2 holdout verification.
+
+input=research/simc-feasibility/profiles/didada_base.simc
+race=blood_elf
+spec_talents=112578:1/112587:1/112588:1/112591:1/112594:2/112592:1/112597:1/112598:1/112603:1/112604:1/112606:1/112609:1/112610:1/112611:1/112612:1/112614:1/112615:1/112618:1/112619:1/112620:2/112621:1/112623:1/112625:1/112628:1/117168:1/117170:1/125619:1/137062:1/137063:2/137064:1/112586:1

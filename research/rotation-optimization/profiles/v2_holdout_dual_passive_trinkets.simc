@@ -1,0 +1,5 @@
+# V2 Holdout Profile 3: Dual Passive Trinkets (NO on-use trinket; replaces Voracious Heart with Zul'jin's Guillotine)
+# Tests complete independence from on-use trinket alignment.
+
+input=research/simc-feasibility/profiles/didada_base.simc
+trinket1=zuljins_guillotine_technique,id=270173,bonus_id=40/13335/13848,ilevel=344

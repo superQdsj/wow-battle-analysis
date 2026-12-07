@@ -1,0 +1,116 @@
+# =============================================================================
+# Phase 8.5 Round 2 Frozen Independent Strategy: OPT_independent_v2
+# Spec: Trickster Subtlety Rogue (WoW 12.1.x / Midnight S2)
+# Policy Status: FROZEN for Brand-New V2 Independent Holdout Verification
+# Community Fallback: NONE (0% community fallback list)
+# Pruned via Multi-Objective Coordinate Descent + Cross-Seed Pruning (20261299 -> 20261297)
+#
+# Key V2 Structural Advances over V1:
+#   V2-1. Out-of-Dance Ancient Arts Overcap (Mastery-Scaled Finisher Shadow Clone):
+#         Backstab/Gloomblade at CP>=6, !AA, ST>=5 outside Dance converts weak non-Mastery
+#         Backstab Clones into +105% Mastery x +20% Flawless Form Finisher Shadow Clones.
+#   V2-2. Pre-Dance 1-GCD Ancient Arts Guard: if ST>=5 & !AA, cast 1 Backstab before
+#         entering Dance to save a full Dance GCD and open with AA-cloned Secret Technique.
+#   V2-3. Physics-Based Shadow Blades Reservation (secret_technique.duration - 10):
+#         Fixes community APL's inverted Haste scaling (25 - duration).
+#   V2-4. Smart Shadow Blades Dance #2 Entry: immediately enters Dance #2 when
+#         CP>=6 & (AA | EB=4), preventing 1s-pre-Dance waste of Coup de Grace & AA.
+#   V2-5. Target-Adaptive AoE Black Powder Pooling: resolves V1's HecticAddCleave loss
+#         by releasing Black Powder immediately on >=4 targets (with AoE SB AA unlock).
+#   V2-6. Cross-Seed Overfitting Pruning: removed non-generalizing V1 micro-rules
+#         (EB=4 Shiv, opener Storm, Vanish SS guard, strict 7-CP Coup de Grace).
+#
+# Provenance Legend (inline per rule):
+#   [wcl_discovery]       - Discovered from WCL +23/+24 high-key logs
+#   [mechanic_derivation] - Derived from WoW client DBC / sc_rogue.cpp mechanics
+#   [sim_exploration]     - Discovered or pruned on dev seeds (20261299 / 20261297)
+#   [community_inspired]  - Concept/structure shared with or informed by SimC default APL
+# =============================================================================
+
+# --- Precombat Preparation ---
+# [mechanic_derivation] Standard rogue precombat setup
+actions.precombat=apply_poison
+actions.precombat+=/snapshot_stats
+# [community_inspired] Generic on-use trinket slot sync detection
+actions.precombat+=/variable,name=trinket_sync_slot,value=1,if=trinket.1.has_use_buff&(!trinket.2.has_use_buff|trinket.1.cooldown.duration>=trinket.2.cooldown.duration)
+actions.precombat+=/variable,name=trinket_sync_slot,value=2,if=trinket.2.has_use_buff&(!trinket.1.has_use_buff|trinket.2.cooldown.duration>trinket.1.cooldown.duration)
+actions.precombat+=/stealth
+
+# --- Main Decision Loop ---
+# [mechanic_derivation] Combat state variables
+actions=variable,name=in_stealth,value=buff.shadow_dance.up|buff.stealth.up|buff.vanish.up
+actions+=/variable,name=targets,value=spell_targets.shuriken_storm
+# [wcl_discovery + community_inspired] Dance entry readiness
+actions+=/variable,name=ready_dance,value=!variable.in_stealth&energy>=30&buff.slice_and_dice.up&combo_points>=6
+# [wcl_discovery + mechanic_derivation] Ancient Arts trigger window
+actions+=/variable,name=need_aa,value=talent.ancient_arts_3&!buff.ancient_arts.up&buff.shadow_techniques.stack>=5
+actions+=/stealth
+actions+=/call_action_list,name=cds
+actions+=/call_action_list,name=apex_prep
+actions+=/call_action_list,name=finish,if=combo_points>=6
+# [community_inspired] Out-of-dance energy pooling threshold (>60)
+actions+=/call_action_list,name=build,if=variable.in_stealth|energy>60
+
+# --- Cooldown & Burst Synchronization ---
+# [community_inspired] Consumable, trinket, and racial sync with Shadow Blades / fight end
+actions.cds=potion,if=buff.shadow_blades.up|fight_remains<30
+actions.cds+=/use_items,slots=trinket1,if=(variable.trinket_sync_slot=1&(buff.shadow_blades.up|fight_remains<=20)|(variable.trinket_sync_slot=2&(!trinket.2.cooldown.ready&cooldown.shadow_blades.remains>20))|!variable.trinket_sync_slot)
+actions.cds+=/use_items,slots=trinket2,if=(variable.trinket_sync_slot=2&(buff.shadow_blades.up|fight_remains<=20)|(variable.trinket_sync_slot=1&(!trinket.1.cooldown.ready&cooldown.shadow_blades.remains>20))|!variable.trinket_sync_slot)
+actions.cds+=/blood_fury,if=(buff.shadow_blades.up&buff.shadow_dance.up)|fight_remains<20
+actions.cds+=/berserking,if=(buff.shadow_blades.up&buff.shadow_dance.up)|fight_remains<20
+actions.cds+=/fireblood,if=(buff.shadow_blades.up&buff.shadow_dance.up)|fight_remains<20
+actions.cds+=/ancestral_call,if=buff.shadow_blades.up
+# [mechanic_derivation + wcl_discovery + sim_exploration] Pre-Dance Goremaw's Bite + 25s SB harmonic hold
+actions.cds+=/goremaws_bite,if=!variable.in_stealth&buff.slice_and_dice.up&(cooldown.shadow_blades.ready&cooldown.shadow_dance.charges_fractional>=1&buff.ancient_arts.up&cooldown.secret_technique.ready|cooldown.shadow_dance.ready&cooldown.secret_technique.remains<=1.5&(cooldown.shadow_blades.remains>=cooldown.secret_technique.duration-10)&(buff.shadow_blades.up|cooldown.shadow_blades.remains>25))
+# [wcl_discovery + mechanic_derivation + sim_exploration] Shadow Blades synced with Secret Technique readiness
+actions.cds+=/shadow_blades,if=variable.ready_dance&cooldown.shadow_dance.charges_fractional>=1&buff.ancient_arts.up&cooldown.secret_technique.ready|fight_remains<=20
+# [mechanic_derivation + sim_exploration] V2-2 & V2-3: Shadow Dance with 1-GCD pre-Dance AA guard & Haste-consistent SB reservation
+actions.cds+=/shadow_dance,if=variable.ready_dance&cooldown.secret_technique.ready&(buff.ancient_arts.up|buff.shadow_techniques.stack<5)&(cooldown.shadow_blades.remains>=cooldown.secret_technique.duration-10)|fight_remains<=10
+# [wcl_discovery + mechanic_derivation + sim_exploration] V2-4: Smart Shadow Blades Dance #2 (catches SecTech #2 AND avoids burning AA/Coup outside Dance)
+actions.cds+=/shadow_dance,if=buff.shadow_blades.up&(cooldown.secret_technique.remains<=6.0|buff.shadow_blades.remains<=6.0|(combo_points>=6&(buff.ancient_arts.up|buff.escalating_blade.stack=4)))
+# [mechanic_derivation + community_inspired] Fallback Goremaw inside Dance with 25s SB harmonic hold
+actions.cds+=/goremaws_bite,if=buff.shadow_dance.up&!buff.ancient_arts.up&(buff.shadow_blades.up|cooldown.shadow_blades.remains>25)|fight_remains<=14
+# [community_inspired] Standard Vanish and Shadowmeld outside stealth (pruned micro guards)
+actions.cds+=/vanish,if=!variable.in_stealth&energy>=50&combo_points<=2
+actions.cds+=/shadowmeld,if=energy>=50&!variable.in_stealth&combo_points.deficit>=2
+
+# --- High-CP Ancient Arts Prep (In-Dance & Out-of-Dance Mastery-Scaled Finisher Clones) ---
+# [mechanic_derivation + sim_exploration] AoE Shuriken Storm prep (explicit combo_points>=6 gate)
+actions.apex_prep=shuriken_storm,if=variable.need_aa&(buff.supercharge_1.up|cooldown.secret_technique.remains<=gcd.max)&variable.targets>=3-set_bonus.midnight_season_2_2pc&combo_points>=6
+# [wcl_discovery (HYP-020) + mechanic_derivation] Silent Storm / Danse Macabre Shuriken Storm in Dance
+actions.apex_prep+=/shuriken_storm,if=variable.need_aa&(buff.supercharge_1.up|cooldown.secret_technique.remains<=gcd.max)&buff.shadow_dance.up&(buff.silent_storm.up|(talent.danse_macabre&(time-action.shuriken_storm.last_used>buff.shadow_dance.elapsed)))&combo_points>=6
+# [mechanic_derivation + sim_exploration] Danse Macabre Backstab at max CP in Dance (zero Shadowstrike clone loss)
+actions.apex_prep+=/backstab,if=variable.need_aa&(buff.supercharge_1.up|cooldown.secret_technique.remains<=gcd.max)&buff.shadow_dance.up&talent.danse_macabre&(time-action.backstab.last_used>buff.shadow_dance.elapsed)&variable.targets<2&combo_points>=6
+# [wcl_discovery (GCD-030/035)] Shadowstrike fallback for Dance Ancient Arts prep
+actions.apex_prep+=/shadowstrike,if=variable.need_aa&(buff.supercharge_1.up|cooldown.secret_technique.remains<=gcd.max)&combo_points>=6
+# [mechanic_derivation] AoE Shadow Blades Ancient Arts unlock (prevents SB deadlock when Black Powder skips pooling)
+actions.apex_prep+=/shuriken_storm,if=!variable.in_stealth&variable.need_aa&cooldown.shadow_blades.ready&variable.targets>=3-set_bonus.midnight_season_2_2pc&combo_points>=6
+# [mechanic_derivation + sim_exploration] V2-1: Out-of-Dance Ancient Arts Overcap (converts non-Mastery generator clone into Mastery-scaled Finisher Clone)
+actions.apex_prep+=/gloomblade,if=!variable.in_stealth&variable.need_aa&variable.targets<2&combo_points>=6
+actions.apex_prep+=/backstab,if=!variable.in_stealth&variable.need_aa&variable.targets<2&combo_points>=6
+
+# --- Finishers ---
+# [mechanic_derivation] Maintain Slice and Dice
+actions.finish=eviscerate,if=!buff.slice_and_dice.up
+# [wcl_discovery (GCD-010/015) + mechanic_derivation] Strict 7-CP Secret Technique inside Shadow Dance
+actions.finish+=/secret_technique,if=buff.shadow_dance.up&combo_points>=7
+# [community_inspired + mechanic_derivation] High-haste Secret Technique outside Dance when Dance is on CD
+actions.finish+=/secret_technique,if=cooldown.secret_technique.duration<18&!cooldown.shadow_dance.ready&combo_points>=7
+# [wcl_discovery (GCD-020) + sim_exploration] Coup de Grace with 6s pre-Dance pooling (pruned 7-CP lock)
+actions.finish+=/coup_de_grace,if=(cooldown.secret_technique.remains>=6|fight_remains<=8|buff.shadow_dance.up)&combo_points>=6
+# [mechanic_derivation + sim_exploration] V2-5: Target-Adaptive AoE Black Powder (no pooling on >=4 targets unless SB needs AA)
+actions.finish+=/black_powder,if=variable.targets>=(3-talent.potent_powder)&((variable.targets>=4&(!cooldown.shadow_blades.ready|buff.ancient_arts.up))|(variable.targets=3&cooldown.secret_technique.remains>=6)|(variable.targets<=2&cooldown.secret_technique.remains>=6)|fight_remains<=8|buff.shadow_dance.up|buff.shadow_blades.up)
+# [wcl_discovery (GCD-025 + HYP-030) + sim_exploration] 6s pre-Dance pooling on ST Eviscerate
+actions.finish+=/eviscerate,if=cooldown.secret_technique.remains>=6|fight_remains<=8|buff.shadow_dance.up|buff.shadow_blades.up
+
+# --- Builders ---
+# [wcl_discovery (HYP-020) + community_inspired] Premeditation Shuriken Storm in Dance
+actions.build=shuriken_storm,if=buff.shadow_dance.up&buff.premeditation.up
+# [wcl_discovery (GCD-045) + mechanic_derivation] Primary stealth/Dance generator (preserves Shadow Clone Shadowstrike at low CP)
+actions.build+=/shadowstrike,if=variable.targets<=2-set_bonus.midnight_season_2_2pc
+# [mechanic_derivation] Multi-target generator
+actions.build+=/shuriken_storm,if=variable.targets>1
+# [mechanic_derivation] Gloomblade support for alternative talent builds
+actions.build+=/gloomblade,if=variable.targets<2&!variable.in_stealth
+# [wcl_discovery (GCD-055)] Primary out-of-dance ST generator
+actions.build+=/backstab,if=variable.targets<2

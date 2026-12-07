@@ -1,0 +1,5 @@
+# V2 Holdout Profile 2: Troll Berserking Extreme-Haste Trickster (MID2 High-Haste Gear + Troll Racial + Omnium)
+# Tests Haste-consistent Shadow Blades reservation (secret_technique.duration - 10) under extreme Haste.
+
+input=research/rotation-optimization/profiles/holdout_mid2_haste_dwarf.simc
+race=troll
