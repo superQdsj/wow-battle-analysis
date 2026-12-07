@@ -1,0 +1,160 @@
+{
+  "scenes": {
+    "route-dev": {
+      "seconds": 1000,
+      "targets": 1,
+      "health": 0,
+      "profile": "didada",
+      "events": "pull,pull=1,enemies=Shard:4200000|Collector:1250000:humanoid:4/pull,pull=2,delay=8,enemies=BOSS_Warden:23000000|Acolyte:2000000/pull,pull=3,delay=12,enemies=Reaper:6800000|Hunter:1500000:humanoid:4",
+      "bugs": 1,
+      "vary": 0,
+      "route_health": 47000000
+    }
+  },
+  "seeds": [
+    458513
+  ],
+  "effective_iterations_per_arm_seed": 90,
+  "apl_sha256": {
+    "community": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explicit": "b695bfda2327f4560bf5633fb7d155a5a338024186c9b28ad380f3fc03641c3b"
+  },
+  "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+  "simc_commit": "98b7c5e0d0598af4299c36b9dca1d89b25095914",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "jobs": 2,
+  "interval_family": 3,
+  "critical_z": 2.39397979981851,
+  "batch_wall_seconds": 0.31,
+  "total_sim_cpu_seconds": 0.41,
+  "effective_iterations": 180,
+  "runs": [
+    {
+      "arm": "community",
+      "scene": "route-dev",
+      "seed": 458513,
+      "input_sha256": "d3d196237c8b752abd73f3b44ad934d5cad25881633740e83ef649060c3d3f3c",
+      "environment_sha256": "df12afc3f80def069a85e4d2f9d42caf226df34bf5f56fb15b31ac5110baa1d8",
+      "dps": {
+        "mean": 279100.63517050404,
+        "mean_std_dev": 1215.3152108951822,
+        "min": 250650.03753674662,
+        "max": 302459.8891381182
+      },
+      "duration": {
+        "mean": 172.26804444444446,
+        "mean_std_dev": 0.8119438997088089,
+        "min": 157.927,
+        "max": 191.476
+      },
+      "priority": {
+        "mean": 134490.74104307397,
+        "mean_std_dev": 599.045487343312,
+        "min": 120234.27911443735,
+        "max": 146041.696753168
+      },
+      "damage_min": 47447876.65172008,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 35.3667,
+        "black_powder": 12.5889,
+        "coup_de_grace": 8.7333,
+        "eviscerate": 39.9444,
+        "goremaws_bite": 4.0,
+        "secret_technique": 8.6778,
+        "shadow_blades": 2.0111,
+        "shadow_dance": 9.7444,
+        "shuriken_storm": 15.2222
+      },
+      "sim_cpu_seconds": 0.21,
+      "wall_seconds": 0.231
+    },
+    {
+      "arm": "explicit",
+      "scene": "route-dev",
+      "seed": 458513,
+      "input_sha256": "5585f9ab2b463fc427e3cc7f83585325007e3027cc1b0da43764f60ec5439009",
+      "environment_sha256": "df12afc3f80def069a85e4d2f9d42caf226df34bf5f56fb15b31ac5110baa1d8",
+      "dps": {
+        "mean": 279100.63517050404,
+        "mean_std_dev": 1215.3152108951822,
+        "min": 250650.03753674662,
+        "max": 302459.8891381182
+      },
+      "duration": {
+        "mean": 172.26804444444446,
+        "mean_std_dev": 0.8119438997088089,
+        "min": 157.927,
+        "max": 191.476
+      },
+      "priority": {
+        "mean": 134490.74104307397,
+        "mean_std_dev": 599.045487343312,
+        "min": 120234.27911443735,
+        "max": 146041.696753168
+      },
+      "damage_min": 47447876.65172008,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 35.3667,
+        "black_powder": 12.5889,
+        "coup_de_grace": 8.7333,
+        "eviscerate": 39.9444,
+        "goremaws_bite": 4.0,
+        "secret_technique": 8.6778,
+        "shadow_blades": 2.0111,
+        "shadow_dance": 9.7444,
+        "shuriken_storm": 15.2222
+      },
+      "sim_cpu_seconds": 0.19999999999999998,
+      "wall_seconds": 0.223
+    }
+  ],
+  "comparisons": {
+    "route-dev": {
+      "explicit/community": {
+        "dps": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -2.084868107532501,
+            2.084868107532501
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        },
+        "priority": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -2.132641674437673,
+            2.132641674437673
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        },
+        "duration": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -2.2566893363854406,
+            2.2566893363854406
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

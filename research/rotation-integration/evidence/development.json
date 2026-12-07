@@ -1,0 +1,6448 @@
+{
+  "screen": {
+    "scenes": {
+      "single": {
+        "seconds": 181,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0
+      },
+      "short": {
+        "seconds": 93,
+        "targets": 1,
+        "health": 0,
+        "profile": "liaoluo",
+        "events": "",
+        "bugs": 1,
+        "vary": 0
+      },
+      "long": {
+        "seconds": 297,
+        "targets": 1,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "",
+        "bugs": 1,
+        "vary": 0.16
+      },
+      "duo": {
+        "seconds": 194,
+        "targets": 2,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0
+      },
+      "pack": {
+        "seconds": 143,
+        "targets": 5,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0
+      },
+      "waves": {
+        "seconds": 207,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=12,cooldown=31/adds,count=1,first=24,duration=5,cooldown=31",
+        "bugs": 1,
+        "vary": 0
+      },
+      "waves-bugs-off": {
+        "seconds": 177,
+        "targets": 1,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "adds,count=2,first=4,duration=19,cooldown=39/adds,count=4,first=28,duration=7,cooldown=39",
+        "bugs": 0,
+        "vary": 0
+      },
+      "hp": {
+        "seconds": 1800,
+        "targets": 1,
+        "health": 67000000,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0
+      }
+    },
+    "seeds": [
+      433477
+    ],
+    "effective_iterations_per_arm_seed": 145,
+    "apl_sha256": {
+      "practical": "badec8ffced0c98e2c674238d5622b847069e8ec5c62c65233e5d5a1822521fb",
+      "detailed": "06066958b21d970d4a487126eff7c3816ac391aad86af79f5f2ba63505db2406",
+      "gpt-art": "b79421ea9a89868590877b592bb9a528daa86fddd73399f1cd02bfc090fb7412",
+      "duo-finish": "30df772115a560cfa28e5d9d7edbe6a992d019577f7fec5a57a967387690608c",
+      "duo-build": "90aff42e2257582e15fe1431a2f8287942f5a58f68d78dd909b629c3cb465425",
+      "duo-both": "08cb43bf6ad4cb6b6b6e702a763ed340b745220557796017406c5c4e93eb5ba0",
+      "pack-pool": "3b83a547f79084bdc39aafdef8bedd065951aa55261d959e9b86141d76ceddda",
+      "pack-react": "51cdc25690e5e7f2512e85a40a62c772715988ec2e78de9a5daa07049efc7618",
+      "pack-both": "502050a42b6d557098566cc8f349e5efdea52f4d9afd56155388c11b3325cf52",
+      "charge": "b47dedcc76dd40870c353cd48f1243b033fff2f24d0811193b3531ae9e1129ba",
+      "charge-wide": "1e50ec92d657dbfcb383988c2fdfbadf38615eb9b3a28975b123c5ec057103b6",
+      "gore-pack": "8297b212d91e27a32dc07e66730d69eceebef29dabc0f0bff3d568aa12491778",
+      "gore-early": "271593cba3e4c1f4cc760da714149d054a90cc853c3f4b79bd48f9d4d2a2aaaa",
+      "reserve-8": "64a8a363237c0a78413710a1fe3deb952c370d77832b487d696ba94c841058e3",
+      "reserve-12": "0a39fcfbc5a63d170f4a567cdf1c9290bbe5a54599d6005a4bb2cfc7d9818e25",
+      "spend-full": "492a08baa746e78c52d18855b0a873ce667f9f3ce3c6e33b412e6123bf5e9e3d",
+      "spend-duo-priority": "2f16bbe4ce48ddae2de6cbbb27b911e7a18344367a3fe75aa4a87fea5a3935e5",
+      "spend-3t": "f6069b56984b51c0d28292619da5c44a4d27dff0bdb4e93ed97b27d0a35e4588",
+      "lingering": "52137bec261afcb2497b5af3a3135370aa061a57aab17f63fea3bb7b9088b132",
+      "cap-build": "d0dc13def223f22b31c1e0e15f4009d13e25f631a94bbe3a4f39f0b749e9de45",
+      "secret-supercharged": "7fba6953eb3537d147dd7409f5ff378c5223901fb548ada3001830e612b54bf1",
+      "detail+duo-finish": "819453dd0340db8b8c0133efe718e71c1f8776c53e5319c3d83497423dd4beb0",
+      "detail+duo-both": "cb3459202e0ebfb7c6264574a973055cf30e0409d5563265cbe250fe68d5e8fc",
+      "detail+charge": "6df7b39b3bc69ccc66bd4ab42354dd44c6d062c7ff33e82ad2515265a98eb220",
+      "detail+pack-pool": "489ec331c5b3c0dc91126ed9915672dfdb6b5fba2652f2a1fb918ad4efc25246",
+      "duo-both+pack-both": "7a4602ae3a0795bc8cb909f537e77540a1a538138983136cddad80f3fbd5b957",
+      "duo-both+gore-pack": "80054d71b004bbbc187864c7259dcbd06af1687cd0eefec0c8229ddf23c189d3",
+      "duo-both+spend-duo-priority": "5bb3fc909074e9022a38b2848b9f087abeb37050334293d13f8ce43ef093b1ca",
+      "duo-both+charge": "4d3e59a8788cfc922bf66a526ed6a37d620c080b1a092f4f2a7e6a10d061ebd6",
+      "duo-finish+charge": "477aa455b7a689c8075033b79883878d5a21d06b567856a68ec6abbbaec1c1d2",
+      "gore-pack+pack-pool": "5b8135f806315d29715570fa1b58dd6f8b37508a55b827533b68760b9b868747",
+      "charge+gore-pack": "6228efd14dbf464acd605571f8452a8cd6cf6f963c52ae7a00fcf0e6cc13a15c",
+      "reserve-12+pack-pool": "9b53c3b01dc7b8f2a71c0302d7f18b5894de92423428bbdbc84e05640520ef83"
+    },
+    "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+    "effective_iterations": 38280,
+    "batch_wall_seconds": 8.979,
+    "total_sim_cpu_seconds": 79.99,
+    "ranking": [
+      {
+        "arm": "duo-both+pack-both",
+        "score": 1.2053848547574404,
+        "family_scores": [
+          0.0,
+          5.4474522083271015,
+          0.06521251816810147,
+          0.9160544988778128
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 5.4474522083271015,
+          "pack": 0.06521251816810147,
+          "waves": 0.5632668168303689,
+          "waves-bugs-off": 1.2688421809252566,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "detail+duo-both",
+        "score": 1.1471120819928418,
+        "family_scores": [
+          0.33609781273857425,
+          5.4474522083271015,
+          0.0,
+          0.3803696274998452
+        ],
+        "scene_scores": {
+          "single": 1.0080934771313215,
+          "short": 0.0418188541376834,
+          "long": 0.32897032813806587,
+          "duo": 5.4474522083271015,
+          "pack": 0.0,
+          "waves": 0.05493516983965907,
+          "waves-bugs-off": 0.7058040851600313,
+          "hp": -0.03449140845277375
+        }
+      },
+      {
+        "arm": "duo-both+spend-duo-priority",
+        "score": 1.0318304294609397,
+        "family_scores": [
+          0.0,
+          5.287260651467846,
+          0.0,
+          0.21583497232383345
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 5.287260651467846,
+          "pack": 0.0,
+          "waves": 0.4316699446476669,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "duo-both",
+        "score": 1.0306992535695931,
+        "family_scores": [
+          0.0,
+          5.4474522083271015,
+          0.0,
+          0.049610477377396114
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 5.4474522083271015,
+          "pack": 0.0,
+          "waves": 0.09922095475479223,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "duo-both+gore-pack",
+        "score": 0.9460993520375521,
+        "family_scores": [
+          0.0,
+          5.4474522083271015,
+          -0.3420175230908885,
+          0.396451889751916
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 5.4474522083271015,
+          "pack": -0.3420175230908885,
+          "waves": 0.5473988722342198,
+          "waves-bugs-off": 0.24550490726961216,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "duo-both+charge",
+        "score": 0.8531022946020164,
+        "family_scores": [
+          0.3770681406669972,
+          4.4516569083128354,
+          0.05940359615934861,
+          -0.038773397109165816
+        ],
+        "scene_scores": {
+          "single": 1.1494682975103372,
+          "short": 0.0,
+          "long": 0.070761518688875,
+          "duo": 4.4516569083128354,
+          "pack": 0.05940359615934861,
+          "waves": 0.1470604633961143,
+          "waves-bugs-off": -0.22460725761444594,
+          "hp": 0.2880427464687766
+        }
+      },
+      {
+        "arm": "duo-build",
+        "score": 0.6864838603632297,
+        "family_scores": [
+          0.0,
+          3.0390974948314544,
+          0.0,
+          0.6221497604391042
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.0390974948314544,
+          "pack": 0.0,
+          "waves": 1.2442995208782084,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "spend-duo-priority",
+        "score": 0.6191946703023481,
+        "family_scores": [
+          0.0,
+          3.257916505859676,
+          0.0,
+          0.044455069086179924
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.257916505859676,
+          "pack": 0.0,
+          "waves": 0.08891013817235985,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "detail+duo-finish",
+        "score": 0.5725874014245504,
+        "family_scores": [
+          0.33609781273857425,
+          2.396741518556721,
+          0.0,
+          0.36694868757267257
+        ],
+        "scene_scores": {
+          "single": 1.0080934771313215,
+          "short": 0.0418188541376834,
+          "long": 0.32897032813806587,
+          "duo": 2.396741518556721,
+          "pack": 0.0,
+          "waves": 0.028093289985313824,
+          "waves-bugs-off": 0.7058040851600313,
+          "hp": -0.03449140845277375
+        }
+      },
+      {
+        "arm": "duo-finish+charge",
+        "score": 0.4837648168987422,
+        "family_scores": [
+          0.3770681406669972,
+          2.6935384675604963,
+          0.05940359615934861,
+          -0.23165659756713056
+        ],
+        "scene_scores": {
+          "single": 1.1494682975103372,
+          "short": 0.0,
+          "long": 0.070761518688875,
+          "duo": 2.6935384675604963,
+          "pack": 0.05940359615934861,
+          "waves": -0.23870593751981517,
+          "waves-bugs-off": -0.22460725761444594,
+          "hp": 0.2880427464687766
+        }
+      },
+      {
+        "arm": "duo-finish",
+        "score": 0.3947933664387014,
+        "family_scores": [
+          0.0,
+          2.396741518556721,
+          0.0,
+          -0.07941188115008557
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 2.396741518556721,
+          "pack": 0.0,
+          "waves": -0.15882376230017115,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "detailed",
+        "score": 0.18900948618587607,
+        "family_scores": [
+          0.33609781273857425,
+          0.0,
+          0.0,
+          0.717941324856463
+        ],
+        "scene_scores": {
+          "single": 1.0080934771313215,
+          "short": 0.0418188541376834,
+          "long": 0.32897032813806587,
+          "duo": 0.0,
+          "pack": 0.0,
+          "waves": 0.7300785645528947,
+          "waves-bugs-off": 0.7058040851600313,
+          "hp": -0.03449140845277375
+        }
+      },
+      {
+        "arm": "pack-both",
+        "score": 0.17223841255882155,
+        "family_scores": [
+          0.0,
+          0.0,
+          0.06521251816810147,
+          0.8533923488122802
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": 0.06521251816810147,
+          "waves": 0.43794251669930384,
+          "waves-bugs-off": 1.2688421809252566,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "pack-react",
+        "score": 0.1314594243930309,
+        "family_scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.7011169300961648
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": 0.0,
+          "waves": 0.5407564643735242,
+          "waves-bugs-off": 0.8614773958188053,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "secret-supercharged",
+        "score": 0.10539803694176293,
+        "family_scores": [
+          0.015058275982755068,
+          0.0,
+          0.04472383066393003,
+          0.6273730031839626
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": -0.09377418460593406,
+          "duo": 0.0,
+          "pack": 0.04472383066393003,
+          "waves": 0.266353548026621,
+          "waves-bugs-off": 0.9883924583413042,
+          "hp": 0.15400728853695433
+        }
+      },
+      {
+        "arm": "pack-pool",
+        "score": 0.0742770722929544,
+        "family_scores": [
+          0.0,
+          0.0,
+          0.06521251816810147,
+          0.3898312524678137
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": 0.06521251816810147,
+          "waves": -0.04417453880511879,
+          "waves-bugs-off": 0.8238370437407462,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "charge-wide",
+        "score": 0.05444784905791132,
+        "family_scores": [
+          0.3770681406669972,
+          0.3272907225885291,
+          0.05940359615934861,
+          -0.17389758762008656
+        ],
+        "scene_scores": {
+          "single": 1.1494682975103372,
+          "short": 0.0,
+          "long": 0.070761518688875,
+          "duo": 0.3272907225885291,
+          "pack": 0.05940359615934861,
+          "waves": -0.12318791762572717,
+          "waves-bugs-off": -0.22460725761444594,
+          "hp": 0.2880427464687766
+        }
+      },
+      {
+        "arm": "gore-pack+pack-pool",
+        "score": 0.03647505273109871,
+        "family_scores": [
+          0.0,
+          0.0,
+          -0.1691010735215858,
+          0.5891027861162266
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": -0.1691010735215858,
+          "waves": 0.5505463607787348,
+          "waves-bugs-off": 0.6276592114537185,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "charge",
+        "score": 0.027138294054131484,
+        "family_scores": [
+          0.3770681406669972,
+          0.18163976256836994,
+          0.05940359615934861,
+          -0.17389758762008656
+        ],
+        "scene_scores": {
+          "single": 1.1494682975103372,
+          "short": 0.0,
+          "long": 0.070761518688875,
+          "duo": 0.18163976256836994,
+          "pack": 0.05940359615934861,
+          "waves": -0.12318791762572717,
+          "waves-bugs-off": -0.22460725761444594,
+          "hp": 0.2880427464687766
+        }
+      },
+      {
+        "arm": "charge+gore-pack",
+        "score": 0.02300727328159402,
+        "family_scores": [
+          0.3770681406669972,
+          0.18163976256836994,
+          -0.34349306239204647,
+          0.365481366514576
+        ],
+        "scene_scores": {
+          "single": 1.1494682975103372,
+          "short": 0.0,
+          "long": 0.070761518688875,
+          "duo": 0.18163976256836994,
+          "pack": -0.34349306239204647,
+          "waves": 0.07085632855160941,
+          "waves-bugs-off": 0.6601064044775427,
+          "hp": 0.2880427464687766
+        }
+      },
+      {
+        "arm": "spend-full",
+        "score": 0.011731735089516804,
+        "family_scores": [
+          0.3805724529362734,
+          0.4115689460186802,
+          0.1658055464484322,
+          0.004509335531882
+        ],
+        "scene_scores": {
+          "single": 1.1283411705491022,
+          "short": -0.6749152703433836,
+          "long": 0.6176778167964112,
+          "duo": 0.4115689460186802,
+          "pack": 0.1658055464484322,
+          "waves": -0.12426202367271258,
+          "waves-bugs-off": 0.13328069473647658,
+          "hp": 0.4511860947429638
+        }
+      },
+      {
+        "arm": "detail+pack-pool",
+        "score": 0.011540752121874581,
+        "family_scores": [
+          0.33609781273857425,
+          0.0,
+          0.06521251816810147,
+          0.0793019298164804
+        ],
+        "scene_scores": {
+          "single": 1.0080934771313215,
+          "short": 0.0418188541376834,
+          "long": 0.32897032813806587,
+          "duo": 0.0,
+          "pack": 0.06521251816810147,
+          "waves": -0.3142961870548687,
+          "waves-bugs-off": 0.47290004668782953,
+          "hp": -0.03449140845277375
+        }
+      },
+      {
+        "arm": "gore-early",
+        "score": 0.00280439553062492,
+        "family_scores": [
+          0.11899188975531569,
+          0.9887059686504015,
+          -0.17569885360881293,
+          0.21345783581771244
+        ],
+        "scene_scores": {
+          "single": 1.003892344706012,
+          "short": -0.8478750483384628,
+          "long": 0.4627685221330217,
+          "duo": 0.9887059686504015,
+          "pack": -0.17569885360881293,
+          "waves": -0.1636294026659534,
+          "waves-bugs-off": 0.5905450743013783,
+          "hp": -0.14281825947930807
+        }
+      },
+      {
+        "arm": "practical",
+        "score": 0.0,
+        "family_scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": 0.0,
+          "waves": 0.0,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "cap-build",
+        "score": -0.0007099364741415537,
+        "family_scores": [
+          0.24987658280973313,
+          0.6659202097779282,
+          -0.20357429214118833,
+          0.17557599166411592
+        ],
+        "scene_scores": {
+          "single": 0.9333597829046446,
+          "short": -0.6686886149795079,
+          "long": 0.23267795754519008,
+          "duo": 0.6659202097779282,
+          "pack": -0.20357429214118833,
+          "waves": 0.08658028014319677,
+          "waves-bugs-off": 0.2645717031850351,
+          "hp": 0.5021572057686058
+        }
+      },
+      {
+        "arm": "gore-pack",
+        "score": -0.030127725467188483,
+        "family_scores": [
+          0.0,
+          0.0,
+          -0.3420175230908885,
+          0.6373596847204013
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": -0.3420175230908885,
+          "waves": 1.0292144621711903,
+          "waves-bugs-off": 0.24550490726961216,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "lingering",
+        "score": -0.07319957537883418,
+        "family_scores": [
+          0.11054775153233296,
+          0.0,
+          0.0,
+          0.03837128747941959
+        ],
+        "scene_scores": {
+          "single": 0.5403472343067635,
+          "short": -0.4044875807741511,
+          "long": 0.04097187370812184,
+          "duo": 0.0,
+          "pack": 0.0,
+          "waves": -0.17684521999889313,
+          "waves-bugs-off": 0.2535877949577323,
+          "hp": 0.2653594788885976
+        }
+      },
+      {
+        "arm": "detail+charge",
+        "score": -0.14701306850184473,
+        "family_scores": [
+          0.43444520539544706,
+          0.18163976256836994,
+          0.05940359615934861,
+          -0.3196750155638289
+        ],
+        "scene_scores": {
+          "single": 1.1707984855513784,
+          "short": 0.0418188541376834,
+          "long": 0.550420975474291,
+          "duo": 0.18163976256836994,
+          "pack": 0.05940359615934861,
+          "waves": -0.8549124354268814,
+          "waves-bugs-off": 0.2155624042992237,
+          "hp": -0.02525749358156453
+        }
+      },
+      {
+        "arm": "reserve-8",
+        "score": -0.1611487921812894,
+        "family_scores": [
+          -0.2430112370641402,
+          1.03092799828964,
+          -0.28822016684286755,
+          0.46304976891743843
+        ],
+        "scene_scores": {
+          "single": 0.2054920086821824,
+          "short": -1.3666549412002107,
+          "long": 0.15941293867860584,
+          "duo": 1.03092799828964,
+          "pack": -0.28822016684286755,
+          "waves": 0.30239732052318063,
+          "waves-bugs-off": 0.6237022173116962,
+          "hp": 0.02970504558286161
+        }
+      },
+      {
+        "arm": "spend-3t",
+        "score": -0.17119118383021723,
+        "family_scores": [
+          0.0,
+          0.0,
+          0.0,
+          -0.2490053582984978
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": 0.0,
+          "waves": 0.0,
+          "waves-bugs-off": -0.4980107165969956,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "reserve-12",
+        "score": -0.20252831043535802,
+        "family_scores": [
+          0.6820707445402361,
+          0.40682412399066914,
+          -0.0015368410613360237,
+          -0.5096401243762573
+        ],
+        "scene_scores": {
+          "single": 0.582291720031242,
+          "short": 1.451071808899053,
+          "long": 0.4625889074227907,
+          "duo": 0.40682412399066914,
+          "pack": -0.0015368410613360237,
+          "waves": -1.243401669061416,
+          "waves-bugs-off": 0.2241214203089015,
+          "hp": 0.23233054180785861
+        }
+      },
+      {
+        "arm": "reserve-12+pack-pool",
+        "score": -0.3769929129107218,
+        "family_scores": [
+          0.6820707445402361,
+          0.40682412399066914,
+          0.6347802311595259,
+          -0.6989226031959594
+        ],
+        "scene_scores": {
+          "single": 0.582291720031242,
+          "short": 1.451071808899053,
+          "long": 0.4625889074227907,
+          "duo": 0.40682412399066914,
+          "pack": 0.6347802311595259,
+          "waves": -2.276536024013741,
+          "waves-bugs-off": 0.8786908176218219,
+          "hp": 0.23233054180785861
+        }
+      },
+      {
+        "arm": "gpt-art",
+        "score": -0.4554310765584382,
+        "family_scores": [
+          -3.2562955454722884,
+          6.703432630480462,
+          -0.6991607584863065,
+          0.33525398286125396
+        ],
+        "scene_scores": {
+          "single": -2.684353870138736,
+          "short": -3.3280280424259923,
+          "long": -4.134147038271093,
+          "duo": 6.703432630480462,
+          "pack": -0.6991607584863065,
+          "waves": 1.134545890606073,
+          "waves-bugs-off": -0.4640379248835651,
+          "hp": -2.8786532310533324
+        }
+      }
+    ],
+    "runs": 264,
+    "effects": {
+      "single": {
+        "detailed/practical": {
+          "dps": 1.0081
+        },
+        "gpt-art/practical": {
+          "dps": -2.6844
+        },
+        "duo-finish/practical": {
+          "dps": 0.0
+        },
+        "duo-build/practical": {
+          "dps": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0
+        },
+        "pack-pool/practical": {
+          "dps": 0.0
+        },
+        "pack-react/practical": {
+          "dps": 0.0
+        },
+        "pack-both/practical": {
+          "dps": 0.0
+        },
+        "charge/practical": {
+          "dps": 1.1495
+        },
+        "charge-wide/practical": {
+          "dps": 1.1495
+        },
+        "gore-pack/practical": {
+          "dps": 0.0
+        },
+        "gore-early/practical": {
+          "dps": 1.0039
+        },
+        "reserve-8/practical": {
+          "dps": 0.2055
+        },
+        "reserve-12/practical": {
+          "dps": 0.5823
+        },
+        "spend-full/practical": {
+          "dps": 1.1283
+        },
+        "spend-duo-priority/practical": {
+          "dps": 0.0
+        },
+        "spend-3t/practical": {
+          "dps": 0.0
+        },
+        "lingering/practical": {
+          "dps": 0.5403
+        },
+        "cap-build/practical": {
+          "dps": 0.9334
+        },
+        "secret-supercharged/practical": {
+          "dps": 0.0
+        },
+        "detail+duo-finish/practical": {
+          "dps": 1.0081
+        },
+        "detail+duo-both/practical": {
+          "dps": 1.0081
+        },
+        "detail+charge/practical": {
+          "dps": 1.1708
+        },
+        "detail+pack-pool/practical": {
+          "dps": 1.0081
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 0.0
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0
+        },
+        "duo-both+charge/practical": {
+          "dps": 1.1495
+        },
+        "duo-finish+charge/practical": {
+          "dps": 1.1495
+        },
+        "gore-pack+pack-pool/practical": {
+          "dps": 0.0
+        },
+        "charge+gore-pack/practical": {
+          "dps": 1.1495
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 0.5823
+        }
+      },
+      "short": {
+        "detailed/practical": {
+          "dps": 0.0418
+        },
+        "gpt-art/practical": {
+          "dps": -3.328
+        },
+        "duo-finish/practical": {
+          "dps": 0.0
+        },
+        "duo-build/practical": {
+          "dps": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0
+        },
+        "pack-pool/practical": {
+          "dps": 0.0
+        },
+        "pack-react/practical": {
+          "dps": 0.0
+        },
+        "pack-both/practical": {
+          "dps": 0.0
+        },
+        "charge/practical": {
+          "dps": 0.0
+        },
+        "charge-wide/practical": {
+          "dps": 0.0
+        },
+        "gore-pack/practical": {
+          "dps": 0.0
+        },
+        "gore-early/practical": {
+          "dps": -0.8479
+        },
+        "reserve-8/practical": {
+          "dps": -1.3667
+        },
+        "reserve-12/practical": {
+          "dps": 1.4511
+        },
+        "spend-full/practical": {
+          "dps": -0.6749
+        },
+        "spend-duo-priority/practical": {
+          "dps": 0.0
+        },
+        "spend-3t/practical": {
+          "dps": 0.0
+        },
+        "lingering/practical": {
+          "dps": -0.4045
+        },
+        "cap-build/practical": {
+          "dps": -0.6687
+        },
+        "secret-supercharged/practical": {
+          "dps": 0.0
+        },
+        "detail+duo-finish/practical": {
+          "dps": 0.0418
+        },
+        "detail+duo-both/practical": {
+          "dps": 0.0418
+        },
+        "detail+charge/practical": {
+          "dps": 0.0418
+        },
+        "detail+pack-pool/practical": {
+          "dps": 0.0418
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 0.0
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0
+        },
+        "duo-both+charge/practical": {
+          "dps": 0.0
+        },
+        "duo-finish+charge/practical": {
+          "dps": 0.0
+        },
+        "gore-pack+pack-pool/practical": {
+          "dps": 0.0
+        },
+        "charge+gore-pack/practical": {
+          "dps": 0.0
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 1.4511
+        }
+      },
+      "long": {
+        "detailed/practical": {
+          "dps": 0.329
+        },
+        "gpt-art/practical": {
+          "dps": -4.1341
+        },
+        "duo-finish/practical": {
+          "dps": 0.0
+        },
+        "duo-build/practical": {
+          "dps": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0
+        },
+        "pack-pool/practical": {
+          "dps": 0.0
+        },
+        "pack-react/practical": {
+          "dps": 0.0
+        },
+        "pack-both/practical": {
+          "dps": 0.0
+        },
+        "charge/practical": {
+          "dps": 0.0708
+        },
+        "charge-wide/practical": {
+          "dps": 0.0708
+        },
+        "gore-pack/practical": {
+          "dps": 0.0
+        },
+        "gore-early/practical": {
+          "dps": 0.4628
+        },
+        "reserve-8/practical": {
+          "dps": 0.1594
+        },
+        "reserve-12/practical": {
+          "dps": 0.4626
+        },
+        "spend-full/practical": {
+          "dps": 0.6177
+        },
+        "spend-duo-priority/practical": {
+          "dps": 0.0
+        },
+        "spend-3t/practical": {
+          "dps": 0.0
+        },
+        "lingering/practical": {
+          "dps": 0.041
+        },
+        "cap-build/practical": {
+          "dps": 0.2327
+        },
+        "secret-supercharged/practical": {
+          "dps": -0.0938
+        },
+        "detail+duo-finish/practical": {
+          "dps": 0.329
+        },
+        "detail+duo-both/practical": {
+          "dps": 0.329
+        },
+        "detail+charge/practical": {
+          "dps": 0.5504
+        },
+        "detail+pack-pool/practical": {
+          "dps": 0.329
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 0.0
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0
+        },
+        "duo-both+charge/practical": {
+          "dps": 0.0708
+        },
+        "duo-finish+charge/practical": {
+          "dps": 0.0708
+        },
+        "gore-pack+pack-pool/practical": {
+          "dps": 0.0
+        },
+        "charge+gore-pack/practical": {
+          "dps": 0.0708
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 0.4626
+        }
+      },
+      "duo": {
+        "detailed/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "gpt-art/practical": {
+          "dps": 1.5881,
+          "priority": 14.3764
+        },
+        "duo-finish/practical": {
+          "dps": 0.0928,
+          "priority": 5.8526
+        },
+        "duo-build/practical": {
+          "dps": 1.236,
+          "priority": 5.7437
+        },
+        "duo-both/practical": {
+          "dps": 1.3671,
+          "priority": 11.568
+        },
+        "pack-pool/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "pack-react/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "pack-both/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "charge/practical": {
+          "dps": 0.1206,
+          "priority": 0.2731
+        },
+        "charge-wide/practical": {
+          "dps": 0.279,
+          "priority": 0.3997
+        },
+        "gore-pack/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "gore-early/practical": {
+          "dps": 0.953,
+          "priority": 1.0423
+        },
+        "reserve-8/practical": {
+          "dps": 0.9864,
+          "priority": 1.0977
+        },
+        "reserve-12/practical": {
+          "dps": 0.3808,
+          "priority": 0.4458
+        },
+        "spend-full/practical": {
+          "dps": 0.439,
+          "priority": 0.3704
+        },
+        "spend-duo-priority/practical": {
+          "dps": -1.0547,
+          "priority": 9.7269
+        },
+        "spend-3t/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "lingering/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "cap-build/practical": {
+          "dps": 0.5868,
+          "priority": 0.7846
+        },
+        "secret-supercharged/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "detail+duo-finish/practical": {
+          "dps": 0.0928,
+          "priority": 5.8526
+        },
+        "detail+duo-both/practical": {
+          "dps": 1.3671,
+          "priority": 11.568
+        },
+        "detail+charge/practical": {
+          "dps": 0.1206,
+          "priority": 0.2731
+        },
+        "detail+pack-pool/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 1.3671,
+          "priority": 11.568
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 1.3671,
+          "priority": 11.568
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": -1.1458,
+          "priority": 14.9369
+        },
+        "duo-both+charge/practical": {
+          "dps": 0.3673,
+          "priority": 10.5781
+        },
+        "duo-finish+charge/practical": {
+          "dps": 0.3869,
+          "priority": 6.1535
+        },
+        "gore-pack+pack-pool/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "charge+gore-pack/practical": {
+          "dps": 0.1206,
+          "priority": 0.2731
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 0.3808,
+          "priority": 0.4458
+        }
+      },
+      "pack": {
+        "detailed/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "gpt-art/practical": {
+          "dps": -1.1441,
+          "priority": -0.0317
+        },
+        "duo-finish/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-build/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "pack-pool/practical": {
+          "dps": -0.1069,
+          "priority": 0.3233
+        },
+        "pack-react/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "pack-both/practical": {
+          "dps": -0.1069,
+          "priority": 0.3233
+        },
+        "charge/practical": {
+          "dps": 0.0447,
+          "priority": 0.0815
+        },
+        "charge-wide/practical": {
+          "dps": 0.0447,
+          "priority": 0.0815
+        },
+        "gore-pack/practical": {
+          "dps": -0.3353,
+          "priority": -0.3521
+        },
+        "gore-early/practical": {
+          "dps": -0.258,
+          "priority": -0.0522
+        },
+        "reserve-8/practical": {
+          "dps": -0.2707,
+          "priority": -0.3145
+        },
+        "reserve-12/practical": {
+          "dps": -0.0787,
+          "priority": 0.1142
+        },
+        "spend-full/practical": {
+          "dps": 0.0508,
+          "priority": 0.3383
+        },
+        "spend-duo-priority/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "spend-3t/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "lingering/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "cap-build/practical": {
+          "dps": -0.2185,
+          "priority": -0.1812
+        },
+        "secret-supercharged/practical": {
+          "dps": -0.1734,
+          "priority": 0.3719
+        },
+        "detail+duo-finish/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "detail+duo-both/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "detail+charge/practical": {
+          "dps": 0.0447,
+          "priority": 0.0815
+        },
+        "detail+pack-pool/practical": {
+          "dps": -0.1069,
+          "priority": 0.3233
+        },
+        "duo-both+pack-both/practical": {
+          "dps": -0.1069,
+          "priority": 0.3233
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": -0.3353,
+          "priority": -0.3521
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both+charge/practical": {
+          "dps": 0.0447,
+          "priority": 0.0815
+        },
+        "duo-finish+charge/practical": {
+          "dps": 0.0447,
+          "priority": 0.0815
+        },
+        "gore-pack+pack-pool/practical": {
+          "dps": -0.3308,
+          "priority": 0.0734
+        },
+        "charge+gore-pack/practical": {
+          "dps": -0.3429,
+          "priority": -0.3445
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 0.3215,
+          "priority": 1.1047
+        }
+      },
+      "waves": {
+        "detailed/practical": {
+          "dps": 0.5945,
+          "priority": 0.9335
+        },
+        "gpt-art/practical": {
+          "dps": 1.8574,
+          "priority": 0.0503
+        },
+        "duo-finish/practical": {
+          "dps": -0.3826,
+          "priority": 0.1769
+        },
+        "duo-build/practical": {
+          "dps": 1.1837,
+          "priority": 1.3352
+        },
+        "duo-both/practical": {
+          "dps": -0.3506,
+          "priority": 0.774
+        },
+        "pack-pool/practical": {
+          "dps": -0.5024,
+          "priority": 0.6432
+        },
+        "pack-react/practical": {
+          "dps": 0.7224,
+          "priority": 0.2682
+        },
+        "pack-both/practical": {
+          "dps": 0.162,
+          "priority": 0.8519
+        },
+        "charge/practical": {
+          "dps": -0.2423,
+          "priority": 0.0555
+        },
+        "charge-wide/practical": {
+          "dps": -0.2423,
+          "priority": 0.0555
+        },
+        "gore-pack/practical": {
+          "dps": 1.1835,
+          "priority": 0.7977
+        },
+        "gore-early/practical": {
+          "dps": -0.3313,
+          "priority": 0.0879
+        },
+        "reserve-8/practical": {
+          "dps": 0.1501,
+          "priority": 0.5308
+        },
+        "reserve-12/practical": {
+          "dps": -1.8144,
+          "priority": -0.387
+        },
+        "spend-full/practical": {
+          "dps": -0.2241,
+          "priority": 0.0255
+        },
+        "spend-duo-priority/practical": {
+          "dps": -0.2904,
+          "priority": 0.6578
+        },
+        "spend-3t/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "lingering/practical": {
+          "dps": -0.3357,
+          "priority": 0.0614
+        },
+        "cap-build/practical": {
+          "dps": -0.2139,
+          "priority": 0.5373
+        },
+        "secret-supercharged/practical": {
+          "dps": 0.1564,
+          "priority": 0.4313
+        },
+        "detail+duo-finish/practical": {
+          "dps": -0.2116,
+          "priority": 0.3876
+        },
+        "detail+duo-both/practical": {
+          "dps": -0.2438,
+          "priority": 0.503
+        },
+        "detail+charge/practical": {
+          "dps": -1.0913,
+          "priority": -0.5004
+        },
+        "detail+pack-pool/practical": {
+          "dps": -0.7483,
+          "priority": 0.3367
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 0.1908,
+          "priority": 1.1219
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.4056,
+          "priority": 0.7601
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": -0.1245,
+          "priority": 1.2659
+        },
+        "duo-both+charge/practical": {
+          "dps": -0.3315,
+          "priority": 0.8648
+        },
+        "duo-finish+charge/practical": {
+          "dps": -0.4232,
+          "priority": 0.038
+        },
+        "gore-pack+pack-pool/practical": {
+          "dps": 0.3662,
+          "priority": 0.827
+        },
+        "charge+gore-pack/practical": {
+          "dps": 0.0376,
+          "priority": 0.1207
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": -3.3045,
+          "priority": -0.7346
+        }
+      },
+      "waves-bugs-off": {
+        "detailed/practical": {
+          "dps": 0.5587,
+          "priority": 0.9264
+        },
+        "gpt-art/practical": {
+          "dps": -2.0138,
+          "priority": 1.8606
+        },
+        "duo-finish/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-build/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "pack-pool/practical": {
+          "dps": 1.2341,
+          "priority": 0.2084
+        },
+        "pack-react/practical": {
+          "dps": 1.1894,
+          "priority": 0.3697
+        },
+        "pack-both/practical": {
+          "dps": 1.87,
+          "priority": 0.3672
+        },
+        "charge/practical": {
+          "dps": -0.1586,
+          "priority": -0.3237
+        },
+        "charge-wide/practical": {
+          "dps": -0.1586,
+          "priority": -0.3237
+        },
+        "gore-pack/practical": {
+          "dps": 0.4816,
+          "priority": -0.1086
+        },
+        "gore-early/practical": {
+          "dps": 0.5935,
+          "priority": 0.586
+        },
+        "reserve-8/practical": {
+          "dps": 0.5214,
+          "priority": 0.7771
+        },
+        "reserve-12/practical": {
+          "dps": 0.567,
+          "priority": -0.2902
+        },
+        "spend-full/practical": {
+          "dps": 0.2285,
+          "priority": -0.0095
+        },
+        "spend-duo-priority/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "spend-3t/practical": {
+          "dps": -0.6197,
+          "priority": -0.3154
+        },
+        "lingering/practical": {
+          "dps": 0.3553,
+          "priority": 0.101
+        },
+        "cap-build/practical": {
+          "dps": 0.3109,
+          "priority": 0.1951
+        },
+        "secret-supercharged/practical": {
+          "dps": 1.3619,
+          "priority": 0.4282
+        },
+        "detail+duo-finish/practical": {
+          "dps": 0.5587,
+          "priority": 0.9264
+        },
+        "detail+duo-both/practical": {
+          "dps": 0.5587,
+          "priority": 0.9264
+        },
+        "detail+charge/practical": {
+          "dps": 0.2156,
+          "priority": 0.2155
+        },
+        "detail+pack-pool/practical": {
+          "dps": 0.5514,
+          "priority": 0.3552
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 1.87,
+          "priority": 0.3672
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.4816,
+          "priority": -0.1086
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both+charge/practical": {
+          "dps": -0.1586,
+          "priority": -0.3237
+        },
+        "duo-finish+charge/practical": {
+          "dps": -0.1586,
+          "priority": -0.3237
+        },
+        "gore-pack+pack-pool/practical": {
+          "dps": 0.6909,
+          "priority": 0.5328
+        },
+        "charge+gore-pack/practical": {
+          "dps": 0.8601,
+          "priority": 0.3601
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 1.2031,
+          "priority": 0.392
+        }
+      },
+      "hp": {
+        "detailed/practical": {
+          "dps": -0.0345,
+          "duration": 0.1605
+        },
+        "gpt-art/practical": {
+          "dps": -2.8787,
+          "duration": 2.8596
+        },
+        "duo-finish/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-build/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "pack-pool/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "pack-react/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "pack-both/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "charge/practical": {
+          "dps": 0.288,
+          "duration": -0.191
+        },
+        "charge-wide/practical": {
+          "dps": 0.288,
+          "duration": -0.191
+        },
+        "gore-pack/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "gore-early/practical": {
+          "dps": -0.1428,
+          "duration": 0.2654
+        },
+        "reserve-8/practical": {
+          "dps": 0.0297,
+          "duration": 0.1128
+        },
+        "reserve-12/practical": {
+          "dps": 0.2323,
+          "duration": -0.1207
+        },
+        "spend-full/practical": {
+          "dps": 0.4512,
+          "duration": -0.3934
+        },
+        "spend-duo-priority/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "spend-3t/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "lingering/practical": {
+          "dps": 0.2654,
+          "duration": -0.0932
+        },
+        "cap-build/practical": {
+          "dps": 0.5022,
+          "duration": -0.4056
+        },
+        "secret-supercharged/practical": {
+          "dps": 0.154,
+          "duration": -0.1286
+        },
+        "detail+duo-finish/practical": {
+          "dps": -0.0345,
+          "duration": 0.1605
+        },
+        "detail+duo-both/practical": {
+          "dps": -0.0345,
+          "duration": 0.1605
+        },
+        "detail+charge/practical": {
+          "dps": -0.0253,
+          "duration": 0.2164
+        },
+        "detail+pack-pool/practical": {
+          "dps": -0.0345,
+          "duration": 0.1605
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-both+charge/practical": {
+          "dps": 0.288,
+          "duration": -0.191
+        },
+        "duo-finish+charge/practical": {
+          "dps": 0.288,
+          "duration": -0.191
+        },
+        "gore-pack+pack-pool/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "charge+gore-pack/practical": {
+          "dps": 0.288,
+          "duration": -0.191
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 0.2323,
+          "duration": -0.1207
+        }
+      }
+    }
+  },
+  "confirm": {
+    "scenes": {
+      "single": {
+        "seconds": 181,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0
+      },
+      "short": {
+        "seconds": 93,
+        "targets": 1,
+        "health": 0,
+        "profile": "liaoluo",
+        "events": "",
+        "bugs": 1,
+        "vary": 0
+      },
+      "long": {
+        "seconds": 297,
+        "targets": 1,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "",
+        "bugs": 1,
+        "vary": 0.16
+      },
+      "duo": {
+        "seconds": 194,
+        "targets": 2,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0
+      },
+      "pack": {
+        "seconds": 143,
+        "targets": 5,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0
+      },
+      "waves": {
+        "seconds": 207,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=12,cooldown=31/adds,count=1,first=24,duration=5,cooldown=31",
+        "bugs": 1,
+        "vary": 0
+      },
+      "waves-bugs-off": {
+        "seconds": 177,
+        "targets": 1,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "adds,count=2,first=4,duration=19,cooldown=39/adds,count=4,first=28,duration=7,cooldown=39",
+        "bugs": 0,
+        "vary": 0
+      },
+      "hp": {
+        "seconds": 1800,
+        "targets": 1,
+        "health": 67000000,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0
+      }
+    },
+    "seeds": [
+      834971,
+      1693189
+    ],
+    "effective_iterations_per_arm_seed": 480,
+    "apl_sha256": {
+      "practical": "badec8ffced0c98e2c674238d5622b847069e8ec5c62c65233e5d5a1822521fb",
+      "detailed": "06066958b21d970d4a487126eff7c3816ac391aad86af79f5f2ba63505db2406",
+      "duo-both+pack-both": "7a4602ae3a0795bc8cb909f537e77540a1a538138983136cddad80f3fbd5b957",
+      "detail+duo-both": "cb3459202e0ebfb7c6264574a973055cf30e0409d5563265cbe250fe68d5e8fc",
+      "duo-both+spend-duo-priority": "5bb3fc909074e9022a38b2848b9f087abeb37050334293d13f8ce43ef093b1ca",
+      "duo-both": "08cb43bf6ad4cb6b6b6e702a763ed340b745220557796017406c5c4e93eb5ba0",
+      "duo-both+gore-pack": "80054d71b004bbbc187864c7259dcbd06af1687cd0eefec0c8229ddf23c189d3",
+      "duo-both+charge": "4d3e59a8788cfc922bf66a526ed6a37d620c080b1a092f4f2a7e6a10d061ebd6",
+      "reserve-12": "0a39fcfbc5a63d170f4a567cdf1c9290bbe5a54599d6005a4bb2cfc7d9818e25",
+      "gpt-art": "b79421ea9a89868590877b592bb9a528daa86fddd73399f1cd02bfc090fb7412",
+      "reserve-12+pack-pool": "9b53c3b01dc7b8f2a71c0302d7f18b5894de92423428bbdbc84e05640520ef83",
+      "community": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gpt": "31295fb37150e8e943fcf0ae36f697991868518577cd76977a88caecfda7fc7f",
+      "gemini": "40f155e779463d0e4d576a1fa319cf1f52886a69134dce5c84631f1b71e97966",
+      "gemini_practical": "67bede8836e3b49d9b925847f01eb492de6e0c222fce124a1c01f0edb3f2ce5a"
+    },
+    "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+    "effective_iterations": 115200,
+    "batch_wall_seconds": 23.983,
+    "total_sim_cpu_seconds": 230.64,
+    "ranking": [
+      {
+        "arm": "duo-both+spend-duo-priority",
+        "score": 0.9346695146153521,
+        "family_scores": [
+          0.0,
+          4.918461972225037,
+          0.0,
+          0.06644210572350773
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 4.918461972225037,
+          "pack": 0.0,
+          "waves": 0.13288421144701545,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "duo-both+pack-both",
+        "score": 0.8447851068601145,
+        "family_scores": [
+          0.0,
+          3.9097679271435797,
+          0.00693763856687904,
+          0.588815004210152
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.9097679271435797,
+          "pack": 0.00693763856687904,
+          "waves": 0.23203866842426418,
+          "waves-bugs-off": 0.9455913399960397,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "detail+duo-both",
+        "score": 0.7726082700520057,
+        "family_scores": [
+          0.304643967416476,
+          3.9097679271435797,
+          0.0,
+          0.02145624545738345
+        ],
+        "scene_scores": {
+          "single": 0.22008964991653582,
+          "short": 0.6359032055082288,
+          "long": 0.14818171048351103,
+          "duo": 3.9097679271435797,
+          "pack": 0.0,
+          "waves": -0.08646802480505658,
+          "waves-bugs-off": 0.12938051571982348,
+          "hp": 0.21440130375762834
+        }
+      },
+      {
+        "arm": "duo-both",
+        "score": 0.6519215586876388,
+        "family_scores": [
+          0.0,
+          3.9097679271435797,
+          0.0,
+          -0.11805080385713787
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.9097679271435797,
+          "pack": 0.0,
+          "waves": -0.23610160771427574,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "duo-both+charge",
+        "score": 0.6439379544102415,
+        "family_scores": [
+          0.030326841737001495,
+          4.2677421354255225,
+          -0.12548180465939823,
+          -0.1602088911327661
+        ],
+        "scene_scores": {
+          "single": 0.05952634931522753,
+          "short": -0.06301543864093918,
+          "long": 0.10543999989060626,
+          "duo": 4.2677421354255225,
+          "pack": -0.12548180465939823,
+          "waves": -0.4335318933868042,
+          "waves-bugs-off": 0.11311411112127204,
+          "hp": 0.019356456383111374
+        }
+      },
+      {
+        "arm": "duo-both+gore-pack",
+        "score": 0.5861931774068501,
+        "family_scores": [
+          0.0,
+          3.9097679271435797,
+          -0.33755624669826895,
+          0.00422692798891534
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.9097679271435797,
+          "pack": -0.33755624669826895,
+          "waves": 0.03541095465231032,
+          "waves-bugs-off": -0.026957098674479638,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "practical",
+        "score": 0.0,
+        "family_scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scene_scores": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": 0.0,
+          "waves": 0.0,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0
+        }
+      },
+      {
+        "arm": "detailed",
+        "score": -0.0451045790952296,
+        "family_scores": [
+          0.304643967416476,
+          0.0,
+          0.0,
+          -0.10164391862670978
+        ],
+        "scene_scores": {
+          "single": 0.22008964991653582,
+          "short": 0.6359032055082288,
+          "long": 0.14818171048351103,
+          "duo": 0.0,
+          "pack": 0.0,
+          "waves": -0.33266835297324304,
+          "waves-bugs-off": 0.12938051571982348,
+          "hp": 0.21440130375762834
+        }
+      },
+      {
+        "arm": "reserve-12",
+        "score": -0.46480542809996855,
+        "family_scores": [
+          0.608812320801357,
+          -0.4577824028487988,
+          -0.05796919179175774,
+          -0.7118640762940173
+        ],
+        "scene_scores": {
+          "single": -0.0031386574353136454,
+          "short": 2.008906363800796,
+          "long": 0.21790184928586712,
+          "duo": -0.4577824028487988,
+          "pack": -0.05796919179175774,
+          "waves": -1.3951191997999617,
+          "waves-bugs-off": -0.028608952788072947,
+          "hp": 0.211579727554079
+        }
+      },
+      {
+        "arm": "gpt-art",
+        "score": -0.5139157855484635,
+        "family_scores": [
+          -3.0935594113775022,
+          6.019556162289481,
+          -0.7637619864991834,
+          0.10429657694066907
+        ],
+        "scene_scores": {
+          "single": -3.7555616482089524,
+          "short": -2.3133706827938716,
+          "long": -3.6634872675384207,
+          "duo": 6.019556162289481,
+          "pack": -0.7637619864991834,
+          "waves": 0.8609895984757947,
+          "waves-bugs-off": -0.6523964445944566,
+          "hp": -2.6418180469687647
+        }
+      },
+      {
+        "arm": "reserve-12+pack-pool",
+        "score": -0.5284745732791105,
+        "family_scores": [
+          0.608812320801357,
+          -0.4577824028487988,
+          0.6722826380135639,
+          -0.9295951129550851
+        ],
+        "scene_scores": {
+          "single": -0.0031386574353136454,
+          "short": 2.008906363800796,
+          "long": 0.21790184928586712,
+          "duo": -0.4577824028487988,
+          "pack": 0.6722826380135639,
+          "waves": -2.03418637537472,
+          "waves-bugs-off": 0.1749961494645496,
+          "hp": 0.211579727554079
+        }
+      }
+    ],
+    "runs": 240,
+    "effects": {
+      "single": {
+        "detailed/practical": {
+          "dps": 0.2201
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 0.0
+        },
+        "detail+duo-both/practical": {
+          "dps": 0.2201
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-both+charge/practical": {
+          "dps": 0.0595
+        },
+        "reserve-12/practical": {
+          "dps": -0.0031
+        },
+        "gpt-art/practical": {
+          "dps": -3.7556
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": -0.0031
+        },
+        "community/practical": {
+          "dps": -2.7206
+        },
+        "gpt/practical": {
+          "dps": -2.498
+        },
+        "gemini/practical": {
+          "dps": 1.2131
+        },
+        "gemini_practical/practical": {
+          "dps": 0.8392
+        }
+      },
+      "short": {
+        "detailed/practical": {
+          "dps": 0.6359
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 0.0
+        },
+        "detail+duo-both/practical": {
+          "dps": 0.6359
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-both+charge/practical": {
+          "dps": -0.063
+        },
+        "reserve-12/practical": {
+          "dps": 2.0089
+        },
+        "gpt-art/practical": {
+          "dps": -2.3134
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 2.0089
+        },
+        "community/practical": {
+          "dps": 0.9683
+        },
+        "gpt/practical": {
+          "dps": -2.3204
+        },
+        "gemini/practical": {
+          "dps": 5.8917
+        },
+        "gemini_practical/practical": {
+          "dps": 5.2714
+        }
+      },
+      "long": {
+        "detailed/practical": {
+          "dps": 0.1482
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 0.0
+        },
+        "detail+duo-both/practical": {
+          "dps": 0.1482
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-both+charge/practical": {
+          "dps": 0.1054
+        },
+        "reserve-12/practical": {
+          "dps": 0.2179
+        },
+        "gpt-art/practical": {
+          "dps": -3.6635
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 0.2179
+        },
+        "community/practical": {
+          "dps": -2.8593
+        },
+        "gpt/practical": {
+          "dps": -2.9241
+        },
+        "gemini/practical": {
+          "dps": 0.912
+        },
+        "gemini_practical/practical": {
+          "dps": 0.7739
+        }
+      },
+      "duo": {
+        "detailed/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both+pack-both/practical": {
+          "dps": -0.0314,
+          "priority": 9.8215
+        },
+        "detail+duo-both/practical": {
+          "dps": -0.0314,
+          "priority": 9.8215
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": -1.5276,
+          "priority": 14.5876
+        },
+        "duo-both/practical": {
+          "dps": -0.0314,
+          "priority": 9.8215
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": -0.0314,
+          "priority": 9.8215
+        },
+        "duo-both+charge/practical": {
+          "dps": 0.3014,
+          "priority": 10.2173
+        },
+        "reserve-12/practical": {
+          "dps": -0.5004,
+          "priority": -0.3938
+        },
+        "gpt-art/practical": {
+          "dps": 0.9145,
+          "priority": 13.6771
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": -0.5004,
+          "priority": -0.3938
+        },
+        "community/practical": {
+          "dps": -2.1601,
+          "priority": 0.0001
+        },
+        "gpt/practical": {
+          "dps": 2.8017,
+          "priority": 14.2477
+        },
+        "gemini/practical": {
+          "dps": 1.3658,
+          "priority": 1.1444
+        },
+        "gemini_practical/practical": {
+          "dps": 1.3658,
+          "priority": 1.1444
+        }
+      },
+      "pack": {
+        "detailed/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both+pack-both/practical": {
+          "dps": -0.2371,
+          "priority": 0.3731
+        },
+        "detail+duo-both/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": -0.2343,
+          "priority": -0.4924
+        },
+        "duo-both+charge/practical": {
+          "dps": -0.0868,
+          "priority": -0.1835
+        },
+        "reserve-12/practical": {
+          "dps": -0.0647,
+          "priority": -0.0478
+        },
+        "gpt-art/practical": {
+          "dps": -1.2403,
+          "priority": -0.0489
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 0.3526,
+          "priority": 1.1518
+        },
+        "community/practical": {
+          "dps": -1.0073,
+          "priority": -0.7549
+        },
+        "gpt/practical": {
+          "dps": -1.2231,
+          "priority": -0.1918
+        },
+        "gemini/practical": {
+          "dps": 0.978,
+          "priority": 0.8572
+        },
+        "gemini_practical/practical": {
+          "dps": 0.978,
+          "priority": 0.8572
+        }
+      },
+      "waves": {
+        "detailed/practical": {
+          "dps": -0.3052,
+          "priority": -0.3739
+        },
+        "duo-both+pack-both/practical": {
+          "dps": -0.0171,
+          "priority": 0.6058
+        },
+        "detail+duo-both/practical": {
+          "dps": -0.2867,
+          "priority": 0.2139
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": -0.2902,
+          "priority": 0.7675
+        },
+        "duo-both/practical": {
+          "dps": -0.4623,
+          "priority": 0.1032
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": -0.0959,
+          "priority": 0.2323
+        },
+        "duo-both+charge/practical": {
+          "dps": -0.665,
+          "priority": -0.0863
+        },
+        "reserve-12/practical": {
+          "dps": -1.6084,
+          "priority": -1.0752
+        },
+        "gpt-art/practical": {
+          "dps": 1.7188,
+          "priority": -0.4257
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": -2.7109,
+          "priority": -1.0191
+        },
+        "community/practical": {
+          "dps": -2.2134,
+          "priority": -1.1205
+        },
+        "gpt/practical": {
+          "dps": 1.7535,
+          "priority": -0.1383
+        },
+        "gemini/practical": {
+          "dps": -0.3791,
+          "priority": 0.7704
+        },
+        "gemini_practical/practical": {
+          "dps": -0.4982,
+          "priority": 0.6408
+        }
+      },
+      "waves-bugs-off": {
+        "detailed/practical": {
+          "dps": 0.1835,
+          "priority": 0.0482
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 1.6171,
+          "priority": -0.0616
+        },
+        "detail+duo-both/practical": {
+          "dps": 0.1835,
+          "priority": 0.0482
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.0914,
+          "priority": -0.2046
+        },
+        "duo-both+charge/practical": {
+          "dps": 0.226,
+          "priority": -0.0563
+        },
+        "reserve-12/practical": {
+          "dps": 0.0942,
+          "priority": -0.2129
+        },
+        "gpt-art/practical": {
+          "dps": -2.2542,
+          "priority": 1.7503
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 0.4504,
+          "priority": -0.2381
+        },
+        "community/practical": {
+          "dps": 1.1808,
+          "priority": -2.4966
+        },
+        "gpt/practical": {
+          "dps": -2.2164,
+          "priority": 1.6564
+        },
+        "gemini/practical": {
+          "dps": 1.1991,
+          "priority": 0.9356
+        },
+        "gemini_practical/practical": {
+          "dps": 1.1996,
+          "priority": 0.6714
+        }
+      },
+      "hp": {
+        "detailed/practical": {
+          "dps": 0.2144,
+          "duration": -0.1907
+        },
+        "duo-both+pack-both/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "detail+duo-both/practical": {
+          "dps": 0.2144,
+          "duration": -0.1907
+        },
+        "duo-both+spend-duo-priority/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-both/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-both+gore-pack/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-both+charge/practical": {
+          "dps": 0.0194,
+          "duration": 0.0004
+        },
+        "reserve-12/practical": {
+          "dps": 0.2116,
+          "duration": -0.2251
+        },
+        "gpt-art/practical": {
+          "dps": -2.6418,
+          "duration": 2.5611
+        },
+        "reserve-12+pack-pool/practical": {
+          "dps": 0.2116,
+          "duration": -0.2251
+        },
+        "community/practical": {
+          "dps": -3.17,
+          "duration": 3.191
+        },
+        "gpt/practical": {
+          "dps": -2.3115,
+          "duration": 2.2151
+        },
+        "gemini/practical": {
+          "dps": 0.2144,
+          "duration": -0.1907
+        },
+        "gemini_practical/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        }
+      }
+    }
+  },
+  "probe": {
+    "scenes": {
+      "single": {
+        "seconds": 181,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "short": {
+        "seconds": 93,
+        "targets": 1,
+        "health": 0,
+        "profile": "liaoluo",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "long": {
+        "seconds": 297,
+        "targets": 1,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "",
+        "bugs": 1,
+        "vary": 0.16,
+        "route_health": 0
+      },
+      "duo": {
+        "seconds": 194,
+        "targets": 2,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "pack": {
+        "seconds": 143,
+        "targets": 5,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "waves": {
+        "seconds": 207,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=12,cooldown=31/adds,count=1,first=24,duration=5,cooldown=31",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "waves-bugs-off": {
+        "seconds": 177,
+        "targets": 1,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "adds,count=2,first=4,duration=19,cooldown=39/adds,count=4,first=28,duration=7,cooldown=39",
+        "bugs": 0,
+        "vary": 0,
+        "route_health": 0
+      },
+      "hp": {
+        "seconds": 1800,
+        "targets": 1,
+        "health": 67000000,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "duo-offset": {
+        "seconds": 224,
+        "targets": 2,
+        "health": 0,
+        "profile": "liaoluo",
+        "events": "",
+        "bugs": 1,
+        "vary": 0.11,
+        "route_health": 0
+      },
+      "pack-offset": {
+        "seconds": 169,
+        "targets": 4,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "waves-overlap": {
+        "seconds": 241,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "adds,count=2,first=5,duration=21,cooldown=43/adds,count=4,first=17,duration=13,cooldown=43/invulnerable,first=36,duration=3,cooldown=43",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "route-dev": {
+        "seconds": 1000,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "pull,pull=1,enemies=Shard:4200000|Collector:1250000:humanoid:4/pull,pull=2,delay=8,enemies=BOSS_Warden:23000000|Acolyte:2000000/pull,pull=3,delay=12,enemies=Reaper:6800000|Hunter:1500000:humanoid:4",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 47000000
+      }
+    },
+    "seeds": [
+      458513
+    ],
+    "effective_iterations_per_arm_seed": 155,
+    "apl_sha256": {
+      "practical": "badec8ffced0c98e2c674238d5622b847069e8ec5c62c65233e5d5a1822521fb",
+      "duo": "08cb43bf6ad4cb6b6b6e702a763ed340b745220557796017406c5c4e93eb5ba0",
+      "duo-detail": "cb3459202e0ebfb7c6264574a973055cf30e0409d5563265cbe250fe68d5e8fc",
+      "duo-art-all": "658044e15cb003b787e7be39d79391cbf6dc5cc2f396dc0336303716349d763f",
+      "duo-art-out": "528595f1345770305d7f83968bc4c5d42a62a9255c3c8cfe5270b3bda9c7ecac",
+      "duo-art-in": "9c756cf1f769ed6b9512bd1f5bbeb6ab3def8751e4b577ff8cb7594ba7b53a47",
+      "duo-blades": "a5a6f9366935d06d89ad54cdc24c3120fa90198326bb0758a2e1c99b9cba79a9",
+      "duo-art-in-blades": "7fe67d962705383e9977eae25d15e64c710767257cf78c04dbbb1afeb188b721",
+      "duo-art-out-blades": "ac193b34e13ed6bf01806c0a5fa37b0b1403e72e28edb87aad89a0757fbb2890",
+      "duo-art-all-blades": "b52847fbd6baa4f3991faff814687f963a93ae15ed999d0310b377885efad321",
+      "duo-pack": "7a4602ae3a0795bc8cb909f537e77540a1a538138983136cddad80f3fbd5b957",
+      "duo-pack-detail": "4ee06746d9de57525cc8c8a02085fc5046a66195b4dcedcf6d409289b6ef4475",
+      "duo-pack-react": "ffd44829c28fbbfaa84c287ce2cde048d6b3b8937bbd63ffac836a07ed00d844",
+      "duo-pack-detail-budget": "749f1a10bfb9b4e92866d0ab19f6207b761526fef20843bd0a03969276c0af23",
+      "duo-pack-budget": "7a6a88ffd6bce96549b8e231509bc3b89ac0bc7b170d02f9d5047196e539140e",
+      "duo-budget": "c31c626dd3b3357b5af0d01b87bbfa25263e013856452b2878b665a104396c5a",
+      "duo-meld": "25fc38bf9e1eddd402750ec2e145fc98dfbe40985e630be9292f59cd9982b75d",
+      "duo-pack-meld": "7251542b8f2057f36493c3a99341f6fbe9ea54dbf945d3c44d78562e08d7858a",
+      "duo-pack-art-in": "d9b4c009a0e07e8fbd00cf78a73c237f39bc56e367b60c72dd0d5db1c22e0615",
+      "duo-pack-art-out": "a2d951d057b26b70e1da18038f519166e20a8d4f69c26b722ae8e25294c15e9a",
+      "duo-pack-art-in-blades": "d6d019ba77a0f96e37a469746228dd64250ca07c3dc497d3eb98483c02d0c161",
+      "duo-pack-art-out-blades": "a37aca8f6e9c31ee9b21a26f7b2b2232ee331734ae72ce27d822253d4afbb96b",
+      "duo-pack-reserve-11": "8b8e20d39a1882293bced2716ac094757972341aba9e2c57e1f2564636b53c4b",
+      "community": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gpt": "31295fb37150e8e943fcf0ae36f697991868518577cd76977a88caecfda7fc7f",
+      "gemini": "40f155e779463d0e4d576a1fa319cf1f52886a69134dce5c84631f1b71e97966",
+      "gemini_practical": "67bede8836e3b49d9b925847f01eb492de6e0c222fce124a1c01f0edb3f2ce5a"
+    },
+    "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+    "effective_iterations": 50220,
+    "batch_wall_seconds": 14.49,
+    "total_sim_cpu_seconds": 126.27,
+    "ranking": [
+      {
+        "arm": "duo-pack-art-out",
+        "score": 0.8744492211025171,
+        "family_scores": [
+          0.0,
+          4.192219110260172,
+          1.0693382506526992,
+          0.02795303720651149,
+          0.6959015505727815
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.626962724144159,
+          "pack": 0.5983643306001807,
+          "waves": 0.2847158179386146,
+          "waves-bugs-off": 0.39446739636424044,
+          "hp": 0.0,
+          "duo-offset": 4.757475496376185,
+          "pack-offset": 1.5403121707052176,
+          "waves-overlap": -0.5953241026833206,
+          "route-dev": 0.6959015505727815
+        }
+      },
+      {
+        "arm": "duo-pack-detail",
+        "score": 0.8609579456486274,
+        "family_scores": [
+          0.07359846533312715,
+          3.706158077336357,
+          1.0693382506526992,
+          0.131420355576569,
+          0.8180782916708271
+        ],
+        "scenes": {
+          "single": -0.010134846240605604,
+          "short": -0.28571667651131405,
+          "long": 0.4339126082009317,
+          "duo": 3.5840430992608163,
+          "pack": 0.5983643306001807,
+          "waves": 0.19917888185174232,
+          "waves-bugs-off": 0.6951453993489849,
+          "hp": 0.15633277588349656,
+          "duo-offset": 3.828273055411898,
+          "pack-offset": 1.5403121707052176,
+          "waves-overlap": -0.5000632144710202,
+          "route-dev": 0.8180782916708271
+        }
+      },
+      {
+        "arm": "duo-pack-art-out-blades",
+        "score": 0.8557414136004845,
+        "family_scores": [
+          0.0,
+          4.062048883290688,
+          1.0693382506526992,
+          0.04405126721238193,
+          0.6959015505727815
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 4.927401199336926,
+          "pack": 0.5983643306001807,
+          "waves": 0.33301050795622594,
+          "waves-bugs-off": 0.39446739636424044,
+          "hp": 0.0,
+          "duo-offset": 3.196696567244448,
+          "pack-offset": 1.5403121707052176,
+          "waves-overlap": -0.5953241026833206,
+          "route-dev": 0.6959015505727815
+        }
+      },
+      {
+        "arm": "duo-pack-art-in-blades",
+        "score": 0.8365212270710086,
+        "family_scores": [
+          0.0,
+          4.408943125294382,
+          1.0693382506526992,
+          -0.0398337786258399,
+          0.31569609508123697
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 5.50623558916182,
+          "pack": 0.5983643306001807,
+          "waves": 0.08135537044156044,
+          "waves-bugs-off": 0.39446739636424044,
+          "hp": 0.0,
+          "duo-offset": 3.3116506614269428,
+          "pack-offset": 1.5403121707052176,
+          "waves-overlap": -0.5953241026833206,
+          "route-dev": 0.31569609508123697
+        }
+      },
+      {
+        "arm": "duo-pack-art-in",
+        "score": 0.8076046334410728,
+        "family_scores": [
+          0.0,
+          4.2630432520480115,
+          1.0693382506526992,
+          -0.07025459824493195,
+          0.31569609508123697
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 4.3087677691619675,
+          "pack": 0.5983643306001807,
+          "waves": -0.009907088415715692,
+          "waves-bugs-off": 0.39446739636424044,
+          "hp": 0.0,
+          "duo-offset": 4.2173187349340555,
+          "pack-offset": 1.5403121707052176,
+          "waves-overlap": -0.5953241026833206,
+          "route-dev": 0.31569609508123697
+        }
+      },
+      {
+        "arm": "duo-pack-detail-budget",
+        "score": 0.7813519462064096,
+        "family_scores": [
+          0.07359846533312715,
+          3.706158077336357,
+          1.0275463108607192,
+          0.23427872567961358,
+          0.22739702494806963
+        ],
+        "scenes": {
+          "single": -0.010134846240605604,
+          "short": -0.28571667651131405,
+          "long": 0.4339126082009317,
+          "duo": 3.5840430992608163,
+          "pack": 0.382274255719751,
+          "waves": 0.46747158255365484,
+          "waves-bugs-off": 0.6951453993489849,
+          "hp": 0.15633277588349656,
+          "duo-offset": 3.828273055411898,
+          "pack-offset": 1.6728183660016875,
+          "waves-overlap": -0.459780804863799,
+          "route-dev": 0.22739702494806963
+        }
+      },
+      {
+        "arm": "duo-art-all-blades",
+        "score": 0.7779008478031617,
+        "family_scores": [
+          0.07359846533312715,
+          4.661499746492044,
+          0.0,
+          -0.3136708943369706,
+          0.8408878442204344
+        ],
+        "scenes": {
+          "single": -0.010134846240605604,
+          "short": -0.28571667651131405,
+          "long": 0.4339126082009317,
+          "duo": 5.952036803174636,
+          "pack": 0.0,
+          "waves": -0.4728824373169691,
+          "waves-bugs-off": -0.10821530672876387,
+          "hp": 0.15633277588349656,
+          "duo-offset": 3.3709626898094527,
+          "pack-offset": 0.0,
+          "waves-overlap": -0.35991493896517884,
+          "route-dev": 0.8408878442204344
+        }
+      },
+      {
+        "arm": "duo-pack-meld",
+        "score": 0.7701492713641999,
+        "family_scores": [
+          -0.0018464679735418592,
+          4.323873533706338,
+          1.2180815132830753,
+          0.04519364684921586,
+          0.1127266858018976
+        ],
+        "scenes": {
+          "single": 0.2454477110490192,
+          "short": -0.1929199386516449,
+          "long": -0.1227990860167756,
+          "duo": 4.544561975279481,
+          "pack": 0.7739346601176118,
+          "waves": 0.20957120228090143,
+          "waves-bugs-off": 0.838940127984444,
+          "hp": 0.06288544172523386,
+          "duo-offset": 4.103185092133194,
+          "pack-offset": 1.6622283664485389,
+          "waves-overlap": -0.9129303897176978,
+          "route-dev": 0.1127266858018976
+        }
+      },
+      {
+        "arm": "duo-art-in",
+        "score": 0.7578228381065809,
+        "family_scores": [
+          0.0,
+          4.2630432520480115,
+          0.0,
+          0.021988026006607753,
+          0.33583968600989894
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 4.3087677691619675,
+          "pack": 0.0,
+          "waves": 0.06596407801982326,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0,
+          "duo-offset": 4.2173187349340555,
+          "pack-offset": 0.0,
+          "waves-overlap": 0.0,
+          "route-dev": 0.33583968600989894
+        }
+      },
+      {
+        "arm": "duo-art-all",
+        "score": 0.7561683740366314,
+        "family_scores": [
+          0.0,
+          4.180477208433022,
+          0.0,
+          0.007511936600210822,
+          0.4227936234828124
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 4.0481376156432685,
+          "pack": 0.0,
+          "waves": 0.022535809800632467,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0,
+          "duo-offset": 4.312816801222775,
+          "pack-offset": 0.0,
+          "waves-overlap": 0.0,
+          "route-dev": 0.4227936234828124
+        }
+      },
+      {
+        "arm": "duo-pack-budget",
+        "score": 0.7228699653458555,
+        "family_scores": [
+          0.0,
+          3.706158077336357,
+          1.1323441821056368,
+          -0.1310536351019724,
+          0.6988008350035814
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.5840430992608163,
+          "pack": 0.5368216869002963,
+          "waves": 0.12212139825481644,
+          "waves-bugs-off": 0.39446739636424044,
+          "hp": 0.0,
+          "duo-offset": 3.828273055411898,
+          "pack-offset": 1.7278666773109772,
+          "waves-overlap": -0.9097496999249741,
+          "route-dev": 0.6988008350035814
+        }
+      },
+      {
+        "arm": "duo-art-in-blades",
+        "score": 0.7101528474798235,
+        "family_scores": [
+          0.07359846533312715,
+          4.408943125294382,
+          0.0,
+          -0.2261602893323414,
+          0.46884757976309893
+        ],
+        "scenes": {
+          "single": -0.010134846240605604,
+          "short": -0.28571667651131405,
+          "long": 0.4339126082009317,
+          "duo": 5.50623558916182,
+          "pack": 0.0,
+          "waves": -0.21035062230308144,
+          "waves-bugs-off": -0.10821530672876387,
+          "hp": 0.15633277588349656,
+          "duo-offset": 3.3116506614269428,
+          "pack-offset": 0.0,
+          "waves-overlap": -0.35991493896517884,
+          "route-dev": 0.46884757976309893
+        }
+      },
+      {
+        "arm": "duo-pack",
+        "score": 0.6774954459435615,
+        "family_scores": [
+          0.0,
+          3.706158077336357,
+          1.0693382506526992,
+          -0.17701195431047828,
+          0.1859899216053194
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.5840430992608163,
+          "pack": 0.5983643306001807,
+          "waves": -0.3301791566123547,
+          "waves-bugs-off": 0.39446739636424044,
+          "hp": 0.0,
+          "duo-offset": 3.828273055411898,
+          "pack-offset": 1.5403121707052176,
+          "waves-overlap": -0.5953241026833206,
+          "route-dev": 0.1859899216053194
+        }
+      },
+      {
+        "arm": "duo",
+        "score": 0.6688643492218908,
+        "family_scores": [
+          0.0,
+          3.706158077336357,
+          0.0,
+          0.057661077143429544,
+          0.31462199931223056
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.5840430992608163,
+          "pack": 0.0,
+          "waves": 0.17298323143028863,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0,
+          "duo-offset": 3.828273055411898,
+          "pack-offset": 0.0,
+          "waves-overlap": 0.0,
+          "route-dev": 0.31462199931223056
+        }
+      },
+      {
+        "arm": "duo-pack-react",
+        "score": 0.6550731667054969,
+        "family_scores": [
+          0.0,
+          3.706158077336357,
+          0.0,
+          0.439332123860189,
+          0.31462199931223056
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.5840430992608163,
+          "pack": 0.0,
+          "waves": 1.1180235615794045,
+          "waves-bugs-off": 0.6243352221008432,
+          "hp": 0.0,
+          "duo-offset": 3.828273055411898,
+          "pack-offset": 0.0,
+          "waves-overlap": -0.42436241209968084,
+          "route-dev": 0.31462199931223056
+        }
+      },
+      {
+        "arm": "duo-pack-reserve-11",
+        "score": 0.652886679282505,
+        "family_scores": [
+          0.15318081382522275,
+          3.8221344724488757,
+          1.3258673361680635,
+          -0.4445301041372479,
+          0.1859899216053194
+        ],
+        "scenes": {
+          "single": 0.5557322852846308,
+          "short": 0.10130908833100624,
+          "long": -0.2790730466994196,
+          "duo": 3.7414868761852995,
+          "pack": 0.5541832080036557,
+          "waves": -0.9672593381265179,
+          "waves-bugs-off": 0.5719776569890213,
+          "hp": 0.2347549283846736,
+          "duo-offset": 3.902782068712452,
+          "pack-offset": 2.0975514643324713,
+          "waves-overlap": -0.9383086312742471,
+          "route-dev": 0.1859899216053194
+        }
+      },
+      {
+        "arm": "duo-blades",
+        "score": 0.651404806734859,
+        "family_scores": [
+          0.07359846533312715,
+          4.288317685144536,
+          0.0,
+          -0.19381909528138935,
+          0.19891206522196625
+        ],
+        "scenes": {
+          "single": -0.010134846240605604,
+          "short": -0.28571667651131405,
+          "long": 0.4339126082009317,
+          "duo": 5.399511558579827,
+          "pack": 0.0,
+          "waves": -0.11332704015022532,
+          "waves-bugs-off": -0.10821530672876387,
+          "hp": 0.15633277588349656,
+          "duo-offset": 3.177123811709245,
+          "pack-offset": 0.0,
+          "waves-overlap": -0.35991493896517884,
+          "route-dev": 0.19891206522196625
+        }
+      },
+      {
+        "arm": "duo-art-out",
+        "score": 0.606632065314941,
+        "family_scores": [
+          0.0,
+          4.192219110260172,
+          0.0,
+          -0.14556239397296095,
+          0.13161010115388577
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.626962724144159,
+          "pack": 0.0,
+          "waves": -0.43668718191888284,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0,
+          "duo-offset": 4.757475496376185,
+          "pack-offset": 0.0,
+          "waves-overlap": 0.0,
+          "route-dev": 0.13161010115388577
+        }
+      },
+      {
+        "arm": "duo-budget",
+        "score": 0.5894183463274727,
+        "family_scores": [
+          0.0,
+          3.706158077336357,
+          0.5325045099153708,
+          -0.0583356902655536,
+          -0.15766940545065003
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.5840430992608163,
+          "pack": 0.9179014811419559,
+          "waves": 0.21553449744974648,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0,
+          "duo-offset": 3.828273055411898,
+          "pack-offset": 0.14710753868878568,
+          "waves-overlap": -0.3905415682464073,
+          "route-dev": -0.15766940545065003
+        }
+      },
+      {
+        "arm": "duo-meld",
+        "score": 0.5677429405649252,
+        "family_scores": [
+          0.008762754544010282,
+          4.323873533706338,
+          0.11163264146171235,
+          -0.36721255775306905,
+          0.19891206522196625
+        ],
+        "scenes": {
+          "single": -0.05991234404875177,
+          "short": -0.2991813671356608,
+          "long": -0.06356705758079279,
+          "duo": 4.544561975279481,
+          "pack": 0.2203075931159464,
+          "waves": -0.22283200224724686,
+          "waves-bugs-off": -0.7417549062930655,
+          "hp": 0.4577117869412465,
+          "duo-offset": 4.103185092133194,
+          "pack-offset": 0.0029576898074783085,
+          "waves-overlap": -0.13705076471889477,
+          "route-dev": 0.19891206522196625
+        }
+      },
+      {
+        "arm": "duo-art-out-blades",
+        "score": 0.5618501660623321,
+        "family_scores": [
+          0.07359846533312715,
+          4.062048883290688,
+          0.0,
+          -0.29311800995125287,
+          0.03472948578535885
+        ],
+        "scenes": {
+          "single": -0.010134846240605604,
+          "short": -0.28571667651131405,
+          "long": 0.4339126082009317,
+          "duo": 4.927401199336926,
+          "pack": 0.0,
+          "waves": -0.41122378415981586,
+          "waves-bugs-off": -0.10821530672876387,
+          "hp": 0.15633277588349656,
+          "duo-offset": 3.196696567244448,
+          "pack-offset": 0.0,
+          "waves-overlap": -0.35991493896517884,
+          "route-dev": 0.03472948578535885
+        }
+      },
+      {
+        "arm": "duo-detail",
+        "score": 0.5445788189563976,
+        "family_scores": [
+          0.07359846533312715,
+          3.706158077336357,
+          0.0,
+          -0.2630374617321224,
+          0.19891206522196625
+        ],
+        "scenes": {
+          "single": -0.010134846240605604,
+          "short": -0.28571667651131405,
+          "long": 0.4339126082009317,
+          "duo": 3.5840430992608163,
+          "pack": 0.0,
+          "waves": -0.3209821395024244,
+          "waves-bugs-off": -0.10821530672876387,
+          "hp": 0.15633277588349656,
+          "duo-offset": 3.828273055411898,
+          "pack-offset": 0.0,
+          "waves-overlap": -0.35991493896517884,
+          "route-dev": 0.19891206522196625
+        }
+      },
+      {
+        "arm": "practical",
+        "score": 0.0,
+        "family_scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": 0.0,
+          "waves": 0.0,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0,
+          "duo-offset": 0.0,
+          "pack-offset": 0.0,
+          "waves-overlap": 0.0,
+          "route-dev": 0.0
+        }
+      }
+    ],
+    "runs": 324,
+    "effects": {
+      "single": {
+        "duo/practical": {
+          "dps": 0.0
+        },
+        "duo-detail/practical": {
+          "dps": -0.0101
+        },
+        "duo-art-all/practical": {
+          "dps": 0.0
+        },
+        "duo-art-out/practical": {
+          "dps": 0.0
+        },
+        "duo-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-blades/practical": {
+          "dps": -0.0101
+        },
+        "duo-art-in-blades/practical": {
+          "dps": -0.0101
+        },
+        "duo-art-out-blades/practical": {
+          "dps": -0.0101
+        },
+        "duo-art-all-blades/practical": {
+          "dps": -0.0101
+        },
+        "duo-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": -0.0101
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": -0.0101
+        },
+        "duo-pack-budget/practical": {
+          "dps": 0.0
+        },
+        "duo-budget/practical": {
+          "dps": 0.0
+        },
+        "duo-meld/practical": {
+          "dps": -0.0599
+        },
+        "duo-pack-meld/practical": {
+          "dps": 0.2454
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.5557
+        },
+        "community/practical": {
+          "dps": -2.4898
+        },
+        "gpt/practical": {
+          "dps": -2.3856
+        },
+        "gemini/practical": {
+          "dps": 1.0205
+        },
+        "gemini_practical/practical": {
+          "dps": 0.5848
+        }
+      },
+      "short": {
+        "duo/practical": {
+          "dps": 0.0
+        },
+        "duo-detail/practical": {
+          "dps": -0.2857
+        },
+        "duo-art-all/practical": {
+          "dps": 0.0
+        },
+        "duo-art-out/practical": {
+          "dps": 0.0
+        },
+        "duo-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-blades/practical": {
+          "dps": -0.2857
+        },
+        "duo-art-in-blades/practical": {
+          "dps": -0.2857
+        },
+        "duo-art-out-blades/practical": {
+          "dps": -0.2857
+        },
+        "duo-art-all-blades/practical": {
+          "dps": -0.2857
+        },
+        "duo-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": -0.2857
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": -0.2857
+        },
+        "duo-pack-budget/practical": {
+          "dps": 0.0
+        },
+        "duo-budget/practical": {
+          "dps": 0.0
+        },
+        "duo-meld/practical": {
+          "dps": -0.2992
+        },
+        "duo-pack-meld/practical": {
+          "dps": -0.1929
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.1013
+        },
+        "community/practical": {
+          "dps": 0.467
+        },
+        "gpt/practical": {
+          "dps": -3.4765
+        },
+        "gemini/practical": {
+          "dps": 5.4183
+        },
+        "gemini_practical/practical": {
+          "dps": 5.4511
+        }
+      },
+      "long": {
+        "duo/practical": {
+          "dps": 0.0
+        },
+        "duo-detail/practical": {
+          "dps": 0.4339
+        },
+        "duo-art-all/practical": {
+          "dps": 0.0
+        },
+        "duo-art-out/practical": {
+          "dps": 0.0
+        },
+        "duo-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-blades/practical": {
+          "dps": 0.4339
+        },
+        "duo-art-in-blades/practical": {
+          "dps": 0.4339
+        },
+        "duo-art-out-blades/practical": {
+          "dps": 0.4339
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.4339
+        },
+        "duo-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.4339
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.4339
+        },
+        "duo-pack-budget/practical": {
+          "dps": 0.0
+        },
+        "duo-budget/practical": {
+          "dps": 0.0
+        },
+        "duo-meld/practical": {
+          "dps": -0.0636
+        },
+        "duo-pack-meld/practical": {
+          "dps": -0.1228
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": -0.2791
+        },
+        "community/practical": {
+          "dps": -3.2269
+        },
+        "gpt/practical": {
+          "dps": -2.932
+        },
+        "gemini/practical": {
+          "dps": 0.9816
+        },
+        "gemini_practical/practical": {
+          "dps": 0.9073
+        }
+      },
+      "duo": {
+        "duo/practical": {
+          "dps": 0.1816,
+          "priority": 9.9028
+        },
+        "duo-detail/practical": {
+          "dps": 0.1816,
+          "priority": 9.9028
+        },
+        "duo-art-all/practical": {
+          "dps": -1.4336,
+          "priority": 14.2285
+        },
+        "duo-art-out/practical": {
+          "dps": -0.199,
+          "priority": 10.7322
+        },
+        "duo-art-in/practical": {
+          "dps": -0.8121,
+          "priority": 13.8189
+        },
+        "duo-blades/practical": {
+          "dps": 1.8979,
+          "priority": 11.9025
+        },
+        "duo-art-in-blades/practical": {
+          "dps": 0.2787,
+          "priority": 15.2145
+        },
+        "duo-art-out-blades/practical": {
+          "dps": 0.8946,
+          "priority": 12.4169
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.2656,
+          "priority": 16.5125
+        },
+        "duo-pack/practical": {
+          "dps": 0.1816,
+          "priority": 9.9028
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.1816,
+          "priority": 9.9028
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.1816,
+          "priority": 9.9028
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.1816,
+          "priority": 9.9028
+        },
+        "duo-pack-budget/practical": {
+          "dps": 0.1816,
+          "priority": 9.9028
+        },
+        "duo-budget/practical": {
+          "dps": 0.1816,
+          "priority": 9.9028
+        },
+        "duo-meld/practical": {
+          "dps": 1.0771,
+          "priority": 10.9841
+        },
+        "duo-pack-meld/practical": {
+          "dps": 1.0771,
+          "priority": 10.9841
+        },
+        "duo-pack-art-in/practical": {
+          "dps": -0.8121,
+          "priority": 13.8189
+        },
+        "duo-pack-art-out/practical": {
+          "dps": -0.199,
+          "priority": 10.7322
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.2787,
+          "priority": 15.2145
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.8946,
+          "priority": 12.4169
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.3194,
+          "priority": 10.0968
+        },
+        "community/practical": {
+          "dps": -2.2123,
+          "priority": -0.3214
+        },
+        "gpt/practical": {
+          "dps": 2.9113,
+          "priority": 14.1206
+        },
+        "gemini/practical": {
+          "dps": 0.8592,
+          "priority": 0.2925
+        },
+        "gemini_practical/practical": {
+          "dps": 0.8592,
+          "priority": 0.2925
+        }
+      },
+      "pack": {
+        "duo/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-detail/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-all/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-out/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-in/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-blades/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-in-blades/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-out-blades/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-pack/practical": {
+          "dps": 0.3343,
+          "priority": 1.0888
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.3343,
+          "priority": 1.0888
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.0958,
+          "priority": 0.9142
+        },
+        "duo-pack-budget/practical": {
+          "dps": 0.3361,
+          "priority": 0.9096
+        },
+        "duo-budget/practical": {
+          "dps": 0.7564,
+          "priority": 1.2178
+        },
+        "duo-meld/practical": {
+          "dps": 0.2283,
+          "priority": 0.2055
+        },
+        "duo-pack-meld/practical": {
+          "dps": 0.492,
+          "priority": 1.2975
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.3343,
+          "priority": 1.0888
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.3343,
+          "priority": 1.0888
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.3343,
+          "priority": 1.0888
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.3343,
+          "priority": 1.0888
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.3112,
+          "priority": 1.0054
+        },
+        "community/practical": {
+          "dps": -1.1634,
+          "priority": -0.413
+        },
+        "gpt/practical": {
+          "dps": -0.9052,
+          "priority": 0.3203
+        },
+        "gemini/practical": {
+          "dps": 1.373,
+          "priority": 1.2944
+        },
+        "gemini_practical/practical": {
+          "dps": 1.373,
+          "priority": 1.2944
+        }
+      },
+      "waves": {
+        "duo/practical": {
+          "dps": 0.0247,
+          "priority": 0.4485
+        },
+        "duo-detail/practical": {
+          "dps": -0.6185,
+          "priority": 0.2316
+        },
+        "duo-art-all/practical": {
+          "dps": -0.3928,
+          "priority": 0.7938
+        },
+        "duo-art-out/practical": {
+          "dps": -0.7323,
+          "priority": 0.1123
+        },
+        "duo-art-in/practical": {
+          "dps": -0.122,
+          "priority": 0.4151
+        },
+        "duo-blades/practical": {
+          "dps": -0.3791,
+          "priority": 0.3802
+        },
+        "duo-art-in-blades/practical": {
+          "dps": -0.5598,
+          "priority": 0.4387
+        },
+        "duo-art-out-blades/practical": {
+          "dps": -0.6254,
+          "priority": -0.0135
+        },
+        "duo-art-all-blades/practical": {
+          "dps": -0.9295,
+          "priority": 0.3751
+        },
+        "duo-pack/practical": {
+          "dps": -0.7159,
+          "priority": 0.3862
+        },
+        "duo-pack-detail/practical": {
+          "dps": -0.0197,
+          "priority": 0.6056
+        },
+        "duo-pack-react/practical": {
+          "dps": 1.1988,
+          "priority": 0.9681
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.3174,
+          "priority": 0.7463
+        },
+        "duo-pack-budget/practical": {
+          "dps": -0.2117,
+          "priority": 0.7421
+        },
+        "duo-budget/practical": {
+          "dps": 0.0031,
+          "priority": 0.6101
+        },
+        "duo-meld/practical": {
+          "dps": -0.4571,
+          "priority": 0.2122
+        },
+        "duo-pack-meld/practical": {
+          "dps": -0.0504,
+          "priority": 0.6923
+        },
+        "duo-pack-art-in/practical": {
+          "dps": -0.3843,
+          "priority": 0.6854
+        },
+        "duo-pack-art-out/practical": {
+          "dps": -0.1093,
+          "priority": 1.0166
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -0.3059,
+          "priority": 0.8005
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": -0.0124,
+          "priority": 0.9745
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": -1.3768,
+          "priority": -0.2067
+        },
+        "community/practical": {
+          "dps": -2.8617,
+          "priority": -1.2926
+        },
+        "gpt/practical": {
+          "dps": 1.265,
+          "priority": -0.5622
+        },
+        "gemini/practical": {
+          "dps": -0.6169,
+          "priority": 0.8269
+        },
+        "gemini_practical/practical": {
+          "dps": -0.316,
+          "priority": 0.9887
+        }
+      },
+      "waves-bugs-off": {
+        "duo/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-detail/practical": {
+          "dps": -0.0583,
+          "priority": -0.2009
+        },
+        "duo-art-all/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-out/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-in/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-blades/practical": {
+          "dps": -0.0583,
+          "priority": -0.2009
+        },
+        "duo-art-in-blades/practical": {
+          "dps": -0.0583,
+          "priority": -0.2009
+        },
+        "duo-art-out-blades/practical": {
+          "dps": -0.0583,
+          "priority": -0.2009
+        },
+        "duo-art-all-blades/practical": {
+          "dps": -0.0583,
+          "priority": -0.2009
+        },
+        "duo-pack/practical": {
+          "dps": 0.9357,
+          "priority": -0.6106
+        },
+        "duo-pack-detail/practical": {
+          "dps": 1.1627,
+          "priority": -0.1732
+        },
+        "duo-pack-react/practical": {
+          "dps": 1.1002,
+          "priority": -0.2595
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 1.1627,
+          "priority": -0.1732
+        },
+        "duo-pack-budget/practical": {
+          "dps": 0.9357,
+          "priority": -0.6106
+        },
+        "duo-budget/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-meld/practical": {
+          "dps": -0.7347,
+          "priority": -0.7548
+        },
+        "duo-pack-meld/practical": {
+          "dps": 1.5091,
+          "priority": -0.4056
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.9357,
+          "priority": -0.6106
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.9357,
+          "priority": -0.6106
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.9357,
+          "priority": -0.6106
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.9357,
+          "priority": -0.6106
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 1.2166,
+          "priority": -0.6252
+        },
+        "community/practical": {
+          "dps": 1.3374,
+          "priority": -2.7509
+        },
+        "gpt/practical": {
+          "dps": -2.6442,
+          "priority": 1.1108
+        },
+        "gemini/practical": {
+          "dps": 1.096,
+          "priority": 0.3808
+        },
+        "gemini_practical/practical": {
+          "dps": 0.9177,
+          "priority": 0.7577
+        }
+      },
+      "hp": {
+        "duo/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-detail/practical": {
+          "dps": 0.1563,
+          "duration": -0.1192
+        },
+        "duo-art-all/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-art-out/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-art-in/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-blades/practical": {
+          "dps": 0.1563,
+          "duration": -0.1192
+        },
+        "duo-art-in-blades/practical": {
+          "dps": 0.1563,
+          "duration": -0.1192
+        },
+        "duo-art-out-blades/practical": {
+          "dps": 0.1563,
+          "duration": -0.1192
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.1563,
+          "duration": -0.1192
+        },
+        "duo-pack/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.1563,
+          "duration": -0.1192
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.1563,
+          "duration": -0.1192
+        },
+        "duo-pack-budget/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-budget/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-meld/practical": {
+          "dps": 0.4577,
+          "duration": -0.3858
+        },
+        "duo-pack-meld/practical": {
+          "dps": 0.0629,
+          "duration": -0.031
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.2348,
+          "duration": -0.2488
+        },
+        "community/practical": {
+          "dps": -3.0173,
+          "duration": 3.0596
+        },
+        "gpt/practical": {
+          "dps": -2.0805,
+          "duration": 1.9735
+        },
+        "gemini/practical": {
+          "dps": 0.1563,
+          "duration": -0.1192
+        },
+        "gemini_practical/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        }
+      },
+      "duo-offset": {
+        "duo/practical": {
+          "dps": 0.2415,
+          "priority": 10.4894
+        },
+        "duo-detail/practical": {
+          "dps": 0.2415,
+          "priority": 10.4894
+        },
+        "duo-art-all/practical": {
+          "dps": -1.3931,
+          "priority": 14.9095
+        },
+        "duo-art-out/practical": {
+          "dps": 0.7261,
+          "priority": 12.2443
+        },
+        "duo-art-in/practical": {
+          "dps": -1.0876,
+          "priority": 14.0693
+        },
+        "duo-blades/practical": {
+          "dps": -0.3334,
+          "priority": 9.6966
+        },
+        "duo-art-in-blades/practical": {
+          "dps": -1.9022,
+          "priority": 12.9944
+        },
+        "duo-art-out-blades/practical": {
+          "dps": -0.7561,
+          "priority": 10.5377
+        },
+        "duo-art-all-blades/practical": {
+          "dps": -2.2888,
+          "priority": 13.8819
+        },
+        "duo-pack/practical": {
+          "dps": 0.2415,
+          "priority": 10.4894
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.2415,
+          "priority": 10.4894
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.2415,
+          "priority": 10.4894
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.2415,
+          "priority": 10.4894
+        },
+        "duo-pack-budget/practical": {
+          "dps": 0.2415,
+          "priority": 10.4894
+        },
+        "duo-budget/practical": {
+          "dps": 0.2415,
+          "priority": 10.4894
+        },
+        "duo-meld/practical": {
+          "dps": 0.5389,
+          "priority": 10.7227
+        },
+        "duo-pack-meld/practical": {
+          "dps": 0.5389,
+          "priority": 10.7227
+        },
+        "duo-pack-art-in/practical": {
+          "dps": -1.0876,
+          "priority": 14.0693
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.7261,
+          "priority": 12.2443
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -1.9022,
+          "priority": 12.9944
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": -0.7561,
+          "priority": 10.5377
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.3752,
+          "priority": 10.4541
+        },
+        "community/practical": {
+          "dps": -3.1194,
+          "priority": -0.8995
+        },
+        "gpt/practical": {
+          "dps": -0.5252,
+          "priority": 10.7211
+        },
+        "gemini/practical": {
+          "dps": 0.4172,
+          "priority": 0.3425
+        },
+        "gemini_practical/practical": {
+          "dps": 0.4172,
+          "priority": 0.3425
+        }
+      },
+      "pack-offset": {
+        "duo/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-detail/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-all/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-out/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-in/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-blades/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-in-blades/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-out-blades/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-pack/practical": {
+          "dps": 1.5132,
+          "priority": 1.5907
+        },
+        "duo-pack-detail/practical": {
+          "dps": 1.5132,
+          "priority": 1.5907
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 1.6098,
+          "priority": 1.7899
+        },
+        "duo-pack-budget/practical": {
+          "dps": 1.6351,
+          "priority": 1.9001
+        },
+        "duo-budget/practical": {
+          "dps": 0.0713,
+          "priority": 0.288
+        },
+        "duo-meld/practical": {
+          "dps": -0.01,
+          "priority": 0.0271
+        },
+        "duo-pack-meld/practical": {
+          "dps": 1.6534,
+          "priority": 1.6786
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 1.5132,
+          "priority": 1.5907
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 1.5132,
+          "priority": 1.5907
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 1.5132,
+          "priority": 1.5907
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 1.5132,
+          "priority": 1.5907
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 1.945,
+          "priority": 2.3809
+        },
+        "community/practical": {
+          "dps": 0.9042,
+          "priority": 1.5282
+        },
+        "gpt/practical": {
+          "dps": 1.6982,
+          "priority": 2.9095
+        },
+        "gemini/practical": {
+          "dps": 1.0068,
+          "priority": 0.9988
+        },
+        "gemini_practical/practical": {
+          "dps": 1.0068,
+          "priority": 0.9988
+        }
+      },
+      "waves-overlap": {
+        "duo/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-detail/practical": {
+          "dps": -0.7278,
+          "priority": 0.3234
+        },
+        "duo-art-all/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-out/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-art-in/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-blades/practical": {
+          "dps": -0.7278,
+          "priority": 0.3234
+        },
+        "duo-art-in-blades/practical": {
+          "dps": -0.7278,
+          "priority": 0.3234
+        },
+        "duo-art-out-blades/practical": {
+          "dps": -0.7278,
+          "priority": 0.3234
+        },
+        "duo-art-all-blades/practical": {
+          "dps": -0.7278,
+          "priority": 0.3234
+        },
+        "duo-pack/practical": {
+          "dps": -1.1152,
+          "priority": 0.3701
+        },
+        "duo-pack-detail/practical": {
+          "dps": -0.8134,
+          "priority": 0.0818
+        },
+        "duo-pack-react/practical": {
+          "dps": -0.4204,
+          "priority": -0.4318
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": -0.7033,
+          "priority": -0.0075
+        },
+        "duo-pack-budget/practical": {
+          "dps": -1.2601,
+          "priority": -0.2591
+        },
+        "duo-budget/practical": {
+          "dps": -0.6508,
+          "priority": 0.0928
+        },
+        "duo-meld/practical": {
+          "dps": -0.3405,
+          "priority": 0.2408
+        },
+        "duo-pack-meld/practical": {
+          "dps": -1.2149,
+          "priority": -0.3521
+        },
+        "duo-pack-art-in/practical": {
+          "dps": -1.1152,
+          "priority": 0.3701
+        },
+        "duo-pack-art-out/practical": {
+          "dps": -1.1152,
+          "priority": 0.3701
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -1.1152,
+          "priority": 0.3701
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": -1.1152,
+          "priority": 0.3701
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": -1.6189,
+          "priority": 0.3256
+        },
+        "community/practical": {
+          "dps": -2.6614,
+          "priority": -2.2497
+        },
+        "gpt/practical": {
+          "dps": -3.9135,
+          "priority": 0.9554
+        },
+        "gemini/practical": {
+          "dps": 0.7103,
+          "priority": 0.3809
+        },
+        "gemini_practical/practical": {
+          "dps": 0.2808,
+          "priority": -0.1246
+        }
+      },
+      "route-dev": {
+        "duo/practical": {
+          "dps": 0.2076,
+          "priority": 0.3423,
+          "duration": -0.2997
+        },
+        "duo-detail/practical": {
+          "dps": 0.2509,
+          "priority": 0.1596,
+          "duration": -0.2201
+        },
+        "duo-art-all/practical": {
+          "dps": 0.2626,
+          "priority": 0.3974,
+          "duration": -0.4365
+        },
+        "duo-art-out/practical": {
+          "dps": 0.2746,
+          "priority": 0.1089,
+          "duration": -0.1438
+        },
+        "duo-art-in/practical": {
+          "dps": 0.3035,
+          "priority": 0.3886,
+          "duration": -0.3074
+        },
+        "duo-blades/practical": {
+          "dps": 0.2509,
+          "priority": 0.1596,
+          "duration": -0.2201
+        },
+        "duo-art-in-blades/practical": {
+          "dps": 0.4108,
+          "priority": 0.4261,
+          "duration": -0.4919
+        },
+        "duo-art-out-blades/practical": {
+          "dps": 0.1453,
+          "priority": 0.0006,
+          "duration": -0.0531
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.6707,
+          "priority": 0.847,
+          "duration": -0.8376
+        },
+        "duo-pack/practical": {
+          "dps": 0.068,
+          "priority": 0.1721,
+          "duration": -0.1935
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.7551,
+          "priority": 0.8202,
+          "duration": -0.817
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.2076,
+          "priority": 0.3423,
+          "duration": -0.2997
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.4231,
+          "priority": 0.2002,
+          "duration": -0.2421
+        },
+        "duo-pack-budget/practical": {
+          "dps": 0.8051,
+          "priority": 0.7255,
+          "duration": -0.6844
+        },
+        "duo-budget/practical": {
+          "dps": -0.3629,
+          "priority": -0.1289,
+          "duration": 0.1731
+        },
+        "duo-meld/practical": {
+          "dps": 0.2509,
+          "priority": 0.1596,
+          "duration": -0.2201
+        },
+        "duo-pack-meld/practical": {
+          "dps": 0.0166,
+          "priority": 0.123,
+          "duration": -0.1072
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.3562,
+          "priority": 0.3363,
+          "duration": -0.3046
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.5802,
+          "priority": 0.7195,
+          "duration": -0.6832
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.3562,
+          "priority": 0.3363,
+          "duration": -0.3046
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.5802,
+          "priority": 0.7195,
+          "duration": -0.6832
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.068,
+          "priority": 0.1721,
+          "duration": -0.1935
+        },
+        "community/practical": {
+          "dps": -3.1528,
+          "priority": -1.9947,
+          "duration": 2.1491
+        },
+        "gpt/practical": {
+          "dps": -2.498,
+          "priority": -1.19,
+          "duration": 1.364
+        },
+        "gemini/practical": {
+          "dps": -0.0156,
+          "priority": -0.0855,
+          "duration": 0.036
+        },
+        "gemini_practical/practical": {
+          "dps": 0.0,
+          "priority": 0.0,
+          "duration": 0.0
+        }
+      }
+    }
+  },
+  "repeat": {
+    "scenes": {
+      "single": {
+        "seconds": 181,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "short": {
+        "seconds": 93,
+        "targets": 1,
+        "health": 0,
+        "profile": "liaoluo",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "long": {
+        "seconds": 297,
+        "targets": 1,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "",
+        "bugs": 1,
+        "vary": 0.16,
+        "route_health": 0
+      },
+      "duo": {
+        "seconds": 194,
+        "targets": 2,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "pack": {
+        "seconds": 143,
+        "targets": 5,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "waves": {
+        "seconds": 207,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=12,cooldown=31/adds,count=1,first=24,duration=5,cooldown=31",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "waves-bugs-off": {
+        "seconds": 177,
+        "targets": 1,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "adds,count=2,first=4,duration=19,cooldown=39/adds,count=4,first=28,duration=7,cooldown=39",
+        "bugs": 0,
+        "vary": 0,
+        "route_health": 0
+      },
+      "hp": {
+        "seconds": 1800,
+        "targets": 1,
+        "health": 67000000,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "duo-offset": {
+        "seconds": 224,
+        "targets": 2,
+        "health": 0,
+        "profile": "liaoluo",
+        "events": "",
+        "bugs": 1,
+        "vary": 0.11,
+        "route_health": 0
+      },
+      "pack-offset": {
+        "seconds": 169,
+        "targets": 4,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "waves-overlap": {
+        "seconds": 241,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "adds,count=2,first=5,duration=21,cooldown=43/adds,count=4,first=17,duration=13,cooldown=43/invulnerable,first=36,duration=3,cooldown=43",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "route-dev": {
+        "seconds": 1000,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "pull,pull=1,enemies=Shard:4200000|Collector:1250000:humanoid:4/pull,pull=2,delay=8,enemies=BOSS_Warden:23000000|Acolyte:2000000/pull,pull=3,delay=12,enemies=Reaper:6800000|Hunter:1500000:humanoid:4",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 47000000
+      }
+    },
+    "seeds": [
+      1155973,
+      2145871
+    ],
+    "effective_iterations_per_arm_seed": 480,
+    "apl_sha256": {
+      "practical": "badec8ffced0c98e2c674238d5622b847069e8ec5c62c65233e5d5a1822521fb",
+      "duo-pack": "7a4602ae3a0795bc8cb909f537e77540a1a538138983136cddad80f3fbd5b957",
+      "duo-pack-art-out": "a2d951d057b26b70e1da18038f519166e20a8d4f69c26b722ae8e25294c15e9a",
+      "duo-pack-detail": "4ee06746d9de57525cc8c8a02085fc5046a66195b4dcedcf6d409289b6ef4475",
+      "duo-pack-art-out-blades": "a37aca8f6e9c31ee9b21a26f7b2b2232ee331734ae72ce27d822253d4afbb96b",
+      "duo-pack-art-in-blades": "d6d019ba77a0f96e37a469746228dd64250ca07c3dc497d3eb98483c02d0c161",
+      "duo-pack-art-in": "d9b4c009a0e07e8fbd00cf78a73c237f39bc56e367b60c72dd0d5db1c22e0615",
+      "duo-pack-detail-budget": "749f1a10bfb9b4e92866d0ab19f6207b761526fef20843bd0a03969276c0af23",
+      "duo-art-all-blades": "b52847fbd6baa4f3991faff814687f963a93ae15ed999d0310b377885efad321",
+      "duo-pack-reserve-11": "8b8e20d39a1882293bced2716ac094757972341aba9e2c57e1f2564636b53c4b",
+      "duo-pack-react": "ffd44829c28fbbfaa84c287ce2cde048d6b3b8937bbd63ffac836a07ed00d844",
+      "community": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gpt": "31295fb37150e8e943fcf0ae36f697991868518577cd76977a88caecfda7fc7f",
+      "gemini": "40f155e779463d0e4d576a1fa319cf1f52886a69134dce5c84631f1b71e97966",
+      "gemini_practical": "67bede8836e3b49d9b925847f01eb492de6e0c222fce124a1c01f0edb3f2ce5a"
+    },
+    "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+    "effective_iterations": 172800,
+    "batch_wall_seconds": 42.846,
+    "total_sim_cpu_seconds": 414.02,
+    "ranking": [
+      {
+        "arm": "duo-pack-art-in",
+        "score": 0.9142608589117726,
+        "family_scores": [
+          0.0,
+          4.167027836988167,
+          0.9603354857872142,
+          0.24875199084874713,
+          0.6640062251866663
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 4.0403469078660255,
+          "pack": 0.09712259695955884,
+          "waves": 0.4781233114361466,
+          "waves-bugs-off": 0.6921275136278593,
+          "hp": 0.0,
+          "duo-offset": 4.293708766110309,
+          "pack-offset": 1.8235483746148695,
+          "waves-overlap": -0.42399485251776453,
+          "route-dev": 0.6640062251866663
+        }
+      },
+      {
+        "arm": "duo-pack-detail",
+        "score": 0.9125972468802577,
+        "family_scores": [
+          0.2924334834238949,
+          3.8485673521079704,
+          0.9603354857872142,
+          0.2757696557012225,
+          0.47782947067153614
+        ],
+        "scenes": {
+          "single": 0.10714773517225562,
+          "short": 0.37139073937950995,
+          "long": 0.21794459165862543,
+          "duo": 3.563200959280472,
+          "pack": 0.09712259695955884,
+          "waves": 0.30581137769965744,
+          "waves-bugs-off": 0.7860096257440305,
+          "hp": 0.4732508674851886,
+          "duo-offset": 4.133933744935469,
+          "pack-offset": 1.8235483746148695,
+          "waves-overlap": -0.26451203634002035,
+          "route-dev": 0.47782947067153614
+        }
+      },
+      {
+        "arm": "duo-pack-detail-budget",
+        "score": 0.9123312932313061,
+        "family_scores": [
+          0.2924334834238949,
+          3.8485673521079704,
+          0.8464584953280003,
+          0.3767871810197497,
+          0.3622995762527735
+        ],
+        "scenes": {
+          "single": 0.10714773517225562,
+          "short": 0.37139073937950995,
+          "long": 0.21794459165862543,
+          "duo": 3.563200959280472,
+          "pack": -0.09464732729561873,
+          "waves": 0.4933645018841383,
+          "waves-bugs-off": 0.7860096257440305,
+          "hp": 0.4732508674851886,
+          "duo-offset": 4.133933744935469,
+          "pack-offset": 1.7875643179516194,
+          "waves-overlap": -0.14901258456891986,
+          "route-dev": 0.3622995762527735
+        }
+      },
+      {
+        "arm": "duo-pack-art-in-blades",
+        "score": 0.9014827943531811,
+        "family_scores": [
+          0.0,
+          4.112332789271573,
+          0.9603354857872142,
+          0.22553201076905216,
+          0.6640062251866663
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 4.9638456602670695,
+          "pack": 0.09712259695955884,
+          "waves": 0.4084633711970617,
+          "waves-bugs-off": 0.6921275136278593,
+          "hp": 0.0,
+          "duo-offset": 3.260819918276076,
+          "pack-offset": 1.8235483746148695,
+          "waves-overlap": -0.42399485251776453,
+          "route-dev": 0.6640062251866663
+        }
+      },
+      {
+        "arm": "duo-pack-art-out-blades",
+        "score": 0.8829934663979746,
+        "family_scores": [
+          0.0,
+          4.220102202787643,
+          0.9603354857872142,
+          0.18385175795839662,
+          0.48517725987633276
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 5.4059519333717905,
+          "pack": 0.09712259695955884,
+          "waves": 0.2834226127650951,
+          "waves-bugs-off": 0.6921275136278593,
+          "hp": 0.0,
+          "duo-offset": 3.0342524722034963,
+          "pack-offset": 1.8235483746148695,
+          "waves-overlap": -0.42399485251776453,
+          "route-dev": 0.48517725987633276
+        }
+      },
+      {
+        "arm": "duo-pack-art-out",
+        "score": 0.8401608569203807,
+        "family_scores": [
+          0.0,
+          3.856890903362494,
+          0.9603354857872142,
+          0.28588860934943744,
+          0.48517725987633276
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.5454389019526116,
+          "pack": 0.09712259695955884,
+          "waves": 0.5895331669382176,
+          "waves-bugs-off": 0.6921275136278593,
+          "hp": 0.0,
+          "duo-offset": 4.168342904772376,
+          "pack-offset": 1.8235483746148695,
+          "waves-overlap": -0.42399485251776453,
+          "route-dev": 0.48517725987633276
+        }
+      },
+      {
+        "arm": "duo-pack",
+        "score": 0.8210364987630208,
+        "family_scores": [
+          0.0,
+          3.8485673521079704,
+          0.9603354857872142,
+          0.2963787153491419,
+          0.36639876514724934
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.563200959280472,
+          "pack": 0.09712259695955884,
+          "waves": 0.6210034849373309,
+          "waves-bugs-off": 0.6921275136278593,
+          "hp": 0.0,
+          "duo-offset": 4.133933744935469,
+          "pack-offset": 1.8235483746148695,
+          "waves-overlap": -0.42399485251776453,
+          "route-dev": 0.36639876514724934
+        }
+      },
+      {
+        "arm": "duo-art-all-blades",
+        "score": 0.7936345698714071,
+        "family_scores": [
+          0.2924334834238949,
+          4.300953427824515,
+          0.0,
+          0.08917025215958681,
+          0.4141696706305157
+        ],
+        "scenes": {
+          "single": 0.10714773517225562,
+          "short": 0.37139073937950995,
+          "long": 0.21794459165862543,
+          "duo": 5.269888735435405,
+          "pack": 0.0,
+          "waves": 0.3579776660106197,
+          "waves-bugs-off": -0.23460350506060565,
+          "hp": 0.4732508674851886,
+          "duo-offset": 3.332018120213626,
+          "pack-offset": 0.0,
+          "waves-overlap": 0.1441365955287464,
+          "route-dev": 0.4141696706305157
+        }
+      },
+      {
+        "arm": "duo-pack-reserve-11",
+        "score": 0.7612230875647108,
+        "family_scores": [
+          0.30608542655037047,
+          3.6902650776159547,
+          1.1318393615282845,
+          -0.1829163296365198,
+          0.604763596693539
+        ],
+        "scenes": {
+          "single": 0.1168036127240675,
+          "short": 1.042854873829124,
+          "long": 0.03584599598907347,
+          "duo": 3.482407499053328,
+          "pack": 0.19787169542046518,
+          "waves": -0.3703532755876022,
+          "waves-bugs-off": 0.6492876322700221,
+          "hp": 0.028837223659217037,
+          "duo-offset": 3.8981226561785816,
+          "pack-offset": 2.0658070276361036,
+          "waves-overlap": -0.8276833455919792,
+          "route-dev": 0.604763596693539
+        }
+      },
+      {
+        "arm": "duo-pack-react",
+        "score": 0.66046026397408,
+        "family_scores": [
+          0.0,
+          3.8485673521079704,
+          0.0,
+          0.3134040257984949,
+          0.1389250109748546
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.563200959280472,
+          "pack": 0.0,
+          "waves": 0.6085178854815267,
+          "waves-bugs-off": 0.5810649908164942,
+          "hp": 0.0,
+          "duo-offset": 4.133933744935469,
+          "pack-offset": 0.0,
+          "waves-overlap": -0.24937079890253616,
+          "route-dev": 0.1389250109748546
+        }
+      },
+      {
+        "arm": "practical",
+        "score": 0.0,
+        "family_scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": 0.0,
+          "waves": 0.0,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0,
+          "duo-offset": 0.0,
+          "pack-offset": 0.0,
+          "waves-overlap": 0.0,
+          "route-dev": 0.0
+        }
+      }
+    ],
+    "runs": 360,
+    "effects": {
+      "single": {
+        "duo-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.1071
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.1071
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.1071
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.1168
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0
+        },
+        "community/practical": {
+          "dps": -2.6925
+        },
+        "gpt/practical": {
+          "dps": -2.4142
+        },
+        "gemini/practical": {
+          "dps": 1.3465
+        },
+        "gemini_practical/practical": {
+          "dps": 1.3126
+        }
+      },
+      "short": {
+        "duo-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.3714
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.3714
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.3714
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 1.0429
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0
+        },
+        "community/practical": {
+          "dps": 1.0034
+        },
+        "gpt/practical": {
+          "dps": -2.5528
+        },
+        "gemini/practical": {
+          "dps": 5.4022
+        },
+        "gemini_practical/practical": {
+          "dps": 5.364
+        }
+      },
+      "long": {
+        "duo-pack/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.2179
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.2179
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.2179
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.0358
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0
+        },
+        "community/practical": {
+          "dps": -2.7872
+        },
+        "gpt/practical": {
+          "dps": -2.8544
+        },
+        "gemini/practical": {
+          "dps": 1.1008
+        },
+        "gemini_practical/practical": {
+          "dps": 0.8485
+        }
+      },
+      "duo": {
+        "duo-pack/practical": {
+          "dps": 0.1273,
+          "priority": 9.9441
+        },
+        "duo-pack-art-out/practical": {
+          "dps": -0.3135,
+          "priority": 10.7121
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.1273,
+          "priority": 9.9441
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 1.4173,
+          "priority": 12.8134
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -0.2295,
+          "priority": 14.6086
+        },
+        "duo-pack-art-in/practical": {
+          "dps": -1.0817,
+          "priority": 13.5527
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.1273,
+          "priority": 9.9441
+        },
+        "duo-art-all-blades/practical": {
+          "dps": -0.4163,
+          "priority": 15.8299
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.0486,
+          "priority": 9.8594
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.1273,
+          "priority": 9.9441
+        },
+        "community/practical": {
+          "dps": -2.1221,
+          "priority": -0.0624
+        },
+        "gpt/practical": {
+          "dps": 2.8842,
+          "priority": 14.2686
+        },
+        "gemini/practical": {
+          "dps": 1.3852,
+          "priority": 0.9729
+        },
+        "gemini_practical/practical": {
+          "dps": 1.3852,
+          "priority": 0.9729
+        }
+      },
+      "pack": {
+        "duo-pack/practical": {
+          "dps": -0.0898,
+          "priority": 0.4442
+        },
+        "duo-pack-art-out/practical": {
+          "dps": -0.0898,
+          "priority": 0.4442
+        },
+        "duo-pack-detail/practical": {
+          "dps": -0.0898,
+          "priority": 0.4442
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": -0.0898,
+          "priority": 0.4442
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -0.0898,
+          "priority": 0.4442
+        },
+        "duo-pack-art-in/practical": {
+          "dps": -0.0898,
+          "priority": 0.4442
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": -0.3257,
+          "priority": 0.3345
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": -0.0408,
+          "priority": 0.6411
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "community/practical": {
+          "dps": -1.3657,
+          "priority": -1.3232
+        },
+        "gpt/practical": {
+          "dps": -1.4177,
+          "priority": -0.5328
+        },
+        "gemini/practical": {
+          "dps": 0.6283,
+          "priority": 0.1599
+        },
+        "gemini_practical/practical": {
+          "dps": 0.6283,
+          "priority": 0.1599
+        }
+      },
+      "waves": {
+        "duo-pack/practical": {
+          "dps": 0.3527,
+          "priority": 1.1192
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.2431,
+          "priority": 1.2328
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.007,
+          "priority": 0.8608
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": -0.1731,
+          "priority": 1.1312
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0113,
+          "priority": 1.146
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.0819,
+          "priority": 1.2139
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.2818,
+          "priority": 0.8864
+        },
+        "duo-art-all-blades/practical": {
+          "dps": -0.0055,
+          "priority": 1.033
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": -0.8098,
+          "priority": 0.4459
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.5394,
+          "priority": 0.7369
+        },
+        "community/practical": {
+          "dps": -1.9126,
+          "priority": -0.6494
+        },
+        "gpt/practical": {
+          "dps": 2.1238,
+          "priority": 0.2756
+        },
+        "gemini/practical": {
+          "dps": -0.1529,
+          "priority": 1.1845
+        },
+        "gemini_practical/practical": {
+          "dps": 0.1062,
+          "priority": 1.4211
+        }
+      },
+      "waves-bugs-off": {
+        "duo-pack/practical": {
+          "dps": 1.1919,
+          "priority": -0.2361
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 1.1919,
+          "priority": -0.2361
+        },
+        "duo-pack-detail/practical": {
+          "dps": 1.3014,
+          "priority": -0.1712
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 1.1919,
+          "priority": -0.2361
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 1.1919,
+          "priority": -0.2361
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 1.1919,
+          "priority": -0.2361
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 1.3014,
+          "priority": -0.1712
+        },
+        "duo-art-all-blades/practical": {
+          "dps": -0.1829,
+          "priority": -0.3307
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 1.2044,
+          "priority": -0.3816
+        },
+        "duo-pack-react/practical": {
+          "dps": 1.0083,
+          "priority": -0.2125
+        },
+        "community/practical": {
+          "dps": 0.8397,
+          "priority": -2.4217
+        },
+        "gpt/practical": {
+          "dps": -2.2437,
+          "priority": 1.5867
+        },
+        "gemini/practical": {
+          "dps": 1.0338,
+          "priority": 0.512
+        },
+        "gemini_practical/practical": {
+          "dps": 1.1291,
+          "priority": 0.7804
+        }
+      },
+      "hp": {
+        "duo-pack/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.4733,
+          "duration": -0.4179
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.4733,
+          "duration": -0.4179
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.4733,
+          "duration": -0.4179
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.0288,
+          "duration": -0.0413
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "community/practical": {
+          "dps": -3.1429,
+          "duration": 3.1392
+        },
+        "gpt/practical": {
+          "dps": -2.1594,
+          "duration": 2.0602
+        },
+        "gemini/practical": {
+          "dps": 0.4733,
+          "duration": -0.4179
+        },
+        "gemini_practical/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        }
+      },
+      "duo-offset": {
+        "duo-pack/practical": {
+          "dps": 0.5427,
+          "priority": 10.8034
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.1509,
+          "priority": 11.6293
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.5427,
+          "priority": 10.8034
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": -0.9593,
+          "priority": 10.4508
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -1.9236,
+          "priority": 12.8889
+        },
+        "duo-pack-art-in/practical": {
+          "dps": -1.0595,
+          "priority": 14.2354
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.5427,
+          "priority": 10.8034
+        },
+        "duo-art-all-blades/practical": {
+          "dps": -2.3576,
+          "priority": 13.8985
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.3442,
+          "priority": 10.4983
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.5427,
+          "priority": 10.8034
+        },
+        "community/practical": {
+          "dps": -2.8339,
+          "priority": -0.5687
+        },
+        "gpt/practical": {
+          "dps": -0.881,
+          "priority": 10.3603
+        },
+        "gemini/practical": {
+          "dps": 0.349,
+          "priority": 0.1876
+        },
+        "gemini_practical/practical": {
+          "dps": 0.349,
+          "priority": 0.1876
+        }
+      },
+      "pack-offset": {
+        "duo-pack/practical": {
+          "dps": 1.7652,
+          "priority": 1.9319
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 1.7652,
+          "priority": 1.9319
+        },
+        "duo-pack-detail/practical": {
+          "dps": 1.7652,
+          "priority": 1.9319
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 1.7652,
+          "priority": 1.9319
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 1.7652,
+          "priority": 1.9319
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 1.7652,
+          "priority": 1.9319
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 1.7406,
+          "priority": 1.8748
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 2.0449,
+          "priority": 2.1047
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.0,
+          "priority": 0.0
+        },
+        "community/practical": {
+          "dps": 0.9846,
+          "priority": 1.1911
+        },
+        "gpt/practical": {
+          "dps": 2.0394,
+          "priority": 2.7653
+        },
+        "gemini/practical": {
+          "dps": 0.9896,
+          "priority": 0.8418
+        },
+        "gemini_practical/practical": {
+          "dps": 0.9896,
+          "priority": 0.8418
+        }
+      },
+      "waves-overlap": {
+        "duo-pack/practical": {
+          "dps": -0.5486,
+          "priority": -0.1926
+        },
+        "duo-pack-art-out/practical": {
+          "dps": -0.5486,
+          "priority": -0.1926
+        },
+        "duo-pack-detail/practical": {
+          "dps": -0.3456,
+          "priority": -0.1139
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": -0.5486,
+          "priority": -0.1926
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -0.5486,
+          "priority": -0.1926
+        },
+        "duo-pack-art-in/practical": {
+          "dps": -0.5486,
+          "priority": -0.1926
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": -0.1611,
+          "priority": -0.1266
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.3087,
+          "priority": -0.1614
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": -1.2108,
+          "priority": -0.1161
+        },
+        "duo-pack-react/practical": {
+          "dps": -0.1425,
+          "priority": -0.4479
+        },
+        "community/practical": {
+          "dps": -2.5598,
+          "priority": -2.4117
+        },
+        "gpt/practical": {
+          "dps": -2.903,
+          "priority": 1.0774
+        },
+        "gemini/practical": {
+          "dps": 0.9925,
+          "priority": 0.4194
+        },
+        "gemini_practical/practical": {
+          "dps": 1.1413,
+          "priority": 0.7061
+        }
+      },
+      "route-dev": {
+        "duo-pack/practical": {
+          "dps": 0.4392,
+          "priority": 0.3621,
+          "duration": -0.3687
+        },
+        "duo-pack-art-out/practical": {
+          "dps": 0.55,
+          "priority": 0.4836,
+          "duration": -0.486
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.5717,
+          "priority": 0.4458,
+          "duration": -0.4951
+        },
+        "duo-pack-art-out-blades/practical": {
+          "dps": 0.55,
+          "priority": 0.4836,
+          "duration": -0.486
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.821,
+          "priority": 0.6639,
+          "duration": -0.6641
+        },
+        "duo-pack-art-in/practical": {
+          "dps": 0.821,
+          "priority": 0.6639,
+          "duration": -0.6641
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.5157,
+          "priority": 0.3542,
+          "duration": -0.3667
+        },
+        "duo-art-all-blades/practical": {
+          "dps": 0.5183,
+          "priority": 0.404,
+          "duration": -0.4197
+        },
+        "duo-pack-reserve-11/practical": {
+          "dps": 0.7052,
+          "priority": 0.6007,
+          "duration": -0.6069
+        },
+        "duo-pack-react/practical": {
+          "dps": 0.1575,
+          "priority": 0.1417,
+          "duration": -0.1374
+        },
+        "community/practical": {
+          "dps": -2.7759,
+          "priority": -1.6334,
+          "duration": 1.6831
+        },
+        "gpt/practical": {
+          "dps": -1.9853,
+          "priority": -0.6137,
+          "duration": 0.7207
+        },
+        "gemini/practical": {
+          "dps": -0.1424,
+          "priority": -0.2657,
+          "duration": 0.2461
+        },
+        "gemini_practical/practical": {
+          "dps": 0.0,
+          "priority": 0.0,
+          "duration": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "scenes": {
+      "single": {
+        "seconds": 181,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "short": {
+        "seconds": 93,
+        "targets": 1,
+        "health": 0,
+        "profile": "liaoluo",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "long": {
+        "seconds": 297,
+        "targets": 1,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "",
+        "bugs": 1,
+        "vary": 0.16,
+        "route_health": 0
+      },
+      "duo": {
+        "seconds": 194,
+        "targets": 2,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "pack": {
+        "seconds": 143,
+        "targets": 5,
+        "health": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "waves": {
+        "seconds": 207,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=12,cooldown=31/adds,count=1,first=24,duration=5,cooldown=31",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "waves-bugs-off": {
+        "seconds": 177,
+        "targets": 1,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "adds,count=2,first=4,duration=19,cooldown=39/adds,count=4,first=28,duration=7,cooldown=39",
+        "bugs": 0,
+        "vary": 0,
+        "route_health": 0
+      },
+      "hp": {
+        "seconds": 1800,
+        "targets": 1,
+        "health": 67000000,
+        "profile": "didada",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "duo-offset": {
+        "seconds": 224,
+        "targets": 2,
+        "health": 0,
+        "profile": "liaoluo",
+        "events": "",
+        "bugs": 1,
+        "vary": 0.11,
+        "route_health": 0
+      },
+      "pack-offset": {
+        "seconds": 169,
+        "targets": 4,
+        "health": 0,
+        "profile": "exxiw",
+        "events": "",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "waves-overlap": {
+        "seconds": 241,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "adds,count=2,first=5,duration=21,cooldown=43/adds,count=4,first=17,duration=13,cooldown=43/invulnerable,first=36,duration=3,cooldown=43",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 0
+      },
+      "route-dev": {
+        "seconds": 1000,
+        "targets": 1,
+        "health": 0,
+        "profile": "didada",
+        "events": "pull,pull=1,enemies=Shard:4200000|Collector:1250000:humanoid:4/pull,pull=2,delay=8,enemies=BOSS_Warden:23000000|Acolyte:2000000/pull,pull=3,delay=12,enemies=Reaper:6800000|Hunter:1500000:humanoid:4",
+        "bugs": 1,
+        "vary": 0,
+        "route_health": 47000000
+      }
+    },
+    "seeds": [
+      417613,
+      1322963
+    ],
+    "effective_iterations_per_arm_seed": 440,
+    "apl_sha256": {
+      "practical": "badec8ffced0c98e2c674238d5622b847069e8ec5c62c65233e5d5a1822521fb",
+      "duo-pack-art-in": "d9b4c009a0e07e8fbd00cf78a73c237f39bc56e367b60c72dd0d5db1c22e0615",
+      "duo-pack-detail": "4ee06746d9de57525cc8c8a02085fc5046a66195b4dcedcf6d409289b6ef4475",
+      "duo-pack-detail-budget": "749f1a10bfb9b4e92866d0ab19f6207b761526fef20843bd0a03969276c0af23",
+      "duo-pack-art-in-blades": "d6d019ba77a0f96e37a469746228dd64250ca07c3dc497d3eb98483c02d0c161",
+      "detail-art-in": "24ef377d0eba19003faed80321273136e76ca7d8a4fa3aea8fd584b6f7b98284",
+      "detail-art-out": "8659d14b3fc75a06e969bae33fdd604742cd7b5dcb20ee7bae9f446e28021729",
+      "detail-duo-early-blades": "1223bdc96b93448c4147b3b0c21814f703c6f800a54fd30f89627fd8e05ebdfd",
+      "detail-duo-early-spend": "846b924fbff823bc1097680513dcc5956cff31575bdea77fe21f6643a9bebb0b",
+      "detail-duo-full-spend": "5f1ecbd723db2fea50fd5f5e149c1caa7da97dcda73ba7f352837f053d1cb36c",
+      "detail-pack-stable": "42a4071e5597b9b78e3ec05818bce17d7de9c03d05b3ea5441aa54a2b73f0355"
+    },
+    "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+    "effective_iterations": 116160,
+    "batch_wall_seconds": 26.749,
+    "total_sim_cpu_seconds": 254.69,
+    "ranking": [
+      {
+        "arm": "detail-art-out",
+        "score": 0.9777568547226726,
+        "family_scores": [
+          0.16428348295516365,
+          4.135575372765542,
+          1.0943655977994053,
+          0.2723727111407338,
+          0.5649819315218674
+        ],
+        "scenes": {
+          "single": 0.35381660163465356,
+          "short": -0.24567842806273388,
+          "long": 0.39050496358818393,
+          "duo": 3.985015128491655,
+          "pack": 0.1044110718780017,
+          "waves": 0.25588530463517,
+          "waves-bugs-off": 0.7928766624400468,
+          "hp": 0.15849079466055102,
+          "duo-offset": 4.286135617039429,
+          "pack-offset": 2.084320123720809,
+          "waves-overlap": -0.23164383365301544,
+          "route-dev": 0.5649819315218674
+        }
+      },
+      {
+        "arm": "detail-art-in",
+        "score": 0.9677417359980339,
+        "family_scores": [
+          0.16428348295516365,
+          4.126038429957393,
+          1.0943655977994053,
+          0.2753494671661031,
+          0.5104743212031928
+        ],
+        "scenes": {
+          "single": 0.35381660163465356,
+          "short": -0.24567842806273388,
+          "long": 0.39050496358818393,
+          "duo": 3.952985834324494,
+          "pack": 0.1044110718780017,
+          "waves": 0.26481557271127787,
+          "waves-bugs-off": 0.7928766624400468,
+          "hp": 0.15849079466055102,
+          "duo-offset": 4.299091025590291,
+          "pack-offset": 2.084320123720809,
+          "waves-overlap": -0.23164383365301544,
+          "route-dev": 0.5104743212031928
+        }
+      },
+      {
+        "arm": "duo-pack-detail",
+        "score": 0.9631325790309849,
+        "family_scores": [
+          0.16428348295516365,
+          4.182722683258952,
+          1.0943655977994053,
+          0.2933707297937601,
+          0.407664189621238
+        ],
+        "scenes": {
+          "single": 0.35381660163465356,
+          "short": -0.24567842806273388,
+          "long": 0.39050496358818393,
+          "duo": 3.9771642169766306,
+          "pack": 0.1044110718780017,
+          "waves": 0.31887936059424893,
+          "waves-bugs-off": 0.7928766624400468,
+          "hp": 0.15849079466055102,
+          "duo-offset": 4.388281149541273,
+          "pack-offset": 2.084320123720809,
+          "waves-overlap": -0.23164383365301544,
+          "route-dev": 0.407664189621238
+        }
+      },
+      {
+        "arm": "detail-duo-early-blades",
+        "score": 0.9542301685931439,
+        "family_scores": [
+          0.16428348295516365,
+          4.22111289941061,
+          1.0943655977994053,
+          0.20069752316746156,
+          0.407664189621238
+        ],
+        "scenes": {
+          "single": 0.35381660163465356,
+          "short": -0.24567842806273388,
+          "long": 0.39050496358818393,
+          "duo": 5.129515528615503,
+          "pack": 0.1044110718780017,
+          "waves": 0.04085974071535331,
+          "waves-bugs-off": 0.7928766624400468,
+          "hp": 0.15849079466055102,
+          "duo-offset": 3.3127102702057174,
+          "pack-offset": 2.084320123720809,
+          "waves-overlap": -0.23164383365301544,
+          "route-dev": 0.407664189621238
+        }
+      },
+      {
+        "arm": "detail-pack-stable",
+        "score": 0.940913738760664,
+        "family_scores": [
+          0.16428348295516365,
+          4.182722683258952,
+          1.10182083938476,
+          0.3641251559389489,
+          0.19397378853507913
+        ],
+        "scenes": {
+          "single": 0.35381660163465356,
+          "short": -0.24567842806273388,
+          "long": 0.39050496358818393,
+          "duo": 3.9771642169766306,
+          "pack": 0.11932155504871084,
+          "waves": 0.31887936059424893,
+          "waves-bugs-off": 0.6537377425043233,
+          "hp": 0.15849079466055102,
+          "duo-offset": 4.388281149541273,
+          "pack-offset": 2.084320123720809,
+          "waves-overlap": 0.11975836471827454,
+          "route-dev": 0.19397378853507913
+        }
+      },
+      {
+        "arm": "duo-pack-art-in-blades",
+        "score": 0.904834175075947,
+        "family_scores": [
+          0.0,
+          4.279620737649582,
+          1.0943655977994053,
+          0.24178786692198936,
+          0.49011620344388307
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 5.164719625989082,
+          "pack": 0.1044110718780017,
+          "waves": 0.31844484082533053,
+          "waves-bugs-off": 0.9432068237055823,
+          "hp": 0.0,
+          "duo-offset": 3.394521849310082,
+          "pack-offset": 2.084320123720809,
+          "waves-overlap": -0.5362880637649448,
+          "route-dev": 0.49011620344388307
+        }
+      },
+      {
+        "arm": "duo-pack-detail-budget",
+        "score": 0.9028290236197323,
+        "family_scores": [
+          0.16428348295516365,
+          4.182722683258952,
+          1.1032416162159433,
+          0.23807251751962277,
+          0.24920051982126734
+        ],
+        "scenes": {
+          "single": 0.35381660163465356,
+          "short": -0.24567842806273388,
+          "long": 0.39050496358818393,
+          "duo": 3.9771642169766306,
+          "pack": 0.2528833022875371,
+          "waves": 0.3153652835782833,
+          "waves-bugs-off": 0.7928766624400468,
+          "hp": 0.15849079466055102,
+          "duo-offset": 4.388281149541273,
+          "pack-offset": 1.9535999301443496,
+          "waves-overlap": -0.39402439345946183,
+          "route-dev": 0.24920051982126734
+        }
+      },
+      {
+        "arm": "duo-pack-art-in",
+        "score": 0.8710081131128731,
+        "family_scores": [
+          0.0,
+          4.126038429957393,
+          1.0943655977994053,
+          0.18911369922958224,
+          0.49011620344388307
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 3.952985834324494,
+          "pack": 0.1044110718780017,
+          "waves": 0.16042233774810918,
+          "waves-bugs-off": 0.9432068237055823,
+          "hp": 0.0,
+          "duo-offset": 4.299091025590291,
+          "pack-offset": 2.084320123720809,
+          "waves-overlap": -0.5362880637649448,
+          "route-dev": 0.49011620344388307
+        }
+      },
+      {
+        "arm": "detail-duo-early-spend",
+        "score": 0.5221309550121476,
+        "family_scores": [
+          0.16428348295516365,
+          1.7135217498157629,
+          1.0943655977994053,
+          0.21961946267223492,
+          0.2615820973881626
+        ],
+        "scenes": {
+          "single": 0.35381660163465356,
+          "short": -0.24567842806273388,
+          "long": 0.39050496358818393,
+          "duo": 0.8148536361290872,
+          "pack": 0.1044110718780017,
+          "waves": 0.09762555922967334,
+          "waves-bugs-off": 0.7928766624400468,
+          "hp": 0.15849079466055102,
+          "duo-offset": 2.6121898635024383,
+          "pack-offset": 2.084320123720809,
+          "waves-overlap": -0.23164383365301544,
+          "route-dev": 0.2615820973881626
+        }
+      },
+      {
+        "arm": "practical",
+        "score": 0.0,
+        "family_scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scenes": {
+          "single": 0.0,
+          "short": 0.0,
+          "long": 0.0,
+          "duo": 0.0,
+          "pack": 0.0,
+          "waves": 0.0,
+          "waves-bugs-off": 0.0,
+          "hp": 0.0,
+          "duo-offset": 0.0,
+          "pack-offset": 0.0,
+          "waves-overlap": 0.0,
+          "route-dev": 0.0
+        }
+      },
+      {
+        "arm": "detail-duo-full-spend",
+        "score": -20.351995102968594,
+        "family_scores": [
+          0.16428348295516365,
+          -58.819804852383754,
+          1.0943655977994053,
+          0.2561193325268733,
+          0.49097755648441505
+        ],
+        "scenes": {
+          "single": 0.35381660163465356,
+          "short": -0.24567842806273388,
+          "long": 0.39050496358818393,
+          "duo": -56.336890559104944,
+          "pack": 0.1044110718780017,
+          "waves": 0.2071251687935885,
+          "waves-bugs-off": 0.7928766624400468,
+          "hp": 0.15849079466055102,
+          "duo-offset": -61.302719145662564,
+          "pack-offset": 2.084320123720809,
+          "waves-overlap": -0.23164383365301544,
+          "route-dev": 0.49097755648441505
+        }
+      }
+    ],
+    "runs": 264,
+    "effects": {
+      "single": {
+        "duo-pack-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.3538
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.3538
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0
+        },
+        "detail-art-in/practical": {
+          "dps": 0.3538
+        },
+        "detail-art-out/practical": {
+          "dps": 0.3538
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": 0.3538
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": 0.3538
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": 0.3538
+        },
+        "detail-pack-stable/practical": {
+          "dps": 0.3538
+        }
+      },
+      "short": {
+        "duo-pack-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": -0.2457
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": -0.2457
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0
+        },
+        "detail-art-in/practical": {
+          "dps": -0.2457
+        },
+        "detail-art-out/practical": {
+          "dps": -0.2457
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": -0.2457
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": -0.2457
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": -0.2457
+        },
+        "detail-pack-stable/practical": {
+          "dps": -0.2457
+        }
+      },
+      "long": {
+        "duo-pack-art-in/practical": {
+          "dps": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.3905
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.3905
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0
+        },
+        "detail-art-in/practical": {
+          "dps": 0.3905
+        },
+        "detail-art-out/practical": {
+          "dps": 0.3905
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": 0.3905
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": 0.3905
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": 0.3905
+        },
+        "detail-pack-stable/practical": {
+          "dps": 0.3905
+        }
+      },
+      "duo": {
+        "duo-pack-art-in/practical": {
+          "dps": -1.1766,
+          "priority": 13.4793
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.488,
+          "priority": 10.4571
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.488,
+          "priority": 10.4571
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -0.1002,
+          "priority": 14.9425
+        },
+        "detail-art-in/practical": {
+          "dps": -1.1766,
+          "priority": 13.4793
+        },
+        "detail-art-out/practical": {
+          "dps": 0.0768,
+          "priority": 11.2431
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": 1.5352,
+          "priority": 11.8046
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": -2.5684,
+          "priority": 7.098
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": -57.6353,
+          "priority": -53.9255
+        },
+        "detail-pack-stable/practical": {
+          "dps": 0.488,
+          "priority": 10.4571
+        }
+      },
+      "pack": {
+        "duo-pack-art-in/practical": {
+          "dps": -0.0981,
+          "priority": 0.4805
+        },
+        "duo-pack-detail/practical": {
+          "dps": -0.0981,
+          "priority": 0.4805
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.0822,
+          "priority": 0.5699
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -0.0981,
+          "priority": 0.4805
+        },
+        "detail-art-in/practical": {
+          "dps": -0.0981,
+          "priority": 0.4805
+        },
+        "detail-art-out/practical": {
+          "dps": -0.0981,
+          "priority": 0.4805
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": -0.0981,
+          "priority": 0.4805
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": -0.0981,
+          "priority": 0.4805
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": -0.0981,
+          "priority": 0.4805
+        },
+        "detail-pack-stable/practical": {
+          "dps": 0.2155,
+          "priority": -0.0594
+        }
+      },
+      "waves": {
+        "duo-pack-art-in/practical": {
+          "dps": -0.2566,
+          "priority": 0.935
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.0122,
+          "priority": 0.8885
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.0484,
+          "priority": 0.8112
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -0.1341,
+          "priority": 1.1589
+        },
+        "detail-art-in/practical": {
+          "dps": -0.1636,
+          "priority": 1.0604
+        },
+        "detail-art-out/practical": {
+          "dps": -0.1496,
+          "priority": 1.0089
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": -0.3374,
+          "priority": 0.7433
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": -0.1012,
+          "priority": 0.4669
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": 0.1726,
+          "priority": 0.2712
+        },
+        "detail-pack-stable/practical": {
+          "dps": 0.0122,
+          "priority": 0.8885
+        }
+      },
+      "waves-bugs-off": {
+        "duo-pack-art-in/practical": {
+          "dps": 1.4707,
+          "priority": -0.0365
+        },
+        "duo-pack-detail/practical": {
+          "dps": 1.3294,
+          "priority": -0.2035
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 1.3294,
+          "priority": -0.2035
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 1.4707,
+          "priority": -0.0365
+        },
+        "detail-art-in/practical": {
+          "dps": 1.3294,
+          "priority": -0.2035
+        },
+        "detail-art-out/practical": {
+          "dps": 1.3294,
+          "priority": -0.2035
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": 1.3294,
+          "priority": -0.2035
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": 1.3294,
+          "priority": -0.2035
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": 1.3294,
+          "priority": -0.2035
+        },
+        "detail-pack-stable/practical": {
+          "dps": 1.133,
+          "priority": -0.2362
+        }
+      },
+      "hp": {
+        "duo-pack-art-in/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.1585,
+          "duration": -0.165
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.1585,
+          "duration": -0.165
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.0,
+          "duration": 0.0
+        },
+        "detail-art-in/practical": {
+          "dps": 0.1585,
+          "duration": -0.165
+        },
+        "detail-art-out/practical": {
+          "dps": 0.1585,
+          "duration": -0.165
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": 0.1585,
+          "duration": -0.165
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": 0.1585,
+          "duration": -0.165
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": 0.1585,
+          "duration": -0.165
+        },
+        "detail-pack-stable/practical": {
+          "dps": 0.1585,
+          "duration": -0.165
+        }
+      },
+      "duo-offset": {
+        "duo-pack-art-in/practical": {
+          "dps": -0.9907,
+          "priority": 14.123
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.7995,
+          "priority": 11.0532
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.7995,
+          "priority": 11.0532
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -1.8284,
+          "priority": 13.0943
+        },
+        "detail-art-in/practical": {
+          "dps": -0.9907,
+          "priority": 14.123
+        },
+        "detail-art-out/practical": {
+          "dps": 0.2734,
+          "priority": 11.7384
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": -0.2069,
+          "priority": 9.8491
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": -0.9548,
+          "priority": 9.2365
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": -62.4414,
+          "priority": -59.1881
+        },
+        "detail-pack-stable/practical": {
+          "dps": 0.7995,
+          "priority": 11.0532
+        }
+      },
+      "pack-offset": {
+        "duo-pack-art-in/practical": {
+          "dps": 2.0967,
+          "priority": 2.0612
+        },
+        "duo-pack-detail/practical": {
+          "dps": 2.0967,
+          "priority": 2.0612
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 2.0122,
+          "priority": 1.8448
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 2.0967,
+          "priority": 2.0612
+        },
+        "detail-art-in/practical": {
+          "dps": 2.0967,
+          "priority": 2.0612
+        },
+        "detail-art-out/practical": {
+          "dps": 2.0967,
+          "priority": 2.0612
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": 2.0967,
+          "priority": 2.0612
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": 2.0967,
+          "priority": 2.0612
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": 2.0967,
+          "priority": 2.0612
+        },
+        "detail-pack-stable/practical": {
+          "dps": 2.0967,
+          "priority": 2.0612
+        }
+      },
+      "waves-overlap": {
+        "duo-pack-art-in/practical": {
+          "dps": -0.6666,
+          "priority": -0.2943
+        },
+        "duo-pack-detail/practical": {
+          "dps": -0.2398,
+          "priority": -0.2166
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": -0.4233,
+          "priority": -0.3396
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": -0.6666,
+          "priority": -0.2943
+        },
+        "detail-art-in/practical": {
+          "dps": -0.2398,
+          "priority": -0.2166
+        },
+        "detail-art-out/practical": {
+          "dps": -0.2398,
+          "priority": -0.2166
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": -0.2398,
+          "priority": -0.2166
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": -0.2398,
+          "priority": -0.2166
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": -0.2398,
+          "priority": -0.2166
+        },
+        "detail-pack-stable/practical": {
+          "dps": 0.1388,
+          "priority": 0.0844
+        }
+      },
+      "route-dev": {
+        "duo-pack-art-in/practical": {
+          "dps": 0.5723,
+          "priority": 0.4948,
+          "duration": -0.4876
+        },
+        "duo-pack-detail/practical": {
+          "dps": 0.4376,
+          "priority": 0.4056,
+          "duration": -0.4087
+        },
+        "duo-pack-detail-budget/practical": {
+          "dps": 0.3668,
+          "priority": 0.244,
+          "duration": -0.252
+        },
+        "duo-pack-art-in-blades/practical": {
+          "dps": 0.5723,
+          "priority": 0.4948,
+          "duration": -0.4876
+        },
+        "detail-art-in/practical": {
+          "dps": 0.5664,
+          "priority": 0.5246,
+          "duration": -0.5029
+        },
+        "detail-art-out/practical": {
+          "dps": 0.6335,
+          "priority": 0.5651,
+          "duration": -0.5649
+        },
+        "detail-duo-early-blades/practical": {
+          "dps": 0.4376,
+          "priority": 0.4056,
+          "duration": -0.4087
+        },
+        "detail-duo-early-spend/practical": {
+          "dps": 0.3215,
+          "priority": 0.2681,
+          "duration": -0.2581
+        },
+        "detail-duo-full-spend/practical": {
+          "dps": 0.6063,
+          "priority": 0.51,
+          "duration": -0.4807
+        },
+        "detail-pack-stable/practical": {
+          "dps": 0.2929,
+          "priority": 0.1947,
+          "duration": -0.1936
+        }
+      }
+    }
+  }
+}

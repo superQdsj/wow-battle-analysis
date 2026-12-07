@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="623" viewBox="0 0 900 623" role="img" aria-labelledby="title">
+<title id="title">Unified APL against native SimC defaults in the independent holdout</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="system-ui,sans-serif">
+<text x="25.00" y="34" font-size="24" fill="#263340">Frozen unified APL versus SimC community</text>
+<text x="25.00" y="59" font-size="13" fill="#263340">Relative improvement (%) · larger is better · family-wise 95% Monte Carlo intervals</text>
+<text x="25.00" y="82" font-size="13" fill="#206b8d">Total DPS</text>
+<text x="140.00" y="82" font-size="13" fill="#9d500e">Priority DPS</text>
+<text x="270.00" y="82" font-size="13" fill="#187d61">Time saved</text>
+<line x1="248.46" y1="108.00" x2="248.46" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="237.46" y="597" font-size="12" fill="#263340">-12</text>
+<line x1="295.38" y1="108.00" x2="295.38" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="284.38" y="597" font-size="12" fill="#263340">-10</text>
+<line x1="342.31" y1="108.00" x2="342.31" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="331.31" y="597" font-size="12" fill="#263340">-8</text>
+<line x1="389.23" y1="108.00" x2="389.23" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="378.23" y="597" font-size="12" fill="#263340">-6</text>
+<line x1="436.15" y1="108.00" x2="436.15" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="425.15" y="597" font-size="12" fill="#263340">-4</text>
+<line x1="483.08" y1="108.00" x2="483.08" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="472.08" y="597" font-size="12" fill="#263340">-2</text>
+<line x1="530.00" y1="108.00" x2="530.00" y2="571.00" stroke="#8f9aa3" stroke-width="1"/>
+<text x="519.00" y="597" font-size="12" fill="#263340">0</text>
+<line x1="576.92" y1="108.00" x2="576.92" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="565.92" y="597" font-size="12" fill="#263340">+2</text>
+<line x1="623.85" y1="108.00" x2="623.85" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="612.85" y="597" font-size="12" fill="#263340">+4</text>
+<line x1="670.77" y1="108.00" x2="670.77" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="659.77" y="597" font-size="12" fill="#263340">+6</text>
+<line x1="717.69" y1="108.00" x2="717.69" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="706.69" y="597" font-size="12" fill="#263340">+8</text>
+<line x1="764.62" y1="108.00" x2="764.62" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="753.62" y="597" font-size="12" fill="#263340">+10</text>
+<line x1="811.54" y1="108.00" x2="811.54" y2="571.00" stroke="#e5e9ec" stroke-width="1"/>
+<text x="800.54" y="597" font-size="12" fill="#263340">+12</text>
+<text x="25.00" y="132" font-size="13" fill="#263340">Brief single target</text>
+<line x1="547.98" y1="127.00" x2="570.07" y2="127.00" stroke="#206b8d" stroke-width="2"/>
+<circle cx="559.03" cy="127.00" r="3.5" fill="#206b8d"/>
+<text x="25.00" y="174" font-size="13" fill="#263340">Variable single target</text>
+<line x1="593.18" y1="169.00" x2="611.23" y2="169.00" stroke="#206b8d" stroke-width="2"/>
+<circle cx="602.21" cy="169.00" r="3.5" fill="#206b8d"/>
+<text x="25.00" y="216" font-size="13" fill="#263340">103M HP boss</text>
+<line x1="633.03" y1="206.50" x2="647.39" y2="206.50" stroke="#206b8d" stroke-width="2"/>
+<circle cx="640.21" cy="206.50" r="3.5" fill="#206b8d"/>
+<line x1="627.66" y1="215.50" x2="641.38" y2="215.50" stroke="#187d61" stroke-width="2"/>
+<circle cx="634.52" cy="215.50" r="3.5" fill="#187d61"/>
+<text x="25.00" y="258" font-size="13" fill="#263340">Short two-target</text>
+<line x1="557.09" y1="248.50" x2="575.02" y2="248.50" stroke="#206b8d" stroke-width="2"/>
+<circle cx="566.05" cy="248.50" r="3.5" fill="#206b8d"/>
+<line x1="746.22" y1="257.50" x2="767.28" y2="257.50" stroke="#9d500e" stroke-width="2"/>
+<circle cx="756.75" cy="257.50" r="3.5" fill="#9d500e"/>
+<text x="25.00" y="300" font-size="13" fill="#263340">Long two-target</text>
+<line x1="592.32" y1="290.50" x2="607.82" y2="290.50" stroke="#206b8d" stroke-width="2"/>
+<circle cx="600.07" cy="290.50" r="3.5" fill="#206b8d"/>
+<line x1="773.61" y1="299.50" x2="790.80" y2="299.50" stroke="#9d500e" stroke-width="2"/>
+<circle cx="782.20" cy="299.50" r="3.5" fill="#9d500e"/>
+<text x="25.00" y="342" font-size="13" fill="#263340">Sustained four-target</text>
+<line x1="566.78" y1="332.50" x2="580.50" y2="332.50" stroke="#206b8d" stroke-width="2"/>
+<circle cx="573.64" cy="332.50" r="3.5" fill="#206b8d"/>
+<line x1="565.80" y1="341.50" x2="582.96" y2="341.50" stroke="#9d500e" stroke-width="2"/>
+<circle cx="574.38" cy="341.50" r="3.5" fill="#9d500e"/>
+<text x="25.00" y="384" font-size="13" fill="#263340">Seven-target</text>
+<line x1="569.25" y1="374.50" x2="583.11" y2="374.50" stroke="#206b8d" stroke-width="2"/>
+<circle cx="576.18" cy="374.50" r="3.5" fill="#206b8d"/>
+<line x1="553.68" y1="383.50" x2="572.09" y2="383.50" stroke="#9d500e" stroke-width="2"/>
+<circle cx="562.89" cy="383.50" r="3.5" fill="#9d500e"/>
+<text x="25.00" y="426" font-size="13" fill="#263340">Randomized short waves</text>
+<line x1="458.39" y1="416.50" x2="487.82" y2="416.50" stroke="#206b8d" stroke-width="2"/>
+<circle cx="473.10" cy="416.50" r="3.5" fill="#206b8d"/>
+<line x1="570.66" y1="425.50" x2="589.49" y2="425.50" stroke="#9d500e" stroke-width="2"/>
+<circle cx="580.08" cy="425.50" r="3.5" fill="#9d500e"/>
+<text x="25.00" y="468" font-size="13" fill="#263340">Long overlapping waves</text>
+<line x1="566.11" y1="458.50" x2="583.06" y2="458.50" stroke="#206b8d" stroke-width="2"/>
+<circle cx="574.58" cy="458.50" r="3.5" fill="#206b8d"/>
+<line x1="555.30" y1="467.50" x2="571.49" y2="467.50" stroke="#9d500e" stroke-width="2"/>
+<circle cx="563.39" cy="467.50" r="3.5" fill="#9d500e"/>
+<text x="25.00" y="510" font-size="13" fill="#263340">Long waves, bugs=0</text>
+<line x1="557.50" y1="500.50" x2="573.95" y2="500.50" stroke="#206b8d" stroke-width="2"/>
+<circle cx="565.73" cy="500.50" r="3.5" fill="#206b8d"/>
+<line x1="538.48" y1="509.50" x2="554.43" y2="509.50" stroke="#9d500e" stroke-width="2"/>
+<circle cx="546.45" cy="509.50" r="3.5" fill="#9d500e"/>
+<text x="25.00" y="552" font-size="13" fill="#263340">Finite-health route</text>
+<line x1="639.26" y1="538.00" x2="656.34" y2="538.00" stroke="#206b8d" stroke-width="2"/>
+<circle cx="647.80" cy="538.00" r="3.5" fill="#206b8d"/>
+<line x1="621.33" y1="547.00" x2="637.56" y2="547.00" stroke="#9d500e" stroke-width="2"/>
+<circle cx="629.45" cy="547.00" r="3.5" fill="#9d500e"/>
+<line x1="616.51" y1="556.00" x2="631.87" y2="556.00" stroke="#187d61" stroke-width="2"/>
+<circle cx="624.19" cy="556.00" r="3.5" fill="#187d61"/>
+</g>
+</svg>
