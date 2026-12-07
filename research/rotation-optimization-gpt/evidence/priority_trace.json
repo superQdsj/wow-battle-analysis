@@ -1,0 +1,2222 @@
+{
+  "comparisons": {
+    "mid": {
+      "primary_dps": {
+        "candidate": 219666.22253221867,
+        "community": 195166.62566021062,
+        "relative_pct": 12.553169267097125,
+        "interval_pct": [
+          10.603029916853192,
+          14.503308617341059
+        ]
+      },
+      "total_dps": {
+        "candidate": 335157.8394021258,
+        "community": 323793.50407948263,
+        "relative_pct": 3.509747780441426,
+        "interval_pct": [
+          1.9077231844182672,
+          5.111772376464585
+        ]
+      }
+    },
+    "waves_smoke": {
+      "primary_dps": {
+        "candidate": 250244.4436134468,
+        "community": 245152.3103083415,
+        "relative_pct": 2.0771304576736997,
+        "interval_pct": [
+          0.35002271298444865,
+          3.8042382023629506
+        ]
+      },
+      "total_dps": {
+        "candidate": 417025.1885241465,
+        "community": 420431.7866914346,
+        "relative_pct": -0.8102618011107573,
+        "interval_pct": [
+          -2.8646186252385744,
+          1.2440950230170598
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857113,
+      "iterations": 1,
+      "primary_dps": 220244.02629764075,
+      "total_dps": 343331.57277999853,
+      "damage_by_target": {
+        "Fluffy_Pillow": 44269049.28582579,
+        "Dummy_Enemy_1": 24740596.842971984
+      },
+      "profile_sha256": "3115e16a2228c9c7ea2b968838ea5c9e7ac2400e314ea249fe800609ac28931f",
+      "trace_sha256": "133a10245f475e2f300ea19664d30cb6206e8214a0047b8aa893489eae0d9e89",
+      "wall_seconds": 0.097,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857114,
+      "iterations": 1,
+      "primary_dps": 223428.56184309983,
+      "total_dps": 335659.6417850752,
+      "damage_by_target": {
+        "Fluffy_Pillow": 44909140.93046307,
+        "Dummy_Enemy_1": 22558447.068386026
+      },
+      "profile_sha256": "e83d4b827e0171347d8739fd38604e22ec311439c654be279c839b7c4075f0d0",
+      "trace_sha256": "e9eb05e289e296ee874b9ef8f80143778e7a1a1d1301363c1a5b70b44eb458e6",
+      "wall_seconds": 0.0942,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857115,
+      "iterations": 1,
+      "primary_dps": 216887.75429409376,
+      "total_dps": 323391.44415619475,
+      "damage_by_target": {
+        "Fluffy_Pillow": 43594438.613112845,
+        "Dummy_Enemy_1": 21407241.66229798
+      },
+      "profile_sha256": "a15bd42a56b3bcebf693d30475ae904de9208bc6682ef2ece2ac769caaf1fd38",
+      "trace_sha256": "4d53dde8aeec5ff77c9033ab252b21fb7e7e75bbea6a0cc88c14e90d728af750",
+      "wall_seconds": 0.0854,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857116,
+      "iterations": 1,
+      "primary_dps": 224369.3553596066,
+      "total_dps": 347728.7818368424,
+      "damage_by_target": {
+        "Fluffy_Pillow": 45098240.427280925,
+        "Dummy_Enemy_1": 24795244.72192703
+      },
+      "profile_sha256": "3729090360ee244ad6be7fc44a0291568b0f456907cc6ac8f6933efc96ed2187",
+      "trace_sha256": "1b859b9a4f46225883c30e93f0653675b0b5d83152c4457c68c0a1b165c5e9e5",
+      "wall_seconds": 0.1061,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857117,
+      "iterations": 1,
+      "primary_dps": 220331.28632773145,
+      "total_dps": 336127.6335888335,
+      "damage_by_target": {
+        "Fluffy_Pillow": 44286588.55187402,
+        "Dummy_Enemy_1": 23275065.799504984
+      },
+      "profile_sha256": "9a184bf86931570a8775cc8998950bdf8673ffdaa27183850c23242012a36c2f",
+      "trace_sha256": "1d0915e17ced6f059e5bd4e09d291fa7e92b929a6d8bca989c5e141f989f6fc7",
+      "wall_seconds": 0.1004,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857118,
+      "iterations": 1,
+      "primary_dps": 217283.16066964055,
+      "total_dps": 325848.74197826657,
+      "damage_by_target": {
+        "Fluffy_Pillow": 43673915.29459775,
+        "Dummy_Enemy_1": 21821681.843058005
+      },
+      "profile_sha256": "33d642267442be67128b5ebaf6d3816d5e27b88eb5a00ef6ef30e0e279760015",
+      "trace_sha256": "6a34e2926a4c3b693fce9bcb3aa5c91ecd392d7ec8c0cce880208683e79a0489",
+      "wall_seconds": 0.1012,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857119,
+      "iterations": 1,
+      "primary_dps": 220168.9091355427,
+      "total_dps": 329565.59615396516,
+      "damage_by_target": {
+        "Fluffy_Pillow": 44253950.73624408,
+        "Dummy_Enemy_1": 21988734.090692036
+      },
+      "profile_sha256": "f04dc1b2c1e5683378a343de8f329d143a19e2ef44eb1842fd93bb58028e72cd",
+      "trace_sha256": "447d745eab057c5c1c4adc0d568836604e063e084ac51ff734eb5179a224a311",
+      "wall_seconds": 0.0922,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857120,
+      "iterations": 1,
+      "primary_dps": 213093.03082252204,
+      "total_dps": 324360.4986931825,
+      "damage_by_target": {
+        "Fluffy_Pillow": 42831699.19532693,
+        "Dummy_Enemy_1": 22364761.042049013
+      },
+      "profile_sha256": "d27cba8a8f2ac087b4f9ee6ee360aaf9be5e35ecc77478abc4c13f8408f59ffa",
+      "trace_sha256": "39f9f1e3ae5d54481ff4f80373489ce6e13ddc26fd3ce558813405adefd4a4e2",
+      "wall_seconds": 0.0831,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857121,
+      "iterations": 1,
+      "primary_dps": 226438.18995087055,
+      "total_dps": 346270.8941551078,
+      "damage_by_target": {
+        "Fluffy_Pillow": 45514076.18012498,
+        "Dummy_Enemy_1": 24086373.54506401
+      },
+      "profile_sha256": "19b58c39166d513eb86d4592403a7d8a267996d7d1098db176b22564b5415136",
+      "trace_sha256": "182c5edb090427787dfbeab8b016cb595641e7f95ed04af4a3848176002d4984",
+      "wall_seconds": 0.1074,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857122,
+      "iterations": 1,
+      "primary_dps": 225093.98913562624,
+      "total_dps": 345776.53795097145,
+      "damage_by_target": {
+        "Fluffy_Pillow": 45243891.816260874,
+        "Dummy_Enemy_1": 24257192.31188798
+      },
+      "profile_sha256": "32db311308d0e5a415011673fda5e0a37a1218656c2ad7c11ca4812279a7948e",
+      "trace_sha256": "3bfe539cc45c88dacfe729938b6e7c1d739d4df021a1d4d338c80b14edeec8b0",
+      "wall_seconds": 0.0957,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857123,
+      "iterations": 1,
+      "primary_dps": 205241.39027887015,
+      "total_dps": 316527.4528326638,
+      "damage_by_target": {
+        "Fluffy_Pillow": 41253519.4460529,
+        "Dummy_Enemy_1": 22368498.573372006
+      },
+      "profile_sha256": "99ec2ade089bb780f688d96eed21f8cbecc3785c108ce9986dc72a3234724748",
+      "trace_sha256": "1dfe474eefa3053e9a1c066b62b4a9911eef00bba66518e528320ff1ccaa2d1d",
+      "wall_seconds": 0.1063,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857124,
+      "iterations": 1,
+      "primary_dps": 233143.8668987315,
+      "total_dps": 347626.63656514307,
+      "damage_by_target": {
+        "Fluffy_Pillow": 46861917.24664503,
+        "Dummy_Enemy_1": 23011036.70297595
+      },
+      "profile_sha256": "4c2fd0b761c2a83b44dc3fc2602fa50f210d3dd494f70e3238c09bae9c98c58b",
+      "trace_sha256": "8df72e08cb9d7818acbda7acae3246c3a6f2f7997810a1f68666d98b054dbfb8",
+      "wall_seconds": 0.0913,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857125,
+      "iterations": 1,
+      "primary_dps": 233048.40044496494,
+      "total_dps": 357064.2839379257,
+      "damage_by_target": {
+        "Fluffy_Pillow": 46842728.48943795,
+        "Dummy_Enemy_1": 24927192.582128983
+      },
+      "profile_sha256": "56e82a6370a20d2320adff63b2dc58e5ff8fa1812bbbd727306d0351a831eb0e",
+      "trace_sha256": "2efd480b6c02a03316548247b612f7fdcc33b36abeeb3629b3f642924e1fbc4d",
+      "wall_seconds": 0.0911,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857126,
+      "iterations": 1,
+      "primary_dps": 213278.12226417375,
+      "total_dps": 324314.656263023,
+      "damage_by_target": {
+        "Fluffy_Pillow": 42868902.575098924,
+        "Dummy_Enemy_1": 22318343.33382696
+      },
+      "profile_sha256": "05d34d41161af7b2a9f6095f7b93732055054a4f5452126ab03c59d79870de1d",
+      "trace_sha256": "432f532bea5d4e77690f8b6e0972ddfcd6a1c2118a7193731dfba83681fb1238",
+      "wall_seconds": 0.1058,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857127,
+      "iterations": 1,
+      "primary_dps": 221883.54363239213,
+      "total_dps": 333421.03387083457,
+      "damage_by_target": {
+        "Fluffy_Pillow": 44598592.270110816,
+        "Dummy_Enemy_1": 22419035.537948992
+      },
+      "profile_sha256": "48daa259bd7899ccd4968af9a3f9c155603e83404f70b920c5c6753df55bc849",
+      "trace_sha256": "795eb0f1bacd4cc7ede9288bae1a087914f1cef136ef7fa3aa36758c337c31ae",
+      "wall_seconds": 0.1062,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857128,
+      "iterations": 1,
+      "primary_dps": 213724.91614251302,
+      "total_dps": 330191.05889651075,
+      "damage_by_target": {
+        "Fluffy_Pillow": 42958708.14464512,
+        "Dummy_Enemy_1": 23409694.693554044
+      },
+      "profile_sha256": "b45e3172accadfd397e1426d211bc07e5df115a43e508fb50a9749293c283986",
+      "trace_sha256": "482d68427245c413330a20971ea525f0536a64f2ed6e3f59121bea841ad7b60b",
+      "wall_seconds": 0.1057,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857129,
+      "iterations": 1,
+      "primary_dps": 228293.74710553157,
+      "total_dps": 345960.9562159105,
+      "damage_by_target": {
+        "Fluffy_Pillow": 45887043.16821185,
+        "Dummy_Enemy_1": 23651109.031184923
+      },
+      "profile_sha256": "61abfb68055ff2649cae414b964873d5c00c1bb9877e07a513da49937a7f42e0",
+      "trace_sha256": "95d592f9f5665ac8980c5411e4335e915f57c4955141b654696a20694bd68b29",
+      "wall_seconds": 0.1067,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857130,
+      "iterations": 1,
+      "primary_dps": 208877.8768464473,
+      "total_dps": 319659.3531365704,
+      "damage_by_target": {
+        "Fluffy_Pillow": 41984453.246135905,
+        "Dummy_Enemy_1": 22267076.734358
+      },
+      "profile_sha256": "4ef33075145a6a40a3a803b89a05dd034f5c4724a57f5a345f36c4025e89df1a",
+      "trace_sha256": "e3c6554032f806bc96b195f4fdd9a6384de45c628422390ad0c61dbb5d5f9a8b",
+      "wall_seconds": 0.1087,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857131,
+      "iterations": 1,
+      "primary_dps": 201060.9396799354,
+      "total_dps": 311738.4554667148,
+      "damage_by_target": {
+        "Fluffy_Pillow": 40413248.87566701,
+        "Dummy_Enemy_1": 22246180.673170988
+      },
+      "profile_sha256": "0734949c2f5ee4f7db7ab25fe33d4d97c6d396c5c36bcc3d40a033cc8a4e01d2",
+      "trace_sha256": "cf7543978d09eb05bedd3fb3549cb771259f10379eb8af4cbf538f5ec5e27baa",
+      "wall_seconds": 0.0704,
+      "cpu_seconds": 0.04
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857132,
+      "iterations": 1,
+      "primary_dps": 225164.6652710151,
+      "total_dps": 344662.4873135078,
+      "damage_by_target": {
+        "Fluffy_Pillow": 45258097.71947404,
+        "Dummy_Enemy_1": 24019062.230574977
+      },
+      "profile_sha256": "9ab48af0123d29de4cd1a3bc0b94fc56ef4d24acb68aae037a294936411f0525",
+      "trace_sha256": "45cf414c3350d77d0cbbbca07e96efd773053f5488b063916074eff1f7c7c60a",
+      "wall_seconds": 0.0856,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857133,
+      "iterations": 1,
+      "primary_dps": 218788.17741960668,
+      "total_dps": 337114.59527540905,
+      "damage_by_target": {
+        "Fluffy_Pillow": 43976423.661340944,
+        "Dummy_Enemy_1": 23783609.98903506
+      },
+      "profile_sha256": "3e036315a69b42e302991876a260b972b065cf430846fd0f75682255b4e21c3d",
+      "trace_sha256": "c63e372c538f5c19fd85f38218ce1c0e28ad256a24268ab87f57ebdc3d011d0b",
+      "wall_seconds": 0.0896,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857134,
+      "iterations": 1,
+      "primary_dps": 221150.81125042366,
+      "total_dps": 338944.57512356306,
+      "damage_by_target": {
+        "Fluffy_Pillow": 44451313.061335154,
+        "Dummy_Enemy_1": 23676546.53853201
+      },
+      "profile_sha256": "edde5abc732746c022fb2df944df2c745a8c51f8abf314ff1c319a2ab5dde415",
+      "trace_sha256": "3dffc5c6f05b918513409b5d58d817970f40000b69d383244b99bb7d20a00980",
+      "wall_seconds": 0.0939,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857135,
+      "iterations": 1,
+      "primary_dps": 217895.69323653282,
+      "total_dps": 332899.30530526105,
+      "damage_by_target": {
+        "Fluffy_Pillow": 43797034.3405431,
+        "Dummy_Enemy_1": 23115726.02583905
+      },
+      "profile_sha256": "cd07b68653a43739736b42e12c774a5a27ea7847bfb6f03298978198c2d9022d",
+      "trace_sha256": "14ee7d3631b7606a0cd939c185595bd1c33f78357d704fe5c2ab1c5a6e70adc9",
+      "wall_seconds": 0.1022,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857136,
+      "iterations": 1,
+      "primary_dps": 211905.15735141255,
+      "total_dps": 328535.19050264684,
+      "damage_by_target": {
+        "Fluffy_Pillow": 42592936.62763392,
+        "Dummy_Enemy_1": 23442636.66340592
+      },
+      "profile_sha256": "bda90dcb465f231f34bf3f4c9698f792e558882acb53e557f463561a0b7252a5",
+      "trace_sha256": "4875069ed2fa6a3830e27c3fbd6e380fa0cc0fa27a1f9e36d222c7d3e817e54e",
+      "wall_seconds": 0.106,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857137,
+      "iterations": 1,
+      "primary_dps": 220492.10571550703,
+      "total_dps": 337835.1949665717,
+      "damage_by_target": {
+        "Fluffy_Pillow": 44318913.248816915,
+        "Dummy_Enemy_1": 23585960.93947998
+      },
+      "profile_sha256": "da5bcc5ffc17f7e771e4de2593da32a65455be4729baa2cd787bda16468354fe",
+      "trace_sha256": "f3719590d9d2277b1c83779d66e4d4c584e5806460763c5e973019a406771f6b",
+      "wall_seconds": 0.0805,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857138,
+      "iterations": 1,
+      "primary_dps": 222731.27747460696,
+      "total_dps": 342378.8898558314,
+      "damage_by_target": {
+        "Fluffy_Pillow": 44768986.772396,
+        "Dummy_Enemy_1": 24049170.088660955
+      },
+      "profile_sha256": "7dc2039252c12687148649a5c2d0fbca814af6d61589bfc1ca4fdae1d3d6ff97",
+      "trace_sha256": "ea9829cb15d9373c4600fad0f153356b8ecbcc948cf83851fbe7a097560b97d7",
+      "wall_seconds": 0.0866,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857139,
+      "iterations": 1,
+      "primary_dps": 222311.32824225302,
+      "total_dps": 333926.14064482454,
+      "damage_by_target": {
+        "Fluffy_Pillow": 44684576.976692855,
+        "Dummy_Enemy_1": 22434577.292944994
+      },
+      "profile_sha256": "840378785aeb04964ba22982a0ea759edb8cbc495180432f200adeaf6b0a6973",
+      "trace_sha256": "6ce8f0934092a294e2171a689638e3b9c86f3c213c1ff92fd98f6b12308b0358",
+      "wall_seconds": 0.0959,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857140,
+      "iterations": 1,
+      "primary_dps": 216189.54128752745,
+      "total_dps": 331036.21330934524,
+      "damage_by_target": {
+        "Fluffy_Pillow": 43454097.79879302,
+        "Dummy_Enemy_1": 23084181.076409012
+      },
+      "profile_sha256": "375a7644789a45a8bf3ea589c6b8efecc5374de5ac5d1a87efa95037f608a523",
+      "trace_sha256": "b4694cec4fe38232835598ae878e0d840499c045dbe06e7c804a12722d97da1a",
+      "wall_seconds": 0.1135,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857141,
+      "iterations": 1,
+      "primary_dps": 224817.39052905416,
+      "total_dps": 342351.1624740775,
+      "damage_by_target": {
+        "Fluffy_Pillow": 45188295.49633989,
+        "Dummy_Enemy_1": 23624288.160961993
+      },
+      "profile_sha256": "81251e21b9ff41406474895675cf36160682459ecb80d26a943ef73e29afcee9",
+      "trace_sha256": "b574a02985ec0b76cad2e884fd243ba51f624026d7128eec56e86d277610b36a",
+      "wall_seconds": 0.1093,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857142,
+      "iterations": 1,
+      "primary_dps": 219453.62929866032,
+      "total_dps": 335347.1388787644,
+      "damage_by_target": {
+        "Fluffy_Pillow": 44110179.489030726,
+        "Dummy_Enemy_1": 23294595.42561194
+      },
+      "profile_sha256": "c1459f6058bd71d06b165371bec5cf4219c70e02676255417466ec359b8dde28",
+      "trace_sha256": "ad9200f5bff9eae4922d5ed770249ee496b2df36c164fa2cbec9b1fa1e7862f3",
+      "wall_seconds": 0.1017,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857143,
+      "iterations": 1,
+      "primary_dps": 216195.89050443337,
+      "total_dps": 329246.08136267477,
+      "damage_by_target": {
+        "Fluffy_Pillow": 43455373.99139111,
+        "Dummy_Enemy_1": 22723088.362537026
+      },
+      "profile_sha256": "e6b7b220939910ba35691a97a949eeb8a63279201a9caaf98d4b0e3588094902",
+      "trace_sha256": "ca9985a43ae9d728bc99cd1aa931fc579fc255bc344458c2a6a2670be523633e",
+      "wall_seconds": 0.109,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "independent",
+      "seed": 857144,
+      "iterations": 1,
+      "primary_dps": 226332.38632002985,
+      "total_dps": 346208.6555918139,
+      "damage_by_target": {
+        "Fluffy_Pillow": 45492809.650326,
+        "Dummy_Enemy_1": 24095130.123634916
+      },
+      "profile_sha256": "cd553fe39a18c7f868854749a008a7bbb03911316ad941f6f92bfc5067c69d26",
+      "trace_sha256": "a2b335ad3e626f5fa890ff4c8ee845cbc0ba78e298f8c770730bfd268fab9041",
+      "wall_seconds": 0.0806,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857113,
+      "iterations": 1,
+      "primary_dps": 205756.72307074582,
+      "total_dps": 336415.07247367525,
+      "damage_by_target": {
+        "Dummy_Enemy_1": 26262328.230006024,
+        "Fluffy_Pillow": 41357101.33721991
+      },
+      "profile_sha256": "f36893ffeaa12d32c6653448db17a447dbe3b76fae157c91fe2c91cf266f0497",
+      "trace_sha256": "426ae16cc288e2d7eb03946383e98b5dd4cba258520b8d9517c8b1e24ee450d0",
+      "wall_seconds": 0.1102,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857114,
+      "iterations": 1,
+      "primary_dps": 197287.18189504006,
+      "total_dps": 320115.9012373698,
+      "damage_by_target": {
+        "Fluffy_Pillow": 39654723.56090305,
+        "Dummy_Enemy_1": 24688572.58784995
+      },
+      "profile_sha256": "77bfd8c8150f0ff06505addb3503e0609b187d77a73c0d36584c184d94a9676a",
+      "trace_sha256": "da049745ddd1b0a9780aa94701d887cc69cc724be5636ad0202657560d396964",
+      "wall_seconds": 0.1116,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857115,
+      "iterations": 1,
+      "primary_dps": 172329.78275298965,
+      "total_dps": 292155.1022385713,
+      "damage_by_target": {
+        "Fluffy_Pillow": 34638286.33335092,
+        "Dummy_Enemy_1": 24084889.21661098
+      },
+      "profile_sha256": "2637e8cd561769abcd567ae5aeec15827ec715d0b4b81fe10cf7e65c54d3fa0f",
+      "trace_sha256": "0c75ac71c52b493afab284664a4b1f732c4ac6cffe0fb4f26f8f807d4e5214a7",
+      "wall_seconds": 0.1065,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857116,
+      "iterations": 1,
+      "primary_dps": 193279.7946364332,
+      "total_dps": 319337.390131805,
+      "damage_by_target": {
+        "Dummy_Enemy_1": 25337576.694618974,
+        "Fluffy_Pillow": 38849238.72192307
+      },
+      "profile_sha256": "0ec55be391df6f9e86a2d7ea16ae90c333842d151c355b79ab84615c7a601b4a",
+      "trace_sha256": "89bd9fc836a7b72044667813d1a401f8a4085361f99f8dba7cb05f4660e68ec9",
+      "wall_seconds": 0.0987,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857117,
+      "iterations": 1,
+      "primary_dps": 197389.02601303416,
+      "total_dps": 326285.4292288624,
+      "damage_by_target": {
+        "Fluffy_Pillow": 39675194.228619866,
+        "Dummy_Enemy_1": 25908177.046385016
+      },
+      "profile_sha256": "a4a31285373a53829ca01cd79b4213c653f9c1624cd36527a6e26a94f32e261a",
+      "trace_sha256": "c8d74e4f6a3ff3deb594e76e91d15b4f2860cb456d60956dc934e87d46bfca86",
+      "wall_seconds": 0.1107,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857118,
+      "iterations": 1,
+      "primary_dps": 192986.08713981105,
+      "total_dps": 321000.7493103684,
+      "damage_by_target": {
+        "Dummy_Enemy_1": 25730947.09630894,
+        "Fluffy_Pillow": 38790203.51510202
+      },
+      "profile_sha256": "cda5976a9592dd98ccbafc251b7b4ca44bc59659e37d43e9cb9397e66b700f57",
+      "trace_sha256": "e48a189356622ab4ceefc1854530e960c7a529d21c9bb18fde8f255804f39ba4",
+      "wall_seconds": 0.0932,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857119,
+      "iterations": 1,
+      "primary_dps": 189724.825345696,
+      "total_dps": 315208.79963495187,
+      "damage_by_target": {
+        "Dummy_Enemy_1": 25222278.83215687,
+        "Fluffy_Pillow": 38134689.8944849
+      },
+      "profile_sha256": "d727f64aae0d4c3a3c981169a448e3fdbddcd48d1dc834208faa3d0dcc0a5956",
+      "trace_sha256": "fce091a7256e05a5d3b704d80a29e343c51ef935bd4e52d003d343c4175311a8",
+      "wall_seconds": 0.0959,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857120,
+      "iterations": 1,
+      "primary_dps": 187182.0696825819,
+      "total_dps": 310374.70333277073,
+      "damage_by_target": {
+        "Fluffy_Pillow": 37623596.006198965,
+        "Dummy_Enemy_1": 24761719.363702014
+      },
+      "profile_sha256": "69ade9a978cd206ba7ee7a13f9da487450635c7f4006fdd7841d55fe8f6f9820",
+      "trace_sha256": "1a7b093affaf5021fbce1566203f3b0735f0630b53e4268de16a8c6939a8a0ae",
+      "wall_seconds": 0.0907,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857121,
+      "iterations": 1,
+      "primary_dps": 195587.67292228813,
+      "total_dps": 324684.0128933757,
+      "damage_by_target": {
+        "Fluffy_Pillow": 39313122.25737991,
+        "Dummy_Enemy_1": 25948364.334224932
+      },
+      "profile_sha256": "728095a6a28ccbfe55b29e64cd9bf5c693c96c435d1a7aa47417a63996c4ff07",
+      "trace_sha256": "de3873e97a1a44849db3aeb8b3b6d50f5193139575fbfbd8a84b18e492722fa5",
+      "wall_seconds": 0.1037,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857122,
+      "iterations": 1,
+      "primary_dps": 211153.70990527826,
+      "total_dps": 342343.3839956823,
+      "damage_by_target": {
+        "Dummy_Enemy_1": 26369124.492213983,
+        "Fluffy_Pillow": 42441895.69096093
+      },
+      "profile_sha256": "0f09959150f6091d5c0707948cd8acb4c73b54d7073a9da5e7659c79487390a9",
+      "trace_sha256": "0c178bc6d653ec3c797da0f92e979beebbff4849d5a2c077f8a8f9048267ed5d",
+      "wall_seconds": 0.1224,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857123,
+      "iterations": 1,
+      "primary_dps": 201049.99723564644,
+      "total_dps": 325757.1480860059,
+      "damage_by_target": {
+        "Fluffy_Pillow": 40411049.444364935,
+        "Dummy_Enemy_1": 25066137.320955027
+      },
+      "profile_sha256": "d198440cd41d26bd0c52afc6794af4cc366aae2740f6d92730ade9b2cefe03a9",
+      "trace_sha256": "c3a3797c289a8a9c8b0d2d696db90a0e4e4baf479a436c1b86e6d8fd21956a10",
+      "wall_seconds": 0.1032,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857124,
+      "iterations": 1,
+      "primary_dps": 189391.5767886815,
+      "total_dps": 315567.28208103694,
+      "damage_by_target": {
+        "Fluffy_Pillow": 38067706.93452498,
+        "Dummy_Enemy_1": 25361316.763811987
+      },
+      "profile_sha256": "cd63baecb2dfa4fa3568685f908b617566c45299c6278a5f2c8ef513fea59b2c",
+      "trace_sha256": "540dafffd77c01fc52c66837edb7bebf83b03a082e7664a1ea800c0a25a81f1e",
+      "wall_seconds": 0.0984,
+      "cpu_seconds": 0.07
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857125,
+      "iterations": 1,
+      "primary_dps": 194146.83839477642,
+      "total_dps": 325992.24813868775,
+      "damage_by_target": {
+        "Fluffy_Pillow": 39023514.51735006,
+        "Dummy_Enemy_1": 26500927.358576927
+      },
+      "profile_sha256": "0b341ea67c0faaacf0e73b4f696276c3ab995b6a7c5d26dd466a6e698af32d87",
+      "trace_sha256": "a1b787b1cd5ece8ed80298b9deb0ec7b11086e9603bae06c62b6894a76832810",
+      "wall_seconds": 0.0821,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857126,
+      "iterations": 1,
+      "primary_dps": 196458.78604527292,
+      "total_dps": 331281.95478500717,
+      "damage_by_target": {
+        "Fluffy_Pillow": 39488215.99509986,
+        "Dummy_Enemy_1": 27099456.916701116
+      },
+      "profile_sha256": "aed15dd9d653d193403fb0e9f2f7dffda46c517545f848531506b0479e059249",
+      "trace_sha256": "05e940ab35c503a9a681116e1c60aa4742816ccd5d83d06b0a423fe720db93e8",
+      "wall_seconds": 0.0968,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857127,
+      "iterations": 1,
+      "primary_dps": 203673.9331065862,
+      "total_dps": 333610.6631507348,
+      "damage_by_target": {
+        "Fluffy_Pillow": 40938460.554423824,
+        "Dummy_Enemy_1": 26117282.738892917
+      },
+      "profile_sha256": "d2eaef575cf0932ade485c8d1f2db445b2197eda92b66cc7bffca23c2be5aafb",
+      "trace_sha256": "bfcdfea8006a4ac58dca2ac54c7d2b9b8fe889db0529dc6c60397cfa2edb284d",
+      "wall_seconds": 0.091,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857128,
+      "iterations": 1,
+      "primary_dps": 199861.7560779254,
+      "total_dps": 335777.5229727942,
+      "damage_by_target": {
+        "Fluffy_Pillow": 40172212.971663006,
+        "Dummy_Enemy_1": 27319069.14591495
+      },
+      "profile_sha256": "0b9aea760d70cccb0d5942d799e5d497ef2d6d5d4fbdfbcac2e25bffe650ffcb",
+      "trace_sha256": "69578323bf264bcaa1f81e4844716ac7b7fd068049db722e432b362f418d781d",
+      "wall_seconds": 0.091,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857129,
+      "iterations": 1,
+      "primary_dps": 203583.04354375054,
+      "total_dps": 340441.49413182435,
+      "damage_by_target": {
+        "Dummy_Enemy_1": 27508548.56822896,
+        "Fluffy_Pillow": 40920191.752293855
+      },
+      "profile_sha256": "e33d8b67a4167774bc9c5384e39060cdfd74e561da8a0958b80ec85aa96fc50e",
+      "trace_sha256": "eb3316dd28eec83b7627f7244af361ba31635a8c1b37b9fc777d84c4cf606f61",
+      "wall_seconds": 0.0954,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857130,
+      "iterations": 1,
+      "primary_dps": 192552.11064487498,
+      "total_dps": 326550.5892574525,
+      "damage_by_target": {
+        "Fluffy_Pillow": 38702974.23961987,
+        "Dummy_Enemy_1": 26933694.20115889
+      },
+      "profile_sha256": "b0da9b18d2da8c6d5ccae69f4571fd4d5ed41c64926bc56e5cfe9d78979bd9d0",
+      "trace_sha256": "381edfaf774fb7ccf347c6f8957fc1696f5f174c383f5d56f933b240e48d771a",
+      "wall_seconds": 0.0918,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857131,
+      "iterations": 1,
+      "primary_dps": 201506.49401111001,
+      "total_dps": 330621.55260844884,
+      "damage_by_target": {
+        "Fluffy_Pillow": 40502805.29623311,
+        "Dummy_Enemy_1": 25952126.77809293
+      },
+      "profile_sha256": "707ef63ab744fe5687fc92b7d7a9a4546f8400757d0893c723857d9d05451b47",
+      "trace_sha256": "2a5aa9c55e0924636a589fddf2aa54b84dd196c1466ec14eb82322207782af0c",
+      "wall_seconds": 0.0726,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857132,
+      "iterations": 1,
+      "primary_dps": 199603.10786637745,
+      "total_dps": 337881.7508260167,
+      "damage_by_target": {
+        "Fluffy_Pillow": 40120224.68114187,
+        "Dummy_Enemy_1": 27794007.23488093
+      },
+      "profile_sha256": "ff32a6b4cfb864676cd6d5654fba633ca4020a5d441d6a282199b54abacd1a21",
+      "trace_sha256": "bc19b9d3304ca116a29149571de31fbc78ffdcfafc0ad846ef94f9271c85d48c",
+      "wall_seconds": 0.0774,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857133,
+      "iterations": 1,
+      "primary_dps": 190961.98519345673,
+      "total_dps": 315513.2740835523,
+      "damage_by_target": {
+        "Fluffy_Pillow": 38383359.0238848,
+        "Dummy_Enemy_1": 25034809.06692694
+      },
+      "profile_sha256": "e404998fb7be727eeb6623d4d3b89f5ebbcaea415b1cd0ed84c66b6a0d539420",
+      "trace_sha256": "28be9527b8387b50ee2107cadafd46582cb14ddfad88d43a3b5fc25706150a15",
+      "wall_seconds": 0.0796,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857134,
+      "iterations": 1,
+      "primary_dps": 182153.16970343795,
+      "total_dps": 303087.69597037724,
+      "damage_by_target": {
+        "Fluffy_Pillow": 36612787.11039103,
+        "Dummy_Enemy_1": 24307839.779691037
+      },
+      "profile_sha256": "2a8f2d14aec2f7571839cb00b0b400c5bc0bf18bc09836e8031cea6a1dbc97be",
+      "trace_sha256": "845e5b32ff71620cf39545601fdc73e8febc9ed7da0f4ae418ee733d3a19cfbe",
+      "wall_seconds": 0.0881,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857135,
+      "iterations": 1,
+      "primary_dps": 202101.4385486771,
+      "total_dps": 333335.6957307899,
+      "damage_by_target": {
+        "Fluffy_Pillow": 40622389.1482841,
+        "Dummy_Enemy_1": 26378085.693608988
+      },
+      "profile_sha256": "306ab6423608aba9eb020e281aeacfede44181ff7194fdd89cb2582a9da5078c",
+      "trace_sha256": "99ee6d770fffc876789479f7e701e4155d3549cc0040aa5d90be2cdfd3b7168f",
+      "wall_seconds": 0.0928,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857136,
+      "iterations": 1,
+      "primary_dps": 201827.28747476073,
+      "total_dps": 333929.9305875293,
+      "damage_by_target": {
+        "Dummy_Enemy_1": 26552631.26568095,
+        "Fluffy_Pillow": 40567284.78242691
+      },
+      "profile_sha256": "993ffe86ddc95c4deceed6abc9d9bfa16650bff64d39e65b2b92dd20204fff42",
+      "trace_sha256": "0f8a18b9ab7c64c1dfedd013fead004ea7acd46f824720ed5444f4044677ce2c",
+      "wall_seconds": 0.0894,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857137,
+      "iterations": 1,
+      "primary_dps": 179781.79695347763,
+      "total_dps": 301361.6323751546,
+      "damage_by_target": {
+        "Fluffy_Pillow": 36136141.187649004,
+        "Dummy_Enemy_1": 24437546.91977497
+      },
+      "profile_sha256": "f13f988f7717b63f44052b4cf643d4876cd2b6ce9c4c72a744b37236ed571b0a",
+      "trace_sha256": "a8c2c2618512a7375a3c8561cfb2a4bc06be13f176e507cfb21d56fc12bbf8ac",
+      "wall_seconds": 0.0748,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857138,
+      "iterations": 1,
+      "primary_dps": 192090.58990009906,
+      "total_dps": 313272.3997268755,
+      "damage_by_target": {
+        "Dummy_Enemy_1": 24357543.775222965,
+        "Fluffy_Pillow": 38610208.569919914
+      },
+      "profile_sha256": "defce86754693a2fa0ff33808a6d1a3b4f098e9a45d3d6bd7dafd84e2fe4ac29",
+      "trace_sha256": "246f984496c526e73c248a27e352759f69bbd1a9babae54b19ddffd4df235b88",
+      "wall_seconds": 0.0759,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857139,
+      "iterations": 1,
+      "primary_dps": 194879.69613423914,
+      "total_dps": 320482.3649813555,
+      "damage_by_target": {
+        "Fluffy_Pillow": 39170818.92298207,
+        "Dummy_Enemy_1": 25246136.438315995
+      },
+      "profile_sha256": "16801af287acd78655049caa1032a2515d3406cee28a8dffb287fd0cd5b82d8b",
+      "trace_sha256": "84b4a4ea12737aac55167c81d1348ca65ee2eb1c094b466b835306f3043953dd",
+      "wall_seconds": 0.0814,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857140,
+      "iterations": 1,
+      "primary_dps": 192297.3828394528,
+      "total_dps": 317807.03832388076,
+      "damage_by_target": {
+        "Fluffy_Pillow": 38651773.95073001,
+        "Dummy_Enemy_1": 25227440.752419006
+      },
+      "profile_sha256": "d2c9444c28c9b834ce01c031942a27a92158c72f8956891c1c2f3aa437fe75c1",
+      "trace_sha256": "abc2b0be50c8451cd0cf1f40cac1a15ad8ae42260ad2561459aed4f75c5d6918",
+      "wall_seconds": 0.0922,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857141,
+      "iterations": 1,
+      "primary_dps": 198582.06145420385,
+      "total_dps": 327350.35872898647,
+      "damage_by_target": {
+        "Fluffy_Pillow": 39914994.352294974,
+        "Dummy_Enemy_1": 25882427.752222996
+      },
+      "profile_sha256": "b3d0cca33a9903f39ab51ab831ecc4a2114529a26721e8826c5e1a6d9fd021aa",
+      "trace_sha256": "f748640bca623e5fae4caf944a512aebaad57504927935e6a861a37240d10eb4",
+      "wall_seconds": 0.0937,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857142,
+      "iterations": 1,
+      "primary_dps": 194816.2597923082,
+      "total_dps": 330915.052251592,
+      "damage_by_target": {
+        "Fluffy_Pillow": 39158068.21825395,
+        "Dummy_Enemy_1": 27355857.28434705
+      },
+      "profile_sha256": "30a17c0a4586d779c00b0666db29607e12132e02974427d0d3199174027bf970",
+      "trace_sha256": "594a81167501182f8eacef43049f52dbf54d86a407cb112274b9cbe4117cc355",
+      "wall_seconds": 0.0927,
+      "cpu_seconds": 0.06
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857143,
+      "iterations": 1,
+      "primary_dps": 190228.69254694012,
+      "total_dps": 321428.313740842,
+      "damage_by_target": {
+        "Fluffy_Pillow": 38235967.20193496,
+        "Dummy_Enemy_1": 26371123.859998025
+      },
+      "profile_sha256": "279983da9373310445b8b762a8313ad50103549e08a13ba6dc69c35b6786799d",
+      "trace_sha256": "a223bbb270a25329408abfc2890dc5f89e60e1b2d1c201abe05109d30549f19e",
+      "wall_seconds": 0.0778,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "mid",
+      "strategy": "community",
+      "seed": 857144,
+      "iterations": 1,
+      "primary_dps": 201107.14350678612,
+      "total_dps": 331505.6235270672,
+      "damage_by_target": {
+        "Fluffy_Pillow": 40422535.84486401,
+        "Dummy_Enemy_1": 26210094.484101944
+      },
+      "profile_sha256": "55be291d53716d7e99ceef9b9f9d5117b8964ccd55e937fd110efc429919e34c",
+      "trace_sha256": "1486017b61a35003b5c5aa746a1725a7862f8866bcd070b74626d7555b6f60d6",
+      "wall_seconds": 0.0723,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857113,
+      "iterations": 1,
+      "primary_dps": 248646.26996704977,
+      "total_dps": 395648.54594381875,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24864626.996704977,
+        "Fluffy_Pillow_1": 4514581.868556009,
+        "Fluffy_Pillow_2": 5193486.1224070145,
+        "Fluffy_Pillow_3": 4992159.606695012
+      },
+      "profile_sha256": "d5ea1fbd0c9e14d9a5d453dd9d8c4dac8f8456feba89d98340b0d2fed33a3736",
+      "trace_sha256": "999595d0e31d1af76a2657f4deb1b96e58490365ec3b98abeb4746b874c554ed",
+      "wall_seconds": 0.0628,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857114,
+      "iterations": 1,
+      "primary_dps": 258228.62449577954,
+      "total_dps": 424162.8933198552,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25822862.449577954,
+        "Fluffy_Pillow_1": 5709104.144646001,
+        "Fluffy_Pillow_2": 5506289.425460999,
+        "Fluffy_Pillow_3": 5378033.312331999
+      },
+      "profile_sha256": "8f2c150cb4800f3cc8aadd997ccc2ee028e6ed745369dc23fa274097abad9477",
+      "trace_sha256": "5f771d79b22234c0e3443d700efe77841ce4341db45b0cc2103fbfa624ce56af",
+      "wall_seconds": 0.0773,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857115,
+      "iterations": 1,
+      "primary_dps": 244352.1555991998,
+      "total_dps": 412715.8821586829,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24435215.55991998,
+        "Fluffy_Pillow_1": 5712820.547840005,
+        "Fluffy_Pillow_2": 5216614.560644002,
+        "Fluffy_Pillow_3": 5906937.547498005
+      },
+      "profile_sha256": "111ed103c6b58fc336c4567cc81822b8a86c7dbf27748a47b3ba922e8cfba422",
+      "trace_sha256": "17bc61b707756f26ab0aa1f7ae84545ee70fdc4cd80d34cf32af8e1c74262306",
+      "wall_seconds": 0.0741,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857116,
+      "iterations": 1,
+      "primary_dps": 245563.15185370966,
+      "total_dps": 427688.67832876876,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24556315.185370967,
+        "Fluffy_Pillow_1": 5915242.6870190045,
+        "Fluffy_Pillow_2": 6372238.188358004,
+        "Fluffy_Pillow_3": 5925071.772122003
+      },
+      "profile_sha256": "4b5715bba46b06391b30a55fd0df2d72fdec3e1594eeccf0cb3cb02ed5e7b3a3",
+      "trace_sha256": "9c30a716f09813c36a38df6e2d0c8e22e1e7066b1ac579bc00bed81ca70de4f5",
+      "wall_seconds": 0.0768,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857117,
+      "iterations": 1,
+      "primary_dps": 247426.84194071015,
+      "total_dps": 412184.3334902139,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24742684.194071013,
+        "Fluffy_Pillow_1": 5774116.647343002,
+        "Fluffy_Pillow_2": 5379716.757786999,
+        "Fluffy_Pillow_3": 5321915.749852001
+      },
+      "profile_sha256": "7b64ce665d76968da53fa90c4f06df08a6b18c11d94aafac495366e313d5c29d",
+      "trace_sha256": "fdb95c8f7d941632f1dbc33d408833cf46e8db7740ebd665fc120bab05efb779",
+      "wall_seconds": 0.0779,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857118,
+      "iterations": 1,
+      "primary_dps": 253799.51806622994,
+      "total_dps": 411744.14769499074,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25379951.806622993,
+        "Fluffy_Pillow_1": 5256850.393072995,
+        "Fluffy_Pillow_2": 5317582.229305995,
+        "Fluffy_Pillow_3": 5220030.340499997
+      },
+      "profile_sha256": "5a2e01ab7923f206c4cea4b5fa963ddc1941910eab738812c0de0ff594257674",
+      "trace_sha256": "09e2efa7552002666ebb4dcca5288e106fc412ba026ab9681bc70f03aca85369",
+      "wall_seconds": 0.0725,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857119,
+      "iterations": 1,
+      "primary_dps": 262491.1789897601,
+      "total_dps": 443496.92625234654,
+      "damage_by_target": {
+        "Fluffy_Pillow": 26249117.89897601,
+        "Fluffy_Pillow_1": 5979989.754072997,
+        "Fluffy_Pillow_2": 6013662.466780997,
+        "Fluffy_Pillow_3": 6106922.505373002
+      },
+      "profile_sha256": "911695e4a5ed26bc9b7d0846fac5a6e4721289dd2ff3b1496a1b7a33fc469494",
+      "trace_sha256": "c2ee6d1ab0f241a76ceec25c8a155dbefdc64a88d5ff1fcfd68398239e2dd00b",
+      "wall_seconds": 0.0627,
+      "cpu_seconds": 0.04
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857120,
+      "iterations": 1,
+      "primary_dps": 233296.88158446,
+      "total_dps": 387991.6973273922,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23329688.158446,
+        "Fluffy_Pillow_1": 5355723.358947999,
+        "Fluffy_Pillow_2": 5293701.276568999,
+        "Fluffy_Pillow_3": 4820056.938786002
+      },
+      "profile_sha256": "a64cd366e31528e394254f95416ded7bcdb50a77ee22d064516bf8cf340af896",
+      "trace_sha256": "9b18f374dd5eeaf37fd1e5fac85a09d52eb746e359a63536a2c63939ac2e1f75",
+      "wall_seconds": 0.0721,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857121,
+      "iterations": 1,
+      "primary_dps": 258092.49466352028,
+      "total_dps": 419011.22103454516,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25809249.466352027,
+        "Fluffy_Pillow_1": 5541810.463467004,
+        "Fluffy_Pillow_2": 5979675.818761006,
+        "Fluffy_Pillow_3": 4570386.354862006
+      },
+      "profile_sha256": "00a0ce216291b891933ca2175508bf5aa54ffd659f6f74a601833a4db178a692",
+      "trace_sha256": "6189c6edf6d6cb16de90be99c0b6dd1e3763786ca14778f1ca9f8e9b2e743add",
+      "wall_seconds": 0.0698,
+      "cpu_seconds": 0.04
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857122,
+      "iterations": 1,
+      "primary_dps": 267650.3651293006,
+      "total_dps": 444236.2609129206,
+      "damage_by_target": {
+        "Fluffy_Pillow": 26765036.51293006,
+        "Fluffy_Pillow_1": 5948219.262066994,
+        "Fluffy_Pillow_2": 5953614.506985991,
+        "Fluffy_Pillow_3": 5756755.809358994
+      },
+      "profile_sha256": "9db62b6f2c5ce1e54c7c775daf7c2407a86779d21961b54b49334c352a8c85f0",
+      "trace_sha256": "80dc0f35e529ea214953c402cd4c1c5c334ace23f5eeececcdf22da5b023d374",
+      "wall_seconds": 0.0693,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857123,
+      "iterations": 1,
+      "primary_dps": 245659.44411393002,
+      "total_dps": 406334.0076975135,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24565944.411393,
+        "Fluffy_Pillow_1": 5585576.261054002,
+        "Fluffy_Pillow_2": 5580672.263268002,
+        "Fluffy_Pillow_3": 4901207.834072004
+      },
+      "profile_sha256": "7f9fd691e1633641ccf1088f55fbf562af98b4128c883fdd0f882f2b4715a719",
+      "trace_sha256": "4864debdf2abd06d4cd7c874637fd50af924a57aef8dd10f3acb967952bdd877",
+      "wall_seconds": 0.0768,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857124,
+      "iterations": 1,
+      "primary_dps": 255719.49719567978,
+      "total_dps": 436153.2535009485,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25571949.719567977,
+        "Fluffy_Pillow_1": 6041738.692025994,
+        "Fluffy_Pillow_2": 6051332.360426995,
+        "Fluffy_Pillow_3": 5950304.578131995
+      },
+      "profile_sha256": "e153abeda61bdaf3f2011c060fc4273a886efeaa7fb586854d7a9a42bb224bf8",
+      "trace_sha256": "3c73a19b68ec7938f6f1cb0812892dea464f3d9774a01c68fd1c23fba227ff09",
+      "wall_seconds": 0.0803,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857125,
+      "iterations": 1,
+      "primary_dps": 251157.22619301005,
+      "total_dps": 419187.80497423204,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25115722.619301006,
+        "Fluffy_Pillow_1": 5631927.25315701,
+        "Fluffy_Pillow_2": 5656300.180360013,
+        "Fluffy_Pillow_3": 5514830.4446000075
+      },
+      "profile_sha256": "7a8a02b43fc62d4641be5361fc5f6d8a3740c04b58ec03ec3803a61e6cd9bb78",
+      "trace_sha256": "2ca58624cba97dfd90cb23df3c85b32d4f96270cca0ad457cbd57f70f07df7ab",
+      "wall_seconds": 0.0738,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857126,
+      "iterations": 1,
+      "primary_dps": 267022.13347624015,
+      "total_dps": 448197.36043735227,
+      "damage_by_target": {
+        "Fluffy_Pillow": 26702213.347624015,
+        "Fluffy_Pillow_1": 6448714.292470012,
+        "Fluffy_Pillow_2": 5991064.831355011,
+        "Fluffy_Pillow_3": 5677743.57232601
+      },
+      "profile_sha256": "021881cd7dab407584375557187d27f3d0ab554a593f54d8ea16823316dd7467",
+      "trace_sha256": "894b59feb634dcda4ff57fb8e05d06e8361bc603f87b2bdb4e778c7c25471163",
+      "wall_seconds": 0.0668,
+      "cpu_seconds": 0.04
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857127,
+      "iterations": 1,
+      "primary_dps": 260122.74582273065,
+      "total_dps": 426540.081884393,
+      "damage_by_target": {
+        "Fluffy_Pillow": 26012274.582273066,
+        "Fluffy_Pillow_1": 5594114.9266939955,
+        "Fluffy_Pillow_2": 5618939.054106997,
+        "Fluffy_Pillow_3": 5428679.625371996
+      },
+      "profile_sha256": "e9b46f994e11823c553dec9b0767273a7b4d206b1bc5941c1afb823bccc7c673",
+      "trace_sha256": "d0ffc18ab9785ede940494f949f7381a1b0e570b2dac445e831872a08bd1e666",
+      "wall_seconds": 0.0756,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857128,
+      "iterations": 1,
+      "primary_dps": 229865.28990135982,
+      "total_dps": 368203.5731555014,
+      "damage_by_target": {
+        "Fluffy_Pillow": 22986528.990135983,
+        "Fluffy_Pillow_1": 4360807.499044001,
+        "Fluffy_Pillow_2": 4811875.450571004,
+        "Fluffy_Pillow_3": 4661145.375810006
+      },
+      "profile_sha256": "1e99e835cf0afff6b5b2e43f788fc5a7b08e034dd437463f86021d764bde0a41",
+      "trace_sha256": "b6df3c4b72d1fea5da65580839f650c4b767e5041983606e460fc5f404e79126",
+      "wall_seconds": 0.0719,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857129,
+      "iterations": 1,
+      "primary_dps": 237431.44726244,
+      "total_dps": 400396.8357355749,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23743144.726244,
+        "Fluffy_Pillow_1": 5852390.343608003,
+        "Fluffy_Pillow_2": 5193374.323975003,
+        "Fluffy_Pillow_3": 5250774.179714005
+      },
+      "profile_sha256": "2ebf5927092c58c71ae4a90fff6678d223616afa543627d8824cba31e5845ff4",
+      "trace_sha256": "110ae7d5c4d46500447bd1a81f9fbf55078d637141f2c1abbaf4c4889f5ce948",
+      "wall_seconds": 0.0803,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857130,
+      "iterations": 1,
+      "primary_dps": 243216.6065831803,
+      "total_dps": 408180.3513576144,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24321660.65831803,
+        "Fluffy_Pillow_1": 5344135.192308999,
+        "Fluffy_Pillow_2": 5342611.284779002,
+        "Fluffy_Pillow_3": 5809628.000352002
+      },
+      "profile_sha256": "7a5a8e56bd861aed727ab037c01cbd053f9205c012621fc298edaccbc47bca91",
+      "trace_sha256": "3733b31045e25615da6e404478a62be962e7d9c54df97d991e3744e36001b02e",
+      "wall_seconds": 0.0835,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857131,
+      "iterations": 1,
+      "primary_dps": 253770.8090424393,
+      "total_dps": 412235.5934625021,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25377080.90424393,
+        "Fluffy_Pillow_1": 5555724.957093998,
+        "Fluffy_Pillow_2": 5394141.466282001,
+        "Fluffy_Pillow_3": 4896612.018646001
+      },
+      "profile_sha256": "7064d86a6f561e79c224b7ec3d70dd3fc5255fa737fd36b14d90f1d5477b682a",
+      "trace_sha256": "724aa94e78ba4633dd89e95d5059f82ff7753c1409b60571a37f77fe4806995b",
+      "wall_seconds": 0.0819,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857132,
+      "iterations": 1,
+      "primary_dps": 276013.5409254996,
+      "total_dps": 455288.5869403343,
+      "damage_by_target": {
+        "Fluffy_Pillow": 27601354.092549957,
+        "Fluffy_Pillow_1": 6265501.385282006,
+        "Fluffy_Pillow_2": 5890489.443650004,
+        "Fluffy_Pillow_3": 5771513.772619001
+      },
+      "profile_sha256": "00f922b6b737099bfcf9dd629af9c920e3c33d72fcbdef8717b1047b45e4c010",
+      "trace_sha256": "3cadf4df72b57e234fc7b35e326e8289ed4d64869eaa54b4a29acdf2ed2f417e",
+      "wall_seconds": 0.0718,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857133,
+      "iterations": 1,
+      "primary_dps": 232514.42547488984,
+      "total_dps": 399799.267506817,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23251442.547488984,
+        "Fluffy_Pillow_1": 5468695.061140001,
+        "Fluffy_Pillow_2": 5215538.042835,
+        "Fluffy_Pillow_3": 6044251.099192007
+      },
+      "profile_sha256": "739eb727d12e3395ecc2c6a607986e429d89c9d5af28f484c45824469a6b6065",
+      "trace_sha256": "14764fe4d6e4a3bd5c3c297c49c7fd037e9b295d2562cb8ff7fcca9f3af2a8ea",
+      "wall_seconds": 0.0719,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857134,
+      "iterations": 1,
+      "primary_dps": 259647.2065750394,
+      "total_dps": 441949.9018676335,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25964720.65750394,
+        "Fluffy_Pillow_1": 6096008.216420002,
+        "Fluffy_Pillow_2": 6007964.876592002,
+        "Fluffy_Pillow_3": 6126296.436294002
+      },
+      "profile_sha256": "a9c72f8398f4f37251891dae6acc9e3d078bd3ff531fcbf054a63c8ed57b85e1",
+      "trace_sha256": "2778792a367f90419bd35acf7edd11a9a97e768b9a17040f255cfe0480d4e6d1",
+      "wall_seconds": 0.0706,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857135,
+      "iterations": 1,
+      "primary_dps": 258242.39976890958,
+      "total_dps": 430450.11138722027,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25824239.97689096,
+        "Fluffy_Pillow_1": 5646169.977768,
+        "Fluffy_Pillow_2": 5923469.652411999,
+        "Fluffy_Pillow_3": 5651131.531696
+      },
+      "profile_sha256": "4c3437d4dd4eed38372ebe7f34f525f894f060454e98836501cef1992228819f",
+      "trace_sha256": "3176e2acf8f37f3457457935c67721b4a3adb4d4426a12514246f4a28ae6ceaf",
+      "wall_seconds": 0.0798,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857136,
+      "iterations": 1,
+      "primary_dps": 242416.13557945006,
+      "total_dps": 403584.6287189253,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24241613.557945006,
+        "Fluffy_Pillow_1": 5302369.73553901,
+        "Fluffy_Pillow_2": 5562816.587866008,
+        "Fluffy_Pillow_3": 5251662.99051401
+      },
+      "profile_sha256": "5dcc561931785406797b2ccad88e09da0f4ff3fcad12ddce5d5f938987b57340",
+      "trace_sha256": "574bd8551fe6e9da4fab679d4b2a77b13df2b2ea4eba2603a46d0fa762b47dfe",
+      "wall_seconds": 0.0742,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857137,
+      "iterations": 1,
+      "primary_dps": 224282.50133916008,
+      "total_dps": 386663.8798634246,
+      "damage_by_target": {
+        "Fluffy_Pillow": 22428250.13391601,
+        "Fluffy_Pillow_1": 5645881.382682004,
+        "Fluffy_Pillow_2": 5458996.459877005,
+        "Fluffy_Pillow_3": 5133260.009928002
+      },
+      "profile_sha256": "5a0e0ab99735d020f6c355539d0560e3ebd9b70adb3422fb07a46d8bee0c94c6",
+      "trace_sha256": "965236ce5dd10cf43673255867e25a3e30e689bc1a49fbe64a1eb87d14e6c7b7",
+      "wall_seconds": 0.0722,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857138,
+      "iterations": 1,
+      "primary_dps": 245466.1377277702,
+      "total_dps": 404505.0430725786,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24546613.77277702,
+        "Fluffy_Pillow_1": 5307449.497799008,
+        "Fluffy_Pillow_2": 4878983.206594008,
+        "Fluffy_Pillow_3": 5717457.830130011
+      },
+      "profile_sha256": "8895a6fb30002f054e6ff452b08de9f2efe9cefb9a87ac8b43edfe360d2e57c2",
+      "trace_sha256": "0cae9a7034807e9088afc9eadc314c72581d1eac0cf3ac6cba9609cf82666cf2",
+      "wall_seconds": 0.0692,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857139,
+      "iterations": 1,
+      "primary_dps": 239384.7438611895,
+      "total_dps": 396864.7023026119,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23938474.38611895,
+        "Fluffy_Pillow_1": 5196313.205990999,
+        "Fluffy_Pillow_2": 5073672.269537999,
+        "Fluffy_Pillow_3": 5478010.368634997
+      },
+      "profile_sha256": "ae9ae73e1b7d270f02abd193366046a42a55eb361e5dfd99907c01eb025444cd",
+      "trace_sha256": "374f1044271e5184180813977ba3fff9aab7c5b20902fe6bcc0319ea5d5604ca",
+      "wall_seconds": 0.0712,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857140,
+      "iterations": 1,
+      "primary_dps": 253689.57420847935,
+      "total_dps": 422718.9783404222,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25368957.420847934,
+        "Fluffy_Pillow_1": 5522004.294565005,
+        "Fluffy_Pillow_2": 5628247.854638007,
+        "Fluffy_Pillow_3": 5752688.264006007
+      },
+      "profile_sha256": "00fe1d380363c64bfb937902fab0501c7027fb88f6cfb96d818e13bae5920616",
+      "trace_sha256": "e3a62e37807dafd2fe3ccb8f2c30819aa9142134a8bafc562bc5e9910c071d95",
+      "wall_seconds": 0.0703,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857141,
+      "iterations": 1,
+      "primary_dps": 254230.87327420016,
+      "total_dps": 412947.3950372325,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25423087.327420015,
+        "Fluffy_Pillow_1": 5683277.760683001,
+        "Fluffy_Pillow_2": 5132509.666068001,
+        "Fluffy_Pillow_3": 5055864.749578004
+      },
+      "profile_sha256": "ea66d5d2a99c8579b87581af8d3c247dcda6a07290d12d7833f353bb5b753f61",
+      "trace_sha256": "16590f0c8d693dcccd72f130ee1164b60342639ee5943bbe3265cb3034eedf76",
+      "wall_seconds": 0.0751,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857142,
+      "iterations": 1,
+      "primary_dps": 259897.29056859945,
+      "total_dps": 428180.67757353216,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25989729.056859944,
+        "Fluffy_Pillow_1": 5476301.266823003,
+        "Fluffy_Pillow_2": 5723705.881811002,
+        "Fluffy_Pillow_3": 5628331.551873003
+      },
+      "profile_sha256": "48c5816f2d56e63b88da5dc5c423cd26d8901ee3ad5c8ab3f830d618e5a69b06",
+      "trace_sha256": "e1ac9c28e6f99013d263e0621347ceb49d0d18ec309f873575e7da65af616397",
+      "wall_seconds": 0.0786,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857143,
+      "iterations": 1,
+      "primary_dps": 245241.06423643033,
+      "total_dps": 434573.05904117494,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24524106.423643034,
+        "Fluffy_Pillow_1": 6206525.563513994,
+        "Fluffy_Pillow_2": 6434547.4301040005,
+        "Fluffy_Pillow_3": 6292126.486883995
+      },
+      "profile_sha256": "1d1f21b08df7ebfa6f16149856bc6737d6db65e300a7323615bde3a9320a4c40",
+      "trace_sha256": "3c8f3064c46ba239bc54e96f4bd7cc247fe24d5afa0908e5be15b84f4d4f1add",
+      "wall_seconds": 0.0746,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "independent",
+      "seed": 857144,
+      "iterations": 1,
+      "primary_dps": 253283.62020995017,
+      "total_dps": 422970.3524516137,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25328362.020995017,
+        "Fluffy_Pillow_1": 5561547.576962003,
+        "Fluffy_Pillow_2": 6204523.347361005,
+        "Fluffy_Pillow_3": 5202602.299828002
+      },
+      "profile_sha256": "b270624e08c2c29a8fa00fbe61a817403078707351ec664832c8fd7bd30c2c9c",
+      "trace_sha256": "20b9f300918f42ea5347d8ffeef46dae3b963943ba323b42e5aba73080cc37f4",
+      "wall_seconds": 0.0681,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857113,
+      "iterations": 1,
+      "primary_dps": 231202.6591812198,
+      "total_dps": 397998.1595080397,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23120265.91812198,
+        "Fluffy_Pillow_1": 5432118.619423001,
+        "Fluffy_Pillow_2": 5372346.200721999,
+        "Fluffy_Pillow_3": 5875085.212555004
+      },
+      "profile_sha256": "acde572ef6e575d7cd6ac8a7de0047b8f7409f50b2818a543d434d7392db2c05",
+      "trace_sha256": "4825acac26ab19c578e06f4ac91c94afaec7e1f9884c4438dcba5ed8bc5ba23f",
+      "wall_seconds": 0.0664,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857114,
+      "iterations": 1,
+      "primary_dps": 256801.69296509997,
+      "total_dps": 442014.0896498591,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25680169.296509996,
+        "Fluffy_Pillow_1": 6269280.362214002,
+        "Fluffy_Pillow_2": 6260560.274335,
+        "Fluffy_Pillow_3": 5991399.031933003
+      },
+      "profile_sha256": "9ab5fde347d7c8ed1d06161bf0366cbc913dcf32b71a6d48f7cec73e7418e5f0",
+      "trace_sha256": "35998bdf7cb9541b55940d9424c41aa991beb4000d5c107df60f87a4b58a9f16",
+      "wall_seconds": 0.0678,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857115,
+      "iterations": 1,
+      "primary_dps": 251839.2785207102,
+      "total_dps": 423885.7474281719,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25183927.85207102,
+        "Fluffy_Pillow_1": 5581006.276809,
+        "Fluffy_Pillow_2": 5315887.850133002,
+        "Fluffy_Pillow_3": 6307752.763787999
+      },
+      "profile_sha256": "47de029f3277ca04e5611422168cc76289225963fb6292417f81d33ec1a63d40",
+      "trace_sha256": "f8d26c0682f6c43a372a81209901c8445cbcf77b8af0c0c330fccc6aa27e7876",
+      "wall_seconds": 0.0777,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857116,
+      "iterations": 1,
+      "primary_dps": 217330.7661715097,
+      "total_dps": 385532.5610023306,
+      "damage_by_target": {
+        "Fluffy_Pillow": 21733076.61715097,
+        "Fluffy_Pillow_1": 5429319.485244002,
+        "Fluffy_Pillow_2": 5114191.704343002,
+        "Fluffy_Pillow_3": 6276668.293465005
+      },
+      "profile_sha256": "1e0ffc534314adc6ee0e77ce0eca7c483f040ed18a264248f472c0996edc9a80",
+      "trace_sha256": "ae703451b45eb2b08a70b2b6240929c0b800095926c498ce3231449d0e6cbc5d",
+      "wall_seconds": 0.0786,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857117,
+      "iterations": 1,
+      "primary_dps": 239003.8534478298,
+      "total_dps": 426871.7407772439,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23900385.344782982,
+        "Fluffy_Pillow_1": 6308019.903498996,
+        "Fluffy_Pillow_2": 6110372.954004001,
+        "Fluffy_Pillow_3": 6368395.875489999
+      },
+      "profile_sha256": "a38685cc4555ab39792b49fed2907d21d734d9769a35a69a4eabb03712c950af",
+      "trace_sha256": "405b94b986440ff94e9cd25b128136482b93ebea3f994a6a99c86ee349f27a07",
+      "wall_seconds": 0.08,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857118,
+      "iterations": 1,
+      "primary_dps": 238528.0238757897,
+      "total_dps": 402240.7701080409,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23852802.387578968,
+        "Fluffy_Pillow_1": 5626471.13407201,
+        "Fluffy_Pillow_2": 5259483.595947009,
+        "Fluffy_Pillow_3": 5485319.893214007
+      },
+      "profile_sha256": "7e640ad47de7158a359b08527b5d5ba6478527d62112e9af0fd131c329a50dd5",
+      "trace_sha256": "e01b90ea2f8dc518ff62c137b0e5e95527f578849fb9d476eb19e995a7b29650",
+      "wall_seconds": 0.0685,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857119,
+      "iterations": 1,
+      "primary_dps": 248390.59814150975,
+      "total_dps": 419729.3322337007,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24839059.814150974,
+        "Fluffy_Pillow_1": 5475348.353078004,
+        "Fluffy_Pillow_2": 5601896.972614003,
+        "Fluffy_Pillow_3": 6056628.083544009
+      },
+      "profile_sha256": "9dced58d729bcae1ccfeaa179d35cfd6cfe80af522fcd62949388d4d9888c711",
+      "trace_sha256": "300b8ea815b15059fdd1f83c1cf652addb061f98f0e8f9fdbfd7d58c43d7a22e",
+      "wall_seconds": 0.074,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857120,
+      "iterations": 1,
+      "primary_dps": 229518.29056790023,
+      "total_dps": 398004.3507163794,
+      "damage_by_target": {
+        "Fluffy_Pillow": 22951829.056790024,
+        "Fluffy_Pillow_1": 5535066.2890160065,
+        "Fluffy_Pillow_2": 5443857.309510005,
+        "Fluffy_Pillow_3": 5869682.416318006
+      },
+      "profile_sha256": "df7f3401995c444d9788eca624eba3781d3d1a6b02e0f7cfbdf59616cf90fdcc",
+      "trace_sha256": "3b18f15ced62b1aec15b9692f7bddfc9c0ccf3fb61d8d5ff7786b74cea3ead9e",
+      "wall_seconds": 0.0676,
+      "cpu_seconds": 0.04
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857121,
+      "iterations": 1,
+      "primary_dps": 253430.17562195036,
+      "total_dps": 452724.14287291793,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25343017.562195037,
+        "Fluffy_Pillow_1": 6558509.375413001,
+        "Fluffy_Pillow_2": 6159557.393252001,
+        "Fluffy_Pillow_3": 7211329.956439003
+      },
+      "profile_sha256": "a54edffc1ac4a961a6f93da5bcc1b9a9b7f4063cad822618b73d3baccc291aad",
+      "trace_sha256": "a23a67737f092e6f660196460dc6853a5ce523136f68a181399eb426756d261c",
+      "wall_seconds": 0.0666,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857122,
+      "iterations": 1,
+      "primary_dps": 244651.10287857996,
+      "total_dps": 415100.0588930516,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24465110.287857994,
+        "Fluffy_Pillow_1": 5332231.322595002,
+        "Fluffy_Pillow_2": 5674389.799967003,
+        "Fluffy_Pillow_3": 6038274.478890004
+      },
+      "profile_sha256": "7ad8b4b233c1860c2b8b9b661b8a9effa54d4205ebc3227e6779a3f9c1321f63",
+      "trace_sha256": "d3d2ff353ea7df194a75b18775cffd31499c5ac582b501746c2e4ce6ffff71a9",
+      "wall_seconds": 0.0687,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857123,
+      "iterations": 1,
+      "primary_dps": 246491.8104195999,
+      "total_dps": 422599.2335811119,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24649181.04195999,
+        "Fluffy_Pillow_1": 5593693.368940003,
+        "Fluffy_Pillow_2": 5669497.0064910045,
+        "Fluffy_Pillow_3": 6347551.940735005
+      },
+      "profile_sha256": "fb2f19ff6d0718deb1ae1e6d28f54bcf077f6374b1bff5b974b8789f002eb0a3",
+      "trace_sha256": "6cedd56aeae9d9ad3a1ad8aa1fd42ee222c9ed38aff2bc43e5f5ddc928c2e615",
+      "wall_seconds": 0.0746,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857124,
+      "iterations": 1,
+      "primary_dps": 233930.76458287975,
+      "total_dps": 388257.16464871744,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23393076.458287977,
+        "Fluffy_Pillow_1": 5071332.212064997,
+        "Fluffy_Pillow_2": 4644831.587548,
+        "Fluffy_Pillow_3": 5716476.207012
+      },
+      "profile_sha256": "2b708522aa3480e0fc1e2a3e3ca6e9d37095de100eda7f80791dd40be0447bd2",
+      "trace_sha256": "0f364a0633f396845da476bcda9717c5335adfaa1ce78a3890a81177c7bec9d3",
+      "wall_seconds": 0.0782,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857125,
+      "iterations": 1,
+      "primary_dps": 268370.44270896056,
+      "total_dps": 469713.4939883925,
+      "damage_by_target": {
+        "Fluffy_Pillow": 26837044.270896055,
+        "Fluffy_Pillow_1": 6386710.6567169875,
+        "Fluffy_Pillow_2": 6560116.911290985,
+        "Fluffy_Pillow_3": 7187477.559961985
+      },
+      "profile_sha256": "60f2a54f7f4cf56afc5dee1e66bf26c06b0aa92cb989edeaaf0a1bc41615cffd",
+      "trace_sha256": "e0a365bedf80ca2365e589d08795e5005047959df800b6af4739d8e728ab93d0",
+      "wall_seconds": 0.0727,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857126,
+      "iterations": 1,
+      "primary_dps": 265566.72123785986,
+      "total_dps": 451647.7094703924,
+      "damage_by_target": {
+        "Fluffy_Pillow": 26556672.123785987,
+        "Fluffy_Pillow_1": 6239729.712867006,
+        "Fluffy_Pillow_2": 6242676.406373006,
+        "Fluffy_Pillow_3": 6125692.704024006
+      },
+      "profile_sha256": "9699547c6ce11f1c89c8ec776a0de6d4c401bd181659e596889b98e0e4db0c80",
+      "trace_sha256": "4d01ad83e7abdd8feb83557e00a7b69a8f77f8ce474d913ba617114cdc56d81e",
+      "wall_seconds": 0.0688,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857127,
+      "iterations": 1,
+      "primary_dps": 250516.2350724898,
+      "total_dps": 423586.8278076311,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25051623.50724898,
+        "Fluffy_Pillow_1": 5447941.201847001,
+        "Fluffy_Pillow_2": 5505632.356726998,
+        "Fluffy_Pillow_3": 6353485.714921003
+      },
+      "profile_sha256": "9bd63a95634a9f1cde98ce00544664fe439a24464e370f4153517cd5170a93d1",
+      "trace_sha256": "3ed76809dd239a50d360e8f0a133543479b32343c6ac79de2290d6eba5d8aa9e",
+      "wall_seconds": 0.0692,
+      "cpu_seconds": 0.04
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857128,
+      "iterations": 1,
+      "primary_dps": 235550.4261806699,
+      "total_dps": 398826.09569090285,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23555042.61806699,
+        "Fluffy_Pillow_1": 5439984.247519002,
+        "Fluffy_Pillow_2": 5026483.209098001,
+        "Fluffy_Pillow_3": 5861099.494416007
+      },
+      "profile_sha256": "5cad3e3ee6a1f9f044b708aaa623c72741f9767ec75d2dbd7e8c8e9267bb51cf",
+      "trace_sha256": "a3bcd4d4888aa51b27ae6213a1b27913b9f49d346ad2fa49edb810d0c8255eef",
+      "wall_seconds": 0.0742,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857129,
+      "iterations": 1,
+      "primary_dps": 242108.88872271913,
+      "total_dps": 388634.4554871045,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24210888.872271914,
+        "Fluffy_Pillow_1": 4980024.753522005,
+        "Fluffy_Pillow_2": 4542939.639254002,
+        "Fluffy_Pillow_3": 5129592.283717006
+      },
+      "profile_sha256": "cf4fe01fe4482589f9dde6f65210fcb671a28eebe7c4addb854b2283dd023c14",
+      "trace_sha256": "f51729edcb9c138d90ea9abe822ea0f83241c9687b9067e4c28993a2a0054995",
+      "wall_seconds": 0.0703,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857130,
+      "iterations": 1,
+      "primary_dps": 239269.31675249,
+      "total_dps": 415320.75243101636,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23926931.675249,
+        "Fluffy_Pillow_1": 5891395.129025005,
+        "Fluffy_Pillow_2": 5376960.9971039975,
+        "Fluffy_Pillow_3": 6336787.441751003
+      },
+      "profile_sha256": "c58813fc411778595bc16c80acfe05d1a8c90bdcf6ad231a0cb3ae402005b2d1",
+      "trace_sha256": "4683884b1d12db9cb087bfaa75d6f36786dca73d4b18e2190f5cea7ac3ed0bb7",
+      "wall_seconds": 0.0781,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857131,
+      "iterations": 1,
+      "primary_dps": 233416.24261235044,
+      "total_dps": 422779.2740958335,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23341624.261235043,
+        "Fluffy_Pillow_1": 6452546.235131004,
+        "Fluffy_Pillow_2": 6651261.359592002,
+        "Fluffy_Pillow_3": 5832495.553642003
+      },
+      "profile_sha256": "aa7712806c71e656413467c793cdd13bbb984643195de3faaa8bb144fc0234b7",
+      "trace_sha256": "22c1db060d58270f37dc9ddd1f75cf932a258405a68a4072e3189371febbcaf5",
+      "wall_seconds": 0.0758,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857132,
+      "iterations": 1,
+      "primary_dps": 253304.6366809399,
+      "total_dps": 416433.19832648366,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25330463.66809399,
+        "Fluffy_Pillow_1": 5466330.437316002,
+        "Fluffy_Pillow_2": 4926990.844498003,
+        "Fluffy_Pillow_3": 5919534.882738
+      },
+      "profile_sha256": "e8dc824d42d4747803c3a6b5eac904bb5f03758b1707a7fddcc12eea22aed47d",
+      "trace_sha256": "4b9203ed5eb7cf2cce588bf54593bde6ddab1e338ab8334fedcb5b98f1c8317b",
+      "wall_seconds": 0.0757,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857133,
+      "iterations": 1,
+      "primary_dps": 244531.84120923962,
+      "total_dps": 419076.3873445551,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24453184.120923962,
+        "Fluffy_Pillow_1": 5251316.790721998,
+        "Fluffy_Pillow_2": 5983681.874595998,
+        "Fluffy_Pillow_3": 6219455.948201996
+      },
+      "profile_sha256": "124f597a1fc007c443e45e5d326dea05a04777eb8d4009488d4a7198dcba1529",
+      "trace_sha256": "79f80590b7f515f38825bcfc42c7cb185a5c7fe774a96afaeb457fce0ce7548e",
+      "wall_seconds": 0.0707,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857134,
+      "iterations": 1,
+      "primary_dps": 248859.7163180903,
+      "total_dps": 414150.28985980334,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24885971.63180903,
+        "Fluffy_Pillow_1": 5387624.390769003,
+        "Fluffy_Pillow_2": 5268376.4589150045,
+        "Fluffy_Pillow_3": 5873056.504447002
+      },
+      "profile_sha256": "2ea2e0acad1f226e6fe77c103d56620c28fdacd3cd182e202fcb8d141d3e9a67",
+      "trace_sha256": "47259572010cecf34cde11823eebe74f976423ab0e31a8803f3cd4ebbac7ceb0",
+      "wall_seconds": 0.075,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857135,
+      "iterations": 1,
+      "primary_dps": 236012.6268005,
+      "total_dps": 426868.9827153595,
+      "damage_by_target": {
+        "Fluffy_Pillow": 23601262.68005,
+        "Fluffy_Pillow_1": 6356014.806148008,
+        "Fluffy_Pillow_2": 6126384.923341006,
+        "Fluffy_Pillow_3": 6603235.861980005
+      },
+      "profile_sha256": "7584988d47d71d9fcc9ff6d5d0e666a39832035de2bec6034a580b53a676ca41",
+      "trace_sha256": "a45004fc6313f2a4f7cfc4c191abb5939d6141827ad2610b081c2352299fa8d3",
+      "wall_seconds": 0.0808,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857136,
+      "iterations": 1,
+      "primary_dps": 250656.3299923403,
+      "total_dps": 421855.45512415445,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25065632.99923403,
+        "Fluffy_Pillow_1": 5704604.759921999,
+        "Fluffy_Pillow_2": 5704655.428763006,
+        "Fluffy_Pillow_3": 5710652.324513004
+      },
+      "profile_sha256": "a7d6f24820ed1a03b26d434ae36abbb3cfa87bf1306375bb53fd2cdd05ec097c",
+      "trace_sha256": "cfdf16b9ea5a2d3552362397a95a5b92241025b9a9b8a74f8fb88df7396690a2",
+      "wall_seconds": 0.0894,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857137,
+      "iterations": 1,
+      "primary_dps": 228705.29298945033,
+      "total_dps": 412259.40197817946,
+      "damage_by_target": {
+        "Fluffy_Pillow": 22870529.298945032,
+        "Fluffy_Pillow_1": 5875081.647972001,
+        "Fluffy_Pillow_2": 5667568.974825,
+        "Fluffy_Pillow_3": 6812760.276062997
+      },
+      "profile_sha256": "c2a65919fc92ea230b7bd1862617505a4b10f6e29963f27ea6a2184e01625ad2",
+      "trace_sha256": "62b767f6311f02a33f610818041c6e93da647d6be8076cb4c2d7e447dd45406c",
+      "wall_seconds": 0.0884,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857138,
+      "iterations": 1,
+      "primary_dps": 241856.79442103967,
+      "total_dps": 398304.87919584924,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24185679.442103967,
+        "Fluffy_Pillow_1": 5254881.202943998,
+        "Fluffy_Pillow_2": 5102958.394239003,
+        "Fluffy_Pillow_3": 5286968.880321002
+      },
+      "profile_sha256": "5f0e95156f75a566e705f2dcbe4635dfdfa87db9996c078e9d43c241de6d51b1",
+      "trace_sha256": "636d496a1ed68a127eb5fa8dff388083ca1e47b5c0bd773da9221ab1e585d394",
+      "wall_seconds": 0.0843,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857139,
+      "iterations": 1,
+      "primary_dps": 245138.19770807988,
+      "total_dps": 424348.9124087663,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24513819.77080799,
+        "Fluffy_Pillow_1": 5456967.871846002,
+        "Fluffy_Pillow_2": 5756987.3074159995,
+        "Fluffy_Pillow_3": 6707116.290830995
+      },
+      "profile_sha256": "ecacb037503d0f824f02b1ad93969d8758a44b53db673675f63e80cd02fa84f3",
+      "trace_sha256": "e45035f5ff7d0e2130f04b47068d01226db67f018e6fa297fb1851a9911c517b",
+      "wall_seconds": 0.0698,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857140,
+      "iterations": 1,
+      "primary_dps": 247673.2428975593,
+      "total_dps": 437801.3879836207,
+      "damage_by_target": {
+        "Fluffy_Pillow": 24767324.28975593,
+        "Fluffy_Pillow_1": 6176613.129285009,
+        "Fluffy_Pillow_2": 6316658.942132005,
+        "Fluffy_Pillow_3": 6519542.437225
+      },
+      "profile_sha256": "2cb011e0ddff943ffd0c6cd5b85d1de334aa9744f482b8f17eb95e58b1fe6593",
+      "trace_sha256": "eccee513700608f71f9f704cc02c49d1204ad2891d30bc838ea66f323cd6a9c3",
+      "wall_seconds": 0.0672,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857141,
+      "iterations": 1,
+      "primary_dps": 259007.97317188018,
+      "total_dps": 455409.7981959499,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25900797.317188017,
+        "Fluffy_Pillow_1": 6491582.919227004,
+        "Fluffy_Pillow_2": 6352175.896087,
+        "Fluffy_Pillow_3": 6796423.687071005
+      },
+      "profile_sha256": "85fd508a2e62c42c5e071c8ce8be539164bac4c045690b5bd3689a88baa8bcb3",
+      "trace_sha256": "0fb400c0bb6f3376f85acf9be79b50ac51a4d99b37f50586e8792fd8cef3d25e",
+      "wall_seconds": 0.0713,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857142,
+      "iterations": 1,
+      "primary_dps": 257310.05942674988,
+      "total_dps": 433779.64284574444,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25731005.942674987,
+        "Fluffy_Pillow_1": 6043158.483239998,
+        "Fluffy_Pillow_2": 5560162.147808998,
+        "Fluffy_Pillow_3": 6043637.710865999
+      },
+      "profile_sha256": "6c08c617b694ba7b2e82fe5aa78222837cbddd49877b1758d34878c8e12f5a1f",
+      "trace_sha256": "dbb560ac6c543a0f67c49a0319d551cf6727d2b6a113817637e16d5a9d6b3643",
+      "wall_seconds": 0.0778,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857143,
+      "iterations": 1,
+      "primary_dps": 252687.43151541988,
+      "total_dps": 425128.8892734097,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25268743.15154199,
+        "Fluffy_Pillow_1": 5553793.971500999,
+        "Fluffy_Pillow_2": 5716740.660185,
+        "Fluffy_Pillow_3": 5973611.144136999
+      },
+      "profile_sha256": "253c67f70a0d250020cc2775a97f2c84f006282f87bfa6b686159ae771811949",
+      "trace_sha256": "5cc462c3fbe282c8f85ff73eabb5c58faf14fac363543370eaec3cec836afed1",
+      "wall_seconds": 0.0774,
+      "cpu_seconds": 0.05
+    },
+    {
+      "scene": "waves_smoke",
+      "strategy": "community",
+      "seed": 857144,
+      "iterations": 1,
+      "primary_dps": 253212.4970735199,
+      "total_dps": 422933.9884831947,
+      "damage_by_target": {
+        "Fluffy_Pillow": 25321249.70735199,
+        "Fluffy_Pillow_1": 5646681.972030009,
+        "Fluffy_Pillow_2": 5392135.901680004,
+        "Fluffy_Pillow_3": 5933331.267225009
+      },
+      "profile_sha256": "7b96b141eb7e922ad3f5a26d5ba51cc8c5f98c32d199ac80a347eb82c56676f6",
+      "trace_sha256": "11c81bc8ea7fbf338eda9162f00c9c0f1d50851ffd740965ea5867a1d74b9142",
+      "wall_seconds": 0.0747,
+      "cpu_seconds": 0.05
+    }
+  ]
+}

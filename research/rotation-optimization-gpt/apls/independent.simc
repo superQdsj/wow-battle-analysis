@@ -1,0 +1,44 @@
+# Standalone Trickster Subtlety rotation. Load after the shared character profile.
+# Preparation and auto-attacks [mechanic_derivation].
+actions.precombat=apply_poison
+actions.precombat+=/snapshot_stats
+actions.precombat+=/stealth
+actions=auto_attack
+actions+=/variable,name=spend,value=combo_points>=cp_max_spend
+actions+=/variable,name=last_point,value=combo_points>=cp_max_spend-1
+actions+=/variable,name=room,value=combo_points.deficit
+actions+=/variable,name=art,value=buff.ancient_arts.up
+actions+=/variable,name=dance,value=buff.shadow_dance.up
+actions+=/variable,name=blades,value=buff.shadow_blades.up
+actions+=/variable,name=secret,value=cooldown.secret_technique.remains
+actions+=/variable,name=multi,value=active_enemies>=3
+actions+=/variable,name=stealth,value=buff.stealth.up|buff.vanish.up|buff.shadowmeld.up
+# Launch and finite charge budget [wcl_discovery, mechanic_derivation].
+actions+=/variable,name=solo,value=variable.secret<=2&cooldown.shadow_blades.remains>13
+actions+=/variable,name=major,value=cooldown.shadow_blades.ready&cooldown.shadow_dance.charges>=1
+actions+=/shadow_blades,if=(variable.major&!variable.dance&!variable.stealth&variable.last_point&(variable.art|buff.shadow_techniques.stack<5))&(variable.secret<3)
+actions+=/potion,if=variable.blades
+actions+=/use_item,slot=trinket1,if=variable.blades
+actions+=/use_item,slot=trinket2,if=variable.blades
+actions+=/shadow_dance,if=!variable.stealth&(variable.blades&(variable.secret<3|buff.shadow_blades.elapsed<2|buff.shadow_blades.remains<5)|(variable.solo|cooldown.shadow_dance.charges_fractional>=1.85)&(variable.last_point|combo_points<=3))
+# Convert unused stealth sources into extra generators [mechanic_derivation].
+actions+=/vanish,if=!variable.dance&!variable.stealth&!variable.blades&variable.room>=3
+actions+=/shadowmeld,if=!variable.dance&!variable.stealth&!variable.blades&variable.room>=3
+# Main spenders and Ancient Arts preparation [wcl_discovery, mechanic_derivation, sim_exploration].
+actions+=/secret_technique,if=variable.last_point&(variable.dance&(variable.art|buff.shadow_techniques.stack<5|buff.shadow_dance.remains<2)|!variable.dance&cooldown.shadow_dance.remains>4)
+actions+=/call_action_list,name=prime,if=variable.spend&!variable.art&buff.shadow_techniques.stack>=5&(variable.dance&buff.shadow_dance.remains>2&(prev_gcd.1.secret_technique|buff.shadow_dance.elapsed<3)|variable.major|variable.solo&!variable.dance)
+actions+=/call_action_list,name=prime,if=variable.spend&variable.art&!variable.dance&((cooldown.shadow_blades.remains<6&cooldown.shadow_dance.charges>=1)|variable.solo&cooldown.shadow_dance.remains<6)
+actions+=/goremaws_bite,if=(variable.dance|variable.room>=2&(!variable.solo&!variable.major)|variable.spend&!variable.art&buff.shadow_techniques.stack>=5)|(!variable.stealth|variable.dance)
+actions+=/coup_de_grace,if=variable.spend|variable.last_point&variable.dance
+actions+=/eviscerate,if=variable.spend&variable.dance&active_enemies=2&!used_for_danse
+actions+=/black_powder,if=(variable.spend|variable.last_point&variable.dance&buff.shadow_dance.remains<=1.3)&(active_enemies>=2)
+actions+=/eviscerate,if=(variable.spend|variable.last_point&variable.dance&buff.shadow_dance.remains<=1.3)
+# Generators [wcl_discovery, mechanic_derivation]. Silent Storm ST test from historical Phase 8 HYP-020.
+actions+=/shuriken_storm,if=(variable.multi|active_enemies>=2&!variable.dance)|buff.silent_storm.up&variable.dance
+actions+=/shadowstrike
+actions+=/gloomblade
+actions+=/backstab
+actions.prime=shuriken_storm,if=(variable.multi|active_enemies>=2&!variable.dance)|buff.silent_storm.up&variable.dance
+actions.prime+=/shadowstrike
+actions.prime+=/gloomblade
+actions.prime+=/backstab

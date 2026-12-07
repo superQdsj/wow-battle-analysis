@@ -1,0 +1,81 @@
+{
+  "frozen_at_utc": "2026-12-07T08:29:38+00:00",
+  "candidate_sha256": "31295fb37150e8e943fcf0ae36f697991868518577cd76977a88caecfda7fc7f",
+  "community_sha256": "346f19f58ee4a13603a9d04d8d7fcc501e7e547dad2359ebf6fbe7f4866c26ff",
+  "archive_v1_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+  "benchmark_base": "697b9fa00341e53513ff79ee6a3a362e4d50a266",
+  "prior_work": "f5783f5b01f4e4ebc746e31eb6106bdb474892b9",
+  "selection_sources": {
+    "continuation-evolution.json": "13546a959ede33318d85cabf66f1107291a8ec4755d38148c71a8affeb5bea61",
+    "continuation-windows.json": "be871c4534be13aac195ee1531261393d884aed3cc607bacc5ec2b92220d2e63",
+    "continuation-priming.json": "265c8c60397759f4bf560c843ac0a3c53903b466a096411f507cdfecfe74f75e",
+    "continuation-robust.json": "fb3128f5701fdb03f7ba3f622ab5f395a799186a8476b47266aaf2c789865a54",
+    "continuation-waves.json": "b64f178779d91cb3b3810a1806149560ab5a58ff9da99236ed97341cec2e3cb1"
+  },
+  "holdout": {
+    "s144": {
+      "duration": 144,
+      "targets": 1,
+      "hp": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": null
+    },
+    "s318": {
+      "duration": 318,
+      "targets": 1,
+      "hp": 0,
+      "profile": "haste",
+      "events": "",
+      "bugs": null
+    },
+    "h116": {
+      "duration": 2400,
+      "targets": 1,
+      "hp": 116000000,
+      "profile": "didada",
+      "events": "",
+      "bugs": null
+    },
+    "d211m": {
+      "duration": 211,
+      "targets": 2,
+      "hp": 0,
+      "profile": "mastery",
+      "events": "",
+      "bugs": null
+    },
+    "d273": {
+      "duration": 273,
+      "targets": 2,
+      "hp": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": null
+    },
+    "p263": {
+      "duration": 263,
+      "targets": 6,
+      "hp": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": null
+    },
+    "w289h": {
+      "duration": 289,
+      "targets": 1,
+      "hp": 0,
+      "profile": "haste",
+      "events": "adds,count=2,first=13,duration=19,cooldown=53/adds,count=5,first=36,duration=12,cooldown=53/invulnerable,first=50,duration=2.8,cooldown=53",
+      "bugs": null
+    }
+  },
+  "seeds": [
+    991750461,
+    1058913733,
+    1317711457,
+    1709841019
+  ],
+  "iterations_per_arm_seed": 1500,
+  "success_criterion": "All seven candidate minus built-in default DPS intervals have a positive lower bound and all seeds agree. Fixed-health TTK interval must have a negative upper bound with all seeds agreeing. The eight comparisons are jointly Bonferroni-adjusted at 95%."
+}

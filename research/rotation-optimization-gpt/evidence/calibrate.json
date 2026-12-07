@@ -1,0 +1,1222 @@
+{
+  "runs": [
+    {
+      "strategy": "community",
+      "scenario": "phase8_time",
+      "settings": {
+        "duration": 240,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 20261206,
+      "iterations": 1000,
+      "profile_sha256": "c61cbc17ca18f5930ba071801d95cb77be84bdc42304da61771942729f3688d5",
+      "apl_sha256": "346f19f58ee4a13603a9d04d8d7fcc501e7e547dad2359ebf6fbe7f4866c26ff",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.658,
+      "cpu_seconds": 1.61,
+      "dps": {
+        "mean": 240672.1789853961,
+        "min": 219778.4726651157,
+        "max": 262420.9796044724,
+        "std_dev": 6979.154807093006,
+        "percentiles": [
+          229377.039,
+          240744.561,
+          252464.317
+        ],
+        "se": 220.81068629156061
+      },
+      "duration": {
+        "mean": 240.0,
+        "min": 240.0,
+        "max": 240.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 57761322.956495136,
+        "min": 52746833.43962777,
+        "max": 62981035.10507338
+      },
+      "overflow": {
+        "energy": 935.5258441826562,
+        "combo_points": 103.16
+      },
+      "environment_sha256": "461b710432d2430445914fcc476af19202ace9455267b42161812cc10f77efc5",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.5605710000000006,
+      "actions": {
+        "acidbrood_scourge": [
+          17.335,
+          802.787690544699
+        ],
+        "augmentation": [
+          1.0,
+          0.0
+        ],
+        "auto_attack": [
+          5.0,
+          12283.57761578181
+        ],
+        "backstab": [
+          73.738,
+          10487.518131968134
+        ],
+        "breath_of_corruption": [
+          14.441,
+          2126.623866465403
+        ],
+        "coup_de_grace": [
+          13.736,
+          25486.095831810464
+        ],
+        "devour_morsel": [
+          29.58,
+          2648.942854516258
+        ],
+        "eviscerate": [
+          79.112,
+          53789.68531055136
+        ],
+        "flask": [
+          1.0,
+          0.0
+        ],
+        "food": [
+          1.0,
+          0.0
+        ],
+        "goremaws_bite": [
+          5.112,
+          14016.952871333358
+        ],
+        "instant_poison": [
+          0.0,
+          1067.7607536215166
+        ],
+        "lashe_macabre": [
+          47.794,
+          11134.601767695853
+        ],
+        "lingering_shadow": [
+          304.363,
+          14625.041520833332
+        ],
+        "potion": [
+          1.0,
+          0.0
+        ],
+        "recuperator": [
+          79.0,
+          0.0
+        ],
+        "searing_lightwood": [
+          35.157,
+          1504.3033925130142
+        ],
+        "secret_technique": [
+          12.7,
+          40141.3052825287
+        ],
+        "shadow_blades": [
+          3.0,
+          16525.650254166667
+        ],
+        "shadow_dance": [
+          13.0,
+          0.0
+        ],
+        "shadowmeld": [
+          2.0,
+          0.0
+        ],
+        "shadowstrike": [
+          40.091,
+          20394.8975737856
+        ],
+        "shuriken_storm": [
+          1.428,
+          289.10106874793104
+        ],
+        "stealth": [
+          1.0,
+          0.0
+        ],
+        "unseen_blade": [
+          63.286,
+          12542.747212047314
+        ],
+        "vanish": [
+          2.0,
+          0.0
+        ],
+        "void_eruption": [
+          23.116,
+          804.5859864847891
+        ]
+      },
+      "buffs": {
+        "akilzons_rite": 39.46476208333335,
+        "ancient_arts": 18.959068749999975,
+        "arcanoweave_insight": 51.88795666666669,
+        "bloodlust": 16.66666666666645,
+        "cloud_cover": 15.0,
+        "cold_blood": 40.32207291666665,
+        "devastating_power": 99.98765249999988,
+        "devoured_strength": 24.989298750000014,
+        "disorienting_strikes": 24.448857916666693,
+        "escalating_blade": 79.77669875000008,
+        "find_weakness": 99.88816499999999,
+        "flawless_form": 99.06117124999993,
+        "halazzis_rite": 11.513125000000006,
+        "janalais_rite": 9.042087916666667,
+        "lingering_shadow": 80.05547833333324,
+        "master_of_shadows": 18.628894583333338,
+        "nalorakks_rite": 7.885980833333331,
+        "potion_of_recklessness_Crit": 0.4875,
+        "potion_of_recklessness_Haste": 0.0625,
+        "potion_of_recklessness_Mastery": 11.95,
+        "potion_of_recklessness_penalty_Haste": 0.4625,
+        "potion_of_recklessness_penalty_Vers": 12.0375,
+        "premeditation": 4.46834916666667,
+        "shadow_blades": 20.0,
+        "shadow_dance": 42.7723191666666,
+        "shadow_focus": 42.83658875000002,
+        "shadow_techniques": 93.07023083333337,
+        "shadowmeld": 0.041075833333333096,
+        "silent_storm": 89.8091070833333,
+        "slice_and_dice": 99.5833333333323,
+        "stealth": 0.00041666666666667293,
+        "supercharge_1": 12.644161250000021,
+        "supercharge_2": 1.2844070833333328,
+        "vanish": 0.06385291666666623,
+        "venomcursed_ascendance": 38.17409833333333,
+        "venomcursed_haste": 38.25223375000002,
+        "voracious_heart_of_ulatek": 24.989584583333347
+      }
+    },
+    {
+      "strategy": "community",
+      "scenario": "phase8_time",
+      "settings": {
+        "duration": 240,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 20261213,
+      "iterations": 1000,
+      "profile_sha256": "49fa380c3ad6b7c5c137b695a3e62a763cb9e394b2e9fd229ab5ed974e2aebad",
+      "apl_sha256": "346f19f58ee4a13603a9d04d8d7fcc501e7e547dad2359ebf6fbe7f4866c26ff",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.615,
+      "cpu_seconds": 1.58,
+      "dps": {
+        "mean": 240396.87589172064,
+        "min": 218469.2858553324,
+        "max": 263147.56238389306,
+        "std_dev": 7091.42829916153,
+        "percentiles": [
+          228323.179,
+          240381.374,
+          252202.158
+        ],
+        "se": 224.36286238182365
+      },
+      "duration": {
+        "mean": 240.0,
+        "min": 240.0,
+        "max": 240.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 57695250.21401288,
+        "min": 52432628.60527977,
+        "max": 63155414.97213434
+      },
+      "overflow": {
+        "energy": 933.6908473802026,
+        "combo_points": 103.413
+      },
+      "environment_sha256": "461b710432d2430445914fcc476af19202ace9455267b42161812cc10f77efc5",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.5794739999999972,
+      "actions": {
+        "acidbrood_scourge": [
+          17.582,
+          815.2253919181423
+        ],
+        "augmentation": [
+          1.0,
+          0.0
+        ],
+        "auto_attack": [
+          5.0,
+          12281.951684069343
+        ],
+        "backstab": [
+          73.652,
+          10470.098735985954
+        ],
+        "breath_of_corruption": [
+          14.498,
+          2128.051815263523
+        ],
+        "coup_de_grace": [
+          13.796,
+          25443.650869200763
+        ],
+        "devour_morsel": [
+          29.917,
+          2697.9038864833947
+        ],
+        "eviscerate": [
+          79.044,
+          53585.51655448473
+        ],
+        "flask": [
+          1.0,
+          0.0
+        ],
+        "food": [
+          1.0,
+          0.0
+        ],
+        "goremaws_bite": [
+          5.117,
+          13986.632762047982
+        ],
+        "instant_poison": [
+          0.0,
+          1066.294252383501
+        ],
+        "lashe_macabre": [
+          47.706,
+          11095.461121967744
+        ],
+        "lingering_shadow": [
+          304.073,
+          14644.9149
+        ],
+        "potion": [
+          1.0,
+          0.0
+        ],
+        "recuperator": [
+          79.0,
+          0.0
+        ],
+        "searing_lightwood": [
+          34.845,
+          1485.1922409569474
+        ],
+        "secret_technique": [
+          12.722,
+          40165.94813744947
+        ],
+        "shadow_blades": [
+          3.0,
+          16485.165125
+        ],
+        "shadow_dance": [
+          13.0,
+          0.0
+        ],
+        "shadowmeld": [
+          2.0,
+          0.0
+        ],
+        "shadowstrike": [
+          40.233,
+          20392.96908894675
+        ],
+        "shuriken_storm": [
+          1.407,
+          285.0615692269133
+        ],
+        "stealth": [
+          1.0,
+          0.0
+        ],
+        "unseen_blade": [
+          63.296,
+          12566.536543875323
+        ],
+        "vanish": [
+          2.0,
+          0.0
+        ],
+        "void_eruption": [
+          23.157,
+          800.3012124598096
+        ]
+      },
+      "buffs": {
+        "akilzons_rite": 39.83842750000004,
+        "ancient_arts": 18.836177499999998,
+        "arcanoweave_insight": 51.72288166666664,
+        "bloodlust": 16.66666666666645,
+        "cloud_cover": 15.0,
+        "cold_blood": 40.36651375000002,
+        "devastating_power": 99.98766541666653,
+        "devoured_strength": 24.984712916666663,
+        "disorienting_strikes": 24.522840416666632,
+        "escalating_blade": 79.10759583333343,
+        "find_weakness": 99.88600041666668,
+        "flawless_form": 99.04411874999997,
+        "halazzis_rite": 11.679502083333333,
+        "janalais_rite": 8.863914999999995,
+        "lingering_shadow": 79.92084333333322,
+        "master_of_shadows": 18.63077666666667,
+        "nalorakks_rite": 7.318114583333333,
+        "potion_of_recklessness_Crit": 0.5,
+        "potion_of_recklessness_Haste": 0.05,
+        "potion_of_recklessness_Mastery": 11.95,
+        "potion_of_recklessness_penalty_Haste": 0.3625,
+        "potion_of_recklessness_penalty_Vers": 12.1375,
+        "premeditation": 4.448757083333328,
+        "shadow_blades": 20.0,
+        "shadow_dance": 42.79501875000006,
+        "shadow_focus": 42.85921291666665,
+        "shadow_techniques": 93.13956166666668,
+        "shadowmeld": 0.03714666666666636,
+        "silent_storm": 90.07172083333333,
+        "slice_and_dice": 99.5833333333323,
+        "stealth": 0.00041666666666667293,
+        "supercharge_1": 12.689239166666695,
+        "supercharge_2": 1.3363808333333331,
+        "vanish": 0.0637774999999995,
+        "venomcursed_ascendance": 38.07752791666666,
+        "venomcursed_haste": 38.41046375000002,
+        "voracious_heart_of_ulatek": 24.984787499999996
+      }
+    },
+    {
+      "strategy": "community",
+      "scenario": "phase8_time",
+      "settings": {
+        "duration": 240,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 20261220,
+      "iterations": 1000,
+      "profile_sha256": "ce5421cc421e1e8473f3ea51947555e19eef1e05279dacdc26e17ffae4f3cc74",
+      "apl_sha256": "346f19f58ee4a13603a9d04d8d7fcc501e7e547dad2359ebf6fbe7f4866c26ff",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.619,
+      "cpu_seconds": 1.57,
+      "dps": {
+        "mean": 240167.5109692148,
+        "min": 217744.95071217892,
+        "max": 264482.5885090242,
+        "std_dev": 6963.375466022425,
+        "percentiles": [
+          228617.079,
+          240288.054,
+          251619.24
+        ],
+        "se": 220.31145003339896
+      },
+      "duration": {
+        "mean": 240.0,
+        "min": 240.0,
+        "max": 240.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 57640202.632611655,
+        "min": 52258788.17092294,
+        "max": 63475821.2421658
+      },
+      "overflow": {
+        "energy": 932.7383261003978,
+        "combo_points": 104.139
+      },
+      "environment_sha256": "461b710432d2430445914fcc476af19202ace9455267b42161812cc10f77efc5",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.601070999999998,
+      "actions": {
+        "acidbrood_scourge": [
+          17.345,
+          806.1085277680012
+        ],
+        "augmentation": [
+          1.0,
+          0.0
+        ],
+        "auto_attack": [
+          5.0,
+          12268.65598808296
+        ],
+        "backstab": [
+          73.626,
+          10447.29614970163
+        ],
+        "breath_of_corruption": [
+          14.431,
+          2115.8458930715383
+        ],
+        "coup_de_grace": [
+          13.764,
+          25361.416366511265
+        ],
+        "devour_morsel": [
+          29.84,
+          2684.1557041818205
+        ],
+        "eviscerate": [
+          78.867,
+          53669.07054621799
+        ],
+        "flask": [
+          1.0,
+          0.0
+        ],
+        "food": [
+          1.0,
+          0.0
+        ],
+        "goremaws_bite": [
+          5.129,
+          13980.930483006307
+        ],
+        "instant_poison": [
+          0.0,
+          1065.0869291500233
+        ],
+        "lashe_macabre": [
+          47.677,
+          11108.232586761678
+        ],
+        "lingering_shadow": [
+          303.081,
+          14648.961920833333
+        ],
+        "potion": [
+          1.0,
+          0.0
+        ],
+        "recuperator": [
+          79.0,
+          0.0
+        ],
+        "searing_lightwood": [
+          34.834,
+          1486.3307876625502
+        ],
+        "secret_technique": [
+          12.667,
+          40040.04724382298
+        ],
+        "shadow_blades": [
+          3.0,
+          16497.18729166667
+        ],
+        "shadow_dance": [
+          13.0,
+          0.0
+        ],
+        "shadowmeld": [
+          2.0,
+          0.0
+        ],
+        "shadowstrike": [
+          40.163,
+          20330.774409594716
+        ],
+        "shuriken_storm": [
+          1.455,
+          294.53494354730435
+        ],
+        "stealth": [
+          1.0,
+          0.0
+        ],
+        "unseen_blade": [
+          63.235,
+          12555.220869750012
+        ],
+        "vanish": [
+          2.0,
+          0.0
+        ],
+        "void_eruption": [
+          23.231,
+          807.6543278842722
+        ]
+      },
+      "buffs": {
+        "akilzons_rite": 39.2457345833333,
+        "ancient_arts": 19.020892916666703,
+        "arcanoweave_insight": 52.073422500000014,
+        "bloodlust": 16.66666666666645,
+        "cloud_cover": 15.0,
+        "cold_blood": 40.37031833333331,
+        "devastating_power": 99.98772291666651,
+        "devoured_strength": 24.98792458333333,
+        "disorienting_strikes": 24.34669291666667,
+        "escalating_blade": 79.54051249999992,
+        "find_weakness": 99.89068375,
+        "flawless_form": 98.99681333333352,
+        "halazzis_rite": 11.449076250000006,
+        "janalais_rite": 8.7583375,
+        "lingering_shadow": 79.81621499999991,
+        "master_of_shadows": 18.65171583333335,
+        "nalorakks_rite": 7.826063749999999,
+        "potion_of_recklessness_Crit": 0.4875,
+        "potion_of_recklessness_Haste": 0.075,
+        "potion_of_recklessness_Mastery": 11.9375,
+        "potion_of_recklessness_penalty_Haste": 0.475,
+        "potion_of_recklessness_penalty_Vers": 12.025,
+        "premeditation": 4.435363333333335,
+        "shadow_blades": 20.0,
+        "shadow_dance": 42.73513375000006,
+        "shadow_focus": 42.7979570833333,
+        "shadow_techniques": 93.1233420833333,
+        "shadowmeld": 0.04147208333333302,
+        "silent_storm": 89.64342166666677,
+        "slice_and_dice": 99.5833333333323,
+        "stealth": 0.00041666666666667293,
+        "supercharge_1": 12.708602083333346,
+        "supercharge_2": 1.3478595833333342,
+        "vanish": 0.062406666666666125,
+        "venomcursed_ascendance": 38.2335529166667,
+        "venomcursed_haste": 38.45730708333332,
+        "voracious_heart_of_ulatek": 24.98805958333333
+      }
+    },
+    {
+      "strategy": "community",
+      "scenario": "phase8_health",
+      "settings": {
+        "duration": 2400,
+        "targets": 1,
+        "hp": 100000000,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 20261206,
+      "iterations": 1000,
+      "profile_sha256": "226e7f2ac39ce8cb186225760115c93ee0b617dc4c0bd0ce3768d6ce4e33671a",
+      "apl_sha256": "346f19f58ee4a13603a9d04d8d7fcc501e7e547dad2359ebf6fbe7f4866c26ff",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 2.612,
+      "cpu_seconds": 2.5599999999999996,
+      "dps": {
+        "mean": 231150.7769958215,
+        "min": 211074.00015072167,
+        "max": 248594.64679721158,
+        "std_dev": 6339.277352254938,
+        "percentiles": [
+          221020.932,
+          231771.75,
+          241980.742
+        ],
+        "se": 200.56585953951677
+      },
+      "duration": {
+        "mean": 433.3036839999996,
+        "min": 402.428,
+        "max": 474.201,
+        "se": 0.37626987378495236
+      },
+      "damage": {
+        "mean": 100083172.48530068,
+        "min": 100000034.62445378,
+        "max": 101258401.9994527
+      },
+      "overflow": {
+        "energy": 1449.5926873245262,
+        "combo_points": 180.749
+      },
+      "environment_sha256": "d91fa3af5aaedae166ceca3b642d9bfb39dd38e3f89b8932e772157cbe4ac0ba",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 3.2144179999999944,
+      "actions": {
+        "acidbrood_scourge": [
+          30.646,
+          785.9190302490753
+        ],
+        "augmentation": [
+          1.0,
+          0.0
+        ],
+        "auto_attack": [
+          8.95,
+          11779.765824898892
+        ],
+        "backstab": [
+          137.686,
+          10799.158710102429
+        ],
+        "breath_of_corruption": [
+          25.994,
+          2250.267871258364
+        ],
+        "coup_de_grace": [
+          24.791,
+          24957.80948121006
+        ],
+        "devour_morsel": [
+          47.175,
+          2352.65448156792
+        ],
+        "eviscerate": [
+          138.616,
+          51378.8399341325
+        ],
+        "flask": [
+          1.0,
+          0.0
+        ],
+        "food": [
+          1.0,
+          0.0
+        ],
+        "goremaws_bite": [
+          9.047,
+          13035.363765057664
+        ],
+        "instant_poison": [
+          0.0,
+          1026.742754950712
+        ],
+        "lashe_macabre": [
+          83.499,
+          10725.69130154766
+        ],
+        "lingering_shadow": [
+          540.953,
+          13983.808455226532
+        ],
+        "potion": [
+          2.0,
+          0.0
+        ],
+        "recuperator": [
+          143.609,
+          0.0
+        ],
+        "searing_lightwood": [
+          62.042,
+          1464.1557387727828
+        ],
+        "secret_technique": [
+          22.642,
+          38707.4632958068
+        ],
+        "shadow_blades": [
+          4.998,
+          14920.961304358554
+        ],
+        "shadow_dance": [
+          22.916,
+          0.0
+        ],
+        "shadowmeld": [
+          3.956,
+          0.0
+        ],
+        "shadowstrike": [
+          70.047,
+          19465.47208563844
+        ],
+        "shuriken_storm": [
+          2.137,
+          246.4276578891098
+        ],
+        "stealth": [
+          1.0,
+          0.0
+        ],
+        "unseen_blade": [
+          112.584,
+          12303.181884029591
+        ],
+        "vanish": [
+          3.994,
+          0.0
+        ],
+        "void_eruption": [
+          41.169,
+          793.2874967840526
+        ]
+      },
+      "buffs": {
+        "akilzons_rite": 39.66185953264032,
+        "ancient_arts": 18.038555522856214,
+        "arcanoweave_insight": 53.77369944374488,
+        "bloodlust": 9.238339239706606,
+        "cloud_cover": 13.792869259598337,
+        "cold_blood": 41.37260838964638,
+        "devastating_power": 99.99321688717151,
+        "devoured_strength": 22.758253164475928,
+        "disorienting_strikes": 23.128938510095992,
+        "escalating_blade": 79.0667015162716,
+        "find_weakness": 99.87769740991625,
+        "flawless_form": 98.99372978538828,
+        "halazzis_rite": 12.012399382861592,
+        "janalais_rite": 9.473272635453235,
+        "lingering_shadow": 79.7929590560796,
+        "master_of_shadows": 18.43200994513588,
+        "nalorakks_rite": 7.885723850752489,
+        "potion_of_recklessness_Crit": 1.0174689898238087,
+        "potion_of_recklessness_Haste": 0.20832264102088938,
+        "potion_of_recklessness_Mastery": 12.561978766023575,
+        "potion_of_recklessness_penalty_Haste": 0.5879100477105088,
+        "potion_of_recklessness_penalty_Vers": 13.199860349157753,
+        "premeditation": 4.2802496794637666,
+        "shadow_blades": 18.300606166282158,
+        "shadow_dance": 41.12159209528801,
+        "shadow_focus": 41.19765721993172,
+        "shadow_techniques": 92.52555452099092,
+        "shadowmeld": 0.062902212369716,
+        "silent_storm": 90.96346687489765,
+        "slice_and_dice": 99.76904151900725,
+        "stealth": 0.00023095848099266456,
+        "supercharge_1": 12.292965627483227,
+        "supercharge_2": 1.3475165196479744,
+        "vanish": 0.07583416616273149,
+        "venomcursed_ascendance": 39.29949559793618,
+        "venomcursed_haste": 38.935955980942964,
+        "voracious_heart_of_ulatek": 22.75841507115302
+      }
+    },
+    {
+      "strategy": "community",
+      "scenario": "phase8_health",
+      "settings": {
+        "duration": 2400,
+        "targets": 1,
+        "hp": 100000000,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 20261213,
+      "iterations": 1000,
+      "profile_sha256": "f7a6b0030eb51cd9fabf44a0ad46fe462f1ec5ce8652a452efb178dd3a307ed4",
+      "apl_sha256": "346f19f58ee4a13603a9d04d8d7fcc501e7e547dad2359ebf6fbe7f4866c26ff",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 2.598,
+      "cpu_seconds": 2.56,
+      "dps": {
+        "mean": 231217.25832522148,
+        "min": 212548.5792069128,
+        "max": 247648.5949218797,
+        "std_dev": 6503.392597909903,
+        "percentiles": [
+          220527.919,
+          231653.178,
+          242276.322
+        ],
+        "se": 205.75823612746004
+      },
+      "duration": {
+        "mean": 433.20275899999973,
+        "min": 403.883,
+        "max": 471.50800000000004,
+        "se": 0.38604565291027326
+      },
+      "damage": {
+        "mean": 100084702.30943725,
+        "min": 100000004.39464703,
+        "max": 101062947.66870333
+      },
+      "overflow": {
+        "energy": 1446.8699531765433,
+        "combo_points": 182.515
+      },
+      "environment_sha256": "d91fa3af5aaedae166ceca3b642d9bfb39dd38e3f89b8932e772157cbe4ac0ba",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 3.2248809999999977,
+      "actions": {
+        "acidbrood_scourge": [
+          30.796,
+          790.5899322413749
+        ],
+        "augmentation": [
+          1.0,
+          0.0
+        ],
+        "auto_attack": [
+          8.96,
+          11763.20790851172
+        ],
+        "backstab": [
+          137.566,
+          10754.565359713844
+        ],
+        "breath_of_corruption": [
+          25.606,
+          2213.117596718982
+        ],
+        "coup_de_grace": [
+          24.699,
+          24943.97619617798
+        ],
+        "devour_morsel": [
+          47.458,
+          2360.0529700783204
+        ],
+        "eviscerate": [
+          138.562,
+          51497.446427649586
+        ],
+        "flask": [
+          1.0,
+          0.0
+        ],
+        "food": [
+          1.0,
+          0.0
+        ],
+        "goremaws_bite": [
+          9.064,
+          13042.931386830449
+        ],
+        "instant_poison": [
+          0.0,
+          1027.5608549752149
+        ],
+        "lashe_macabre": [
+          83.533,
+          10698.008571361357
+        ],
+        "lingering_shadow": [
+          539.106,
+          13960.623653368755
+        ],
+        "potion": [
+          2.0,
+          0.0
+        ],
+        "recuperator": [
+          143.562,
+          0.0
+        ],
+        "searing_lightwood": [
+          61.975,
+          1461.1017346692993
+        ],
+        "secret_technique": [
+          22.592,
+          38701.62780284406
+        ],
+        "shadow_blades": [
+          5.0,
+          14969.197340684537
+        ],
+        "shadow_dance": [
+          22.897,
+          0.0
+        ],
+        "shadowmeld": [
+          3.966,
+          0.0
+        ],
+        "shadowstrike": [
+          70.157,
+          19516.476345202824
+        ],
+        "shuriken_storm": [
+          2.146,
+          247.0750143671158
+        ],
+        "stealth": [
+          1.0,
+          0.0
+        ],
+        "unseen_blade": [
+          112.551,
+          12298.09898213471
+        ],
+        "vanish": [
+          3.994,
+          0.0
+        ],
+        "void_eruption": [
+          41.039,
+          788.6560632006361
+        ]
+      },
+      "buffs": {
+        "akilzons_rite": 40.19795843636138,
+        "ancient_arts": 18.145234734739258,
+        "arcanoweave_insight": 53.43690233120324,
+        "bloodlust": 9.240861917714826,
+        "cloud_cover": 13.810599940055935,
+        "cold_blood": 41.455497742865006,
+        "devastating_power": 99.99313581502646,
+        "devoured_strength": 22.78795957273364,
+        "disorienting_strikes": 23.09073768087695,
+        "escalating_blade": 79.17656711463432,
+        "find_weakness": 99.86936251455597,
+        "flawless_form": 98.9384401660333,
+        "halazzis_rite": 11.790550097124639,
+        "janalais_rite": 9.107856381980945,
+        "lingering_shadow": 79.72911239027816,
+        "master_of_shadows": 18.43907042695742,
+        "nalorakks_rite": 7.794877021315394,
+        "potion_of_recklessness_Crit": 1.0587847813328337,
+        "potion_of_recklessness_Haste": 0.27113893987992765,
+        "potion_of_recklessness_Mastery": 12.485273152011187,
+        "potion_of_recklessness_penalty_Haste": 0.5391765891461642,
+        "potion_of_recklessness_penalty_Vers": 13.276020284077765,
+        "premeditation": 4.2676876925027365,
+        "shadow_blades": 18.330077414128194,
+        "shadow_dance": 41.189627824778334,
+        "shadow_focus": 41.26395008656257,
+        "shadow_techniques": 92.56096804891665,
+        "shadowmeld": 0.06303738929721703,
+        "silent_storm": 91.11784323546648,
+        "slice_and_dice": 99.76897845205715,
+        "stealth": 0.00023102154794287018,
+        "supercharge_1": 12.32623916856805,
+        "supercharge_2": 1.3616247307439677,
+        "vanish": 0.07409124023629005,
+        "venomcursed_ascendance": 39.07040676203492,
+        "venomcursed_haste": 39.21898381745044,
+        "voracious_heart_of_ulatek": 22.78797350749162
+      }
+    },
+    {
+      "strategy": "community",
+      "scenario": "phase8_health",
+      "settings": {
+        "duration": 2400,
+        "targets": 1,
+        "hp": 100000000,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 20261220,
+      "iterations": 1000,
+      "profile_sha256": "f9e5ff7daae96426e9828f0c7efb006a0d1ff74d9919eaa16ea8523e06fcf15e",
+      "apl_sha256": "346f19f58ee4a13603a9d04d8d7fcc501e7e547dad2359ebf6fbe7f4866c26ff",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 2.337,
+      "cpu_seconds": 2.31,
+      "dps": {
+        "mean": 231229.95540582956,
+        "min": 210839.09269935975,
+        "max": 251204.44054188533,
+        "std_dev": 6537.287940095627,
+        "percentiles": [
+          220805.115,
+          231683.546,
+          242478.138
+        ],
+        "se": 206.8306372959382
+      },
+      "duration": {
+        "mean": 433.18524199999973,
+        "min": 398.325,
+        "max": 474.425,
+        "se": 0.38811116705325055
+      },
+      "damage": {
+        "mean": 100085313.4060112,
+        "min": 100000054.03750826,
+        "max": 101023389.54237656
+      },
+      "overflow": {
+        "energy": 1442.4890502910964,
+        "combo_points": 180.532
+      },
+      "environment_sha256": "d91fa3af5aaedae166ceca3b642d9bfb39dd38e3f89b8932e772157cbe4ac0ba",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 3.1909070000000015,
+      "actions": {
+        "acidbrood_scourge": [
+          31.144,
+          798.8583402382809
+        ],
+        "augmentation": [
+          1.0,
+          0.0
+        ],
+        "auto_attack": [
+          8.962,
+          11768.276249524395
+        ],
+        "backstab": [
+          137.728,
+          10809.140996249898
+        ],
+        "breath_of_corruption": [
+          25.589,
+          2210.6469732777555
+        ],
+        "coup_de_grace": [
+          24.74,
+          24934.278460683352
+        ],
+        "devour_morsel": [
+          47.05,
+          2346.9926166226865
+        ],
+        "eviscerate": [
+          138.629,
+          51433.18917733103
+        ],
+        "flask": [
+          1.0,
+          0.0
+        ],
+        "food": [
+          1.0,
+          0.0
+        ],
+        "goremaws_bite": [
+          9.062,
+          13096.423825147273
+        ],
+        "instant_poison": [
+          0.0,
+          1028.693734817843
+        ],
+        "lashe_macabre": [
+          83.603,
+          10737.231637016817
+        ],
+        "lingering_shadow": [
+          541.232,
+          13978.73066275883
+        ],
+        "potion": [
+          2.0,
+          0.0
+        ],
+        "recuperator": [
+          143.567,
+          0.0
+        ],
+        "searing_lightwood": [
+          61.603,
+          1452.149400441547
+        ],
+        "secret_technique": [
+          22.62,
+          38668.98986072448
+        ],
+        "shadow_blades": [
+          5.001,
+          14913.528459956176
+        ],
+        "shadow_dance": [
+          22.899,
+          0.0
+        ],
+        "shadowmeld": [
+          3.965,
+          0.0
+        ],
+        "shadowstrike": [
+          70.049,
+          19510.310737504766
+        ],
+        "shuriken_storm": [
+          2.165,
+          249.73319558285237
+        ],
+        "stealth": [
+          1.0,
+          0.0
+        ],
+        "unseen_blade": [
+          112.559,
+          12312.016091230933
+        ],
+        "vanish": [
+          3.997,
+          0.0
+        ],
+        "void_eruption": [
+          41.393,
+          795.8769149517278
+        ]
+      },
+      "buffs": {
+        "akilzons_rite": 40.57428899200926,
+        "ancient_arts": 17.964168541645464,
+        "arcanoweave_insight": 53.288957080221,
+        "bloodlust": 9.241302496930599,
+        "cloud_cover": 13.801723897490445,
+        "cold_blood": 41.4157978081168,
+        "devastating_power": 99.99316656838754,
+        "devoured_strength": 22.765618238978572,
+        "disorienting_strikes": 23.095413809888356,
+        "escalating_blade": 79.10084515678395,
+        "find_weakness": 99.86974778632622,
+        "flawless_form": 98.95114280655002,
+        "halazzis_rite": 11.613841698072127,
+        "janalais_rite": 9.321387063694962,
+        "lingering_shadow": 79.92385643523355,
+        "master_of_shadows": 18.420079509316277,
+        "nalorakks_rite": 7.930463601861885,
+        "potion_of_recklessness_Crit": 1.0712051137837657,
+        "potion_of_recklessness_Haste": 0.24862761837524128,
+        "potion_of_recklessness_Mastery": 12.474071887935326,
+        "potion_of_recklessness_penalty_Haste": 0.6259817085577373,
+        "potion_of_recklessness_penalty_Vers": 13.167922911536584,
+        "premeditation": 4.262617023759623,
+        "shadow_blades": 18.311330111613596,
+        "shadow_dance": 41.12447453692288,
+        "shadow_focus": 41.19801566159199,
+        "shadow_techniques": 92.51330943026153,
+        "shadowmeld": 0.06206420279822721,
+        "silent_storm": 90.79784972745298,
+        "slice_and_dice": 99.76896743757673,
+        "stealth": 0.00023103256242326496,
+        "supercharge_1": 12.332912672051261,
+        "supercharge_2": 1.3705400181297855,
+        "vanish": 0.07331009210664362,
+        "venomcursed_ascendance": 39.128576161603,
+        "venomcursed_haste": 38.91584183677756,
+        "voracious_heart_of_ulatek": 22.765973870568207
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="935" height="435" viewBox="0 0 935 435">
+<rect width="935" height="435" fill="#fbfcfe"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#172438">
+<text x="27" y="38" font-size="22" font-weight="700">Frozen candidate vs. SimC default</text>
+<text x="27" y="63" font-size="14">Relative DPS change, % · Development and diagnostics · 2,850 fights per arm and scene</text>
+<path d="M318 84V391" stroke="#dce3ee"/>
+<text x="318" y="409" text-anchor="middle" font-size="13">-2%</text>
+<path d="M417 84V391" stroke="#dce3ee"/>
+<text x="417" y="409" text-anchor="middle" font-size="13">-1%</text>
+<path d="M516 84V391" stroke="#7a879b"/>
+<text x="516" y="409" text-anchor="middle" font-size="13">+0%</text>
+<path d="M615 84V391" stroke="#dce3ee"/>
+<text x="615" y="409" text-anchor="middle" font-size="13">+1%</text>
+<path d="M714 84V391" stroke="#dce3ee"/>
+<text x="714" y="409" text-anchor="middle" font-size="13">+2%</text>
+<path d="M813 84V391" stroke="#dce3ee"/>
+<text x="813" y="409" text-anchor="middle" font-size="13">+3%</text>
+<path d="M912 84V391" stroke="#dce3ee"/>
+<text x="912" y="409" text-anchor="middle" font-size="13">+4%</text>
+<text x="27" y="112" font-size="14">1 target · 240 s</text>
+<path d="M446.11041720031056 107H476.49826517829194 M446.11041720031056 103V111 M476.49826517829194 103V111" stroke="#a74330" stroke-width="2"/>
+<circle cx="461.3043411893012" cy="107" r="5" fill="#a74330"/>
+<text x="487.49826517829194" y="112" font-size="13" fill="#a74330">-0.55%</text>
+<text x="27" y="150" font-size="14">2 targets · 201 s</text>
+<path d="M805.4367435728145 145H842.0541540961519 M805.4367435728145 141V149 M842.0541540961519 141V149" stroke="#147062" stroke-width="2"/>
+<circle cx="823.7454488344832" cy="145" r="5" fill="#147062"/>
+<text x="853.0541540961519" y="150" font-size="13" fill="#147062">+3.11%</text>
+<text x="27" y="188" font-size="14">4 targets · 162 s</text>
+<path d="M376.53659803148116 183H409.5247181724855 M376.53659803148116 179V187 M409.5247181724855 179V187" stroke="#a74330" stroke-width="2"/>
+<circle cx="393.0306581019833" cy="183" r="5" fill="#a74330"/>
+<text x="420.5247181724855" y="188" font-size="13" fill="#a74330">-1.24%</text>
+<text x="27" y="226" font-size="14">Add waves + downtime · 100 s</text>
+<path d="M421.8482824910407 221H469.1149446563055 M421.8482824910407 217V225 M469.1149446563055 217V225" stroke="#a74330" stroke-width="2"/>
+<circle cx="445.48161357367314" cy="221" r="5" fill="#a74330"/>
+<text x="480.1149446563055" y="226" font-size="13" fill="#a74330">-0.71%</text>
+<text x="27" y="264" font-size="14">41M health · DPS</text>
+<path d="M432.5581486091618 259H487.8714143860565 M432.5581486091618 255V263 M487.8714143860565 255V263" stroke="#a74330" stroke-width="2"/>
+<circle cx="460.2147814976091" cy="259" r="5" fill="#a74330"/>
+<text x="498.8714143860565" y="264" font-size="13" fill="#a74330">-0.56%</text>
+<text x="27" y="302" font-size="14">2 targets · 184 s · bugs off</text>
+<path d="M541.9271851322214 297H575.8726277292267 M541.9271851322214 293V301 M575.8726277292267 293V301" stroke="#147062" stroke-width="2"/>
+<circle cx="558.8999064307241" cy="297" r="5" fill="#147062"/>
+<text x="586.8726277292267" y="302" font-size="13" fill="#147062">+0.43%</text>
+<text x="27" y="340" font-size="14">2 targets · 184 s · default</text>
+<path d="M533.8966837308409 335H568.3726637613865 M533.8966837308409 331V339 M568.3726637613865 331V339" stroke="#147062" stroke-width="2"/>
+<circle cx="551.1346737461138" cy="335" r="5" fill="#147062"/>
+<text x="579.3726637613865" y="340" font-size="13" fill="#147062">+0.35%</text>
+<text x="27" y="378" font-size="14">1 target · 184 s · bugs off</text>
+<path d="M561.8845504667045 373H596.7210672431047 M561.8845504667045 369V377 M596.7210672431047 369V377" stroke="#147062" stroke-width="2"/>
+<circle cx="579.3028088549047" cy="373" r="5" fill="#147062"/>
+<text x="607.7210672431047" y="378" font-size="13" fill="#147062">+0.64%</text>
+</g></svg>

@@ -1,0 +1,506 @@
+[
+  {
+    "name": "silent_three_two_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -2.4328142742902683,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -1.7354644085181836
+    }
+  },
+  {
+    "name": "silent_three_variety_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -2.974851430461942,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -3.903613033204878
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_prep_six_phase_off_off",
+    "score": -2.9848344536792113,
+    "scenarios": {
+      "single": -1.1933117078978261,
+      "cleave": -3.834965825690817,
+      "mid": -5.7177485732303746
+    }
+  },
+  {
+    "name": "silent_three_three_phase_arts_paired_dance_two_six_phase_off_off",
+    "score": -2.9936767845170493,
+    "scenarios": {
+      "single": -1.682958641460719,
+      "cleave": -2.8386604209237776,
+      "mid": -5.770129434222982
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_burst_six_phase_off_off",
+    "score": -3.1597802766747476,
+    "scenarios": {
+      "single": -1.6875374292903533,
+      "cleave": -3.1723805479633382,
+      "mid": -6.091665700154946
+    }
+  },
+  {
+    "name": "silent_three_three_phase_seven_paired_dance_two_six_phase_off_off",
+    "score": -3.209467521995868,
+    "scenarios": {
+      "single": -1.5580894991720773,
+      "cleave": -3.6349180303128836,
+      "mid": -6.0867730593264335
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_arts_two_six_phase_off_off",
+    "score": -3.394666220412429,
+    "scenarios": {
+      "single": -1.7149721497245252,
+      "cleave": -4.085170237493108,
+      "mid": -6.063550344707558
+    }
+  },
+  {
+    "name": "silent_two_outside_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.402387451604963,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -5.613757117776963
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_phase_off_long",
+    "score": -3.4631977550262896,
+    "scenarios": {
+      "single": -2.0575815416111976,
+      "cleave": -3.466909086006986,
+      "mid": -6.270718850875778
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_any_six_phase_off_off",
+    "score": -3.52367845214272,
+    "scenarios": {
+      "single": -1.6837843525300267,
+      "cleave": -4.878782583496255,
+      "mid": -5.848362520014572
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_room_dance_two_six_phase_off_off",
+    "score": -3.5409508249072212,
+    "scenarios": {
+      "single": -1.810068381748009,
+      "cleave": -4.226895742676529,
+      "mid": -6.316770793456339
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_fazed_phase_off_off",
+    "score": -3.5691905748949675,
+    "scenarios": {
+      "single": -2.0603891681132636,
+      "cleave": -4.04057145188329,
+      "mid": -6.115412511470053
+    }
+  },
+  {
+    "name": "conditional_three_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.575225058708717,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -6.305107546191979
+    }
+  },
+  {
+    "name": "silent_filler_variety_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.575225058708717,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -6.305107546191979
+    }
+  },
+  {
+    "name": "silent_four_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.575225058708717,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -6.305107546191979
+    }
+  },
+  {
+    "name": "silent_three_four_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.575225058708717,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -6.305107546191979
+    }
+  },
+  {
+    "name": "silent_three_low_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.575225058708717,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -6.305107546191979
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.575225058708717,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -6.305107546191979
+    }
+  },
+  {
+    "name": "silent_variety_three_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.575225058708717,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -6.305107546191979
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_seven_phase_off_off",
+    "score": -3.575338570901099,
+    "scenarios": {
+      "single": -1.7933216797865748,
+      "cleave": -4.66682948519378,
+      "mid": -6.047881438837466
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_before_six_phase_off_off",
+    "score": -3.599857644495488,
+    "scenarios": {
+      "single": -1.5248843743361995,
+      "cleave": -4.841231355905828,
+      "mid": -6.508430473403726
+    }
+  },
+  {
+    "name": "silent_three_three_phase_capped_paired_dance_two_six_phase_off_off",
+    "score": -3.654665738376836,
+    "scenarios": {
+      "single": -1.705741360997881,
+      "cleave": -4.5197940562487275,
+      "mid": -6.687386175262855
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_phase_off_short",
+    "score": -3.6849018443516512,
+    "scenarios": {
+      "single": -2.1877646122173577,
+      "cleave": -4.093359302096111,
+      "mid": -6.270718850875778
+    }
+  },
+  {
+    "name": "silent_two_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.6873075803966233,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -6.753437632943604
+    }
+  },
+  {
+    "name": "silent_three_variety_one_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.6977310346872847,
+    "scenarios": {
+      "single": -2.6441837117074596,
+      "cleave": -4.4728915870887125,
+      "mid": -5.029665128245508
+    }
+  },
+  {
+    "name": "during_three_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.713042016103038,
+    "scenarios": {
+      "single": -1.6671561395861345,
+      "cleave": -4.4728915870887125,
+      "mid": -7.044964198151171
+    }
+  },
+  {
+    "name": "variety_three_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.713042016103038,
+    "scenarios": {
+      "single": -1.6671561395861345,
+      "cleave": -4.4728915870887125,
+      "mid": -7.044964198151171
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_open_two_six_phase_off_off",
+    "score": -3.7431418777668175,
+    "scenarios": {
+      "single": -2.1493585472368126,
+      "cleave": -4.228105623635237,
+      "mid": -6.445744792958408
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_ready_two_six_phase_off_off",
+    "score": -3.764655559427674,
+    "scenarios": {
+      "single": -2.2014564352983323,
+      "cleave": -3.864201046759297,
+      "mid": -6.791508320354733
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_stable_six_phase_off_off",
+    "score": -3.7808706579132685,
+    "scenarios": {
+      "single": -1.6416056348040775,
+      "cleave": -4.93207995443753,
+      "mid": -6.908191407607389
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_bridge_dance_two_six_phase_off_off",
+    "score": -3.787275597731293,
+    "scenarios": {
+      "single": -2.195770519753215,
+      "cleave": -4.452453805226764,
+      "mid": -6.305107546191979
+    }
+  },
+  {
+    "name": "silent_three_three_earlier_early_paired_dance_two_six_phase_off_off",
+    "score": -3.8011984852391794,
+    "scenarios": {
+      "single": -2.2035051367585656,
+      "cleave": -4.245322370313664,
+      "mid": -6.552461297125922
+    }
+  },
+  {
+    "name": "silent_two_dance_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -3.82214139920056,
+    "scenarios": {
+      "single": -1.7614505507770883,
+      "cleave": -4.4728915870887125,
+      "mid": -7.292772908159351
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_in_dance_two_six_phase_off_off",
+    "score": -3.822337891957983,
+    "scenarios": {
+      "single": -2.389532049324683,
+      "cleave": -4.4728915870887125,
+      "mid": -6.037395882093854
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_prepared_dance_two_six_phase_off_off",
+    "score": -4.066837655928043,
+    "scenarios": {
+      "single": -2.3048076623153446,
+      "cleave": -3.836752616045558,
+      "mid": -7.820982683035926
+    }
+  },
+  {
+    "name": "silent_three_three_off_early_paired_dance_two_six_phase_off_off",
+    "score": -4.115359926508383,
+    "scenarios": {
+      "single": -2.1674716596913224,
+      "cleave": -5.309345540310262,
+      "mid": -6.817150846340625
+    }
+  },
+  {
+    "name": "silent_three_three_three_early_paired_dance_two_six_phase_off_off",
+    "score": -4.138151369532428,
+    "scenarios": {
+      "single": -2.896113016518187,
+      "cleave": -4.014213384585297,
+      "mid": -6.746166060508041
+    }
+  },
+  {
+    "name": "plain_three_three_phase_early_paired_dance_two_six_phase_off_off",
+    "score": -4.3754672878191485,
+    "scenarios": {
+      "single": -2.3430672636455707,
+      "cleave": -4.4728915870887125,
+      "mid": -8.342843036896742
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_after_six_phase_off_off",
+    "score": -4.413118557528236,
+    "scenarios": {
+      "single": -2.4436852877997794,
+      "cleave": -5.4633486261708715,
+      "mid": -7.301755028342516
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_phase_backstab_off",
+    "score": -4.450189164361309,
+    "scenarios": {
+      "single": -2.857945482053481,
+      "cleave": -5.5800182835230245,
+      "mid": -6.504847409815251
+    }
+  },
+  {
+    "name": "silent_three_three_carry_early_paired_dance_two_six_phase_off_off",
+    "score": -4.628140589381544,
+    "scenarios": {
+      "single": -2.8825479685930078,
+      "cleave": -5.52547218874011,
+      "mid": -7.221994231600048
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_slow_off_off",
+    "score": -4.764627453449405,
+    "scenarios": {
+      "single": -3.0344898877329274,
+      "cleave": -4.536387113808582,
+      "mid": -8.453142924523183
+    }
+  },
+  {
+    "name": "silent_three_three_phase_inside_paired_dance_two_six_phase_off_off",
+    "score": -4.781768566383657,
+    "scenarios": {
+      "single": -2.4460477082947074,
+      "cleave": -6.021291106334181,
+      "mid": -8.21368774261103
+    }
+  },
+  {
+    "name": "silent_three_three_prep_early_paired_dance_two_six_phase_off_off",
+    "score": -4.797386540861456,
+    "scenarios": {
+      "single": -3.281576329929903,
+      "cleave": -5.187010885148602,
+      "mid": -7.439382618437418
+    }
+  },
+  {
+    "name": "silent_three_three_out_early_paired_dance_two_six_phase_off_off",
+    "score": -4.810899395566306,
+    "scenarios": {
+      "single": -3.199754788505793,
+      "cleave": -6.1693074671151145,
+      "mid": -6.674780538138525
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_early_off_off",
+    "score": -5.355231943680322,
+    "scenarios": {
+      "single": -3.488915853830432,
+      "cleave": -6.007610070156555,
+      "mid": -8.435485996903868
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_fast_off_off",
+    "score": -5.460754401537821,
+    "scenarios": {
+      "single": -2.8664702106388606,
+      "cleave": -5.582944655377253,
+      "mid": -10.527132529496308
+    }
+  },
+  {
+    "name": "silent_three_three_phase_six_paired_dance_two_six_phase_off_off",
+    "score": -6.361073315892779,
+    "scenarios": {
+      "single": -4.8285650034393,
+      "cleave": -6.904589431356467,
+      "mid": -8.882573825336049
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_free_off_off",
+    "score": -6.535027284952141,
+    "scenarios": {
+      "single": -3.2015273568717806,
+      "cleave": -6.904706333763844,
+      "mid": -12.83234809230116
+    }
+  },
+  {
+    "name": "silent_three_three_phase_always_paired_dance_two_six_phase_off_off",
+    "score": -6.536505633930697,
+    "scenarios": {
+      "single": -4.986043781456928,
+      "cleave": -7.271669220462429,
+      "mid": -8.902265752346505
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_aggressive_dance_two_six_phase_off_off",
+    "score": -6.671080935674828,
+    "scenarios": {
+      "single": -4.430559738794281,
+      "cleave": -6.89470964614155,
+      "mid": -10.928494618969198
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_phase_shiv_off",
+    "score": -6.701070977859547,
+    "scenarios": {
+      "single": -5.304374556677526,
+      "cleave": -7.381870107790245,
+      "mid": -8.813664690292889
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_cap_off_off",
+    "score": -6.7953470370495905,
+    "scenarios": {
+      "single": -4.481100286429851,
+      "cleave": -7.107586469949179,
+      "mid": -11.111601105389479
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_phase_toss_off",
+    "score": -7.037149361796892,
+    "scenarios": {
+      "single": -5.118713931026264,
+      "cleave": -9.434250850367087,
+      "mid": -8.476918734767958
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_paired_dance_two_six_phase_many_off",
+    "score": -10.67585660702961,
+    "scenarios": {
+      "single": -9.146058021519377,
+      "cleave": -11.726239251837134,
+      "mid": -12.685071133242554
+    }
+  },
+  {
+    "name": "silent_three_three_phase_early_energy_dance_two_six_phase_off_off",
+    "score": -10.71771928476742,
+    "scenarios": {
+      "single": -8.519773238366813,
+      "cleave": -13.990184817605956,
+      "mid": -11.841145844730095
+    }
+  }
+]

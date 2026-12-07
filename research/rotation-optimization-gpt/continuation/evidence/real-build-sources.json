@@ -1,0 +1,14 @@
+{
+  "exxiw": {
+    "source_sha256": "65775921a176af1a03787601fa435c99f3dba114e467444508391b1bf7826782",
+    "source": "Ghj2TCzv6RfZ9gBJ-3-2-75/page-01.json#/data/reportData/report/combatant/data/0",
+    "observed_haste_rating": 880,
+    "profile_sha256": "6cad2aa457426f8739b8f920536f9a8da87476d98e0ba19c3d9ed3a309e3599a"
+  },
+  "liaoluo": {
+    "source_sha256": "fa51d5ec20cca5673e55884e348a09ac71c11ea2009a18db0636aa6d9d66dc0f",
+    "source": "Lb2JMGxwz1WDTPht-7-2-6/page-01.json#/data/reportData/report/combatant/data/0",
+    "observed_haste_rating": 751,
+    "profile_sha256": "fe7440dbec8dc5b1d9621659bc42c3156204452da263612010238c217f6cfd2c"
+  }
+}

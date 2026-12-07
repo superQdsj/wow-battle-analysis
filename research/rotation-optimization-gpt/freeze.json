@@ -1,0 +1,63 @@
+{
+  "phase8_exploration_base": "697b9fa00341e53513ff79ee6a3a362e4d50a266",
+  "frozen_utc": "2026-12-07T07:45:50+00:00",
+  "candidate_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+  "community_sha256": "346f19f58ee4a13603a9d04d8d7fcc501e7e547dad2359ebf6fbe7f4866c26ff",
+  "holdout_seeds": [
+    36422173,
+    64281301,
+    93930217
+  ],
+  "holdout": {
+    "short": {
+      "duration": 127,
+      "targets": 1,
+      "hp": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": null
+    },
+    "long": {
+      "duration": 307,
+      "targets": 1,
+      "hp": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": null
+    },
+    "health": {
+      "duration": 2400,
+      "targets": 1,
+      "hp": 83000000,
+      "profile": "didada",
+      "events": "",
+      "bugs": null
+    },
+    "duo": {
+      "duration": 223,
+      "targets": 2,
+      "hp": 0,
+      "profile": "haste",
+      "events": "",
+      "bugs": null
+    },
+    "pack": {
+      "duration": 269,
+      "targets": 6,
+      "hp": 0,
+      "profile": "mastery",
+      "events": "",
+      "bugs": null
+    },
+    "waves": {
+      "duration": 251,
+      "targets": 1,
+      "hp": 0,
+      "profile": "haste",
+      "events": "adds,count=4,first=9,duration=16,cooldown=49/adds,count=2,first=34,duration=10,cooldown=49/invulnerable,first=47,duration=2.5,cooldown=49",
+      "bugs": null
+    }
+  },
+  "effective_iterations_per_arm_per_seed": 1000,
+  "success": "DPS improvement in all scenes with adjusted lower bounds above zero, all seed directions agree, and fixed-health TTK improves by the same criterion."
+}
