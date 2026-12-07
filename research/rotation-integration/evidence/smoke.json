@@ -1,0 +1,2269 @@
+{
+  "scenes": {
+    "s117": {
+      "seconds": 117,
+      "targets": 1,
+      "health": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": 1,
+      "vary": 0
+    },
+    "hp91": {
+      "seconds": 1800,
+      "targets": 1,
+      "health": 91000000,
+      "profile": "didada",
+      "events": "",
+      "bugs": 1,
+      "vary": 0
+    },
+    "waves-mixed": {
+      "seconds": 268,
+      "targets": 1,
+      "health": 0,
+      "profile": "liaoluo",
+      "events": "adds,count=4,first=5,duration=19,cooldown=48/adds,count=2,first=29,duration=11,cooldown=48/invulnerable,first=43,duration=2,cooldown=48",
+      "bugs": 1,
+      "vary": 0
+    },
+    "s332-var": {
+      "seconds": 332,
+      "targets": 1,
+      "health": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": 1,
+      "vary": 0.13
+    }
+  },
+  "seeds": [
+    758237
+  ],
+  "effective_iterations_per_arm_seed": 50,
+  "apl_sha256": {
+    "community": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gpt": "31295fb37150e8e943fcf0ae36f697991868518577cd76977a88caecfda7fc7f",
+    "gemini": "40f155e779463d0e4d576a1fa319cf1f52886a69134dce5c84631f1b71e97966",
+    "gemini_practical": "67bede8836e3b49d9b925847f01eb492de6e0c222fce124a1c01f0edb3f2ce5a",
+    "community_no_end": "6090aadf201a363beefab5bc0152384572ddf87469a7e570ad43b3af77fc6239",
+    "gemini_no_end": "924e4afa520eb33b40be11f11ee52d992cb7f599721d495a20cbc20a79778686",
+    "gemini_practical_no_end": "69398ab732af0ec48816fc0764b164219e9e7750ac35e21185ae49c1717001b7"
+  },
+  "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+  "simc_commit": "98b7c5e0d0598af4299c36b9dca1d89b25095914",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "jobs": 10,
+  "interval_family": 90,
+  "critical_z": 3.452432937387535,
+  "batch_wall_seconds": 0.666,
+  "total_sim_cpu_seconds": 4.44,
+  "effective_iterations": 1400,
+  "runs": [
+    {
+      "arm": "community",
+      "scene": "s117",
+      "seed": 758237,
+      "input_sha256": "5b2ce059b4d7b4e8bf3950749f9f1fa015183181c18b2ab34d2f22595c4a5d32",
+      "environment_sha256": "22ee16835ab58883de58d2c466bf3b5625c0f88256eb0914bf39fc82ab8ef29c",
+      "dps": {
+        "mean": 284928.77252274845,
+        "mean_std_dev": 1676.6192001588981,
+        "min": 254600.8507500414,
+        "max": 313639.846048233
+      },
+      "duration": {
+        "mean": 117.0,
+        "mean_std_dev": 0.0,
+        "min": 117.0,
+        "max": 117.0
+      },
+      "damage_min": 29788299.537754845,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 32.56,
+        "coup_de_grace": 6.82,
+        "eviscerate": 41.36,
+        "goremaws_bite": 3.0,
+        "secret_technique": 6.68,
+        "shadow_blades": 2.0,
+        "shadow_dance": 7.0,
+        "shuriken_storm": 0.56
+      },
+      "sim_cpu_seconds": 0.1,
+      "wall_seconds": 0.116
+    },
+    {
+      "arm": "gpt",
+      "scene": "s117",
+      "seed": 758237,
+      "input_sha256": "f01ba9b3e2e46ebf4de56097e4926169d539932348486954b682f2f2548a4575",
+      "environment_sha256": "22ee16835ab58883de58d2c466bf3b5625c0f88256eb0914bf39fc82ab8ef29c",
+      "dps": {
+        "mean": 280118.55208738183,
+        "mean_std_dev": 1473.3340679470505,
+        "min": 257509.6021407435,
+        "max": 313649.1170759434
+      },
+      "duration": {
+        "mean": 117.0,
+        "mean_std_dev": 0.0,
+        "min": 117.0,
+        "max": 117.0
+      },
+      "damage_min": 30128623.450466987,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 32.5,
+        "coup_de_grace": 7.36,
+        "eviscerate": 39.74,
+        "goremaws_bite": 3.0,
+        "secret_technique": 7.0,
+        "shadow_blades": 2.0,
+        "shadow_dance": 7.0,
+        "shuriken_storm": 7.0
+      },
+      "sim_cpu_seconds": 0.09000000000000001,
+      "wall_seconds": 0.116
+    },
+    {
+      "arm": "gemini",
+      "scene": "s117",
+      "seed": 758237,
+      "input_sha256": "b33ecd19f29b56ad2f381049897290aeeea22a5fa93333d3da4f11d656b5f594",
+      "environment_sha256": "22ee16835ab58883de58d2c466bf3b5625c0f88256eb0914bf39fc82ab8ef29c",
+      "dps": {
+        "mean": 292800.23403733526,
+        "mean_std_dev": 1794.8883233465249,
+        "min": 255941.88284962348,
+        "max": 321625.8297852093
+      },
+      "duration": {
+        "mean": 117.0,
+        "mean_std_dev": 0.0,
+        "min": 117.0,
+        "max": 117.0
+      },
+      "damage_min": 29945200.293405946,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 34.16,
+        "coup_de_grace": 6.5,
+        "eviscerate": 36.38,
+        "goremaws_bite": 3.0,
+        "secret_technique": 6.48,
+        "shadow_blades": 2.0,
+        "shadow_dance": 7.0,
+        "shuriken_storm": 6.74
+      },
+      "sim_cpu_seconds": 0.1,
+      "wall_seconds": 0.131
+    },
+    {
+      "arm": "gemini_practical",
+      "scene": "s117",
+      "seed": 758237,
+      "input_sha256": "aafaecabc265cae4d41e2bf0fc42c9ba7c670ffbad7c42bb3a66b30efdcf9efe",
+      "environment_sha256": "22ee16835ab58883de58d2c466bf3b5625c0f88256eb0914bf39fc82ab8ef29c",
+      "dps": {
+        "mean": 292312.8822147202,
+        "mean_std_dev": 1542.6558405142569,
+        "min": 275227.3713407182,
+        "max": 319790.2548971983
+      },
+      "duration": {
+        "mean": 117.0,
+        "mean_std_dev": 0.0,
+        "min": 117.0,
+        "max": 117.0
+      },
+      "damage_min": 32201602.446864028,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 32.96,
+        "coup_de_grace": 6.7,
+        "eviscerate": 36.22,
+        "goremaws_bite": 3.0,
+        "secret_technique": 6.68,
+        "shadow_blades": 2.0,
+        "shadow_dance": 7.0,
+        "shuriken_storm": 6.72
+      },
+      "sim_cpu_seconds": 0.09000000000000001,
+      "wall_seconds": 0.116
+    },
+    {
+      "arm": "community_no_end",
+      "scene": "s117",
+      "seed": 758237,
+      "input_sha256": "9952710b6a82cd41de71b565e2bb224828594898bdd77336e73d406a408d7d6b",
+      "environment_sha256": "22ee16835ab58883de58d2c466bf3b5625c0f88256eb0914bf39fc82ab8ef29c",
+      "dps": {
+        "mean": 278248.1189565436,
+        "mean_std_dev": 1592.590047090193,
+        "min": 249146.89339603187,
+        "max": 308241.4521224498
+      },
+      "duration": {
+        "mean": 117.0,
+        "mean_std_dev": 0.0,
+        "min": 117.0,
+        "max": 117.0
+      },
+      "damage_min": 29150186.52733573,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 33.22,
+        "coup_de_grace": 6.64,
+        "eviscerate": 40.7,
+        "goremaws_bite": 3.0,
+        "secret_technique": 6.58,
+        "shadow_blades": 2.0,
+        "shadow_dance": 7.0,
+        "shuriken_storm": 0.4
+      },
+      "sim_cpu_seconds": 0.09000000000000001,
+      "wall_seconds": 0.132
+    },
+    {
+      "arm": "gemini_no_end",
+      "scene": "s117",
+      "seed": 758237,
+      "input_sha256": "80ad2386a3427f073caaa7aac54455cd9069537366418ea661fd5bdbc810357a",
+      "environment_sha256": "22ee16835ab58883de58d2c466bf3b5625c0f88256eb0914bf39fc82ab8ef29c",
+      "dps": {
+        "mean": 289182.6742656179,
+        "mean_std_dev": 2064.666723513502,
+        "min": 247563.98904619072,
+        "max": 321674.2625937509
+      },
+      "duration": {
+        "mean": 117.0,
+        "mean_std_dev": 0.0,
+        "min": 117.0,
+        "max": 117.0
+      },
+      "damage_min": 28964986.718404315,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 35.46,
+        "coup_de_grace": 6.46,
+        "eviscerate": 35.32,
+        "goremaws_bite": 2.94,
+        "secret_technique": 6.62,
+        "shadow_blades": 1.94,
+        "shadow_dance": 6.94,
+        "shuriken_storm": 6.78
+      },
+      "sim_cpu_seconds": 0.1,
+      "wall_seconds": 0.125
+    },
+    {
+      "arm": "gemini_practical_no_end",
+      "scene": "s117",
+      "seed": 758237,
+      "input_sha256": "a0c33302ecf5fe9aa4db7c281d7f0a6c9a49c5a07651a5400f124a31526af4f8",
+      "environment_sha256": "22ee16835ab58883de58d2c466bf3b5625c0f88256eb0914bf39fc82ab8ef29c",
+      "dps": {
+        "mean": 292869.07649442216,
+        "mean_std_dev": 1462.7777037768715,
+        "min": 268970.3233640075,
+        "max": 326517.4876272541
+      },
+      "duration": {
+        "mean": 117.0,
+        "mean_std_dev": 0.0,
+        "min": 117.0,
+        "max": 117.0
+      },
+      "damage_min": 31469527.83358888,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 33.62,
+        "coup_de_grace": 6.48,
+        "eviscerate": 35.2,
+        "goremaws_bite": 3.0,
+        "secret_technique": 6.38,
+        "shadow_blades": 2.0,
+        "shadow_dance": 7.0,
+        "shuriken_storm": 6.66
+      },
+      "sim_cpu_seconds": 0.09000000000000001,
+      "wall_seconds": 0.131
+    },
+    {
+      "arm": "community",
+      "scene": "hp91",
+      "seed": 758237,
+      "input_sha256": "397a8f98af2cd5273ada0d18af4facfd5cc13596f0935c9d3e03ced7462e07be",
+      "environment_sha256": "6937cd96c6b0e6c753da770d086d347854da0d437d8af8492285f85b158a29e1",
+      "dps": {
+        "mean": 231811.99256395164,
+        "mean_std_dev": 785.9419064764338,
+        "min": 220765.84224882035,
+        "max": 245077.77553798704
+      },
+      "duration": {
+        "mean": 393.2397,
+        "mean_std_dev": 1.3239282096095695,
+        "min": 371.547,
+        "max": 412.711
+      },
+      "damage_min": 91000211.76351134,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 125.28,
+        "coup_de_grace": 22.4,
+        "eviscerate": 126.34,
+        "goremaws_bite": 8.22,
+        "secret_technique": 20.58,
+        "shadow_blades": 4.7,
+        "shadow_dance": 20.82,
+        "shuriken_storm": 1.94
+      },
+      "sim_cpu_seconds": 0.18,
+      "wall_seconds": 0.213
+    },
+    {
+      "arm": "gpt",
+      "scene": "hp91",
+      "seed": 758237,
+      "input_sha256": "5e4108fde6455a12798bd8d2b5e9c8478e9a8adfa0a1facb9a3ed19b24ab812b",
+      "environment_sha256": "6937cd96c6b0e6c753da770d086d347854da0d437d8af8492285f85b158a29e1",
+      "dps": {
+        "mean": 235847.51988878398,
+        "mean_std_dev": 821.3113184591102,
+        "min": 220144.80170108407,
+        "max": 245277.16615558026
+      },
+      "duration": {
+        "mean": 386.7981600000002,
+        "mean_std_dev": 1.3685449973924857,
+        "min": 371.55,
+        "max": 413.798
+      },
+      "damage_min": 91002544.60884254,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 130.68,
+        "coup_de_grace": 22.16,
+        "eviscerate": 118.9,
+        "goremaws_bite": 9.0,
+        "secret_technique": 20.02,
+        "shadow_blades": 5.0,
+        "shadow_dance": 20.78,
+        "shuriken_storm": 20.72
+      },
+      "sim_cpu_seconds": 0.18,
+      "wall_seconds": 0.213
+    },
+    {
+      "arm": "gemini",
+      "scene": "hp91",
+      "seed": 758237,
+      "input_sha256": "eb01bec0251bf2a21abe045644b7ed74ac92dc76ada73a71f7f96eeec8c68e95",
+      "environment_sha256": "6937cd96c6b0e6c753da770d086d347854da0d437d8af8492285f85b158a29e1",
+      "dps": {
+        "mean": 237794.49886369854,
+        "mean_std_dev": 764.5733872418987,
+        "min": 224939.4250497296,
+        "max": 256186.37360266995
+      },
+      "duration": {
+        "mean": 383.75041999999985,
+        "mean_std_dev": 1.2360199257584803,
+        "min": 355.51,
+        "max": 405.521
+      },
+      "damage_min": 91002128.40620519,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 128.94,
+        "coup_de_grace": 21.62,
+        "eviscerate": 108.74,
+        "goremaws_bite": 8.24,
+        "secret_technique": 20.74,
+        "shadow_blades": 4.84,
+        "shadow_dance": 20.2,
+        "shuriken_storm": 19.3
+      },
+      "sim_cpu_seconds": 0.18,
+      "wall_seconds": 0.211
+    },
+    {
+      "arm": "gemini_practical",
+      "scene": "hp91",
+      "seed": 758237,
+      "input_sha256": "dc639002b62b01bdb6b5ed842210028451d1b0b124c882cacd691427a5da67a3",
+      "environment_sha256": "6937cd96c6b0e6c753da770d086d347854da0d437d8af8492285f85b158a29e1",
+      "dps": {
+        "mean": 237343.761067642,
+        "mean_std_dev": 685.4033778425315,
+        "min": 227315.30174387206,
+        "max": 251544.6124292609
+      },
+      "duration": {
+        "mean": 384.31235999999996,
+        "mean_std_dev": 1.1097826168254756,
+        "min": 361.931,
+        "max": 402.229
+      },
+      "damage_min": 91002987.46447384,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 128.24,
+        "coup_de_grace": 21.4,
+        "eviscerate": 107.9,
+        "goremaws_bite": 8.22,
+        "secret_technique": 20.62,
+        "shadow_blades": 4.84,
+        "shadow_dance": 20.08,
+        "shuriken_storm": 19.24
+      },
+      "sim_cpu_seconds": 0.17,
+      "wall_seconds": 0.202
+    },
+    {
+      "arm": "community_no_end",
+      "scene": "hp91",
+      "seed": 758237,
+      "input_sha256": "c6c399eac5f797f7912a496f339094a05ea22be10f93856886030c3075b8e781",
+      "environment_sha256": "6937cd96c6b0e6c753da770d086d347854da0d437d8af8492285f85b158a29e1",
+      "dps": {
+        "mean": 229478.45271145078,
+        "mean_std_dev": 705.7716368610593,
+        "min": 213821.2908763782,
+        "max": 236724.55902718808
+      },
+      "duration": {
+        "mean": 397.3108599999999,
+        "mean_std_dev": 1.2512411415902212,
+        "min": 384.894,
+        "max": 426.18600000000004
+      },
+      "damage_min": 91001130.42068897,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 128.68,
+        "coup_de_grace": 22.72,
+        "eviscerate": 126.28,
+        "goremaws_bite": 8.2,
+        "secret_technique": 21.0,
+        "shadow_blades": 4.82,
+        "shadow_dance": 20.82,
+        "shuriken_storm": 1.86
+      },
+      "sim_cpu_seconds": 0.17,
+      "wall_seconds": 0.203
+    },
+    {
+      "arm": "gemini_no_end",
+      "scene": "hp91",
+      "seed": 758237,
+      "input_sha256": "24ca140acf1dc3ca64f655eff7ba2ddba847e6f91406b70fc10e47e3432a98d6",
+      "environment_sha256": "6937cd96c6b0e6c753da770d086d347854da0d437d8af8492285f85b158a29e1",
+      "dps": {
+        "mean": 237794.49886369854,
+        "mean_std_dev": 764.5733872418987,
+        "min": 224939.4250497296,
+        "max": 256186.37360266995
+      },
+      "duration": {
+        "mean": 383.75041999999985,
+        "mean_std_dev": 1.2360199257584803,
+        "min": 355.51,
+        "max": 405.521
+      },
+      "damage_min": 91002128.40620519,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 128.94,
+        "coup_de_grace": 21.62,
+        "eviscerate": 108.74,
+        "goremaws_bite": 8.24,
+        "secret_technique": 20.74,
+        "shadow_blades": 4.84,
+        "shadow_dance": 20.2,
+        "shuriken_storm": 19.3
+      },
+      "sim_cpu_seconds": 0.19,
+      "wall_seconds": 0.219
+    },
+    {
+      "arm": "gemini_practical_no_end",
+      "scene": "hp91",
+      "seed": 758237,
+      "input_sha256": "f5430bd8afbe708dc46ab656ddd191326aa27066be8e2ae0b433d19f480da4fb",
+      "environment_sha256": "6937cd96c6b0e6c753da770d086d347854da0d437d8af8492285f85b158a29e1",
+      "dps": {
+        "mean": 237343.761067642,
+        "mean_std_dev": 685.4033778425315,
+        "min": 227315.30174387206,
+        "max": 251544.6124292609
+      },
+      "duration": {
+        "mean": 384.31235999999996,
+        "mean_std_dev": 1.1097826168254756,
+        "min": 361.931,
+        "max": 402.229
+      },
+      "damage_min": 91002987.46447384,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 128.24,
+        "coup_de_grace": 21.4,
+        "eviscerate": 107.9,
+        "goremaws_bite": 8.22,
+        "secret_technique": 20.62,
+        "shadow_blades": 4.84,
+        "shadow_dance": 20.08,
+        "shuriken_storm": 19.24
+      },
+      "sim_cpu_seconds": 0.18,
+      "wall_seconds": 0.207
+    },
+    {
+      "arm": "community",
+      "scene": "waves-mixed",
+      "seed": 758237,
+      "input_sha256": "371e777bf7a480529464ed1984ff539a8312c0746ca333eebbbb12ac758ff539",
+      "environment_sha256": "54072f96f88e2feca5a68ceadf0ed1bdb611e7882021a30565c9762e3819d1c1",
+      "dps": {
+        "mean": 518173.16232572054,
+        "mean_std_dev": 3329.9872882496293,
+        "min": 451939.54020887415,
+        "max": 552424.3383489668
+      },
+      "duration": {
+        "mean": 268.0,
+        "mean_std_dev": 0.0,
+        "min": 268.0,
+        "max": 268.0
+      },
+      "priority": {
+        "mean": 207603.40305133467,
+        "mean_std_dev": 827.5275898486904,
+        "min": 193752.4209139603,
+        "max": 219491.34643973588
+      },
+      "damage_min": 121119796.77597827,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 31.14,
+        "black_powder": 67.18,
+        "coup_de_grace": 15.1,
+        "eviscerate": 26.68,
+        "goremaws_bite": 5.96,
+        "secret_technique": 14.08,
+        "shadow_blades": 3.0,
+        "shadow_dance": 14.94,
+        "shuriken_storm": 66.42
+      },
+      "sim_cpu_seconds": 0.22,
+      "wall_seconds": 0.245
+    },
+    {
+      "arm": "gpt",
+      "scene": "waves-mixed",
+      "seed": 758237,
+      "input_sha256": "996dcf551ba37a91693bafcb5a1552ac31c7b6cd1e6f2e52c60d093ea2c671a1",
+      "environment_sha256": "54072f96f88e2feca5a68ceadf0ed1bdb611e7882021a30565c9762e3819d1c1",
+      "dps": {
+        "mean": 485771.6320169945,
+        "mean_std_dev": 2499.8727818501275,
+        "min": 439562.78545671015,
+        "max": 528957.4342542872
+      },
+      "duration": {
+        "mean": 268.0,
+        "mean_std_dev": 0.0,
+        "min": 268.0,
+        "max": 268.0
+      },
+      "priority": {
+        "mean": 208448.88784475584,
+        "mean_std_dev": 1203.979906695225,
+        "min": 190439.9328487395,
+        "max": 233078.254879391
+      },
+      "damage_min": 117802826.50239831,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 43.16,
+        "black_powder": 67.02,
+        "coup_de_grace": 15.2,
+        "eviscerate": 23.86,
+        "goremaws_bite": 6.0,
+        "secret_technique": 13.46,
+        "shadow_blades": 3.0,
+        "shadow_dance": 14.6,
+        "shuriken_storm": 68.16
+      },
+      "sim_cpu_seconds": 0.22,
+      "wall_seconds": 0.246
+    },
+    {
+      "arm": "gemini",
+      "scene": "waves-mixed",
+      "seed": 758237,
+      "input_sha256": "979c190da112ab63815355546c80257ad5dc9a248a6b1a3038873f0ed6952d7e",
+      "environment_sha256": "54072f96f88e2feca5a68ceadf0ed1bdb611e7882021a30565c9762e3819d1c1",
+      "dps": {
+        "mean": 516499.0157337632,
+        "mean_std_dev": 2647.700938740903,
+        "min": 464496.30312062043,
+        "max": 553046.8157634689
+      },
+      "duration": {
+        "mean": 268.0,
+        "mean_std_dev": 0.0,
+        "min": 268.0,
+        "max": 268.0
+      },
+      "priority": {
+        "mean": 214004.30356148008,
+        "mean_std_dev": 938.5317451455996,
+        "min": 195022.00184448014,
+        "max": 228811.59459322976
+      },
+      "damage_min": 124485009.23632628,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 32.78,
+        "black_powder": 69.32,
+        "coup_de_grace": 14.82,
+        "eviscerate": 22.0,
+        "goremaws_bite": 5.96,
+        "secret_technique": 13.94,
+        "shadow_blades": 3.0,
+        "shadow_dance": 14.86,
+        "shuriken_storm": 70.82
+      },
+      "sim_cpu_seconds": 0.22,
+      "wall_seconds": 0.254
+    },
+    {
+      "arm": "gemini_practical",
+      "scene": "waves-mixed",
+      "seed": 758237,
+      "input_sha256": "c608fe903f43339a2e683b23c7fc39cdf72945588bc53ec838e4d9488ca78fb3",
+      "environment_sha256": "54072f96f88e2feca5a68ceadf0ed1bdb611e7882021a30565c9762e3819d1c1",
+      "dps": {
+        "mean": 519583.3326136951,
+        "mean_std_dev": 2886.1749327047582,
+        "min": 470025.87799972243,
+        "max": 563778.1928652051
+      },
+      "duration": {
+        "mean": 268.0,
+        "mean_std_dev": 0.0,
+        "min": 268.0,
+        "max": 268.0
+      },
+      "priority": {
+        "mean": 214951.72909187642,
+        "mean_std_dev": 872.4308046047644,
+        "min": 198926.3566646775,
+        "max": 229256.82140827778
+      },
+      "damage_min": 125966935.30392562,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 32.06,
+        "black_powder": 67.86,
+        "coup_de_grace": 14.92,
+        "eviscerate": 22.62,
+        "goremaws_bite": 5.96,
+        "secret_technique": 13.9,
+        "shadow_blades": 3.0,
+        "shadow_dance": 14.82,
+        "shuriken_storm": 71.14
+      },
+      "sim_cpu_seconds": 0.22,
+      "wall_seconds": 0.256
+    },
+    {
+      "arm": "community_no_end",
+      "scene": "waves-mixed",
+      "seed": 758237,
+      "input_sha256": "0cf17b3e102ef07b58abc73273b371c991261dfed5f4648aa6aee26d8d4a00ff",
+      "environment_sha256": "54072f96f88e2feca5a68ceadf0ed1bdb611e7882021a30565c9762e3819d1c1",
+      "dps": {
+        "mean": 522067.30064079614,
+        "mean_std_dev": 2885.2083322442927,
+        "min": 470698.5489603191,
+        "max": 560191.3143592816
+      },
+      "duration": {
+        "mean": 268.0,
+        "mean_std_dev": 0.0,
+        "min": 268.0,
+        "max": 268.0
+      },
+      "priority": {
+        "mean": 207455.03065235514,
+        "mean_std_dev": 831.9916165071642,
+        "min": 191988.5074374603,
+        "max": 218015.13931903674
+      },
+      "damage_min": 126147211.12136552,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 31.18,
+        "black_powder": 66.44,
+        "coup_de_grace": 15.34,
+        "eviscerate": 27.54,
+        "goremaws_bite": 5.98,
+        "secret_technique": 14.34,
+        "shadow_blades": 3.0,
+        "shadow_dance": 14.14,
+        "shuriken_storm": 66.58
+      },
+      "sim_cpu_seconds": 0.22,
+      "wall_seconds": 0.254
+    },
+    {
+      "arm": "gemini_no_end",
+      "scene": "waves-mixed",
+      "seed": 758237,
+      "input_sha256": "d13fa9c6fe600f6f4c40e56b92f4d95ea91655e3b46adfaf3c0139e98aeab006",
+      "environment_sha256": "54072f96f88e2feca5a68ceadf0ed1bdb611e7882021a30565c9762e3819d1c1",
+      "dps": {
+        "mean": 516714.5081180009,
+        "mean_std_dev": 2927.1733858838606,
+        "min": 442969.5691506989,
+        "max": 551732.6598784983
+      },
+      "duration": {
+        "mean": 268.0,
+        "mean_std_dev": 0.0,
+        "min": 268.0,
+        "max": 268.0
+      },
+      "priority": {
+        "mean": 211975.47548482957,
+        "mean_std_dev": 1054.305576954638,
+        "min": 193869.2805542142,
+        "max": 229487.8718313858
+      },
+      "damage_min": 118715844.5323873,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 33.42,
+        "black_powder": 67.74,
+        "coup_de_grace": 14.38,
+        "eviscerate": 22.04,
+        "goremaws_bite": 5.92,
+        "secret_technique": 14.04,
+        "shadow_blades": 3.0,
+        "shadow_dance": 14.26,
+        "shuriken_storm": 70.44
+      },
+      "sim_cpu_seconds": 0.22,
+      "wall_seconds": 0.254
+    },
+    {
+      "arm": "gemini_practical_no_end",
+      "scene": "waves-mixed",
+      "seed": 758237,
+      "input_sha256": "a3e793f63ba640da4cbb1663284deb9a7b9e73f2a5f0622410a48cb955de8518",
+      "environment_sha256": "54072f96f88e2feca5a68ceadf0ed1bdb611e7882021a30565c9762e3819d1c1",
+      "dps": {
+        "mean": 517895.7520310296,
+        "mean_std_dev": 2727.927850428854,
+        "min": 478969.04060573096,
+        "max": 553135.0591608969
+      },
+      "duration": {
+        "mean": 268.0,
+        "mean_std_dev": 0.0,
+        "min": 268.0,
+        "max": 268.0
+      },
+      "priority": {
+        "mean": 212281.71431862164,
+        "mean_std_dev": 1048.4357681816055,
+        "min": 193869.2805542142,
+        "max": 229444.13568108808
+      },
+      "damage_min": 128363702.8823359,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 33.42,
+        "black_powder": 67.8,
+        "coup_de_grace": 14.52,
+        "eviscerate": 22.2,
+        "goremaws_bite": 5.88,
+        "secret_technique": 14.08,
+        "shadow_blades": 3.0,
+        "shadow_dance": 14.2,
+        "shuriken_storm": 70.34
+      },
+      "sim_cpu_seconds": 0.21000000000000002,
+      "wall_seconds": 0.237
+    },
+    {
+      "arm": "community",
+      "scene": "s332-var",
+      "seed": 758237,
+      "input_sha256": "f023b57ffc6da28924da3b8ffbeb76c5933d89dc79e22c2b9a166f0f494d4c71",
+      "environment_sha256": "da99d91bc245f76cf182e3712f34f97e01c41491656e4bf3b8de1a1723002f0f",
+      "dps": {
+        "mean": 235809.27532847793,
+        "mean_std_dev": 1082.6340694855435,
+        "min": 220939.92994639362,
+        "max": 255784.71849389366
+      },
+      "duration": {
+        "mean": 331.5763600000001,
+        "mean_std_dev": 3.506170130471139,
+        "min": 289.686,
+        "max": 373.467
+      },
+      "damage_min": 67102630.10044671,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 103.9,
+        "coup_de_grace": 19.02,
+        "eviscerate": 107.9,
+        "goremaws_bite": 7.02,
+        "secret_technique": 17.56,
+        "shadow_blades": 3.96,
+        "shadow_dance": 17.7,
+        "shuriken_storm": 1.76
+      },
+      "sim_cpu_seconds": 0.15000000000000002,
+      "wall_seconds": 0.176
+    },
+    {
+      "arm": "gpt",
+      "scene": "s332-var",
+      "seed": 758237,
+      "input_sha256": "eb88992c33001c9198c9a8cb44ebd1e3a2f97c3f7b39015a02127224b3fca7ca",
+      "environment_sha256": "da99d91bc245f76cf182e3712f34f97e01c41491656e4bf3b8de1a1723002f0f",
+      "dps": {
+        "mean": 231787.73796005343,
+        "mean_std_dev": 965.6217399617404,
+        "min": 216149.09946913266,
+        "max": 252355.3232653691
+      },
+      "duration": {
+        "mean": 331.5763600000001,
+        "mean_std_dev": 3.506170130471139,
+        "min": 289.686,
+        "max": 373.467
+      },
+      "damage_min": 67651375.40687428,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 110.88,
+        "coup_de_grace": 19.1,
+        "eviscerate": 102.32,
+        "goremaws_bite": 7.66,
+        "secret_technique": 17.12,
+        "shadow_blades": 4.08,
+        "shadow_dance": 17.74,
+        "shuriken_storm": 17.62
+      },
+      "sim_cpu_seconds": 0.15000000000000002,
+      "wall_seconds": 0.178
+    },
+    {
+      "arm": "gemini",
+      "scene": "s332-var",
+      "seed": 758237,
+      "input_sha256": "17b4f4aef606f04a851cafa4e5dad147a3fc95bb17b934e7a97749cb22123ee2",
+      "environment_sha256": "da99d91bc245f76cf182e3712f34f97e01c41491656e4bf3b8de1a1723002f0f",
+      "dps": {
+        "mean": 243717.48320892814,
+        "mean_std_dev": 840.1932392753872,
+        "min": 233933.46650641036,
+        "max": 260711.7722954421
+      },
+      "duration": {
+        "mean": 331.5763600000001,
+        "mean_std_dev": 3.506170130471139,
+        "min": 289.686,
+        "max": 373.467
+      },
+      "damage_min": 69889500.38476168,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 108.32,
+        "coup_de_grace": 18.56,
+        "eviscerate": 95.58,
+        "goremaws_bite": 7.14,
+        "secret_technique": 17.68,
+        "shadow_blades": 3.98,
+        "shadow_dance": 17.72,
+        "shuriken_storm": 17.4
+      },
+      "sim_cpu_seconds": 0.15000000000000002,
+      "wall_seconds": 0.178
+    },
+    {
+      "arm": "gemini_practical",
+      "scene": "s332-var",
+      "seed": 758237,
+      "input_sha256": "43f08809e52259633204bad1fc23071325fcf8160b578fa017cdd103e96e6f2b",
+      "environment_sha256": "da99d91bc245f76cf182e3712f34f97e01c41491656e4bf3b8de1a1723002f0f",
+      "dps": {
+        "mean": 243475.89400397445,
+        "mean_std_dev": 1067.935636546279,
+        "min": 230609.07409772475,
+        "max": 261894.77998487785
+      },
+      "duration": {
+        "mean": 331.5763600000001,
+        "mean_std_dev": 3.506170130471139,
+        "min": 289.686,
+        "max": 373.467
+      },
+      "damage_min": 70023360.36536606,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 106.48,
+        "coup_de_grace": 18.56,
+        "eviscerate": 96.3,
+        "goremaws_bite": 7.06,
+        "secret_technique": 17.8,
+        "shadow_blades": 4.0,
+        "shadow_dance": 17.76,
+        "shuriken_storm": 17.3
+      },
+      "sim_cpu_seconds": 0.14,
+      "wall_seconds": 0.169
+    },
+    {
+      "arm": "community_no_end",
+      "scene": "s332-var",
+      "seed": 758237,
+      "input_sha256": "47536793e7c3e8ccf784223e2ac73558ba0742396e57b3af6ac40a3ace532f68",
+      "environment_sha256": "da99d91bc245f76cf182e3712f34f97e01c41491656e4bf3b8de1a1723002f0f",
+      "dps": {
+        "mean": 231775.76505450913,
+        "mean_std_dev": 1088.3304334513423,
+        "min": 215178.81402753323,
+        "max": 256165.39025896956
+      },
+      "duration": {
+        "mean": 331.5763600000001,
+        "mean_std_dev": 3.506170130471139,
+        "min": 289.686,
+        "max": 373.467
+      },
+      "damage_min": 63164394.047755845,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 105.08,
+        "coup_de_grace": 19.02,
+        "eviscerate": 106.7,
+        "goremaws_bite": 7.06,
+        "secret_technique": 17.46,
+        "shadow_blades": 3.88,
+        "shadow_dance": 17.4,
+        "shuriken_storm": 1.38
+      },
+      "sim_cpu_seconds": 0.14,
+      "wall_seconds": 0.169
+    },
+    {
+      "arm": "gemini_no_end",
+      "scene": "s332-var",
+      "seed": 758237,
+      "input_sha256": "a8bfa0d4123e00685a1b1e1a55cb2c8a351f41716e57ae22475400d6446ddb5b",
+      "environment_sha256": "da99d91bc245f76cf182e3712f34f97e01c41491656e4bf3b8de1a1723002f0f",
+      "dps": {
+        "mean": 240392.94620534487,
+        "mean_std_dev": 902.4807341141355,
+        "min": 225550.4891712776,
+        "max": 255976.4138616666
+      },
+      "duration": {
+        "mean": 331.5763600000001,
+        "mean_std_dev": 3.506170130471139,
+        "min": 289.686,
+        "max": 373.467
+      },
+      "damage_min": 67955252.81536527,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 110.72,
+        "coup_de_grace": 18.62,
+        "eviscerate": 94.48,
+        "goremaws_bite": 7.04,
+        "secret_technique": 17.78,
+        "shadow_blades": 3.94,
+        "shadow_dance": 17.34,
+        "shuriken_storm": 16.86
+      },
+      "sim_cpu_seconds": 0.14,
+      "wall_seconds": 0.168
+    },
+    {
+      "arm": "gemini_practical_no_end",
+      "scene": "s332-var",
+      "seed": 758237,
+      "input_sha256": "23b4d7b5bfd94dfaf498fc283e8a88e61267f628a36c33db5036045614ef3873",
+      "environment_sha256": "da99d91bc245f76cf182e3712f34f97e01c41491656e4bf3b8de1a1723002f0f",
+      "dps": {
+        "mean": 240909.30282584883,
+        "mean_std_dev": 1041.9316021749958,
+        "min": 223118.42109508842,
+        "max": 258472.29379794598
+      },
+      "duration": {
+        "mean": 331.5763600000001,
+        "mean_std_dev": 3.506170130471139,
+        "min": 289.686,
+        "max": 373.467
+      },
+      "damage_min": 66838609.65734716,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 108.2,
+        "coup_de_grace": 18.56,
+        "eviscerate": 95.14,
+        "goremaws_bite": 7.1,
+        "secret_technique": 17.74,
+        "shadow_blades": 3.98,
+        "shadow_dance": 17.34,
+        "shuriken_storm": 16.7
+      },
+      "sim_cpu_seconds": 0.13,
+      "wall_seconds": 0.144
+    }
+  ],
+  "comparisons": {
+    "s117": {
+      "community/gpt": {
+        "dps": {
+          "delta": 4810.220435366617,
+          "pct": 1.7172088030306853,
+          "ci_pct": [
+            -2.1650768695898392,
+            5.59949447565121
+          ],
+          "seed_deltas": [
+            4810.220435366617
+          ]
+        }
+      },
+      "community/gemini": {
+        "dps": {
+          "delta": -7871.461514586816,
+          "pct": -2.688338532401281,
+          "ci_pct": [
+            -6.781623141938347,
+            1.4049460771357851
+          ],
+          "seed_deltas": [
+            -7871.461514586816
+          ]
+        }
+      },
+      "community/gemini_practical": {
+        "dps": {
+          "delta": -7384.109691971738,
+          "pct": -2.526097938628547,
+          "ci_pct": [
+            -6.32830162555518,
+            1.2761057482980864
+          ],
+          "seed_deltas": [
+            -7384.109691971738
+          ]
+        }
+      },
+      "gpt/gemini": {
+        "dps": {
+          "delta": -12681.681949953432,
+          "pct": -4.331172067415895,
+          "ci_pct": [
+            -8.184761415630227,
+            -0.47758271920156087
+          ],
+          "seed_deltas": [
+            -12681.681949953432
+          ]
+        }
+      },
+      "gpt/gemini_practical": {
+        "dps": {
+          "delta": -12194.330127338355,
+          "pct": -4.171670449467546,
+          "ci_pct": [
+            -7.733779248747787,
+            -0.6095616501873048
+          ],
+          "seed_deltas": [
+            -12194.330127338355
+          ]
+        }
+      },
+      "gemini/gemini_practical": {
+        "dps": {
+          "delta": 487.35182261507725,
+          "pct": 0.16672266337447628,
+          "ci_pct": [
+            -3.775165670111447,
+            4.108610996860399
+          ],
+          "seed_deltas": [
+            487.35182261507725
+          ]
+        }
+      },
+      "community_no_end/gpt": {
+        "dps": {
+          "delta": -1870.4331308382098,
+          "pct": -0.6677291157262357,
+          "ci_pct": [
+            -4.446449703637669,
+            3.1109914721851974
+          ],
+          "seed_deltas": [
+            -1870.4331308382098
+          ]
+        }
+      },
+      "community_no_end/gemini_no_end": {
+        "dps": {
+          "delta": -10934.55530907429,
+          "pct": -3.78119309424145,
+          "ci_pct": [
+            -8.147441441373832,
+            0.585055252890933
+          ],
+          "seed_deltas": [
+            -10934.55530907429
+          ]
+        }
+      },
+      "community_no_end/gemini_practical_no_end": {
+        "dps": {
+          "delta": -14620.957537878538,
+          "pct": -4.992318654085352,
+          "ci_pct": [
+            -8.594082413232533,
+            -1.3905548949381734
+          ],
+          "seed_deltas": [
+            -14620.957537878538
+          ]
+        }
+      },
+      "gpt/gemini_no_end": {
+        "dps": {
+          "delta": -9064.12217823608,
+          "pct": -3.1343932347449597,
+          "ci_pct": [
+            -7.3582667762567215,
+            1.0894803067668024
+          ],
+          "seed_deltas": [
+            -9064.12217823608
+          ]
+        }
+      },
+      "gpt/gemini_practical_no_end": {
+        "dps": {
+          "delta": -12750.524407040328,
+          "pct": -4.353660195081459,
+          "ci_pct": [
+            -7.814841249047735,
+            -0.8924791411151832
+          ],
+          "seed_deltas": [
+            -12750.524407040328
+          ]
+        }
+      },
+      "gemini_no_end/gemini_practical_no_end": {
+        "dps": {
+          "delta": -3686.402228804247,
+          "pct": -1.258720201166222,
+          "ci_pct": [
+            -5.416982818494254,
+            2.89954241616181
+          ],
+          "seed_deltas": [
+            -3686.402228804247
+          ]
+        }
+      },
+      "community/community_no_end": {
+        "dps": {
+          "delta": 6680.653566204826,
+          "pct": 2.400969893797629,
+          "ci_pct": [
+            -1.6553830212700253,
+            6.457322808865284
+          ],
+          "seed_deltas": [
+            6680.653566204826
+          ]
+        }
+      },
+      "gemini/gemini_no_end": {
+        "dps": {
+          "delta": 3617.5597717173514,
+          "pct": 1.2509600656070348,
+          "ci_pct": [
+            -3.3568038681343073,
+            5.858723999348376
+          ],
+          "seed_deltas": [
+            3617.5597717173514
+          ]
+        }
+      },
+      "gemini_practical/gemini_practical_no_end": {
+        "dps": {
+          "delta": -556.1942797019728,
+          "pct": -0.18991225921134963,
+          "ci_pct": [
+            -3.7328120025503044,
+            3.3529874841276057
+          ],
+          "seed_deltas": [
+            -556.1942797019728
+          ]
+        }
+      }
+    },
+    "hp91": {
+      "community/gpt": {
+        "dps": {
+          "delta": -4035.5273248323356,
+          "pct": -1.7110747345298882,
+          "ci_pct": [
+            -4.0638380686987015,
+            0.6416885996389252
+          ],
+          "seed_deltas": [
+            -4035.5273248323356
+          ]
+        },
+        "duration": {
+          "delta": 6.441539999999804,
+          "pct": 1.6653491836672132,
+          "ci_pct": [
+            -0.7378636917216812,
+            4.068562059056108
+          ],
+          "seed_deltas": [
+            6.441539999999804
+          ]
+        }
+      },
+      "community/gemini": {
+        "dps": {
+          "delta": -5982.506299746892,
+          "pct": -2.5158304032827967,
+          "ci_pct": [
+            -4.766954838682202,
+            -0.2647059678833913
+          ],
+          "seed_deltas": [
+            -5982.506299746892
+          ]
+        },
+        "duration": {
+          "delta": 9.489280000000178,
+          "pct": 2.472773840872977,
+          "ci_pct": [
+            0.1697016356234137,
+            4.775846046122541
+          ],
+          "seed_deltas": [
+            9.489280000000178
+          ]
+        }
+      },
+      "community/gemini_practical": {
+        "dps": {
+          "delta": -5531.768503690342,
+          "pct": -2.3306989317127282,
+          "ci_pct": [
+            -4.470936745002003,
+            -0.19046111842345304
+          ],
+          "seed_deltas": [
+            -5531.768503690342
+          ]
+        },
+        "duration": {
+          "delta": 8.927340000000072,
+          "pct": 2.322938559665391,
+          "ci_pct": [
+            0.13663796364475048,
+            4.509239155686032
+          ],
+          "seed_deltas": [
+            8.927340000000072
+          ]
+        }
+      },
+      "gpt/gemini": {
+        "dps": {
+          "delta": -1946.9789749145566,
+          "pct": -0.8187653558926717,
+          "ci_pct": [
+            -3.121241072961135,
+            1.4837103611757911
+          ],
+          "seed_deltas": [
+            -1946.9789749145566
+          ]
+        },
+        "duration": {
+          "delta": 3.047740000000374,
+          "pct": 0.7941984793138143,
+          "ci_pct": [
+            -1.5490134781481821,
+            3.1374104367758107
+          ],
+          "seed_deltas": [
+            3.047740000000374
+          ]
+        }
+      },
+      "gpt/gemini_practical": {
+        "dps": {
+          "delta": -1496.2411788580066,
+          "pct": -0.6304110005367212,
+          "ci_pct": [
+            -2.8220976163374814,
+            1.561275615264039
+          ],
+          "seed_deltas": [
+            -1496.2411788580066
+          ]
+        },
+        "duration": {
+          "delta": 2.4858000000002676,
+          "pct": 0.6468176043050679,
+          "ci_pct": [
+            -1.5795640517424137,
+            2.8731992603525494
+          ],
+          "seed_deltas": [
+            2.4858000000002676
+          ]
+        }
+      },
+      "gemini/gemini_practical": {
+        "dps": {
+          "delta": 450.73779605655,
+          "pct": 0.18990926663881913,
+          "ci_pct": [
+            -1.9192456231741222,
+            2.29906415645176
+          ],
+          "seed_deltas": [
+            450.73779605655
+          ]
+        },
+        "duration": {
+          "delta": -0.5619400000001065,
+          "pct": -0.14621960115987592,
+          "ci_pct": [
+            -2.2535486401281455,
+            1.9611094378083938
+          ],
+          "seed_deltas": [
+            -0.5619400000001065
+          ]
+        }
+      },
+      "community_no_end/gpt": {
+        "dps": {
+          "delta": -6369.0671773332,
+          "pct": -2.700502078773858,
+          "ci_pct": [
+            -4.935908877012221,
+            -0.46509528053549576
+          ],
+          "seed_deltas": [
+            -6369.0671773332
+          ]
+        },
+        "duration": {
+          "delta": 10.512699999999654,
+          "pct": 2.7178774583621723,
+          "ci_pct": [
+            0.3795426650593267,
+            5.056212251665017
+          ],
+          "seed_deltas": [
+            10.512699999999654
+          ]
+        }
+      },
+      "community_no_end/gemini_no_end": {
+        "dps": {
+          "delta": -8316.046152247756,
+          "pct": -3.497156659210368,
+          "ci_pct": [
+            -5.631885433338398,
+            -1.362427885082339
+          ],
+          "seed_deltas": [
+            -8316.046152247756
+          ]
+        },
+        "duration": {
+          "delta": 13.560440000000028,
+          "pct": 3.5336612791199116,
+          "ci_pct": [
+            1.2959824166977323,
+            5.77134014154209
+          ],
+          "seed_deltas": [
+            13.560440000000028
+          ]
+        }
+      },
+      "community_no_end/gemini_practical_no_end": {
+        "dps": {
+          "delta": -7865.308356191206,
+          "pct": -3.3138888171362657,
+          "ci_pct": [
+            -5.3375099230074445,
+            -1.2902677112650869
+          ],
+          "seed_deltas": [
+            -7865.308356191206
+          ]
+        },
+        "duration": {
+          "delta": 12.998499999999922,
+          "pct": 3.3822747725313658,
+          "ci_pct": [
+            1.2612719014530422,
+            5.50327764360969
+          ],
+          "seed_deltas": [
+            12.998499999999922
+          ]
+        }
+      },
+      "gpt/gemini_no_end": {
+        "dps": {
+          "delta": -1946.9789749145566,
+          "pct": -0.8187653558926717,
+          "ci_pct": [
+            -3.121241072961135,
+            1.4837103611757911
+          ],
+          "seed_deltas": [
+            -1946.9789749145566
+          ]
+        },
+        "duration": {
+          "delta": 3.047740000000374,
+          "pct": 0.7941984793138143,
+          "ci_pct": [
+            -1.5490134781481821,
+            3.1374104367758107
+          ],
+          "seed_deltas": [
+            3.047740000000374
+          ]
+        }
+      },
+      "gpt/gemini_practical_no_end": {
+        "dps": {
+          "delta": -1496.2411788580066,
+          "pct": -0.6304110005367212,
+          "ci_pct": [
+            -2.8220976163374814,
+            1.561275615264039
+          ],
+          "seed_deltas": [
+            -1496.2411788580066
+          ]
+        },
+        "duration": {
+          "delta": 2.4858000000002676,
+          "pct": 0.6468176043050679,
+          "ci_pct": [
+            -1.5795640517424137,
+            2.8731992603525494
+          ],
+          "seed_deltas": [
+            2.4858000000002676
+          ]
+        }
+      },
+      "gemini_no_end/gemini_practical_no_end": {
+        "dps": {
+          "delta": 450.73779605655,
+          "pct": 0.18990926663881913,
+          "ci_pct": [
+            -1.9192456231741222,
+            2.29906415645176
+          ],
+          "seed_deltas": [
+            450.73779605655
+          ]
+        },
+        "duration": {
+          "delta": -0.5619400000001065,
+          "pct": -0.14621960115987592,
+          "ci_pct": [
+            -2.2535486401281455,
+            1.9611094378083938
+          ],
+          "seed_deltas": [
+            -0.5619400000001065
+          ]
+        }
+      },
+      "community/community_no_end": {
+        "dps": {
+          "delta": 2333.539852500864,
+          "pct": 1.016888437641284,
+          "ci_pct": [
+            -1.2273488357558655,
+            3.2611257110384333
+          ],
+          "seed_deltas": [
+            2333.539852500864
+          ]
+        },
+        "duration": {
+          "delta": -4.07115999999985,
+          "pct": -1.024678761612469,
+          "ci_pct": [
+            -3.262372311552949,
+            1.2130147883280107
+          ],
+          "seed_deltas": [
+            -4.07115999999985
+          ]
+        }
+      },
+      "gemini/gemini_no_end": {
+        "dps": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -2.220100429385375,
+            2.220100429385375
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        },
+        "duration": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -2.2239850072116534,
+            2.2239850072116534
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        }
+      },
+      "gemini_practical/gemini_practical_no_end": {
+        "dps": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -1.9939931737964174,
+            1.9939931737964174
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        },
+        "duration": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -1.9939249727322859,
+            1.9939249727322859
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        }
+      }
+    },
+    "waves-mixed": {
+      "community/gpt": {
+        "dps": {
+          "delta": 32401.53030872601,
+          "pct": 6.670115785516363,
+          "ci_pct": [
+            2.526769488656307,
+            10.813462082376418
+          ],
+          "seed_deltas": [
+            32401.53030872601
+          ]
+        },
+        "priority": {
+          "delta": -845.4847934211721,
+          "pct": -0.405607725789765,
+          "ci_pct": [
+            -3.7702902943249255,
+            2.9590748427453955
+          ],
+          "seed_deltas": [
+            -845.4847934211721
+          ]
+        }
+      },
+      "community/gemini": {
+        "dps": {
+          "delta": 1674.1465919573093,
+          "pct": 0.3241335493309579,
+          "ci_pct": [
+            -3.6715309331999713,
+            4.319798031861887
+          ],
+          "seed_deltas": [
+            1674.1465919573093
+          ]
+        },
+        "priority": {
+          "delta": -6400.9005101454095,
+          "pct": -2.9910148551318883,
+          "ci_pct": [
+            -5.840117100294628,
+            -0.14191260996914865
+          ],
+          "seed_deltas": [
+            -6400.9005101454095
+          ]
+        }
+      },
+      "community/gemini_practical": {
+        "dps": {
+          "delta": -1410.1702879745862,
+          "pct": -0.27140406542313655,
+          "ci_pct": [
+            -4.401806610826364,
+            3.8589984799800905
+          ],
+          "seed_deltas": [
+            -1410.1702879745862
+          ]
+        },
+        "priority": {
+          "delta": -7348.326040541753,
+          "pct": -3.418593593820719,
+          "ci_pct": [
+            -6.148970491924649,
+            -0.6882166957167882
+          ],
+          "seed_deltas": [
+            -7348.326040541753
+          ]
+        }
+      },
+      "gpt/gemini": {
+        "dps": {
+          "delta": -30727.3837167687,
+          "pct": -5.949165977231517,
+          "ci_pct": [
+            -9.389957250638245,
+            -2.508374703824788
+          ],
+          "seed_deltas": [
+            -30727.3837167687
+          ]
+        },
+        "priority": {
+          "delta": -5555.415716724237,
+          "pct": -2.59593644813234,
+          "ci_pct": [
+            -6.052351890463308,
+            0.8604789941986276
+          ],
+          "seed_deltas": [
+            -5555.415716724237
+          ]
+        }
+      },
+      "gpt/gemini_practical": {
+        "dps": {
+          "delta": -33811.7005967006,
+          "pct": -6.507464438209617,
+          "ci_pct": [
+            -10.086287576844686,
+            -2.9286412995745454
+          ],
+          "seed_deltas": [
+            -33811.7005967006
+          ]
+        },
+        "priority": {
+          "delta": -6502.841247120581,
+          "pct": -3.025256542291448,
+          "ci_pct": [
+            -6.3602698317971464,
+            0.30975674721424984
+          ],
+          "seed_deltas": [
+            -6502.841247120581
+          ]
+        }
+      },
+      "gemini/gemini_practical": {
+        "dps": {
+          "delta": -3084.3168799318955,
+          "pct": -0.5936135142012058,
+          "ci_pct": [
+            -4.270662820976751,
+            3.083435792574339
+          ],
+          "seed_deltas": [
+            -3084.3168799318955
+          ]
+        },
+        "priority": {
+          "delta": -947.4255303963437,
+          "pct": -0.4407619954484699,
+          "ci_pct": [
+            -3.3494274812055496,
+            2.46790349030861
+          ],
+          "seed_deltas": [
+            -947.4255303963437
+          ]
+        }
+      },
+      "community_no_end/gpt": {
+        "dps": {
+          "delta": 36295.66862380161,
+          "pct": 7.471755498174463,
+          "ci_pct": [
+            3.6445185449567594,
+            11.298992451392166
+          ],
+          "seed_deltas": [
+            36295.66862380161
+          ]
+        },
+        "priority": {
+          "delta": -993.8571924006974,
+          "pct": -0.4767869968876406,
+          "ci_pct": [
+            -3.8488631057906293,
+            2.895289112015348
+          ],
+          "seed_deltas": [
+            -993.8571924006974
+          ]
+        }
+      },
+      "community_no_end/gemini_no_end": {
+        "dps": {
+          "delta": 5352.7925227952655,
+          "pct": 1.0359284360509693,
+          "ci_pct": [
+            -2.847619978609021,
+            4.91947685071096
+          ],
+          "seed_deltas": [
+            5352.7925227952655
+          ]
+        },
+        "priority": {
+          "delta": -4520.44483247443,
+          "pct": -2.1325319932106694,
+          "ci_pct": [
+            -5.204733881431111,
+            0.9396698950097722
+          ],
+          "seed_deltas": [
+            -4520.44483247443
+          ]
+        }
+      },
+      "community_no_end/gemini_practical_no_end": {
+        "dps": {
+          "delta": 4171.548609766527,
+          "pct": 0.8054803680870102,
+          "ci_pct": [
+            -2.93638779034141,
+            4.547348526515431
+          ],
+          "seed_deltas": [
+            4171.548609766527
+          ]
+        },
+        "priority": {
+          "delta": -4826.683666266501,
+          "pct": -2.2737161708718583,
+          "ci_pct": [
+            -5.331939748961513,
+            0.7845074072177962
+          ],
+          "seed_deltas": [
+            -4826.683666266501
+          ]
+        }
+      },
+      "gpt/gemini_no_end": {
+        "dps": {
+          "delta": -30942.876101006346,
+          "pct": -5.988389258452947,
+          "ci_pct": [
+            -9.61447535587075,
+            -2.362303161035144
+          ],
+          "seed_deltas": [
+            -30942.876101006346
+          ]
+        },
+        "priority": {
+          "delta": -3526.5876400737325,
+          "pct": -1.6636771928487168,
+          "ci_pct": [
+            -5.3417343680689235,
+            2.0143799823714907
+          ],
+          "seed_deltas": [
+            -3526.5876400737325
+          ]
+        }
+      },
+      "gpt/gemini_practical_no_end": {
+        "dps": {
+          "delta": -32124.120014035085,
+          "pct": -6.202815892591136,
+          "ci_pct": [
+            -9.687808967393178,
+            -2.7178228177890937
+          ],
+          "seed_deltas": [
+            -32124.120014035085
+          ]
+        },
+        "priority": {
+          "delta": -3832.8264738658036,
+          "pct": -1.805537743167539,
+          "ci_pct": [
+            -5.468742597901744,
+            1.8576671115666654
+          ],
+          "seed_deltas": [
+            -3832.8264738658036
+          ]
+        }
+      },
+      "gemini_no_end/gemini_practical_no_end": {
+        "dps": {
+          "delta": -1181.2439130287385,
+          "pct": -0.22808526781620803,
+          "ci_pct": [
+            -3.997928464239495,
+            3.5417579286070793
+          ],
+          "seed_deltas": [
+            -1181.2439130287385
+          ]
+        },
+        "priority": {
+          "delta": -306.2388337920711,
+          "pct": -0.1442605806981687,
+          "ci_pct": [
+            -3.5640433453402376,
+            3.2755221839439
+          ],
+          "seed_deltas": [
+            -306.2388337920711
+          ]
+        }
+      },
+      "community/community_no_end": {
+        "dps": {
+          "delta": -3894.138315075601,
+          "pct": -0.7459073399724242,
+          "ci_pct": [
+            -4.85601843985601,
+            3.364203759911162
+          ],
+          "seed_deltas": [
+            -3894.138315075601
+          ]
+        },
+        "priority": {
+          "delta": 148.37239897952531,
+          "pct": 0.07152027044750814,
+          "ci_pct": [
+            -2.690224648551944,
+            2.8332651894469603
+          ],
+          "seed_deltas": [
+            148.37239897952531
+          ]
+        }
+      },
+      "gemini/gemini_no_end": {
+        "dps": {
+          "delta": -215.49238423764473,
+          "pct": -0.04170434173070156,
+          "ci_pct": [
+            -3.766561963830845,
+            3.6831532803694422
+          ],
+          "seed_deltas": [
+            -215.49238423764473
+          ]
+        },
+        "priority": {
+          "delta": 2028.828076650505,
+          "pct": 0.9571050952994333,
+          "ci_pct": [
+            -2.2886181158115724,
+            4.202828306410439
+          ],
+          "seed_deltas": [
+            2028.828076650505
+          ]
+        }
+      },
+      "gemini_practical/gemini_practical_no_end": {
+        "dps": {
+          "delta": 1687.5805826655123,
+          "pct": 0.32585333555012463,
+          "ci_pct": [
+            -3.4166591848476537,
+            4.068365855947903
+          ],
+          "seed_deltas": [
+            1687.5805826655123
+          ]
+        },
+        "priority": {
+          "delta": 2670.0147732547775,
+          "pct": 1.2577695548695502,
+          "ci_pct": [
+            -1.8662220925036481,
+            4.381761202242749
+          ],
+          "seed_deltas": [
+            2670.0147732547775
+          ]
+        }
+      }
+    },
+    "s332-var": {
+      "community/gpt": {
+        "dps": {
+          "delta": 4021.5373684244987,
+          "pct": 1.7350086781197955,
+          "ci_pct": [
+            -1.3158282138429165,
+            4.7858455700825075
+          ],
+          "seed_deltas": [
+            4021.5373684244987
+          ]
+        }
+      },
+      "community/gemini": {
+        "dps": {
+          "delta": -7908.207880450209,
+          "pct": -3.244825843565295,
+          "ci_pct": [
+            -5.968648626514205,
+            -0.5210030606163849
+          ],
+          "seed_deltas": [
+            -7908.207880450209
+          ]
+        }
+      },
+      "community/gemini_practical": {
+        "dps": {
+          "delta": -7666.6186754965165,
+          "pct": -3.1488204230072028,
+          "ci_pct": [
+            -6.198279474230932,
+            -0.09936137178347305
+          ],
+          "seed_deltas": [
+            -7666.6186754965165
+          ]
+        }
+      },
+      "gpt/gemini": {
+        "dps": {
+          "delta": -11929.745248874708,
+          "pct": -4.894907452596607,
+          "ci_pct": [
+            -7.452973878960253,
+            -2.3368410262329604
+          ],
+          "seed_deltas": [
+            -11929.745248874708
+          ]
+        }
+      },
+      "gpt/gemini_practical": {
+        "dps": {
+          "delta": -11688.156043921015,
+          "pct": -4.800539327203465,
+          "ci_pct": [
+            -7.684077549927505,
+            -1.917001104479425
+          ],
+          "seed_deltas": [
+            -11688.156043921015
+          ]
+        }
+      },
+      "gemini/gemini_practical": {
+        "dps": {
+          "delta": 241.5892049536924,
+          "pct": 0.09922510232152541,
+          "ci_pct": [
+            -2.606458352139652,
+            2.804908556782703
+          ],
+          "seed_deltas": [
+            241.5892049536924
+          ]
+        }
+      },
+      "community_no_end/gpt": {
+        "dps": {
+          "delta": -11.972905544302193,
+          "pct": -0.005165461145475098,
+          "ci_pct": [
+            -3.0644869756132227,
+            3.0541560533222727
+          ],
+          "seed_deltas": [
+            -11.972905544302193
+          ]
+        }
+      },
+      "community_no_end/gemini_no_end": {
+        "dps": {
+          "delta": -8617.181150835735,
+          "pct": -3.584623129280547,
+          "ci_pct": [
+            -6.4437511342890295,
+            -0.7254951242720646
+          ],
+          "seed_deltas": [
+            -8617.181150835735
+          ]
+        }
+      },
+      "community_no_end/gemini_practical_no_end": {
+        "dps": {
+          "delta": -9133.537771339703,
+          "pct": -3.791276494599403,
+          "ci_pct": [
+            -6.84412116717693,
+            -0.7384318220218765
+          ],
+          "seed_deltas": [
+            -9133.537771339703
+          ]
+        }
+      },
+      "gpt/gemini_no_end": {
+        "dps": {
+          "delta": -8605.208245291433,
+          "pct": -3.5796425731813364,
+          "ci_pct": [
+            -6.2625409750360665,
+            -0.8967441713266062
+          ],
+          "seed_deltas": [
+            -8605.208245291433
+          ]
+        }
+      },
+      "gpt/gemini_practical_no_end": {
+        "dps": {
+          "delta": -9121.5648657954,
+          "pct": -3.786306613650905,
+          "ci_pct": [
+            -6.66329940747656,
+            -0.90931381982525
+          ],
+          "seed_deltas": [
+            -9121.5648657954
+          ]
+        }
+      },
+      "gemini_no_end/gemini_practical_no_end": {
+        "dps": {
+          "delta": -516.3566205039679,
+          "pct": -0.2143365218557946,
+          "ci_pct": [
+            -3.0008429435359814,
+            2.5721698998243925
+          ],
+          "seed_deltas": [
+            -516.3566205039679
+          ]
+        }
+      },
+      "community/community_no_end": {
+        "dps": {
+          "delta": 4033.510273968801,
+          "pct": 1.7402640319276685,
+          "ci_pct": [
+            -1.4935120939221413,
+            4.974040157777479
+          ],
+          "seed_deltas": [
+            4033.510273968801
+          ]
+        }
+      },
+      "gemini/gemini_no_end": {
+        "dps": {
+          "delta": 3324.537003583275,
+          "pct": 1.3829594653511332,
+          "ci_pct": [
+            -1.1198032487089966,
+            3.8857221794112626
+          ],
+          "seed_deltas": [
+            3324.537003583275
+          ]
+        }
+      },
+      "gemini_practical/gemini_practical_no_end": {
+        "dps": {
+          "delta": 2566.5911781256145,
+          "pct": 1.0653765330021232,
+          "ci_pct": [
+            -1.9582406802118815,
+            4.088993746216127
+          ],
+          "seed_deltas": [
+            2566.5911781256145
+          ]
+        }
+      }
+    }
+  }
+}

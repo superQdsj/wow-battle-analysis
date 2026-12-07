@@ -1,0 +1,490 @@
+{
+  "gemini_examples": [
+    {
+      "category": "gore_pre_dance",
+      "ref": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/casts-friendlies-01.json#/data/reportData/report/events/data/634",
+      "row": {
+        "timestamp": 8471427,
+        "type": "cast",
+        "sourceID": 2,
+        "targetID": 41,
+        "abilityGameID": 426591,
+        "fight": 20,
+        "targetMarker": 6
+      },
+      "next_dance_ms": 847
+    },
+    {
+      "category": "gore_pre_dance",
+      "ref": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/casts-friendlies-01.json#/data/reportData/report/events/data/926",
+      "row": {
+        "timestamp": 8518443,
+        "type": "cast",
+        "sourceID": 2,
+        "targetID": 41,
+        "abilityGameID": 426591,
+        "fight": 20,
+        "targetMarker": 6
+      },
+      "next_dance_ms": 886
+    },
+    {
+      "category": "aa_ood_wasted_builder",
+      "ref": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/buffs-01.json#/data/reportData/report/events/data/0",
+      "row": {
+        "timestamp": 8367089,
+        "type": "refreshbuff",
+        "sourceID": 2,
+        "targetID": 2,
+        "abilityGameID": 1269163,
+        "fight": 20
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_wasted_builder",
+      "ref": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/buffs-01.json#/data/reportData/report/events/data/69",
+      "row": {
+        "timestamp": 8369067,
+        "type": "refreshbuff",
+        "sourceID": 2,
+        "targetID": 2,
+        "abilityGameID": 1269163,
+        "fight": 20
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_finisher",
+      "ref": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/buffs-01.json#/data/reportData/report/events/data/125",
+      "row": {
+        "timestamp": 8370292,
+        "type": "refreshbuff",
+        "sourceID": 2,
+        "targetID": 2,
+        "abilityGameID": 1269163,
+        "fight": 20
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_finisher",
+      "ref": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/buffs-01.json#/data/reportData/report/events/data/778",
+      "row": {
+        "timestamp": 8384198,
+        "type": "applybuff",
+        "sourceID": 2,
+        "targetID": 2,
+        "abilityGameID": 1269163,
+        "fight": 20
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "gore_pre_dance",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/casts-friendlies-01.json#/data/reportData/report/events/data/222",
+      "row": {
+        "timestamp": 6220656,
+        "type": "cast",
+        "sourceID": 5,
+        "targetID": 88,
+        "abilityGameID": 426591,
+        "fight": 11
+      },
+      "next_dance_ms": 720
+    },
+    {
+      "category": "gore_pre_dance",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/casts-friendlies-01.json#/data/reportData/report/events/data/486",
+      "row": {
+        "timestamp": 6266390,
+        "type": "cast",
+        "sourceID": 5,
+        "targetID": 270,
+        "abilityGameID": 426591,
+        "fight": 11
+      },
+      "next_dance_ms": 780
+    },
+    {
+      "category": "aa_ood_finisher",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/buffs-01.json#/data/reportData/report/events/data/678",
+      "row": {
+        "timestamp": 6206366,
+        "type": "applybuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_finisher",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/buffs-01.json#/data/reportData/report/events/data/921",
+      "row": {
+        "timestamp": 6209365,
+        "type": "applybuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_wasted_builder",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/buffs-01.json#/data/reportData/report/events/data/1452",
+      "row": {
+        "timestamp": 6217148,
+        "type": "applybuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_wasted_builder",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/buffs-01.json#/data/reportData/report/events/data/1454",
+      "row": {
+        "timestamp": 6217148,
+        "type": "refreshbuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "gore_pre_dance",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/casts-friendlies-01.json#/data/reportData/report/events/data/12",
+      "row": {
+        "timestamp": 5855795,
+        "type": "cast",
+        "sourceID": 5,
+        "targetID": 76,
+        "abilityGameID": 426591,
+        "fight": 11
+      },
+      "next_dance_ms": 836
+    },
+    {
+      "category": "gore_pre_dance",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/casts-friendlies-01.json#/data/reportData/report/events/data/312",
+      "row": {
+        "timestamp": 5900804,
+        "type": "cast",
+        "sourceID": 5,
+        "targetID": 76,
+        "abilityGameID": 426591,
+        "fight": 11
+      },
+      "next_dance_ms": 889
+    },
+    {
+      "category": "aa_ood_wasted_builder",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/buffs-01.json#/data/reportData/report/events/data/2228",
+      "row": {
+        "timestamp": 5896052,
+        "type": "applybuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_wasted_builder",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/buffs-01.json#/data/reportData/report/events/data/2293",
+      "row": {
+        "timestamp": 5897986,
+        "type": "refreshbuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_finisher",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/buffs-01.json#/data/reportData/report/events/data/5360",
+      "row": {
+        "timestamp": 5966268,
+        "type": "applybuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_finisher",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/buffs-01.json#/data/reportData/report/events/data/5545",
+      "row": {
+        "timestamp": 5969261,
+        "type": "applybuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "gore_pre_dance",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/casts-friendlies-01.json#/data/reportData/report/events/data/113",
+      "row": {
+        "timestamp": 6628358,
+        "type": "cast",
+        "sourceID": 5,
+        "targetID": 281,
+        "abilityGameID": 426591,
+        "fight": 11
+      },
+      "next_dance_ms": 829
+    },
+    {
+      "category": "gore_pre_dance",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/casts-friendlies-01.json#/data/reportData/report/events/data/388",
+      "row": {
+        "timestamp": 6673856,
+        "type": "cast",
+        "sourceID": 5,
+        "targetID": 281,
+        "abilityGameID": 426591,
+        "fight": 11
+      },
+      "next_dance_ms": 806
+    },
+    {
+      "category": "aa_ood_finisher",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/buffs-01.json#/data/reportData/report/events/data/42",
+      "row": {
+        "timestamp": 6607366,
+        "type": "applybuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_finisher",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/buffs-01.json#/data/reportData/report/events/data/121",
+      "row": {
+        "timestamp": 6609352,
+        "type": "applybuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_wasted_builder",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/buffs-01.json#/data/reportData/report/events/data/627",
+      "row": {
+        "timestamp": 6621226,
+        "type": "applybuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    },
+    {
+      "category": "aa_ood_wasted_builder",
+      "ref": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/buffs-01.json#/data/reportData/report/events/data/660",
+      "row": {
+        "timestamp": 6622224,
+        "type": "refreshbuff",
+        "sourceID": 5,
+        "targetID": 5,
+        "abilityGameID": 1269163,
+        "fight": 11
+      },
+      "next_dance_ms": null
+    }
+  ],
+  "gpt_openers": [
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/27",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 64,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/29"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/203"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/162",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 2,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/163"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/1382"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/277",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 2,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/278"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/2281"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/385",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 4,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/387"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/3204"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/21",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 2,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/23"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/189"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/161",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 2,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/163"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/1365"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/270",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 164,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/272"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/2220"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/395",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 272,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/397"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/3270"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/15",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 1,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/16"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/122"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/148",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 102,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/149"
+      },
+      "ancient_arts": null
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/257",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 59,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/258"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/2200"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/358",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 1,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/359"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/3151"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/20",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 198,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/23"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/165"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/151",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 232,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/154"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/1286"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/270",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 211,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/273"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/2197"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/377",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 241,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/380"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/3088"
+    },
+    {
+      "blade": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/468",
+      "secret": {
+        "skill": "secret_technique",
+        "ms": 260,
+        "point_cost": 7,
+        "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/471"
+      },
+      "ancient_arts": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/3891"
+    }
+  ]
+}

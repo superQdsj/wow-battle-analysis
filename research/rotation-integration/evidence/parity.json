@@ -1,0 +1,453 @@
+{
+  "scenes": {
+    "s117": {
+      "seconds": 117,
+      "targets": 1,
+      "health": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": 1,
+      "vary": 0
+    },
+    "hp91": {
+      "seconds": 1800,
+      "targets": 1,
+      "health": 91000000,
+      "profile": "didada",
+      "events": "",
+      "bugs": 1,
+      "vary": 0
+    },
+    "waves-mixed": {
+      "seconds": 268,
+      "targets": 1,
+      "health": 0,
+      "profile": "liaoluo",
+      "events": "adds,count=4,first=5,duration=19,cooldown=48/adds,count=2,first=29,duration=11,cooldown=48/invulnerable,first=43,duration=2,cooldown=48",
+      "bugs": 1,
+      "vary": 0
+    },
+    "s332-var": {
+      "seconds": 332,
+      "targets": 1,
+      "health": 0,
+      "profile": "didada",
+      "events": "",
+      "bugs": 1,
+      "vary": 0.13
+    }
+  },
+  "seeds": [
+    758237
+  ],
+  "effective_iterations_per_arm_seed": 50,
+  "apl_sha256": {
+    "community": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explicit": "b695bfda2327f4560bf5633fb7d155a5a338024186c9b28ad380f3fc03641c3b"
+  },
+  "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+  "simc_commit": "98b7c5e0d0598af4299c36b9dca1d89b25095914",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "jobs": 10,
+  "interval_family": 6,
+  "critical_z": 2.6382572734767513,
+  "batch_wall_seconds": 0.29,
+  "total_sim_cpu_seconds": 1.24,
+  "effective_iterations": 400,
+  "runs": [
+    {
+      "arm": "community",
+      "scene": "s117",
+      "seed": 758237,
+      "input_sha256": "5b2ce059b4d7b4e8bf3950749f9f1fa015183181c18b2ab34d2f22595c4a5d32",
+      "environment_sha256": "22ee16835ab58883de58d2c466bf3b5625c0f88256eb0914bf39fc82ab8ef29c",
+      "dps": {
+        "mean": 284928.77252274845,
+        "mean_std_dev": 1676.6192001588981,
+        "min": 254600.8507500414,
+        "max": 313639.846048233
+      },
+      "duration": {
+        "mean": 117.0,
+        "mean_std_dev": 0.0,
+        "min": 117.0,
+        "max": 117.0
+      },
+      "damage_min": 29788299.537754845,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 32.56,
+        "coup_de_grace": 6.82,
+        "eviscerate": 41.36,
+        "goremaws_bite": 3.0,
+        "secret_technique": 6.68,
+        "shadow_blades": 2.0,
+        "shadow_dance": 7.0,
+        "shuriken_storm": 0.56
+      },
+      "sim_cpu_seconds": 0.09000000000000001,
+      "wall_seconds": 0.111
+    },
+    {
+      "arm": "explicit",
+      "scene": "s117",
+      "seed": 758237,
+      "input_sha256": "0302ff66d78e40070e616013ded9d07388fe87107669c221a11e69a0e1cc89cd",
+      "environment_sha256": "22ee16835ab58883de58d2c466bf3b5625c0f88256eb0914bf39fc82ab8ef29c",
+      "dps": {
+        "mean": 284928.77252274845,
+        "mean_std_dev": 1676.6192001588981,
+        "min": 254600.8507500414,
+        "max": 313639.846048233
+      },
+      "duration": {
+        "mean": 117.0,
+        "mean_std_dev": 0.0,
+        "min": 117.0,
+        "max": 117.0
+      },
+      "damage_min": 29788299.537754845,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 32.56,
+        "coup_de_grace": 6.82,
+        "eviscerate": 41.36,
+        "goremaws_bite": 3.0,
+        "secret_technique": 6.68,
+        "shadow_blades": 2.0,
+        "shadow_dance": 7.0,
+        "shuriken_storm": 0.56
+      },
+      "sim_cpu_seconds": 0.09000000000000001,
+      "wall_seconds": 0.111
+    },
+    {
+      "arm": "community",
+      "scene": "hp91",
+      "seed": 758237,
+      "input_sha256": "397a8f98af2cd5273ada0d18af4facfd5cc13596f0935c9d3e03ced7462e07be",
+      "environment_sha256": "6937cd96c6b0e6c753da770d086d347854da0d437d8af8492285f85b158a29e1",
+      "dps": {
+        "mean": 231811.99256395164,
+        "mean_std_dev": 785.9419064764338,
+        "min": 220765.84224882035,
+        "max": 245077.77553798704
+      },
+      "duration": {
+        "mean": 393.2397,
+        "mean_std_dev": 1.3239282096095695,
+        "min": 371.547,
+        "max": 412.711
+      },
+      "damage_min": 91000211.76351134,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 125.28,
+        "coup_de_grace": 22.4,
+        "eviscerate": 126.34,
+        "goremaws_bite": 8.22,
+        "secret_technique": 20.58,
+        "shadow_blades": 4.7,
+        "shadow_dance": 20.82,
+        "shuriken_storm": 1.94
+      },
+      "sim_cpu_seconds": 0.16999999999999998,
+      "wall_seconds": 0.195
+    },
+    {
+      "arm": "explicit",
+      "scene": "hp91",
+      "seed": 758237,
+      "input_sha256": "4292c6f4a24d4eccc08c0ac59aa35d2023897485fd1bff5549236381a1c23684",
+      "environment_sha256": "6937cd96c6b0e6c753da770d086d347854da0d437d8af8492285f85b158a29e1",
+      "dps": {
+        "mean": 231811.99256395164,
+        "mean_std_dev": 785.9419064764338,
+        "min": 220765.84224882035,
+        "max": 245077.77553798704
+      },
+      "duration": {
+        "mean": 393.2397,
+        "mean_std_dev": 1.3239282096095695,
+        "min": 371.547,
+        "max": 412.711
+      },
+      "damage_min": 91000211.76351134,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 125.28,
+        "coup_de_grace": 22.4,
+        "eviscerate": 126.34,
+        "goremaws_bite": 8.22,
+        "secret_technique": 20.58,
+        "shadow_blades": 4.7,
+        "shadow_dance": 20.82,
+        "shuriken_storm": 1.94
+      },
+      "sim_cpu_seconds": 0.16999999999999998,
+      "wall_seconds": 0.194
+    },
+    {
+      "arm": "community",
+      "scene": "waves-mixed",
+      "seed": 758237,
+      "input_sha256": "371e777bf7a480529464ed1984ff539a8312c0746ca333eebbbb12ac758ff539",
+      "environment_sha256": "54072f96f88e2feca5a68ceadf0ed1bdb611e7882021a30565c9762e3819d1c1",
+      "dps": {
+        "mean": 518173.16232572054,
+        "mean_std_dev": 3329.9872882496293,
+        "min": 451939.54020887415,
+        "max": 552424.3383489668
+      },
+      "duration": {
+        "mean": 268.0,
+        "mean_std_dev": 0.0,
+        "min": 268.0,
+        "max": 268.0
+      },
+      "priority": {
+        "mean": 207603.40305133467,
+        "mean_std_dev": 827.5275898486904,
+        "min": 193752.4209139603,
+        "max": 219491.34643973588
+      },
+      "damage_min": 121119796.77597827,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 31.14,
+        "black_powder": 67.18,
+        "coup_de_grace": 15.1,
+        "eviscerate": 26.68,
+        "goremaws_bite": 5.96,
+        "secret_technique": 14.08,
+        "shadow_blades": 3.0,
+        "shadow_dance": 14.94,
+        "shuriken_storm": 66.42
+      },
+      "sim_cpu_seconds": 0.21,
+      "wall_seconds": 0.232
+    },
+    {
+      "arm": "explicit",
+      "scene": "waves-mixed",
+      "seed": 758237,
+      "input_sha256": "6f3b27263773ce4d4ee493490377d85beb7167448e312e1cebc9a878f4960902",
+      "environment_sha256": "54072f96f88e2feca5a68ceadf0ed1bdb611e7882021a30565c9762e3819d1c1",
+      "dps": {
+        "mean": 518173.16232572054,
+        "mean_std_dev": 3329.9872882496293,
+        "min": 451939.54020887415,
+        "max": 552424.3383489668
+      },
+      "duration": {
+        "mean": 268.0,
+        "mean_std_dev": 0.0,
+        "min": 268.0,
+        "max": 268.0
+      },
+      "priority": {
+        "mean": 207603.40305133467,
+        "mean_std_dev": 827.5275898486904,
+        "min": 193752.4209139603,
+        "max": 219491.34643973588
+      },
+      "damage_min": 121119796.77597827,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 31.14,
+        "black_powder": 67.18,
+        "coup_de_grace": 15.1,
+        "eviscerate": 26.68,
+        "goremaws_bite": 5.96,
+        "secret_technique": 14.08,
+        "shadow_blades": 3.0,
+        "shadow_dance": 14.94,
+        "shuriken_storm": 66.42
+      },
+      "sim_cpu_seconds": 0.21,
+      "wall_seconds": 0.227
+    },
+    {
+      "arm": "community",
+      "scene": "s332-var",
+      "seed": 758237,
+      "input_sha256": "f023b57ffc6da28924da3b8ffbeb76c5933d89dc79e22c2b9a166f0f494d4c71",
+      "environment_sha256": "da99d91bc245f76cf182e3712f34f97e01c41491656e4bf3b8de1a1723002f0f",
+      "dps": {
+        "mean": 235809.27532847793,
+        "mean_std_dev": 1082.6340694855435,
+        "min": 220939.92994639362,
+        "max": 255784.71849389366
+      },
+      "duration": {
+        "mean": 331.5763600000001,
+        "mean_std_dev": 3.506170130471139,
+        "min": 289.686,
+        "max": 373.467
+      },
+      "damage_min": 67102630.10044671,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 103.9,
+        "coup_de_grace": 19.02,
+        "eviscerate": 107.9,
+        "goremaws_bite": 7.02,
+        "secret_technique": 17.56,
+        "shadow_blades": 3.96,
+        "shadow_dance": 17.7,
+        "shuriken_storm": 1.76
+      },
+      "sim_cpu_seconds": 0.15,
+      "wall_seconds": 0.169
+    },
+    {
+      "arm": "explicit",
+      "scene": "s332-var",
+      "seed": 758237,
+      "input_sha256": "be366194f2b9bbb27e4f062f6e300bd5d23a1274c3f76842915004836e478a5c",
+      "environment_sha256": "da99d91bc245f76cf182e3712f34f97e01c41491656e4bf3b8de1a1723002f0f",
+      "dps": {
+        "mean": 235809.27532847793,
+        "mean_std_dev": 1082.6340694855435,
+        "min": 220939.92994639362,
+        "max": 255784.71849389366
+      },
+      "duration": {
+        "mean": 331.5763600000001,
+        "mean_std_dev": 3.506170130471139,
+        "min": 289.686,
+        "max": 373.467
+      },
+      "damage_min": 67102630.10044671,
+      "waiting": 0,
+      "warnings": [
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit."
+      ],
+      "casts": {
+        "backstab": 103.9,
+        "coup_de_grace": 19.02,
+        "eviscerate": 107.9,
+        "goremaws_bite": 7.02,
+        "secret_technique": 17.56,
+        "shadow_blades": 3.96,
+        "shadow_dance": 17.7,
+        "shuriken_storm": 1.76
+      },
+      "sim_cpu_seconds": 0.15,
+      "wall_seconds": 0.175
+    }
+  ],
+  "comparisons": {
+    "s117": {
+      "explicit/community": {
+        "dps": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -3.104883203269217,
+            3.104883203269217
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        }
+      }
+    },
+    "hp91": {
+      "explicit/community": {
+        "dps": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -1.788964348528776,
+            1.788964348528776
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        },
+        "duration": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -1.7764550367440008,
+            1.7764550367440008
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        }
+      }
+    },
+    "waves-mixed": {
+      "explicit/community": {
+        "dps": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -3.390898573124975,
+            3.390898573124975
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        },
+        "priority": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -2.1032706119765674,
+            2.1032706119765674
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        }
+      }
+    },
+    "s332-var": {
+      "explicit/community": {
+        "dps": {
+          "delta": 0.0,
+          "pct": 0.0,
+          "ci_pct": [
+            -2.42252320597249,
+            2.42252320597249
+          ],
+          "seed_deltas": [
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}
