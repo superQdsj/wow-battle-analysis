@@ -1,0 +1,4062 @@
+{
+  "metadata": {
+    "started_at_utc": "2026-12-07T08:53:29.849474+00:00",
+    "opt_independent_v1_sha256": "120542083f960987eb9efcda6c43cd9a6e8e4eaa2ce92d45ac179818138eeb03",
+    "opt_independent_v2_sha256": "40f155e779463d0e4d576a1fa319cf1f52886a69134dce5c84631f1b71e97966",
+    "opt_practical_mplus_v2_sha256": "67bede8836e3b49d9b925847f01eb492de6e0c222fce124a1c01f0edb3f2ce5a",
+    "opt_independent_v2_exec_lines": 46,
+    "opt_practical_mplus_v2_exec_lines": 45,
+    "phase8_official_seeds": [
+      20261206,
+      20261213,
+      20261220
+    ],
+    "v2_holdout_seeds": [
+      20270201,
+      20270202,
+      20270203
+    ],
+    "community_fallback_used": false,
+    "v1_preserved_untouched": true,
+    "finished_at_utc": "2026-12-07T08:58:18.997526+00:00",
+    "elapsed_seconds": 289.15,
+    "sim_jobs": 156,
+    "sim_effective_iterations": 154000
+  },
+  "suite1_official_benchmark_sync": {
+    "fixed_240s": {
+      "is_unseen_holdout": false,
+      "per_seed": {
+        "B0": [
+          {
+            "label": "B0_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261206,
+            "iterations": 1000,
+            "dps_mean": 240672.18,
+            "dps_std": 6979.15,
+            "dps_ci95": 432.57,
+            "dps_p05": 229377.04,
+            "dps_p50": 240744.56,
+            "dps_p95": 252464.32,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 52746833.4,
+            "waiting_time": 1.561,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "B0_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261213,
+            "iterations": 1000,
+            "dps_mean": 240396.88,
+            "dps_std": 7091.43,
+            "dps_ci95": 439.53,
+            "dps_p05": 228323.18,
+            "dps_p50": 240381.37,
+            "dps_p95": 252202.16,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 52432628.6,
+            "waiting_time": 1.579,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "B0_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261220,
+            "iterations": 1000,
+            "dps_mean": 240167.51,
+            "dps_std": 6963.38,
+            "dps_ci95": 431.59,
+            "dps_p05": 228617.08,
+            "dps_p50": 240288.05,
+            "dps_p95": 251619.24,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 52258788.2,
+            "waiting_time": 1.601,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          }
+        ],
+        "v1_ind": [
+          {
+            "label": "v1_ind_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261206,
+            "iterations": 1000,
+            "dps_mean": 247663.59,
+            "dps_std": 6967.94,
+            "dps_ci95": 431.88,
+            "dps_p05": 236510.84,
+            "dps_p50": 247823.41,
+            "dps_p95": 258814.18,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 53497003.0,
+            "waiting_time": 2.28,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v1_ind_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261213,
+            "iterations": 1000,
+            "dps_mean": 248084.89,
+            "dps_std": 6980.27,
+            "dps_ci95": 432.64,
+            "dps_p05": 236882.81,
+            "dps_p50": 248236.63,
+            "dps_p95": 259436.22,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 53864274.0,
+            "waiting_time": 2.237,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v1_ind_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261220,
+            "iterations": 1000,
+            "dps_mean": 247717.68,
+            "dps_std": 7054.35,
+            "dps_ci95": 437.23,
+            "dps_p05": 236366.4,
+            "dps_p50": 247667.89,
+            "dps_p95": 259172.99,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 54133163.8,
+            "waiting_time": 2.251,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          }
+        ],
+        "v2_ind": [
+          {
+            "label": "v2_ind_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261206,
+            "iterations": 1000,
+            "dps_mean": 249519.4,
+            "dps_std": 7310.02,
+            "dps_ci95": 453.08,
+            "dps_p05": 236991.34,
+            "dps_p50": 249643.09,
+            "dps_p95": 261431.52,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 54479929.8,
+            "waiting_time": 3.249,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v2_ind_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261213,
+            "iterations": 1000,
+            "dps_mean": 249602.09,
+            "dps_std": 7120.52,
+            "dps_ci95": 441.33,
+            "dps_p05": 237918.3,
+            "dps_p50": 249770.73,
+            "dps_p95": 261391.41,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 55051926.0,
+            "waiting_time": 3.263,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v2_ind_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261220,
+            "iterations": 1000,
+            "dps_mean": 249764.97,
+            "dps_std": 7368.59,
+            "dps_ci95": 456.71,
+            "dps_p05": 237846.23,
+            "dps_p50": 249748.51,
+            "dps_p95": 261907.06,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 54078765.1,
+            "waiting_time": 3.297,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          }
+        ],
+        "v2_prac": [
+          {
+            "label": "v2_prac_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261206,
+            "iterations": 1000,
+            "dps_mean": 249335.11,
+            "dps_std": 7421.98,
+            "dps_ci95": 460.02,
+            "dps_p05": 236829.63,
+            "dps_p50": 249590.56,
+            "dps_p95": 261646.47,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 54565034.4,
+            "waiting_time": 3.337,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v2_prac_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261213,
+            "iterations": 1000,
+            "dps_mean": 249068.13,
+            "dps_std": 7579.45,
+            "dps_ci95": 469.78,
+            "dps_p05": 236788.7,
+            "dps_p50": 248963.07,
+            "dps_p95": 261764.49,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 54284616.0,
+            "waiting_time": 3.358,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v2_prac_fixed_240s",
+            "scenario": "fixed_240s",
+            "seed": 20261220,
+            "iterations": 1000,
+            "dps_mean": 248702.21,
+            "dps_std": 7205.89,
+            "dps_ci95": 446.63,
+            "dps_p05": 236771.84,
+            "dps_p50": 248633.14,
+            "dps_p95": 260413.91,
+            "ttk_mean": 240.0,
+            "ttk_ci95": 0.0,
+            "ttk_max": 240.0,
+            "dmg_min": 53920962.1,
+            "waiting_time": 3.347,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          }
+        ]
+      },
+      "pooled": {
+        "B0": {
+          "n_total": 3000,
+          "dps_mean": 240412.19,
+          "dps_std": 7012.25,
+          "dps_ci95": 250.93,
+          "seed_range": 504.67,
+          "ttk_mean": 240.0,
+          "ttk_ci95": 0.0,
+          "dmg_min": 52258788.2
+        },
+        "v1_ind": {
+          "n_total": 3000,
+          "dps_mean": 247822.05,
+          "dps_std": 7001.13,
+          "dps_ci95": 250.53,
+          "seed_range": 421.3,
+          "ttk_mean": 240.0,
+          "ttk_ci95": 0.0,
+          "dmg_min": 53497003.0
+        },
+        "v2_ind": {
+          "n_total": 3000,
+          "dps_mean": 249628.82,
+          "dps_std": 7265.44,
+          "dps_ci95": 259.99,
+          "seed_range": 245.57,
+          "ttk_mean": 240.0,
+          "ttk_ci95": 0.0,
+          "dmg_min": 54078765.1
+        },
+        "v2_prac": {
+          "n_total": 3000,
+          "dps_mean": 249035.15,
+          "dps_std": 7406.1,
+          "dps_ci95": 265.02,
+          "seed_range": 632.9,
+          "ttk_mean": 240.0,
+          "ttk_ci95": 0.0,
+          "dmg_min": 53920962.1
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 7409.86,
+        "diff_pct": 3.082,
+        "ci95": 354.59,
+        "t_stat": 40.96,
+        "p_value": 0.0
+      },
+      "v2_vs_B0": {
+        "diff_dps": 9216.63,
+        "diff_pct": 3.834,
+        "ci95": 361.33,
+        "t_stat": 49.99,
+        "p_value": 0.0
+      },
+      "v2_vs_v1": {
+        "diff_dps": 1806.77,
+        "diff_pct": 0.729,
+        "ci95": 361.06,
+        "t_stat": 9.81,
+        "p_value": 1.0391767231969232e-22
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 8622.96,
+        "diff_pct": 3.587,
+        "ci95": 364.97,
+        "t_stat": 46.31,
+        "p_value": 0.0
+      },
+      "v2_prac_vs_v1": {
+        "diff_dps": 1213.1,
+        "diff_pct": 0.49,
+        "ci95": 364.7,
+        "t_stat": 6.52,
+        "p_value": 7.050016540513837e-11
+      },
+      "v2_prac_vs_v2": {
+        "diff_dps": -593.67,
+        "diff_pct": -0.238,
+        "ci95": 371.26,
+        "t_stat": -3.13,
+        "p_value": 0.001723303033521516
+      },
+      "top_ability_diffs_v2_vs_B0": [
+        {
+          "ability": "secret_technique",
+          "diff_dps": 6172.1,
+          "v2_uses": 12.8,
+          "b0_uses": 12.7
+        },
+        {
+          "ability": "shadowstrike",
+          "diff_dps": -4285.7,
+          "v2_uses": 28.77,
+          "b0_uses": 40.09
+        },
+        {
+          "ability": "lashe_macabre",
+          "diff_dps": 3443.7,
+          "v2_uses": 62.34,
+          "b0_uses": 47.79
+        },
+        {
+          "ability": "shuriken_storm",
+          "diff_dps": 2076.1,
+          "v2_uses": 12.69,
+          "b0_uses": 1.43
+        },
+        {
+          "ability": "coup_de_grace",
+          "diff_dps": 2038.8,
+          "v2_uses": 13.6,
+          "b0_uses": 13.74
+        },
+        {
+          "ability": "eviscerate",
+          "diff_dps": -1540.2,
+          "v2_uses": 70.49,
+          "b0_uses": 79.11
+        },
+        {
+          "ability": "goremaws_bite",
+          "diff_dps": 1022.0,
+          "v2_uses": 5.36,
+          "b0_uses": 5.11
+        },
+        {
+          "ability": "backstab",
+          "diff_dps": -743.1,
+          "v2_uses": 77.27,
+          "b0_uses": 73.74
+        },
+        {
+          "ability": "shadow_blades",
+          "diff_dps": 371.7,
+          "v2_uses": 3.0,
+          "b0_uses": 3.0
+        },
+        {
+          "ability": "unseen_blade",
+          "diff_dps": 235.5,
+          "v2_uses": 64.02,
+          "b0_uses": 63.29
+        },
+        {
+          "ability": "lingering_shadow",
+          "diff_dps": 85.2,
+          "v2_uses": 294.69,
+          "b0_uses": 304.36
+        },
+        {
+          "ability": "breath_of_corruption",
+          "diff_dps": -44.1,
+          "v2_uses": 14.28,
+          "b0_uses": 14.44
+        }
+      ],
+      "top_ability_diffs_v2_vs_v1": [
+        {
+          "ability": "eviscerate",
+          "diff_dps": 1320.2,
+          "v2_uses": 70.49,
+          "v1_uses": 71.65
+        },
+        {
+          "ability": "backstab",
+          "diff_dps": -713.2,
+          "v2_uses": 77.27,
+          "v1_uses": 76.41
+        },
+        {
+          "ability": "coup_de_grace",
+          "diff_dps": 557.5,
+          "v2_uses": 13.6,
+          "v1_uses": 13.95
+        },
+        {
+          "ability": "secret_technique",
+          "diff_dps": -374.6,
+          "v2_uses": 12.8,
+          "v1_uses": 12.85
+        },
+        {
+          "ability": "shadowstrike",
+          "diff_dps": 354.7,
+          "v2_uses": 28.77,
+          "v1_uses": 27.42
+        },
+        {
+          "ability": "lashe_macabre",
+          "diff_dps": -319.2,
+          "v2_uses": 62.34,
+          "v1_uses": 63.69
+        },
+        {
+          "ability": "shuriken_storm",
+          "diff_dps": 282.8,
+          "v2_uses": 12.69,
+          "v1_uses": 11.77
+        },
+        {
+          "ability": "unseen_blade",
+          "diff_dps": 236.7,
+          "v2_uses": 64.02,
+          "v1_uses": 63.18
+        },
+        {
+          "ability": "goremaws_bite",
+          "diff_dps": 233.0,
+          "v2_uses": 5.36,
+          "v1_uses": 5.17
+        },
+        {
+          "ability": "shadow_blades",
+          "diff_dps": 202.4,
+          "v2_uses": 3.0,
+          "v1_uses": 3.0
+        }
+      ],
+      "key_buffs_seed0": {
+        "B0": {
+          "ancient_arts_procs": 39.77,
+          "ancient_arts_up": 18.96,
+          "silent_storm_procs": 1.99,
+          "flawless_form_up": 99.06,
+          "shadow_dance_procs": 13.0,
+          "shadow_blades_procs": 3.0
+        },
+        "v1_ind": {
+          "ancient_arts_procs": 45.09,
+          "ancient_arts_up": 26.55,
+          "silent_storm_procs": 11.5,
+          "flawless_form_up": 99.31,
+          "shadow_dance_procs": 13.0,
+          "shadow_blades_procs": 3.0
+        },
+        "v2_ind": {
+          "ancient_arts_procs": 53.07,
+          "ancient_arts_up": 31.54,
+          "silent_storm_procs": 12.61,
+          "flawless_form_up": 99.18,
+          "shadow_dance_procs": 13.0,
+          "shadow_blades_procs": 3.0
+        },
+        "v2_prac": {
+          "ancient_arts_procs": 53.05,
+          "ancient_arts_up": 31.76,
+          "silent_storm_procs": 12.6,
+          "flawless_form_up": 99.18,
+          "shadow_dance_procs": 13.0,
+          "shadow_blades_procs": 3.0
+        }
+      }
+    },
+    "fixed_100m_hp": {
+      "is_unseen_holdout": false,
+      "per_seed": {
+        "B0": [
+          {
+            "label": "B0_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261206,
+            "iterations": 1000,
+            "dps_mean": 231150.78,
+            "dps_std": 6339.28,
+            "dps_ci95": 392.91,
+            "dps_p05": 221020.93,
+            "dps_p50": 231771.75,
+            "dps_p95": 241980.74,
+            "ttk_mean": 433.304,
+            "ttk_ci95": 0.0,
+            "ttk_max": 474.201,
+            "dmg_min": 100000034.6,
+            "waiting_time": 3.214,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "B0_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261213,
+            "iterations": 1000,
+            "dps_mean": 231217.26,
+            "dps_std": 6503.39,
+            "dps_ci95": 403.08,
+            "dps_p05": 220527.92,
+            "dps_p50": 231653.18,
+            "dps_p95": 242276.32,
+            "ttk_mean": 433.203,
+            "ttk_ci95": 0.0,
+            "ttk_max": 471.508,
+            "dmg_min": 100000004.4,
+            "waiting_time": 3.225,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "B0_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261220,
+            "iterations": 1000,
+            "dps_mean": 231229.96,
+            "dps_std": 6537.29,
+            "dps_ci95": 405.19,
+            "dps_p05": 220805.11,
+            "dps_p50": 231683.55,
+            "dps_p95": 242478.14,
+            "ttk_mean": 433.185,
+            "ttk_ci95": 0.0,
+            "ttk_max": 474.425,
+            "dmg_min": 100000054.0,
+            "waiting_time": 3.191,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          }
+        ],
+        "v1_ind": [
+          {
+            "label": "v1_ind_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261206,
+            "iterations": 1000,
+            "dps_mean": 239164.72,
+            "dps_std": 6959.76,
+            "dps_ci95": 431.37,
+            "dps_p05": 226975.19,
+            "dps_p50": 239368.58,
+            "dps_p95": 250656.49,
+            "ttk_mean": 419.024,
+            "ttk_ci95": 0.0,
+            "ttk_max": 467.593,
+            "dmg_min": 100000002.4,
+            "waiting_time": 4.568,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v1_ind_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261213,
+            "iterations": 1000,
+            "dps_mean": 240006.3,
+            "dps_std": 6401.87,
+            "dps_ci95": 396.79,
+            "dps_p05": 229383.79,
+            "dps_p50": 240298.54,
+            "dps_p95": 251213.55,
+            "ttk_mean": 417.464,
+            "ttk_ci95": 0.0,
+            "ttk_max": 455.061,
+            "dmg_min": 100000003.8,
+            "waiting_time": 4.497,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v1_ind_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261220,
+            "iterations": 1000,
+            "dps_mean": 239510.55,
+            "dps_std": 6567.38,
+            "dps_ci95": 407.05,
+            "dps_p05": 229090.93,
+            "dps_p50": 239624.41,
+            "dps_p95": 250745.0,
+            "ttk_mean": 418.332,
+            "ttk_ci95": 0.0,
+            "ttk_max": 459.023,
+            "dmg_min": 100000023.1,
+            "waiting_time": 4.494,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          }
+        ],
+        "v2_ind": [
+          {
+            "label": "v2_ind_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261206,
+            "iterations": 1000,
+            "dps_mean": 242053.49,
+            "dps_std": 6638.02,
+            "dps_ci95": 411.43,
+            "dps_p05": 231642.25,
+            "dps_p50": 242037.41,
+            "dps_p95": 253035.96,
+            "ttk_mean": 413.936,
+            "ttk_ci95": 0.0,
+            "ttk_max": 452.161,
+            "dmg_min": 100000031.9,
+            "waiting_time": 6.152,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v2_ind_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261213,
+            "iterations": 1000,
+            "dps_mean": 242260.77,
+            "dps_std": 6796.58,
+            "dps_ci95": 421.26,
+            "dps_p05": 230973.28,
+            "dps_p50": 242453.51,
+            "dps_p95": 253713.52,
+            "ttk_mean": 413.575,
+            "ttk_ci95": 0.0,
+            "ttk_max": 453.431,
+            "dmg_min": 100000028.1,
+            "waiting_time": 6.072,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v2_ind_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261220,
+            "iterations": 1000,
+            "dps_mean": 242800.66,
+            "dps_std": 6582.17,
+            "dps_ci95": 407.97,
+            "dps_p05": 231870.75,
+            "dps_p50": 242969.81,
+            "dps_p95": 253293.61,
+            "ttk_mean": 412.627,
+            "ttk_ci95": 0.0,
+            "ttk_max": 451.781,
+            "dmg_min": 100000159.6,
+            "waiting_time": 6.076,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          }
+        ],
+        "v2_prac": [
+          {
+            "label": "v2_prac_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261206,
+            "iterations": 1000,
+            "dps_mean": 241728.95,
+            "dps_std": 7017.99,
+            "dps_ci95": 434.98,
+            "dps_p05": 229623.37,
+            "dps_p50": 242071.17,
+            "dps_p95": 253304.1,
+            "ttk_mean": 414.5,
+            "ttk_ci95": 0.0,
+            "ttk_max": 472.165,
+            "dmg_min": 100000126.0,
+            "waiting_time": 6.225,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v2_prac_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261213,
+            "iterations": 1000,
+            "dps_mean": 241704.42,
+            "dps_std": 6657.94,
+            "dps_ci95": 412.66,
+            "dps_p05": 230174.57,
+            "dps_p50": 241984.94,
+            "dps_p95": 253035.26,
+            "ttk_mean": 414.575,
+            "ttk_ci95": 0.0,
+            "ttk_max": 456.483,
+            "dmg_min": 100000031.9,
+            "waiting_time": 6.237,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          },
+          {
+            "label": "v2_prac_fixed_100m_hp",
+            "scenario": "fixed_100m_hp",
+            "seed": 20261220,
+            "iterations": 1000,
+            "dps_mean": 242103.8,
+            "dps_std": 6838.45,
+            "dps_ci95": 423.85,
+            "dps_p05": 230934.74,
+            "dps_p50": 242258.02,
+            "dps_p95": 253797.85,
+            "ttk_mean": 413.842,
+            "ttk_ci95": 0.0,
+            "ttk_max": 455.684,
+            "dmg_min": 100000024.2,
+            "waiting_time": 6.085,
+            "non_item_warnings": [],
+            "folded_markers": 0
+          }
+        ]
+      },
+      "pooled": {
+        "B0": {
+          "n_total": 3000,
+          "dps_mean": 231199.33,
+          "dps_std": 6458.5,
+          "dps_ci95": 231.11,
+          "seed_range": 79.18,
+          "ttk_mean": 433.231,
+          "ttk_ci95": 0.002,
+          "dmg_min": 100000004.4
+        },
+        "v1_ind": {
+          "n_total": 3000,
+          "dps_mean": 239560.52,
+          "dps_std": 6653.88,
+          "dps_ci95": 238.11,
+          "seed_range": 841.57,
+          "ttk_mean": 418.274,
+          "ttk_ci95": 0.023,
+          "dmg_min": 100000002.4
+        },
+        "v2_ind": {
+          "n_total": 3000,
+          "dps_mean": 242371.64,
+          "dps_std": 6678.08,
+          "dps_ci95": 238.97,
+          "seed_range": 747.17,
+          "ttk_mean": 413.379,
+          "ttk_ci95": 0.02,
+          "dmg_min": 100000028.1
+        },
+        "v2_prac": {
+          "n_total": 3000,
+          "dps_mean": 241845.72,
+          "dps_std": 6839.87,
+          "dps_ci95": 244.76,
+          "seed_range": 399.39,
+          "ttk_mean": 414.306,
+          "ttk_ci95": 0.012,
+          "dmg_min": 100000024.2
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 8361.19,
+        "diff_pct": 3.616,
+        "ci95": 331.83,
+        "t_stat": 49.39,
+        "p_value": 0.0
+      },
+      "v2_vs_B0": {
+        "diff_dps": 11172.31,
+        "diff_pct": 4.832,
+        "ci95": 332.45,
+        "t_stat": 65.87,
+        "p_value": 0.0
+      },
+      "v2_vs_v1": {
+        "diff_dps": 2811.12,
+        "diff_pct": 1.173,
+        "ci95": 337.35,
+        "t_stat": 16.33,
+        "p_value": 5.768795740518006e-60
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 10646.39,
+        "diff_pct": 4.605,
+        "ci95": 336.63,
+        "t_stat": 61.99,
+        "p_value": 0.0
+      },
+      "v2_prac_vs_v1": {
+        "diff_dps": 2285.2,
+        "diff_pct": 0.954,
+        "ci95": 341.47,
+        "t_stat": 13.12,
+        "p_value": 2.6404926635157678e-39
+      },
+      "v2_prac_vs_v2": {
+        "diff_dps": -525.92,
+        "diff_pct": -0.217,
+        "ci95": 342.08,
+        "t_stat": -3.01,
+        "p_value": 0.002583583152528052
+      },
+      "top_ability_diffs_v2_vs_B0": [
+        {
+          "ability": "secret_technique",
+          "diff_dps": 6966.9,
+          "v2_uses": 22.12,
+          "b0_uses": 22.64
+        },
+        {
+          "ability": "shadowstrike",
+          "diff_dps": -4074.6,
+          "v2_uses": 46.98,
+          "b0_uses": 70.05
+        },
+        {
+          "ability": "lashe_macabre",
+          "diff_dps": 3104.0,
+          "v2_uses": 102.56,
+          "b0_uses": 83.5
+        },
+        {
+          "ability": "coup_de_grace",
+          "diff_dps": 2040.9,
+          "v2_uses": 23.19,
+          "b0_uses": 24.79
+        },
+        {
+          "ability": "shuriken_storm",
+          "diff_dps": 2020.3,
+          "v2_uses": 20.99,
+          "b0_uses": 2.14
+        },
+        {
+          "ability": "goremaws_bite",
+          "diff_dps": 1213.2,
+          "v2_uses": 8.75,
+          "b0_uses": 9.05
+        },
+        {
+          "ability": "eviscerate",
+          "diff_dps": -1091.0,
+          "v2_uses": 117.96,
+          "b0_uses": 138.62
+        },
+        {
+          "ability": "shadow_blades",
+          "diff_dps": 1020.7,
+          "v2_uses": 5.0,
+          "b0_uses": 5.0
+        },
+        {
+          "ability": "backstab",
+          "diff_dps": -758.2,
+          "v2_uses": 137.98,
+          "b0_uses": 137.69
+        },
+        {
+          "ability": "unseen_blade",
+          "diff_dps": 200.4,
+          "v2_uses": 108.74,
+          "b0_uses": 112.58
+        },
+        {
+          "ability": "lingering_shadow",
+          "diff_dps": 180.3,
+          "v2_uses": 503.58,
+          "b0_uses": 540.95
+        },
+        {
+          "ability": "devour_morsel",
+          "diff_dps": 101.5,
+          "v2_uses": 46.87,
+          "b0_uses": 47.17
+        }
+      ],
+      "top_ability_diffs_v2_vs_v1": [
+        {
+          "ability": "eviscerate",
+          "diff_dps": 1857.9,
+          "v2_uses": 117.96,
+          "v1_uses": 120.86
+        },
+        {
+          "ability": "backstab",
+          "diff_dps": -656.4,
+          "v2_uses": 137.98,
+          "v1_uses": 137.6
+        },
+        {
+          "ability": "shadow_blades",
+          "diff_dps": 495.7,
+          "v2_uses": 5.0,
+          "v1_uses": 5.0
+        },
+        {
+          "ability": "lashe_macabre",
+          "diff_dps": -394.2,
+          "v2_uses": 102.56,
+          "v1_uses": 106.77
+        },
+        {
+          "ability": "shadowstrike",
+          "diff_dps": 359.5,
+          "v2_uses": 46.98,
+          "v1_uses": 45.96
+        },
+        {
+          "ability": "shuriken_storm",
+          "diff_dps": 312.1,
+          "v2_uses": 20.99,
+          "v1_uses": 19.04
+        },
+        {
+          "ability": "goremaws_bite",
+          "diff_dps": 272.3,
+          "v2_uses": 8.75,
+          "v1_uses": 8.78
+        },
+        {
+          "ability": "lingering_shadow",
+          "diff_dps": 261.5,
+          "v2_uses": 503.58,
+          "v1_uses": 518.32
+        },
+        {
+          "ability": "unseen_blade",
+          "diff_dps": 205.7,
+          "v2_uses": 108.74,
+          "v1_uses": 108.89
+        },
+        {
+          "ability": "coup_de_grace",
+          "diff_dps": 164.6,
+          "v2_uses": 23.19,
+          "v1_uses": 24.26
+        }
+      ],
+      "key_buffs_seed0": {
+        "B0": {
+          "ancient_arts_procs": 68.46,
+          "ancient_arts_up": 18.04,
+          "silent_storm_procs": 2.8,
+          "flawless_form_up": 98.99,
+          "shadow_dance_procs": 22.92,
+          "shadow_blades_procs": 5.0
+        },
+        "v1_ind": {
+          "ancient_arts_procs": 75.54,
+          "ancient_arts_up": 24.94,
+          "silent_storm_procs": 18.83,
+          "flawless_form_up": 99.32,
+          "shadow_dance_procs": 21.99,
+          "shadow_blades_procs": 5.0
+        },
+        "v2_ind": {
+          "ancient_arts_procs": 87.58,
+          "ancient_arts_up": 30.26,
+          "silent_storm_procs": 21.21,
+          "flawless_form_up": 99.17,
+          "shadow_dance_procs": 21.75,
+          "shadow_blades_procs": 5.0
+        },
+        "v2_prac": {
+          "ancient_arts_procs": 87.59,
+          "ancient_arts_up": 30.44,
+          "silent_storm_procs": 21.3,
+          "flawless_form_up": 99.17,
+          "shadow_dance_procs": 21.77,
+          "shadow_blades_procs": 4.99
+        }
+      }
+    }
+  },
+  "suite2_unseen_durations_and_hp": {
+    "v2_fixed_120s": {
+      "is_unseen_holdout": true,
+      "seed": 20270201,
+      "results": {
+        "B0": {
+          "label": "B0_v2_fixed_120s",
+          "scenario": "v2_fixed_120s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 276650.72,
+          "dps_std": 11245.33,
+          "dps_ci95": 696.99,
+          "dps_p05": 258594.51,
+          "dps_p50": 276613.29,
+          "dps_p95": 294963.98,
+          "ttk_mean": 120.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 120.0,
+          "dmg_min": 29122756.7,
+          "waiting_time": 0.568,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_fixed_120s",
+          "scenario": "v2_fixed_120s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 287389.14,
+          "dps_std": 11087.08,
+          "dps_ci95": 687.18,
+          "dps_p05": 268954.23,
+          "dps_p50": 287380.89,
+          "dps_p95": 304953.43,
+          "ttk_mean": 120.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 120.0,
+          "dmg_min": 29924920.2,
+          "waiting_time": 0.797,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_fixed_120s",
+          "scenario": "v2_fixed_120s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 289562.85,
+          "dps_std": 10693.09,
+          "dps_ci95": 662.76,
+          "dps_p05": 272032.23,
+          "dps_p50": 289575.3,
+          "dps_p95": 308117.82,
+          "ttk_mean": 120.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 120.0,
+          "dmg_min": 31161343.4,
+          "waiting_time": 1.33,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_fixed_120s",
+          "scenario": "v2_fixed_120s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 288383.45,
+          "dps_std": 11541.86,
+          "dps_ci95": 715.37,
+          "dps_p05": 269978.73,
+          "dps_p50": 287974.37,
+          "dps_p95": 307086.18,
+          "ttk_mean": 120.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 120.0,
+          "dmg_min": 30614453.0,
+          "waiting_time": 1.315,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 10738.42,
+        "diff_pct": 3.882,
+        "ci95": 978.79,
+        "t_stat": 21.5,
+        "p_value": 1.4441390124658138e-102
+      },
+      "v2_vs_B0": {
+        "diff_dps": 12912.13,
+        "diff_pct": 4.667,
+        "ci95": 961.8,
+        "t_stat": 26.31,
+        "p_value": 1.3623584568468352e-152
+      },
+      "v2_vs_v1": {
+        "diff_dps": 2173.71,
+        "diff_pct": 0.756,
+        "ci95": 954.71,
+        "t_stat": 4.46,
+        "p_value": 8.098547106366485e-06
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 11732.73,
+        "diff_pct": 4.241,
+        "ci95": 998.78,
+        "t_stat": 23.02,
+        "p_value": 2.661692482919663e-117
+      }
+    },
+    "v2_fixed_210s": {
+      "is_unseen_holdout": true,
+      "seed": 20270201,
+      "results": {
+        "B0": {
+          "label": "B0_v2_fixed_210s",
+          "scenario": "v2_fixed_210s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 246577.43,
+          "dps_std": 8634.84,
+          "dps_ci95": 535.19,
+          "dps_p05": 232372.39,
+          "dps_p50": 246800.55,
+          "dps_p95": 260375.33,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 45381998.3,
+          "waiting_time": 1.246,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_fixed_210s",
+          "scenario": "v2_fixed_210s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 254526.23,
+          "dps_std": 8676.02,
+          "dps_ci95": 537.75,
+          "dps_p05": 240875.65,
+          "dps_p50": 254482.9,
+          "dps_p95": 269619.11,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 48163397.3,
+          "waiting_time": 1.945,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_fixed_210s",
+          "scenario": "v2_fixed_210s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 257274.87,
+          "dps_std": 8393.35,
+          "dps_ci95": 520.23,
+          "dps_p05": 243846.11,
+          "dps_p50": 257126.4,
+          "dps_p95": 271330.26,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 46663491.4,
+          "waiting_time": 2.845,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_fixed_210s",
+          "scenario": "v2_fixed_210s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 256799.92,
+          "dps_std": 8651.01,
+          "dps_ci95": 536.2,
+          "dps_p05": 241768.48,
+          "dps_p50": 257436.05,
+          "dps_p95": 269900.92,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 47845275.1,
+          "waiting_time": 2.849,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 7948.79,
+        "diff_pct": 3.224,
+        "ci95": 758.68,
+        "t_stat": 20.54,
+        "p_value": 1.046420028730913e-93
+      },
+      "v2_vs_B0": {
+        "diff_dps": 10697.44,
+        "diff_pct": 4.338,
+        "ci95": 746.37,
+        "t_stat": 28.09,
+        "p_value": 1.22673548476923e-173
+      },
+      "v2_vs_v1": {
+        "diff_dps": 2748.65,
+        "diff_pct": 1.08,
+        "ci95": 748.2,
+        "t_stat": 7.2,
+        "p_value": 6.003590027463253e-13
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 10222.49,
+        "diff_pct": 4.146,
+        "ci95": 757.59,
+        "t_stat": 26.45,
+        "p_value": 3.923745611683315e-154
+      }
+    },
+    "v2_fixed_270s": {
+      "is_unseen_holdout": true,
+      "seed": 20270202,
+      "results": {
+        "B0": {
+          "label": "B0_v2_fixed_270s",
+          "scenario": "v2_fixed_270s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 233370.08,
+          "dps_std": 6436.67,
+          "dps_ci95": 398.95,
+          "dps_p05": 222738.62,
+          "dps_p50": 233415.73,
+          "dps_p95": 243676.39,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 57017899.7,
+          "waiting_time": 1.795,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_fixed_270s",
+          "scenario": "v2_fixed_270s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 241058.33,
+          "dps_std": 6763.28,
+          "dps_ci95": 419.19,
+          "dps_p05": 230401.26,
+          "dps_p50": 240967.99,
+          "dps_p95": 252506.37,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 58319482.2,
+          "waiting_time": 2.597,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_fixed_270s",
+          "scenario": "v2_fixed_270s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 242876.56,
+          "dps_std": 6398.91,
+          "dps_ci95": 396.61,
+          "dps_p05": 232621.13,
+          "dps_p50": 242876.78,
+          "dps_p95": 253544.74,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 60294017.6,
+          "waiting_time": 3.676,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_fixed_270s",
+          "scenario": "v2_fixed_270s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 241799.33,
+          "dps_std": 6809.1,
+          "dps_ci95": 422.03,
+          "dps_p05": 230682.12,
+          "dps_p50": 241921.55,
+          "dps_p95": 252713.79,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 58708833.5,
+          "waiting_time": 3.75,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 7688.24,
+        "diff_pct": 3.294,
+        "ci95": 578.69,
+        "t_stat": 26.04,
+        "p_value": 1.7571840575044229e-149
+      },
+      "v2_vs_B0": {
+        "diff_dps": 9506.48,
+        "diff_pct": 4.074,
+        "ci95": 562.55,
+        "t_stat": 33.12,
+        "p_value": 1.430966777891085e-240
+      },
+      "v2_vs_v1": {
+        "diff_dps": 1818.23,
+        "diff_pct": 0.754,
+        "ci95": 577.08,
+        "t_stat": 6.18,
+        "p_value": 6.59646066027157e-10
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 8429.25,
+        "diff_pct": 3.612,
+        "ci95": 580.75,
+        "t_stat": 28.45,
+        "p_value": 5.128711188894105e-178
+      }
+    },
+    "v2_fixed_420s": {
+      "is_unseen_holdout": true,
+      "seed": 20270202,
+      "results": {
+        "B0": {
+          "label": "B0_v2_fixed_420s",
+          "scenario": "v2_fixed_420s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 232641.23,
+          "dps_std": 5408.99,
+          "dps_ci95": 335.25,
+          "dps_p05": 223538.05,
+          "dps_p50": 232652.35,
+          "dps_p95": 241163.79,
+          "ttk_mean": 420.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 420.0,
+          "dmg_min": 90689124.6,
+          "waiting_time": 3.012,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_fixed_420s",
+          "scenario": "v2_fixed_420s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 240388.66,
+          "dps_std": 5489.8,
+          "dps_ci95": 340.26,
+          "dps_p05": 231555.77,
+          "dps_p50": 240498.54,
+          "dps_p95": 249317.67,
+          "ttk_mean": 420.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 420.0,
+          "dmg_min": 92921544.4,
+          "waiting_time": 4.379,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_fixed_420s",
+          "scenario": "v2_fixed_420s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 242127.14,
+          "dps_std": 5504.43,
+          "dps_ci95": 341.17,
+          "dps_p05": 233318.95,
+          "dps_p50": 242200.08,
+          "dps_p95": 251179.5,
+          "ttk_mean": 420.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 420.0,
+          "dmg_min": 93581187.9,
+          "waiting_time": 6.01,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_fixed_420s",
+          "scenario": "v2_fixed_420s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 242377.93,
+          "dps_std": 5525.6,
+          "dps_ci95": 342.48,
+          "dps_p05": 233418.28,
+          "dps_p50": 242413.08,
+          "dps_p95": 251557.17,
+          "ttk_mean": 420.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 420.0,
+          "dmg_min": 92685271.4,
+          "waiting_time": 6.068,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 7747.43,
+        "diff_pct": 3.33,
+        "ci95": 477.67,
+        "t_stat": 31.79,
+        "p_value": 9.064159776297247e-222
+      },
+      "v2_vs_B0": {
+        "diff_dps": 9485.9,
+        "diff_pct": 4.077,
+        "ci95": 478.32,
+        "t_stat": 38.87,
+        "p_value": 0.0
+      },
+      "v2_vs_v1": {
+        "diff_dps": 1738.47,
+        "diff_pct": 0.723,
+        "ci95": 481.84,
+        "t_stat": 7.07,
+        "p_value": 1.5314960625945785e-12
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 9736.69,
+        "diff_pct": 4.185,
+        "ci95": 479.26,
+        "t_stat": 39.82,
+        "p_value": 0.0
+      }
+    },
+    "v2_varlen_300s": {
+      "is_unseen_holdout": true,
+      "seed": 20270203,
+      "results": {
+        "B0": {
+          "label": "B0_v2_varlen_300s",
+          "scenario": "v2_varlen_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 235421.99,
+          "dps_std": 7875.21,
+          "dps_ci95": 488.11,
+          "dps_p05": 223438.85,
+          "dps_p50": 235232.48,
+          "dps_p95": 248325.18,
+          "ttk_mean": 299.387,
+          "ttk_ci95": 0.0,
+          "ttk_max": 387.101,
+          "dmg_min": 56404459.5,
+          "waiting_time": 2.067,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_varlen_300s",
+          "scenario": "v2_varlen_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 242735.75,
+          "dps_std": 7417.56,
+          "dps_ci95": 459.75,
+          "dps_p05": 230374.23,
+          "dps_p50": 242891.74,
+          "dps_p95": 254453.42,
+          "ttk_mean": 300.133,
+          "ttk_ci95": 0.0,
+          "ttk_max": 389.001,
+          "dmg_min": 58193318.3,
+          "waiting_time": 3.002,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_varlen_300s",
+          "scenario": "v2_varlen_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 244425.97,
+          "dps_std": 7590.13,
+          "dps_ci95": 470.44,
+          "dps_p05": 231913.02,
+          "dps_p50": 244354.75,
+          "dps_p95": 256237.62,
+          "ttk_mean": 300.961,
+          "ttk_ci95": 0.0,
+          "ttk_max": 385.028,
+          "dmg_min": 58546782.7,
+          "waiting_time": 4.189,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_varlen_300s",
+          "scenario": "v2_varlen_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 243417.66,
+          "dps_std": 7664.93,
+          "dps_ci95": 475.08,
+          "dps_p05": 230688.0,
+          "dps_p50": 243271.02,
+          "dps_p95": 256079.86,
+          "ttk_mean": 300.723,
+          "ttk_ci95": 0.0,
+          "ttk_max": 388.546,
+          "dmg_min": 58315271.7,
+          "waiting_time": 4.269,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 7313.76,
+        "diff_pct": 3.107,
+        "ci95": 670.54,
+        "t_stat": 21.38,
+        "p_value": 2.123294534175541e-101
+      },
+      "v2_vs_B0": {
+        "diff_dps": 9003.98,
+        "diff_pct": 3.825,
+        "ci95": 677.91,
+        "t_stat": 26.03,
+        "p_value": 2.1225850860717134e-149
+      },
+      "v2_vs_v1": {
+        "diff_dps": 1690.22,
+        "diff_pct": 0.696,
+        "ci95": 657.78,
+        "t_stat": 5.04,
+        "p_value": 4.7451733511846694e-07
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 7995.67,
+        "diff_pct": 3.396,
+        "ci95": 681.14,
+        "t_stat": 23.01,
+        "p_value": 3.893864127401447e-117
+      }
+    },
+    "v2_hp_80m": {
+      "is_unseen_holdout": true,
+      "seed": 20270201,
+      "results": {
+        "B0": {
+          "label": "B0_v2_hp_80m",
+          "scenario": "v2_hp_80m",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 233866.8,
+          "dps_std": 8338.52,
+          "dps_ci95": 516.83,
+          "dps_p05": 219061.41,
+          "dps_p50": 233281.59,
+          "dps_p95": 246178.95,
+          "ttk_mean": 342.875,
+          "ttk_ci95": 0.0,
+          "ttk_max": 378.276,
+          "dmg_min": 80000038.9,
+          "waiting_time": 2.459,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_hp_80m",
+          "scenario": "v2_hp_80m",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 240819.91,
+          "dps_std": 8124.46,
+          "dps_ci95": 503.56,
+          "dps_p05": 228555.03,
+          "dps_p50": 241027.15,
+          "dps_p95": 254335.85,
+          "ttk_mean": 333.073,
+          "ttk_ci95": 0.0,
+          "ttk_max": 379.396,
+          "dmg_min": 80000020.6,
+          "waiting_time": 3.526,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_hp_80m",
+          "scenario": "v2_hp_80m",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 241858.34,
+          "dps_std": 8160.61,
+          "dps_ci95": 505.8,
+          "dps_p05": 229578.88,
+          "dps_p50": 242236.11,
+          "dps_p95": 255379.04,
+          "ttk_mean": 331.677,
+          "ttk_ci95": 0.0,
+          "ttk_max": 364.5,
+          "dmg_min": 80000042.1,
+          "waiting_time": 4.763,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_hp_80m",
+          "scenario": "v2_hp_80m",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 241444.2,
+          "dps_std": 8283.96,
+          "dps_ci95": 513.45,
+          "dps_p05": 228756.32,
+          "dps_p50": 241294.41,
+          "dps_p95": 255618.05,
+          "ttk_mean": 332.232,
+          "ttk_ci95": 0.0,
+          "ttk_max": 371.696,
+          "dmg_min": 80000001.5,
+          "waiting_time": 4.902,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 6953.12,
+        "diff_pct": 2.973,
+        "ci95": 721.58,
+        "t_stat": 18.89,
+        "p_value": 1.475394959199479e-79
+      },
+      "v2_vs_B0": {
+        "diff_dps": 7991.55,
+        "diff_pct": 3.417,
+        "ci95": 723.15,
+        "t_stat": 21.66,
+        "p_value": 4.8869007505068936e-104
+      },
+      "v2_vs_v1": {
+        "diff_dps": 1038.43,
+        "diff_pct": 0.431,
+        "ci95": 713.73,
+        "t_stat": 2.85,
+        "p_value": 0.004348790442905635
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 7577.4,
+        "diff_pct": 3.24,
+        "ci95": 728.52,
+        "t_stat": 20.39,
+        "p_value": 2.2152619448860786e-92
+      }
+    },
+    "v2_hp_120m": {
+      "is_unseen_holdout": true,
+      "seed": 20270202,
+      "results": {
+        "B0": {
+          "label": "B0_v2_hp_120m",
+          "scenario": "v2_hp_120m",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 227354.95,
+          "dps_std": 5802.49,
+          "dps_ci95": 359.64,
+          "dps_p05": 217821.23,
+          "dps_p50": 227377.98,
+          "dps_p95": 236511.56,
+          "ttk_mean": 528.528,
+          "ttk_ci95": 0.0,
+          "ttk_max": 574.588,
+          "dmg_min": 120000017.3,
+          "waiting_time": 4.018,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_hp_120m",
+          "scenario": "v2_hp_120m",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 235672.53,
+          "dps_std": 5690.32,
+          "dps_ci95": 352.69,
+          "dps_p05": 226284.93,
+          "dps_p50": 235703.61,
+          "dps_p95": 245036.7,
+          "ttk_mean": 509.982,
+          "ttk_ci95": 0.0,
+          "ttk_max": 551.265,
+          "dmg_min": 120000065.5,
+          "waiting_time": 5.523,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_hp_120m",
+          "scenario": "v2_hp_120m",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 238037.89,
+          "dps_std": 5717.81,
+          "dps_ci95": 354.39,
+          "dps_p05": 228335.19,
+          "dps_p50": 237946.04,
+          "dps_p95": 246518.66,
+          "ttk_mean": 504.94,
+          "ttk_ci95": 0.0,
+          "ttk_max": 552.548,
+          "dmg_min": 120000040.0,
+          "waiting_time": 7.634,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_hp_120m",
+          "scenario": "v2_hp_120m",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 237921.93,
+          "dps_std": 5490.98,
+          "dps_ci95": 340.33,
+          "dps_p05": 228238.16,
+          "dps_p50": 237832.71,
+          "dps_p95": 246165.06,
+          "ttk_mean": 505.089,
+          "ttk_ci95": 0.0,
+          "ttk_max": 547.381,
+          "dmg_min": 120000029.6,
+          "waiting_time": 7.659,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 8317.58,
+        "diff_pct": 3.658,
+        "ci95": 503.72,
+        "t_stat": 32.36,
+        "p_value": 8.757420252478553e-230
+      },
+      "v2_vs_B0": {
+        "diff_dps": 10682.94,
+        "diff_pct": 4.699,
+        "ci95": 504.91,
+        "t_stat": 41.47,
+        "p_value": 0.0
+      },
+      "v2_vs_v1": {
+        "diff_dps": 2365.36,
+        "diff_pct": 1.004,
+        "ci95": 499.98,
+        "t_stat": 9.27,
+        "p_value": 1.818412303795537e-20
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 10566.98,
+        "diff_pct": 4.648,
+        "ci95": 495.15,
+        "t_stat": 41.83,
+        "p_value": 0.0
+      }
+    }
+  },
+  "suite3_unseen_builds": {
+    "v2_gloomblade_belf_210s": {
+      "is_unseen_holdout": true,
+      "profile": "v2_holdout_gloomblade_belf.simc",
+      "seed": 20270201,
+      "results": {
+        "B0": {
+          "label": "B0_v2_gloomblade_belf_210s",
+          "scenario": "v2_gloomblade_belf_210s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 242527.82,
+          "dps_std": 8260.11,
+          "dps_ci95": 511.97,
+          "dps_p05": 228658.03,
+          "dps_p50": 242398.93,
+          "dps_p95": 256931.96,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 44893168.8,
+          "waiting_time": 1.186,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_gloomblade_belf_210s",
+          "scenario": "v2_gloomblade_belf_210s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 253202.29,
+          "dps_std": 8526.42,
+          "dps_ci95": 528.47,
+          "dps_p05": 238411.16,
+          "dps_p50": 253320.13,
+          "dps_p95": 266567.04,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 48142627.2,
+          "waiting_time": 2.908,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_gloomblade_belf_210s",
+          "scenario": "v2_gloomblade_belf_210s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 253373.01,
+          "dps_std": 8271.4,
+          "dps_ci95": 512.67,
+          "dps_p05": 240570.66,
+          "dps_p50": 252642.69,
+          "dps_p95": 267291.34,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 47720877.5,
+          "waiting_time": 2.944,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 10674.47,
+        "diff_pct": 4.401,
+        "ci95": 735.79,
+        "t_stat": 28.43,
+        "p_value": 7.571279372117971e-178
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 10845.2,
+        "diff_pct": 4.472,
+        "ci95": 724.53,
+        "t_stat": 29.34,
+        "p_value": 3.3360757927185613e-189
+      }
+    },
+    "v2_gloomblade_belf_80m": {
+      "is_unseen_holdout": true,
+      "profile": "v2_holdout_gloomblade_belf.simc",
+      "seed": 20270201,
+      "results": {
+        "B0": {
+          "label": "B0_v2_gloomblade_belf_80m",
+          "scenario": "v2_gloomblade_belf_80m",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 226598.53,
+          "dps_std": 8244.96,
+          "dps_ci95": 511.03,
+          "dps_p05": 213642.09,
+          "dps_p50": 226784.36,
+          "dps_p95": 241352.58,
+          "ttk_mean": 353.858,
+          "ttk_ci95": 0.0,
+          "ttk_max": 387.302,
+          "dmg_min": 80000012.9,
+          "waiting_time": 2.488,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_gloomblade_belf_80m",
+          "scenario": "v2_gloomblade_belf_80m",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 235477.04,
+          "dps_std": 8520.94,
+          "dps_ci95": 528.13,
+          "dps_p05": 221070.85,
+          "dps_p50": 235087.72,
+          "dps_p95": 249496.31,
+          "ttk_mean": 340.661,
+          "ttk_ci95": 0.0,
+          "ttk_max": 382.1,
+          "dmg_min": 80000067.5,
+          "waiting_time": 5.175,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_gloomblade_belf_80m",
+          "scenario": "v2_gloomblade_belf_80m",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 235674.96,
+          "dps_std": 8893.51,
+          "dps_ci95": 551.23,
+          "dps_p05": 221180.46,
+          "dps_p50": 235294.99,
+          "dps_p95": 250844.15,
+          "ttk_mean": 340.372,
+          "ttk_ci95": 0.0,
+          "ttk_max": 385.059,
+          "dmg_min": 80000020.8,
+          "waiting_time": 5.209,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 8878.51,
+        "diff_pct": 3.918,
+        "ci95": 734.9,
+        "t_stat": 23.68,
+        "p_value": 5.8912308681616435e-124
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 9076.43,
+        "diff_pct": 4.006,
+        "ci95": 751.66,
+        "t_stat": 23.67,
+        "p_value": 7.847512433708478e-124
+      }
+    },
+    "v2_troll_high_haste_210s": {
+      "is_unseen_holdout": true,
+      "profile": "v2_holdout_troll_high_haste.simc",
+      "seed": 20270201,
+      "results": {
+        "B0": {
+          "label": "B0_v2_troll_high_haste_210s",
+          "scenario": "v2_troll_high_haste_210s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 251171.48,
+          "dps_std": 9395.56,
+          "dps_ci95": 582.34,
+          "dps_p05": 235055.78,
+          "dps_p50": 251579.0,
+          "dps_p95": 266524.46,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 46527949.5,
+          "waiting_time": 0.305,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_troll_high_haste_210s",
+          "scenario": "v2_troll_high_haste_210s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 263023.15,
+          "dps_std": 9381.12,
+          "dps_ci95": 581.45,
+          "dps_p05": 245942.13,
+          "dps_p50": 263760.71,
+          "dps_p95": 277383.41,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 49267638.9,
+          "waiting_time": 1.154,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_troll_high_haste_210s",
+          "scenario": "v2_troll_high_haste_210s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 262495.3,
+          "dps_std": 9021.06,
+          "dps_ci95": 559.13,
+          "dps_p05": 246936.65,
+          "dps_p50": 263301.3,
+          "dps_p95": 276590.34,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 48890785.6,
+          "waiting_time": 1.193,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 11851.67,
+        "diff_pct": 4.719,
+        "ci95": 822.92,
+        "t_stat": 28.23,
+        "p_value": 2.674081836963654e-175
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 11323.82,
+        "diff_pct": 4.508,
+        "ci95": 807.31,
+        "t_stat": 27.49,
+        "p_value": 2.1815808476788435e-166
+      }
+    },
+    "v2_troll_high_haste_80m": {
+      "is_unseen_holdout": true,
+      "profile": "v2_holdout_troll_high_haste.simc",
+      "seed": 20270201,
+      "results": {
+        "B0": {
+          "label": "B0_v2_troll_high_haste_80m",
+          "scenario": "v2_troll_high_haste_80m",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 241092.51,
+          "dps_std": 7536.33,
+          "dps_ci95": 467.11,
+          "dps_p05": 228914.96,
+          "dps_p50": 241946.95,
+          "dps_p95": 252886.87,
+          "ttk_mean": 332.526,
+          "ttk_ci95": 0.0,
+          "ttk_max": 372.5,
+          "dmg_min": 80000006.3,
+          "waiting_time": 0.651,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_troll_high_haste_80m",
+          "scenario": "v2_troll_high_haste_80m",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 248075.34,
+          "dps_std": 7495.05,
+          "dps_ci95": 464.55,
+          "dps_p05": 236055.45,
+          "dps_p50": 248385.06,
+          "dps_p95": 261483.44,
+          "ttk_mean": 323.225,
+          "ttk_ci95": 0.0,
+          "ttk_max": 356.533,
+          "dmg_min": 80000038.7,
+          "waiting_time": 2.198,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_troll_high_haste_80m",
+          "scenario": "v2_troll_high_haste_80m",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 248121.9,
+          "dps_std": 7334.27,
+          "dps_ci95": 454.58,
+          "dps_p05": 236128.87,
+          "dps_p50": 248212.04,
+          "dps_p95": 261110.75,
+          "ttk_mean": 323.137,
+          "ttk_ci95": 0.0,
+          "ttk_max": 358.114,
+          "dmg_min": 80000000.0,
+          "waiting_time": 2.188,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 6982.82,
+        "diff_pct": 2.896,
+        "ci95": 658.78,
+        "t_stat": 20.78,
+        "p_value": 7.255533065923624e-96
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 7029.39,
+        "diff_pct": 2.916,
+        "ci95": 651.79,
+        "t_stat": 21.14,
+        "p_value": 3.559127445437313e-99
+      }
+    },
+    "v2_dual_passive_trinkets_210s": {
+      "is_unseen_holdout": true,
+      "profile": "v2_holdout_dual_passive_trinkets.simc",
+      "seed": 20270202,
+      "results": {
+        "B0": {
+          "label": "B0_v2_dual_passive_trinkets_210s",
+          "scenario": "v2_dual_passive_trinkets_210s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 238586.84,
+          "dps_std": 7711.33,
+          "dps_ci95": 477.95,
+          "dps_p05": 226176.06,
+          "dps_p50": 238261.55,
+          "dps_p95": 251399.15,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 45125735.2,
+          "waiting_time": 1.234,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_dual_passive_trinkets_210s",
+          "scenario": "v2_dual_passive_trinkets_210s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 247890.1,
+          "dps_std": 7642.15,
+          "dps_ci95": 473.67,
+          "dps_p05": 235717.27,
+          "dps_p50": 247636.77,
+          "dps_p95": 260964.4,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 46086819.7,
+          "waiting_time": 2.819,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_dual_passive_trinkets_210s",
+          "scenario": "v2_dual_passive_trinkets_210s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 247682.94,
+          "dps_std": 7905.85,
+          "dps_ci95": 490.01,
+          "dps_p05": 235487.91,
+          "dps_p50": 247199.56,
+          "dps_p95": 261181.03,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 47242280.7,
+          "waiting_time": 2.888,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 9303.25,
+        "diff_pct": 3.899,
+        "ci95": 672.9,
+        "t_stat": 27.1,
+        "p_value": 1.0371207281166535e-161
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 9096.1,
+        "diff_pct": 3.812,
+        "ci95": 684.51,
+        "t_stat": 26.05,
+        "p_value": 1.5097782203945695e-149
+      }
+    },
+    "v2_dual_passive_trinkets_80m": {
+      "is_unseen_holdout": true,
+      "profile": "v2_holdout_dual_passive_trinkets.simc",
+      "seed": 20270202,
+      "results": {
+        "B0": {
+          "label": "B0_v2_dual_passive_trinkets_80m",
+          "scenario": "v2_dual_passive_trinkets_80m",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 227718.61,
+          "dps_std": 7114.38,
+          "dps_ci95": 440.95,
+          "dps_p05": 215902.31,
+          "dps_p50": 227738.6,
+          "dps_p95": 240262.51,
+          "ttk_mean": 351.99,
+          "ttk_ci95": 0.0,
+          "ttk_max": 383.785,
+          "dmg_min": 80000090.8,
+          "waiting_time": 2.579,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_dual_passive_trinkets_80m",
+          "scenario": "v2_dual_passive_trinkets_80m",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 235262.29,
+          "dps_std": 7358.74,
+          "dps_ci95": 456.1,
+          "dps_p05": 223169.26,
+          "dps_p50": 234380.05,
+          "dps_p95": 247219.49,
+          "ttk_mean": 340.889,
+          "ttk_ci95": 0.0,
+          "ttk_max": 373.311,
+          "dmg_min": 80000002.1,
+          "waiting_time": 5.029,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_dual_passive_trinkets_80m",
+          "scenario": "v2_dual_passive_trinkets_80m",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 235089.4,
+          "dps_std": 7507.54,
+          "dps_ci95": 465.32,
+          "dps_p05": 222436.29,
+          "dps_p50": 234552.16,
+          "dps_p95": 248064.53,
+          "ttk_mean": 341.239,
+          "ttk_ci95": 0.0,
+          "ttk_max": 380.863,
+          "dmg_min": 80000019.2,
+          "waiting_time": 5.066,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 7543.68,
+        "diff_pct": 3.313,
+        "ci95": 634.4,
+        "t_stat": 23.31,
+        "p_value": 3.824799891671101e-120
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 7370.78,
+        "diff_pct": 3.237,
+        "ci95": 641.07,
+        "t_stat": 22.54,
+        "p_value": 1.8632348011807061e-112
+      }
+    },
+    "v2_2pc_only_210s": {
+      "is_unseen_holdout": true,
+      "profile": "v2_holdout_2pc_only.simc",
+      "seed": 20270202,
+      "results": {
+        "B0": {
+          "label": "B0_v2_2pc_only_210s",
+          "scenario": "v2_2pc_only_210s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 235643.22,
+          "dps_std": 8384.33,
+          "dps_ci95": 519.67,
+          "dps_p05": 221168.59,
+          "dps_p50": 235796.21,
+          "dps_p95": 249624.43,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 42289747.5,
+          "waiting_time": 1.23,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_2pc_only_210s",
+          "scenario": "v2_2pc_only_210s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 246549.66,
+          "dps_std": 8136.07,
+          "dps_ci95": 504.28,
+          "dps_p05": 232320.07,
+          "dps_p50": 246652.83,
+          "dps_p95": 259466.91,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 46298281.9,
+          "waiting_time": 2.776,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_2pc_only_210s",
+          "scenario": "v2_2pc_only_210s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 246465.68,
+          "dps_std": 8293.42,
+          "dps_ci95": 514.03,
+          "dps_p05": 233387.47,
+          "dps_p50": 246183.48,
+          "dps_p95": 259849.75,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 45865436.0,
+          "waiting_time": 2.824,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 10906.44,
+        "diff_pct": 4.628,
+        "ci95": 724.12,
+        "t_stat": 29.52,
+        "p_value": 1.5566505871301626e-191
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 10822.46,
+        "diff_pct": 4.593,
+        "ci95": 730.95,
+        "t_stat": 29.02,
+        "p_value": 3.6844541708121734e-185
+      }
+    },
+    "v2_2pc_only_80m": {
+      "is_unseen_holdout": true,
+      "profile": "v2_holdout_2pc_only.simc",
+      "seed": 20270202,
+      "results": {
+        "B0": {
+          "label": "B0_v2_2pc_only_80m",
+          "scenario": "v2_2pc_only_80m",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 220837.05,
+          "dps_std": 7473.45,
+          "dps_ci95": 463.21,
+          "dps_p05": 210108.76,
+          "dps_p50": 219762.26,
+          "dps_p95": 232810.36,
+          "ttk_mean": 363.083,
+          "ttk_ci95": 0.0,
+          "ttk_max": 392.468,
+          "dmg_min": 80000000.4,
+          "waiting_time": 2.571,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_2pc_only_80m",
+          "scenario": "v2_2pc_only_80m",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 229403.19,
+          "dps_std": 8088.81,
+          "dps_ci95": 501.35,
+          "dps_p05": 217104.44,
+          "dps_p50": 229419.15,
+          "dps_p95": 242711.87,
+          "ttk_mean": 349.691,
+          "ttk_ci95": 0.0,
+          "ttk_max": 386.782,
+          "dmg_min": 80000000.7,
+          "waiting_time": 5.111,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_2pc_only_80m",
+          "scenario": "v2_2pc_only_80m",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 229274.6,
+          "dps_std": 8147.78,
+          "dps_ci95": 505.0,
+          "dps_p05": 217183.78,
+          "dps_p50": 228994.88,
+          "dps_p95": 242963.69,
+          "ttk_mean": 349.931,
+          "ttk_ci95": 0.0,
+          "ttk_max": 384.532,
+          "dmg_min": 80000066.0,
+          "waiting_time": 5.222,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 8566.13,
+        "diff_pct": 3.879,
+        "ci95": 682.58,
+        "t_stat": 24.6,
+        "p_value": 1.349542649582523e-133
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 8437.55,
+        "diff_pct": 3.821,
+        "ci95": 685.27,
+        "t_stat": 24.13,
+        "p_value": 1.1256556424950705e-128
+      }
+    },
+    "v2_human_low_haste_210s": {
+      "is_unseen_holdout": true,
+      "profile": "v2_holdout_human_low_haste.simc",
+      "seed": 20270203,
+      "results": {
+        "B0": {
+          "label": "B0_v2_human_low_haste_210s",
+          "scenario": "v2_human_low_haste_210s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 243222.26,
+          "dps_std": 9265.79,
+          "dps_ci95": 574.3,
+          "dps_p05": 227976.94,
+          "dps_p50": 243125.97,
+          "dps_p95": 258957.42,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 45658963.3,
+          "waiting_time": 2.787,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_human_low_haste_210s",
+          "scenario": "v2_human_low_haste_210s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 254067.76,
+          "dps_std": 8620.47,
+          "dps_ci95": 534.3,
+          "dps_p05": 240030.06,
+          "dps_p50": 254013.52,
+          "dps_p95": 268850.17,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 47783229.5,
+          "waiting_time": 4.863,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_human_low_haste_210s",
+          "scenario": "v2_human_low_haste_210s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 253283.19,
+          "dps_std": 8825.09,
+          "dps_ci95": 546.98,
+          "dps_p05": 238978.72,
+          "dps_p50": 253101.45,
+          "dps_p95": 267189.62,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 47337963.7,
+          "waiting_time": 4.986,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 10845.5,
+        "diff_pct": 4.459,
+        "ci95": 784.41,
+        "t_stat": 27.1,
+        "p_value": 9.960435075599406e-162
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 10060.93,
+        "diff_pct": 4.137,
+        "ci95": 793.1,
+        "t_stat": 24.86,
+        "p_value": 1.8414735321383778e-136
+      }
+    },
+    "v2_human_low_haste_80m": {
+      "is_unseen_holdout": true,
+      "profile": "v2_holdout_human_low_haste.simc",
+      "seed": 20270203,
+      "results": {
+        "B0": {
+          "label": "B0_v2_human_low_haste_80m",
+          "scenario": "v2_human_low_haste_80m",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 230994.26,
+          "dps_std": 7981.63,
+          "dps_ci95": 494.71,
+          "dps_p05": 217037.48,
+          "dps_p50": 230185.85,
+          "dps_p95": 243542.2,
+          "ttk_mean": 347.223,
+          "ttk_ci95": 0.0,
+          "ttk_max": 390.612,
+          "dmg_min": 80000050.1,
+          "waiting_time": 6.585,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_human_low_haste_80m",
+          "scenario": "v2_human_low_haste_80m",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 236292.75,
+          "dps_std": 8514.46,
+          "dps_ci95": 527.73,
+          "dps_p05": 224200.98,
+          "dps_p50": 237077.05,
+          "dps_p95": 251310.68,
+          "ttk_mean": 339.533,
+          "ttk_ci95": 0.0,
+          "ttk_max": 380.648,
+          "dmg_min": 80000065.6,
+          "waiting_time": 9.524,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_human_low_haste_80m",
+          "scenario": "v2_human_low_haste_80m",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 235519.85,
+          "dps_std": 8514.73,
+          "dps_ci95": 527.75,
+          "dps_p05": 223656.42,
+          "dps_p50": 235859.89,
+          "dps_p95": 251172.53,
+          "ttk_mean": 340.578,
+          "ttk_ci95": 0.0,
+          "ttk_max": 383.65,
+          "dmg_min": 80000012.0,
+          "waiting_time": 9.708,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 5298.49,
+        "diff_pct": 2.294,
+        "ci95": 723.35,
+        "t_stat": 14.36,
+        "p_value": 9.64972670660006e-47
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 4525.59,
+        "diff_pct": 1.959,
+        "ci95": 723.36,
+        "t_stat": 12.26,
+        "p_value": 1.4418540504255218e-34
+      }
+    },
+    "v2_no_danse_finality_210s": {
+      "is_unseen_holdout": true,
+      "profile": "holdout_no_danse_finality.simc",
+      "seed": 20270203,
+      "results": {
+        "B0": {
+          "label": "B0_v2_no_danse_finality_210s",
+          "scenario": "v2_no_danse_finality_210s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 239746.56,
+          "dps_std": 8744.17,
+          "dps_ci95": 541.97,
+          "dps_p05": 225149.08,
+          "dps_p50": 239572.86,
+          "dps_p95": 254626.76,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 43852118.8,
+          "waiting_time": 1.213,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_no_danse_finality_210s",
+          "scenario": "v2_no_danse_finality_210s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 247198.27,
+          "dps_std": 8352.82,
+          "dps_ci95": 517.71,
+          "dps_p05": 233241.86,
+          "dps_p50": 247496.34,
+          "dps_p95": 261234.49,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 46733239.6,
+          "waiting_time": 2.899,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_no_danse_finality_210s",
+          "scenario": "v2_no_danse_finality_210s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 247198.27,
+          "dps_std": 8352.82,
+          "dps_ci95": 517.71,
+          "dps_p05": 233241.86,
+          "dps_p50": 247496.34,
+          "dps_p95": 261234.49,
+          "ttk_mean": 210.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 210.0,
+          "dmg_min": 46733239.6,
+          "waiting_time": 2.899,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 7451.71,
+        "diff_pct": 3.108,
+        "ci95": 749.5,
+        "t_stat": 19.49,
+        "p_value": 1.4243122518262646e-84
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 7451.71,
+        "diff_pct": 3.108,
+        "ci95": 749.5,
+        "t_stat": 19.49,
+        "p_value": 1.4243122518262646e-84
+      }
+    },
+    "v2_no_danse_finality_80m": {
+      "is_unseen_holdout": true,
+      "profile": "holdout_no_danse_finality.simc",
+      "seed": 20270203,
+      "results": {
+        "B0": {
+          "label": "B0_v2_no_danse_finality_80m",
+          "scenario": "v2_no_danse_finality_80m",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 225686.52,
+          "dps_std": 8333.53,
+          "dps_ci95": 516.52,
+          "dps_p05": 212830.96,
+          "dps_p50": 226260.06,
+          "dps_p95": 240124.0,
+          "ttk_mean": 355.361,
+          "ttk_ci95": 0.0,
+          "ttk_max": 391.609,
+          "dmg_min": 80000022.6,
+          "waiting_time": 2.546,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_no_danse_finality_80m",
+          "scenario": "v2_no_danse_finality_80m",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 230118.76,
+          "dps_std": 8657.36,
+          "dps_ci95": 536.59,
+          "dps_p05": 216434.23,
+          "dps_p50": 230213.77,
+          "dps_p95": 244538.06,
+          "ttk_mean": 348.697,
+          "ttk_ci95": 0.0,
+          "ttk_max": 388.555,
+          "dmg_min": 80000034.5,
+          "waiting_time": 5.193,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_no_danse_finality_80m",
+          "scenario": "v2_no_danse_finality_80m",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 230118.76,
+          "dps_std": 8657.36,
+          "dps_ci95": 536.59,
+          "dps_p05": 216434.23,
+          "dps_p50": 230213.77,
+          "dps_p95": 244538.06,
+          "ttk_mean": 348.697,
+          "ttk_ci95": 0.0,
+          "ttk_max": 388.555,
+          "dmg_min": 80000034.5,
+          "waiting_time": 5.193,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v2_vs_B0": {
+        "diff_dps": 4432.24,
+        "diff_pct": 1.964,
+        "ci95": 744.79,
+        "t_stat": 11.66,
+        "p_value": 1.9494719921284442e-31
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 4432.24,
+        "diff_pct": 1.964,
+        "ci95": 744.79,
+        "t_stat": 11.66,
+        "p_value": 1.9494719921284442e-31
+      }
+    }
+  },
+  "suite4_unseen_combat_styles_and_multitarget": {
+    "v2_light_movement_270s": {
+      "is_unseen_holdout": true,
+      "seed": 20270201,
+      "iterations": 1000,
+      "results": {
+        "B0": {
+          "label": "B0_v2_light_movement_270s",
+          "scenario": "v2_light_movement_270s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 230365.29,
+          "dps_std": 6804.28,
+          "dps_ci95": 421.73,
+          "dps_p05": 219370.31,
+          "dps_p50": 230316.32,
+          "dps_p95": 241923.24,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 56699190.6,
+          "waiting_time": 2.198,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_light_movement_270s",
+          "scenario": "v2_light_movement_270s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 237175.47,
+          "dps_std": 6626.7,
+          "dps_ci95": 410.73,
+          "dps_p05": 226366.38,
+          "dps_p50": 237500.36,
+          "dps_p95": 248068.77,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 58574446.3,
+          "waiting_time": 3.18,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_light_movement_270s",
+          "scenario": "v2_light_movement_270s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 238767.89,
+          "dps_std": 6766.47,
+          "dps_ci95": 419.39,
+          "dps_p05": 227739.64,
+          "dps_p50": 238842.55,
+          "dps_p95": 249899.3,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 59391403.7,
+          "waiting_time": 4.243,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_light_movement_270s",
+          "scenario": "v2_light_movement_270s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 238049.61,
+          "dps_std": 6998.1,
+          "dps_ci95": 433.75,
+          "dps_p05": 226347.59,
+          "dps_p50": 238035.32,
+          "dps_p95": 249060.82,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 58021321.1,
+          "waiting_time": 4.366,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 6810.18,
+        "diff_pct": 2.956,
+        "ci95": 588.69,
+        "t_stat": 22.67,
+        "p_value": 8.091836733673627e-114
+      },
+      "v2_vs_B0": {
+        "diff_dps": 8402.6,
+        "diff_pct": 3.648,
+        "ci95": 594.77,
+        "t_stat": 27.69,
+        "p_value": 9.21502391634915e-169
+      },
+      "v2_vs_v1": {
+        "diff_dps": 1592.42,
+        "diff_pct": 0.671,
+        "ci95": 587.01,
+        "t_stat": 5.32,
+        "p_value": 1.0550802864431703e-07
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 7684.32,
+        "diff_pct": 3.336,
+        "ci95": 604.98,
+        "t_stat": 24.9,
+        "p_value": 8.28812976850398e-137
+      }
+    },
+    "v2_heavy_movement_270s": {
+      "is_unseen_holdout": true,
+      "seed": 20270202,
+      "iterations": 1000,
+      "results": {
+        "B0": {
+          "label": "B0_v2_heavy_movement_270s",
+          "scenario": "v2_heavy_movement_270s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 211928.57,
+          "dps_std": 7620.12,
+          "dps_ci95": 472.3,
+          "dps_p05": 199059.34,
+          "dps_p50": 211999.47,
+          "dps_p95": 224549.83,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 51047520.6,
+          "waiting_time": 4.341,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_heavy_movement_270s",
+          "scenario": "v2_heavy_movement_270s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 217245.47,
+          "dps_std": 7373.57,
+          "dps_ci95": 457.02,
+          "dps_p05": 204977.41,
+          "dps_p50": 217334.08,
+          "dps_p95": 229636.91,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 52737158.6,
+          "waiting_time": 5.958,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_heavy_movement_270s",
+          "scenario": "v2_heavy_movement_270s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 218952.71,
+          "dps_std": 7518.31,
+          "dps_ci95": 465.99,
+          "dps_p05": 206592.55,
+          "dps_p50": 219247.75,
+          "dps_p95": 230789.01,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 53065315.2,
+          "waiting_time": 7.284,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_heavy_movement_270s",
+          "scenario": "v2_heavy_movement_270s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 219181.76,
+          "dps_std": 7464.91,
+          "dps_ci95": 462.68,
+          "dps_p05": 206987.6,
+          "dps_p50": 218995.64,
+          "dps_p95": 231315.89,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 53427902.3,
+          "waiting_time": 6.95,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 5316.89,
+        "diff_pct": 2.509,
+        "ci95": 657.22,
+        "t_stat": 15.86,
+        "p_value": 1.2688822861011562e-56
+      },
+      "v2_vs_B0": {
+        "diff_dps": 7024.14,
+        "diff_pct": 3.314,
+        "ci95": 663.49,
+        "t_stat": 20.75,
+        "p_value": 1.2270457203581247e-95
+      },
+      "v2_vs_v1": {
+        "diff_dps": 1707.24,
+        "diff_pct": 0.786,
+        "ci95": 652.7,
+        "t_stat": 5.13,
+        "p_value": 2.94821825499419e-07
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 7253.19,
+        "diff_pct": 3.422,
+        "ci95": 661.17,
+        "t_stat": 21.5,
+        "p_value": 1.4972173530442701e-102
+      }
+    },
+    "v2_beastlord_300s": {
+      "is_unseen_holdout": true,
+      "seed": 20270203,
+      "iterations": 1000,
+      "results": {
+        "B0": {
+          "label": "B0_v2_beastlord_300s",
+          "scenario": "v2_beastlord_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 587684.39,
+          "dps_std": 27723.79,
+          "dps_ci95": 1718.34,
+          "dps_p05": 535727.95,
+          "dps_p50": 590290.97,
+          "dps_p95": 627945.36,
+          "ttk_mean": 300.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 300.0,
+          "dmg_min": 149133163.0,
+          "waiting_time": 7.36,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_beastlord_300s",
+          "scenario": "v2_beastlord_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 599573.31,
+          "dps_std": 26368.56,
+          "dps_ci95": 1634.34,
+          "dps_p05": 552422.95,
+          "dps_p50": 601907.74,
+          "dps_p95": 640517.96,
+          "ttk_mean": 300.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 300.0,
+          "dmg_min": 156329393.8,
+          "waiting_time": 11.812,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_beastlord_300s",
+          "scenario": "v2_beastlord_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 610842.57,
+          "dps_std": 26905.14,
+          "dps_ci95": 1667.6,
+          "dps_p05": 557259.13,
+          "dps_p50": 612681.36,
+          "dps_p95": 649698.86,
+          "ttk_mean": 300.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 300.0,
+          "dmg_min": 157256031.6,
+          "waiting_time": 8.891,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_beastlord_300s",
+          "scenario": "v2_beastlord_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 607251.27,
+          "dps_std": 28145.85,
+          "dps_ci95": 1744.5,
+          "dps_p05": 553297.94,
+          "dps_p50": 609718.89,
+          "dps_p95": 650322.12,
+          "ttk_mean": 300.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 300.0,
+          "dmg_min": 152127642.0,
+          "waiting_time": 8.876,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 11888.92,
+        "diff_pct": 2.023,
+        "ci95": 2371.45,
+        "t_stat": 9.83,
+        "p_value": 8.683911353842212e-23
+      },
+      "v2_vs_B0": {
+        "diff_dps": 23158.18,
+        "diff_pct": 3.941,
+        "ci95": 2394.49,
+        "t_stat": 18.96,
+        "p_value": 3.935593498459566e-80
+      },
+      "v2_vs_v1": {
+        "diff_dps": 11269.26,
+        "diff_pct": 1.88,
+        "ci95": 2334.94,
+        "t_stat": 9.46,
+        "p_value": 3.0894369705605462e-21
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 19566.89,
+        "diff_pct": 3.329,
+        "ci95": 2448.66,
+        "t_stat": 15.66,
+        "p_value": 2.7491075415149834e-55
+      }
+    },
+    "v2_dungeonslice": {
+      "is_unseen_holdout": true,
+      "seed": 20270202,
+      "iterations": 500,
+      "results": {
+        "B0": {
+          "label": "B0_v2_dungeonslice",
+          "scenario": "v2_dungeonslice",
+          "seed": 20270202,
+          "iterations": 500,
+          "dps_mean": 364930.37,
+          "dps_std": 24630.52,
+          "dps_ci95": 2158.96,
+          "dps_p05": 324216.39,
+          "dps_p50": 365710.53,
+          "dps_p95": 405624.63,
+          "ttk_mean": 360.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 360.0,
+          "dmg_min": 110168873.6,
+          "waiting_time": 4.256,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_dungeonslice",
+          "scenario": "v2_dungeonslice",
+          "seed": 20270202,
+          "iterations": 500,
+          "dps_mean": 382138.45,
+          "dps_std": 26162.54,
+          "dps_ci95": 2293.25,
+          "dps_p05": 342622.33,
+          "dps_p50": 381150.57,
+          "dps_p95": 426189.89,
+          "ttk_mean": 360.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 360.0,
+          "dmg_min": 109005316.9,
+          "waiting_time": 8.411,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_dungeonslice",
+          "scenario": "v2_dungeonslice",
+          "seed": 20270202,
+          "iterations": 500,
+          "dps_mean": 368673.49,
+          "dps_std": 30066.87,
+          "dps_ci95": 2635.48,
+          "dps_p05": 318725.11,
+          "dps_p50": 367377.2,
+          "dps_p95": 419507.08,
+          "ttk_mean": 360.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 360.0,
+          "dmg_min": 107672720.6,
+          "waiting_time": 6.898,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_dungeonslice",
+          "scenario": "v2_dungeonslice",
+          "seed": 20270202,
+          "iterations": 500,
+          "dps_mean": 369583.22,
+          "dps_std": 29071.07,
+          "dps_ci95": 2548.19,
+          "dps_p05": 322862.45,
+          "dps_p50": 368487.53,
+          "dps_p95": 418403.76,
+          "ttk_mean": 360.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 360.0,
+          "dmg_min": 103947152.4,
+          "waiting_time": 6.97,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 17208.08,
+        "diff_pct": 4.715,
+        "ci95": 3149.62,
+        "t_stat": 10.71,
+        "p_value": 9.280353062976257e-27
+      },
+      "v2_vs_B0": {
+        "diff_dps": 3743.13,
+        "diff_pct": 1.026,
+        "ci95": 3406.88,
+        "t_stat": 2.15,
+        "p_value": 0.031283864948291835
+      },
+      "v2_vs_v1": {
+        "diff_dps": -13464.96,
+        "diff_pct": -3.524,
+        "ci95": 3493.53,
+        "t_stat": -7.55,
+        "p_value": 4.20959892393665e-14
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 4652.86,
+        "diff_pct": 1.275,
+        "ci95": 3339.82,
+        "t_stat": 2.73,
+        "p_value": 0.006322533865385246
+      }
+    },
+    "v2_hectic_add_cleave_300s": {
+      "is_unseen_holdout": true,
+      "seed": 20270203,
+      "iterations": 1000,
+      "results": {
+        "B0": {
+          "label": "B0_v2_hectic_add_cleave_300s",
+          "scenario": "v2_hectic_add_cleave_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 499830.58,
+          "dps_std": 18533.48,
+          "dps_ci95": 1148.72,
+          "dps_p05": 468406.31,
+          "dps_p50": 500884.01,
+          "dps_p95": 527881.87,
+          "ttk_mean": 300.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 300.0,
+          "dmg_min": 130299465.8,
+          "waiting_time": 9.018,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_hectic_add_cleave_300s",
+          "scenario": "v2_hectic_add_cleave_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 505913.27,
+          "dps_std": 19069.56,
+          "dps_ci95": 1181.94,
+          "dps_p05": 475327.02,
+          "dps_p50": 504969.08,
+          "dps_p95": 537687.11,
+          "ttk_mean": 300.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 300.0,
+          "dmg_min": 134152394.7,
+          "waiting_time": 12.185,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_hectic_add_cleave_300s",
+          "scenario": "v2_hectic_add_cleave_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 507722.62,
+          "dps_std": 23138.26,
+          "dps_ci95": 1434.12,
+          "dps_p05": 470383.06,
+          "dps_p50": 507022.72,
+          "dps_p95": 547839.68,
+          "ttk_mean": 300.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 300.0,
+          "dmg_min": 132882181.7,
+          "waiting_time": 5.931,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_hectic_add_cleave_300s",
+          "scenario": "v2_hectic_add_cleave_300s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 507713.75,
+          "dps_std": 22190.52,
+          "dps_ci95": 1375.38,
+          "dps_p05": 470704.41,
+          "dps_p50": 507587.07,
+          "dps_p95": 544673.81,
+          "ttk_mean": 300.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 300.0,
+          "dmg_min": 134461247.9,
+          "waiting_time": 6.006,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 6082.69,
+        "diff_pct": 1.217,
+        "ci95": 1648.19,
+        "t_stat": 7.23,
+        "p_value": 4.70984020613616e-13
+      },
+      "v2_vs_B0": {
+        "diff_dps": 7892.04,
+        "diff_pct": 1.579,
+        "ci95": 1837.46,
+        "t_stat": 8.42,
+        "p_value": 3.8182563112393645e-17
+      },
+      "v2_vs_v1": {
+        "diff_dps": 1809.34,
+        "diff_pct": 0.358,
+        "ci95": 1858.41,
+        "t_stat": 1.91,
+        "p_value": 0.056359172693025275
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 7883.16,
+        "diff_pct": 1.577,
+        "ci95": 1791.99,
+        "t_stat": 8.62,
+        "p_value": 6.564578011257347e-18
+      }
+    },
+    "v2_cleave_2t_270s": {
+      "is_unseen_holdout": true,
+      "seed": 20270201,
+      "iterations": 1000,
+      "results": {
+        "B0": {
+          "label": "B0_v2_cleave_2t_270s",
+          "scenario": "v2_cleave_2t_270s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 311111.41,
+          "dps_std": 8614.18,
+          "dps_ci95": 533.91,
+          "dps_p05": 296900.27,
+          "dps_p50": 311253.67,
+          "dps_p95": 324919.82,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 76777028.8,
+          "waiting_time": 10.23,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_cleave_2t_270s",
+          "scenario": "v2_cleave_2t_270s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 320605.43,
+          "dps_std": 8865.67,
+          "dps_ci95": 549.5,
+          "dps_p05": 306268.83,
+          "dps_p50": 320521.13,
+          "dps_p95": 335356.34,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 78814000.4,
+          "waiting_time": 14.405,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_cleave_2t_270s",
+          "scenario": "v2_cleave_2t_270s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 320606.21,
+          "dps_std": 8487.91,
+          "dps_ci95": 526.09,
+          "dps_p05": 306691.6,
+          "dps_p50": 320703.44,
+          "dps_p95": 334609.31,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 79914908.4,
+          "waiting_time": 14.796,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_cleave_2t_270s",
+          "scenario": "v2_cleave_2t_270s",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 320606.21,
+          "dps_std": 8487.91,
+          "dps_ci95": 526.09,
+          "dps_p05": 306691.6,
+          "dps_p50": 320703.44,
+          "dps_p95": 334609.31,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 79914908.4,
+          "waiting_time": 14.796,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 9494.02,
+        "diff_pct": 3.052,
+        "ci95": 766.17,
+        "t_stat": 24.29,
+        "p_value": 2.658987259254589e-130
+      },
+      "v2_vs_B0": {
+        "diff_dps": 9494.8,
+        "diff_pct": 3.052,
+        "ci95": 749.55,
+        "t_stat": 24.83,
+        "p_value": 4.4829482890074184e-136
+      },
+      "v2_vs_v1": {
+        "diff_dps": 0.78,
+        "diff_pct": 0.0,
+        "ci95": 760.73,
+        "t_stat": 0.0,
+        "p_value": 0.9984010700487185
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 9494.8,
+        "diff_pct": 3.052,
+        "ci95": 749.55,
+        "t_stat": 24.83,
+        "p_value": 4.4829482890074184e-136
+      }
+    },
+    "v2_aoe_4t_180s": {
+      "is_unseen_holdout": true,
+      "seed": 20270202,
+      "iterations": 1000,
+      "results": {
+        "B0": {
+          "label": "B0_v2_aoe_4t_180s",
+          "scenario": "v2_aoe_4t_180s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 586688.87,
+          "dps_std": 18522.81,
+          "dps_ci95": 1148.06,
+          "dps_p05": 555237.0,
+          "dps_p50": 586784.06,
+          "dps_p95": 617040.28,
+          "ttk_mean": 180.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 180.0,
+          "dmg_min": 96501107.3,
+          "waiting_time": 4.758,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_aoe_4t_180s",
+          "scenario": "v2_aoe_4t_180s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 599991.24,
+          "dps_std": 16915.2,
+          "dps_ci95": 1048.41,
+          "dps_p05": 570456.74,
+          "dps_p50": 600525.16,
+          "dps_p95": 626587.22,
+          "ttk_mean": 180.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 180.0,
+          "dmg_min": 98262594.0,
+          "waiting_time": 8.222,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_aoe_4t_180s",
+          "scenario": "v2_aoe_4t_180s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 587048.4,
+          "dps_std": 16275.75,
+          "dps_ci95": 1008.78,
+          "dps_p05": 559877.24,
+          "dps_p50": 587252.57,
+          "dps_p95": 613895.65,
+          "ttk_mean": 180.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 180.0,
+          "dmg_min": 95924540.2,
+          "waiting_time": 2.62,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_aoe_4t_180s",
+          "scenario": "v2_aoe_4t_180s",
+          "seed": 20270202,
+          "iterations": 1000,
+          "dps_mean": 587048.4,
+          "dps_std": 16275.75,
+          "dps_ci95": 1008.78,
+          "dps_p05": 559877.24,
+          "dps_p50": 587252.57,
+          "dps_p95": 613895.65,
+          "ttk_mean": 180.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 180.0,
+          "dmg_min": 95924540.2,
+          "waiting_time": 2.62,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 13302.37,
+        "diff_pct": 2.267,
+        "ci95": 1554.74,
+        "t_stat": 16.77,
+        "p_value": 4.057495133553141e-63
+      },
+      "v2_vs_B0": {
+        "diff_dps": 359.54,
+        "diff_pct": 0.061,
+        "ci95": 1528.29,
+        "t_stat": 0.46,
+        "p_value": 0.644729317970643
+      },
+      "v2_vs_v1": {
+        "diff_dps": -12942.83,
+        "diff_pct": -2.157,
+        "ci95": 1454.93,
+        "t_stat": -17.44,
+        "p_value": 4.406124270412102e-68
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 359.54,
+        "diff_pct": 0.061,
+        "ci95": 1528.29,
+        "t_stat": 0.46,
+        "p_value": 0.644729317970643
+      }
+    },
+    "v2_aoe_6t_120s": {
+      "is_unseen_holdout": true,
+      "seed": 20270203,
+      "iterations": 1000,
+      "results": {
+        "B0": {
+          "label": "B0_v2_aoe_6t_120s",
+          "scenario": "v2_aoe_6t_120s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 963757.96,
+          "dps_std": 32845.29,
+          "dps_ci95": 2035.77,
+          "dps_p05": 907789.26,
+          "dps_p50": 964237.33,
+          "dps_p95": 1015628.6,
+          "ttk_mean": 120.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 120.0,
+          "dmg_min": 102490506.8,
+          "waiting_time": 2.464,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_aoe_6t_120s",
+          "scenario": "v2_aoe_6t_120s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 970477.05,
+          "dps_std": 29991.46,
+          "dps_ci95": 1858.89,
+          "dps_p05": 920664.02,
+          "dps_p50": 970775.15,
+          "dps_p95": 1019565.3,
+          "ttk_mean": 120.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 120.0,
+          "dmg_min": 106250136.5,
+          "waiting_time": 4.377,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_aoe_6t_120s",
+          "scenario": "v2_aoe_6t_120s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 987810.5,
+          "dps_std": 29908.05,
+          "dps_ci95": 1853.72,
+          "dps_p05": 939290.75,
+          "dps_p50": 988578.93,
+          "dps_p95": 1036425.9,
+          "ttk_mean": 120.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 120.0,
+          "dmg_min": 103533373.2,
+          "waiting_time": 0.916,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_aoe_6t_120s",
+          "scenario": "v2_aoe_6t_120s",
+          "seed": 20270203,
+          "iterations": 1000,
+          "dps_mean": 987810.5,
+          "dps_std": 29908.05,
+          "dps_ci95": 1853.72,
+          "dps_p05": 939290.75,
+          "dps_p50": 988578.93,
+          "dps_p95": 1036425.9,
+          "ttk_mean": 120.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 120.0,
+          "dmg_min": 103533373.2,
+          "waiting_time": 0.916,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 6719.1,
+        "diff_pct": 0.697,
+        "ci95": 2756.78,
+        "t_stat": 4.78,
+        "p_value": 1.778379795813145e-06
+      },
+      "v2_vs_B0": {
+        "diff_dps": 24052.54,
+        "diff_pct": 2.496,
+        "ci95": 2753.3,
+        "t_stat": 17.12,
+        "p_value": 1.0107347889355964e-65
+      },
+      "v2_vs_v1": {
+        "diff_dps": 17333.44,
+        "diff_pct": 1.786,
+        "ci95": 2625.21,
+        "t_stat": 12.94,
+        "p_value": 2.633177466368199e-38
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 24052.54,
+        "diff_pct": 2.496,
+        "ci95": 2753.3,
+        "t_stat": 17.12,
+        "p_value": 1.0107347889355964e-65
+      }
+    }
+  },
+  "suite5_bugs0_fairness": {
+    "v2_fixed_270s_bugs0": {
+      "is_unseen_holdout": true,
+      "seed": 20270201,
+      "results": {
+        "B0": {
+          "label": "B0_v2_fixed_270s_bugs0",
+          "scenario": "v2_fixed_270s_bugs0",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 235573.0,
+          "dps_std": 6505.78,
+          "dps_ci95": 403.23,
+          "dps_p05": 224616.25,
+          "dps_p50": 235525.61,
+          "dps_p95": 246488.89,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 58323438.0,
+          "waiting_time": 1.66,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_fixed_270s_bugs0",
+          "scenario": "v2_fixed_270s_bugs0",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 242399.41,
+          "dps_std": 6599.69,
+          "dps_ci95": 409.05,
+          "dps_p05": 231595.62,
+          "dps_p50": 242153.88,
+          "dps_p95": 253830.58,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 60247327.8,
+          "waiting_time": 2.603,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_fixed_270s_bugs0",
+          "scenario": "v2_fixed_270s_bugs0",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 244605.36,
+          "dps_std": 6809.97,
+          "dps_ci95": 422.09,
+          "dps_p05": 233574.07,
+          "dps_p50": 244649.36,
+          "dps_p95": 255357.7,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 59852239.7,
+          "waiting_time": 3.655,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_fixed_270s_bugs0",
+          "scenario": "v2_fixed_270s_bugs0",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 243836.24,
+          "dps_std": 7060.78,
+          "dps_ci95": 437.63,
+          "dps_p05": 232254.26,
+          "dps_p50": 243852.88,
+          "dps_p95": 255319.88,
+          "ttk_mean": 270.0,
+          "ttk_ci95": 0.0,
+          "ttk_max": 270.0,
+          "dmg_min": 59424305.5,
+          "waiting_time": 3.721,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 6826.41,
+        "diff_pct": 2.898,
+        "ci95": 574.39,
+        "t_stat": 23.29,
+        "p_value": 5.101494016066524e-120
+      },
+      "v2_vs_B0": {
+        "diff_dps": 9032.36,
+        "diff_pct": 3.834,
+        "ci95": 583.74,
+        "t_stat": 30.33,
+        "p_value": 4.968381712483386e-202
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 8263.24,
+        "diff_pct": 3.508,
+        "ci95": 595.08,
+        "t_stat": 27.22,
+        "p_value": 4.139538873032322e-163
+      }
+    },
+    "v2_hp_120m_bugs0": {
+      "is_unseen_holdout": true,
+      "seed": 20270201,
+      "results": {
+        "B0": {
+          "label": "B0_v2_hp_120m_bugs0",
+          "scenario": "v2_hp_120m_bugs0",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 229385.65,
+          "dps_std": 5165.29,
+          "dps_ci95": 320.15,
+          "dps_p05": 220138.12,
+          "dps_p50": 229309.91,
+          "dps_p95": 237014.53,
+          "ttk_mean": 523.796,
+          "ttk_ci95": 0.0,
+          "ttk_max": 560.312,
+          "dmg_min": 120000005.9,
+          "waiting_time": 3.757,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v1_ind": {
+          "label": "v1_ind_v2_hp_120m_bugs0",
+          "scenario": "v2_hp_120m_bugs0",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 238015.28,
+          "dps_std": 5532.35,
+          "dps_ci95": 342.9,
+          "dps_p05": 228131.97,
+          "dps_p50": 238250.19,
+          "dps_p95": 246210.89,
+          "ttk_mean": 504.955,
+          "ttk_ci95": 0.0,
+          "ttk_max": 544.339,
+          "dmg_min": 120000015.3,
+          "waiting_time": 5.432,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_ind": {
+          "label": "v2_ind_v2_hp_120m_bugs0",
+          "scenario": "v2_hp_120m_bugs0",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 240240.35,
+          "dps_std": 5477.02,
+          "dps_ci95": 339.47,
+          "dps_p05": 230135.17,
+          "dps_p50": 240654.27,
+          "dps_p95": 248209.73,
+          "ttk_mean": 500.288,
+          "ttk_ci95": 0.0,
+          "ttk_max": 536.33,
+          "dmg_min": 120000026.0,
+          "waiting_time": 7.472,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        },
+        "v2_prac": {
+          "label": "v2_prac_v2_hp_120m_bugs0",
+          "scenario": "v2_hp_120m_bugs0",
+          "seed": 20270201,
+          "iterations": 1000,
+          "dps_mean": 239822.81,
+          "dps_std": 5479.41,
+          "dps_ci95": 339.62,
+          "dps_p05": 229777.65,
+          "dps_p50": 240210.97,
+          "dps_p95": 247712.72,
+          "ttk_mean": 501.136,
+          "ttk_ci95": 0.0,
+          "ttk_max": 545.901,
+          "dmg_min": 120000010.5,
+          "waiting_time": 7.581,
+          "non_item_warnings": [],
+          "folded_markers": 0
+        }
+      },
+      "v1_vs_B0": {
+        "diff_dps": 8629.63,
+        "diff_pct": 3.762,
+        "ci95": 469.12,
+        "t_stat": 36.05,
+        "p_value": 1.1584760076990202e-284
+      },
+      "v2_vs_B0": {
+        "diff_dps": 10854.7,
+        "diff_pct": 4.732,
+        "ci95": 466.62,
+        "t_stat": 45.59,
+        "p_value": 0.0
+      },
+      "v2_prac_vs_B0": {
+        "diff_dps": 10437.16,
+        "diff_pct": 4.55,
+        "ci95": 466.73,
+        "t_stat": 43.83,
+        "p_value": 0.0
+      }
+    }
+  },
+  "suite6_v2_ablation": {
+    "is_unseen_holdout": true,
+    "base_v2_270s_dps": 242408.27,
+    "base_v2_120m_dps": 238258.64,
+    "st_rules": {
+      "NO_ood_apex": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": 1705.2,
+          "diff_pct": 0.708,
+          "ci95": 584.07,
+          "t_stat": 5.72,
+          "p_value": 1.0512535964233622e-08
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 1284.46,
+          "diff_pct": 0.542,
+          "ci95": 514.56,
+          "t_stat": 4.89,
+          "p_value": 9.950645093665888e-07
+        },
+        "ablated_270s_dps": 240703.07,
+        "ablated_120m_dps": 236974.18
+      },
+      "NO_dance_aa_guard": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": 204.2,
+          "diff_pct": 0.084,
+          "ci95": 572.0,
+          "t_stat": 0.7,
+          "p_value": 0.4841179623355605
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 731.7,
+          "diff_pct": 0.308,
+          "ci95": 513.0,
+          "t_stat": 2.8,
+          "p_value": 0.005180629367175496
+        },
+        "ablated_270s_dps": 242204.08,
+        "ablated_120m_dps": 237526.94
+      },
+      "NO_sb_res_dur10": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": -301.03,
+          "diff_pct": -0.124,
+          "ci95": 584.05,
+          "t_stat": -1.01,
+          "p_value": 0.31238248804230023
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 795.3,
+          "diff_pct": 0.335,
+          "ci95": 504.44,
+          "t_stat": 3.09,
+          "p_value": 0.0020008498731557975
+        },
+        "ablated_270s_dps": 242709.31,
+        "ablated_120m_dps": 237463.34
+      },
+      "NO_smart_d2": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": -34.42,
+          "diff_pct": -0.014,
+          "ci95": 593.58,
+          "t_stat": -0.11,
+          "p_value": 0.9095164663915734
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 544.91,
+          "diff_pct": 0.229,
+          "ci95": 504.09,
+          "t_stat": 2.12,
+          "p_value": 0.034117515278291044
+        },
+        "ablated_270s_dps": 242442.69,
+        "ablated_120m_dps": 237713.73
+      },
+      "NO_pre_dance_goremaw": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": 2668.07,
+          "diff_pct": 1.113,
+          "ci95": 589.5,
+          "t_stat": 8.87,
+          "p_value": 7.256038085828995e-19
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 3439.1,
+          "diff_pct": 1.465,
+          "ci95": 515.81,
+          "t_stat": 13.07,
+          "p_value": 5.012781605844353e-39
+        },
+        "ablated_270s_dps": 239740.2,
+        "ablated_120m_dps": 234819.54
+      },
+      "NO_goremaw_sb_hold25": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": -22.58,
+          "diff_pct": -0.009,
+          "ci95": 588.14,
+          "t_stat": -0.08,
+          "p_value": 0.94000737375313
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 482.38,
+          "diff_pct": 0.203,
+          "ci95": 516.52,
+          "t_stat": 1.83,
+          "p_value": 0.06718625156411773
+        },
+        "ablated_270s_dps": 242430.86,
+        "ablated_120m_dps": 237776.26
+      },
+      "NO_pool_rem6": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": 2440.77,
+          "diff_pct": 1.017,
+          "ci95": 587.6,
+          "t_stat": 8.14,
+          "p_value": 3.906129101482122e-16
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 4593.46,
+          "diff_pct": 1.966,
+          "ci95": 497.8,
+          "t_stat": 18.09,
+          "p_value": 4.119517235447382e-73
+        },
+        "ablated_270s_dps": 239967.5,
+        "ablated_120m_dps": 233665.18
+      },
+      "NO_sb_sec_ready": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": 473.52,
+          "diff_pct": 0.196,
+          "ci95": 589.58,
+          "t_stat": 1.57,
+          "p_value": 0.11544635031452236
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 1423.65,
+          "diff_pct": 0.601,
+          "ci95": 523.06,
+          "t_stat": 5.33,
+          "p_value": 9.57195487498723e-08
+        },
+        "ablated_270s_dps": 241934.75,
+        "ablated_120m_dps": 236834.98
+      },
+      "NO_apex_sec_pre": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": 1469.53,
+          "diff_pct": 0.61,
+          "ci95": 588.91,
+          "t_stat": 4.89,
+          "p_value": 1.0038771009231424e-06
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 767.2,
+          "diff_pct": 0.323,
+          "ci95": 507.53,
+          "t_stat": 2.96,
+          "p_value": 0.003048184031445738
+        },
+        "ablated_270s_dps": 240938.75,
+        "ablated_120m_dps": 237491.43
+      },
+      "NO_apex_storm": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": 1223.94,
+          "diff_pct": 0.507,
+          "ci95": 589.45,
+          "t_stat": 4.07,
+          "p_value": 4.706943417073502e-05
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 1013.26,
+          "diff_pct": 0.427,
+          "ci95": 511.84,
+          "t_stat": 3.88,
+          "p_value": 0.00010441146604205368
+        },
+        "ablated_270s_dps": 241184.34,
+        "ablated_120m_dps": 237245.38
+      },
+      "NO_apex_backstab": {
+        "seed": 20270201,
+        "v2_270s_contribution": {
+          "diff_dps": 658.46,
+          "diff_pct": 0.272,
+          "ci95": 590.4,
+          "t_stat": 2.19,
+          "p_value": 0.02881814180639559
+        },
+        "v2_120m_contribution": {
+          "diff_dps": 308.95,
+          "diff_pct": 0.13,
+          "ci95": 515.9,
+          "t_stat": 1.17,
+          "p_value": 0.24048992630370933
+        },
+        "ablated_270s_dps": 241749.81,
+        "ablated_120m_dps": 237949.69
+      }
+    },
+    "aoe_bp_adaptive": {
+      "hac_300s_contribution": {
+        "diff_dps": 2886.66,
+        "diff_pct": 0.572,
+        "ci95": 1927.86,
+        "t_stat": 2.93,
+        "p_value": 0.003337900041717201
+      },
+      "aoe_4t_180s_contribution": {
+        "diff_dps": -13572.39,
+        "diff_pct": -2.26,
+        "ci95": 1472.0,
+        "t_stat": -18.07,
+        "p_value": 5.30331424729721e-73
+      },
+      "full_hac_dps": 507722.62,
+      "ablated_hac_dps": 504835.96,
+      "full_4t_dps": 587048.4,
+      "ablated_4t_dps": 600620.79
+    }
+  }
+}

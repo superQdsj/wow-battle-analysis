@@ -1,0 +1,536 @@
+{
+  "source": "offline data/wcl/ cache (0 WCL API calls)",
+  "encounters": {
+    "2139": {
+      "encounter_name": "The Golden Serpent",
+      "sub_logs": 19,
+      "keystone_levels": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "gore_total": 90,
+      "gore_pre_dance": 53,
+      "gore_in_dance": 23,
+      "gore_other": 14,
+      "sd_total": 239,
+      "ss_in_dance": 215,
+      "silent_storm_procs": 267,
+      "aa_in_dance": 1015,
+      "aa_ood_total": 688,
+      "aa_ood_finisher": 310,
+      "aa_ood_carried_sd": 198,
+      "aa_ood_wasted_builder": 171,
+      "evis_casts": 1298,
+      "coup_casts": 266,
+      "sec_casts": 222,
+      "bp_casts": 172,
+      "ood_trigger_top5": [
+        [
+          "Shuriken Storm",
+          311
+        ],
+        [
+          "Backstab",
+          303
+        ],
+        [
+          "Goremaw's Bite",
+          57
+        ],
+        [
+          "Shadowstrike",
+          13
+        ],
+        [
+          "Shuriken Toss",
+          2
+        ]
+      ],
+      "ood_consumed_top5": [
+        [
+          "Eviscerate",
+          233
+        ],
+        [
+          "Secret Technique",
+          171
+        ],
+        [
+          "Backstab",
+          111
+        ],
+        [
+          "Goremaw's Bite",
+          58
+        ],
+        [
+          "Coup de Grace",
+          43
+        ]
+      ],
+      "examples": {
+        "gore_pre_dance": [
+          {
+            "player": "芜碘公园",
+            "key": 24,
+            "ptr": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/casts-friendlies-01.json#/data/reportData/report/events/data/634"
+          },
+          {
+            "player": "芜碘公园",
+            "key": 24,
+            "ptr": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/casts-friendlies-01.json#/data/reportData/report/events/data/926"
+          }
+        ],
+        "aa_ood_wasted_builder": [
+          {
+            "player": "芜碘公园",
+            "key": 24,
+            "next_cast": "Backstab",
+            "ptr": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/buffs-01.json#/data/reportData/report/events/data/0"
+          },
+          {
+            "player": "芜碘公园",
+            "key": 24,
+            "next_cast": "Backstab",
+            "ptr": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/buffs-01.json#/data/reportData/report/events/data/69"
+          }
+        ],
+        "aa_ood_finisher": [
+          {
+            "player": "芜碘公园",
+            "key": 24,
+            "next_cast": "Eviscerate",
+            "ptr": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/buffs-01.json#/data/reportData/report/events/data/125"
+          },
+          {
+            "player": "芜碘公园",
+            "key": 24,
+            "next_cast": "Black Powder",
+            "ptr": "data/wcl/189gnHqXw3rWC4Qa-20-2139-auto/buffs-01.json#/data/reportData/report/events/data/778"
+          }
+        ]
+      }
+    },
+    "2140": {
+      "encounter_name": "Mchimba the Embalmer",
+      "sub_logs": 5,
+      "keystone_levels": [
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "gore_total": 28,
+      "gore_pre_dance": 19,
+      "gore_in_dance": 4,
+      "gore_other": 5,
+      "sd_total": 73,
+      "ss_in_dance": 87,
+      "silent_storm_procs": 78,
+      "aa_in_dance": 359,
+      "aa_ood_total": 189,
+      "aa_ood_finisher": 50,
+      "aa_ood_carried_sd": 69,
+      "aa_ood_wasted_builder": 68,
+      "evis_casts": 267,
+      "coup_casts": 80,
+      "sec_casts": 68,
+      "bp_casts": 109,
+      "ood_trigger_top5": [
+        [
+          "Backstab",
+          87
+        ],
+        [
+          "Shuriken Storm",
+          79
+        ],
+        [
+          "Goremaw's Bite",
+          22
+        ],
+        [
+          "Shadowstrike",
+          1
+        ]
+      ],
+      "ood_consumed_top5": [
+        [
+          "Backstab",
+          37
+        ],
+        [
+          "Secret Technique",
+          36
+        ],
+        [
+          "Goremaw's Bite",
+          29
+        ],
+        [
+          "Black Powder",
+          27
+        ],
+        [
+          "Coup de Grace",
+          23
+        ]
+      ],
+      "examples": {
+        "gore_pre_dance": [
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/casts-friendlies-01.json#/data/reportData/report/events/data/222"
+          },
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/casts-friendlies-01.json#/data/reportData/report/events/data/486"
+          }
+        ],
+        "aa_ood_finisher": [
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Black Powder",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/buffs-01.json#/data/reportData/report/events/data/678"
+          },
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Black Powder",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/buffs-01.json#/data/reportData/report/events/data/921"
+          }
+        ],
+        "aa_ood_wasted_builder": [
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Backstab",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/buffs-01.json#/data/reportData/report/events/data/1452"
+          },
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Backstab",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2140-auto/buffs-01.json#/data/reportData/report/events/data/1454"
+          }
+        ]
+      }
+    },
+    "2142": {
+      "encounter_name": "The Council of Tribes",
+      "sub_logs": 5,
+      "keystone_levels": [
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "gore_total": 26,
+      "gore_pre_dance": 18,
+      "gore_in_dance": 4,
+      "gore_other": 4,
+      "sd_total": 61,
+      "ss_in_dance": 42,
+      "silent_storm_procs": 70,
+      "aa_in_dance": 244,
+      "aa_ood_total": 172,
+      "aa_ood_finisher": 46,
+      "aa_ood_carried_sd": 51,
+      "aa_ood_wasted_builder": 71,
+      "evis_casts": 335,
+      "coup_casts": 67,
+      "sec_casts": 54,
+      "bp_casts": 4,
+      "ood_trigger_top5": [
+        [
+          "Backstab",
+          74
+        ],
+        [
+          "Shuriken Storm",
+          72
+        ],
+        [
+          "Goremaw's Bite",
+          21
+        ],
+        [
+          "Shadowstrike",
+          4
+        ],
+        [
+          "Shuriken Toss",
+          1
+        ]
+      ],
+      "ood_consumed_top5": [
+        [
+          "Eviscerate",
+          38
+        ],
+        [
+          "Goremaw's Bite",
+          31
+        ],
+        [
+          "Secret Technique",
+          30
+        ],
+        [
+          "Backstab",
+          27
+        ],
+        [
+          "Coup de Grace",
+          15
+        ]
+      ],
+      "examples": {
+        "gore_pre_dance": [
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/casts-friendlies-01.json#/data/reportData/report/events/data/12"
+          },
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/casts-friendlies-01.json#/data/reportData/report/events/data/312"
+          }
+        ],
+        "aa_ood_wasted_builder": [
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Backstab",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/buffs-01.json#/data/reportData/report/events/data/2228"
+          },
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Goremaw's Bite",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/buffs-01.json#/data/reportData/report/events/data/2293"
+          }
+        ],
+        "aa_ood_finisher": [
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Eviscerate",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/buffs-01.json#/data/reportData/report/events/data/5360"
+          },
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Eviscerate",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2142-auto/buffs-01.json#/data/reportData/report/events/data/5545"
+          }
+        ]
+      }
+    },
+    "2143": {
+      "encounter_name": "Dazar, The First King",
+      "sub_logs": 5,
+      "keystone_levels": [
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "gore_total": 27,
+      "gore_pre_dance": 19,
+      "gore_in_dance": 5,
+      "gore_other": 3,
+      "sd_total": 64,
+      "ss_in_dance": 107,
+      "silent_storm_procs": 73,
+      "aa_in_dance": 294,
+      "aa_ood_total": 141,
+      "aa_ood_finisher": 45,
+      "aa_ood_carried_sd": 49,
+      "aa_ood_wasted_builder": 43,
+      "evis_casts": 116,
+      "coup_casts": 68,
+      "sec_casts": 58,
+      "bp_casts": 223,
+      "ood_trigger_top5": [
+        [
+          "Shuriken Storm",
+          70
+        ],
+        [
+          "Backstab",
+          49
+        ],
+        [
+          "Goremaw's Bite",
+          20
+        ],
+        [
+          "Shadowstrike",
+          2
+        ]
+      ],
+      "ood_consumed_top5": [
+        [
+          "Secret Technique",
+          29
+        ],
+        [
+          "Black Powder",
+          28
+        ],
+        [
+          "Goremaw's Bite",
+          19
+        ],
+        [
+          "Coup de Grace",
+          15
+        ],
+        [
+          "Voracious Heart of Ula'tek",
+          15
+        ]
+      ],
+      "examples": {
+        "gore_pre_dance": [
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/casts-friendlies-01.json#/data/reportData/report/events/data/113"
+          },
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/casts-friendlies-01.json#/data/reportData/report/events/data/388"
+          }
+        ],
+        "aa_ood_finisher": [
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Secret Technique",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/buffs-01.json#/data/reportData/report/events/data/42"
+          },
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Coup de Grace",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/buffs-01.json#/data/reportData/report/events/data/121"
+          }
+        ],
+        "aa_ood_wasted_builder": [
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Backstab",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/buffs-01.json#/data/reportData/report/events/data/627"
+          },
+          {
+            "player": "等一只七影蝶",
+            "key": 24,
+            "next_cast": "Backstab",
+            "ptr": "data/wcl/1fPnAdcbGTBJk28C-11-2143-auto/buffs-01.json#/data/reportData/report/events/data/660"
+          }
+        ]
+      }
+    }
+  },
+  "combined": {
+    "sub_logs": 34,
+    "gore_total": 171,
+    "gore_pre_dance": 109,
+    "gore_in_dance": 36,
+    "gore_other": 26,
+    "sd_total": 437,
+    "ss_in_dance": 451,
+    "silent_storm_procs": 488,
+    "aa_in_dance": 1912,
+    "aa_ood_total": 1190,
+    "aa_ood_finisher": 451,
+    "aa_ood_carried_sd": 367,
+    "aa_ood_wasted_builder": 353,
+    "evis_casts": 2016,
+    "coup_casts": 481,
+    "sec_casts": 402,
+    "bp_casts": 508,
+    "gore_pre_dance_pct": 63.7,
+    "gore_in_dance_pct": 21.1,
+    "ss_per_dance_pct": 103.2,
+    "aa_ood_finisher_pct": 37.9,
+    "aa_ood_carried_sd_pct": 30.8,
+    "aa_ood_wasted_builder_pct": 29.7,
+    "ood_trigger_top6": [
+      [
+        "Shuriken Storm",
+        532
+      ],
+      [
+        "Backstab",
+        513
+      ],
+      [
+        "Goremaw's Bite",
+        120
+      ],
+      [
+        "Shadowstrike",
+        20
+      ],
+      [
+        "Shuriken Toss",
+        3
+      ]
+    ],
+    "ood_consumed_top6": [
+      [
+        "Eviscerate",
+        292
+      ],
+      [
+        "Secret Technique",
+        266
+      ],
+      [
+        "Backstab",
+        188
+      ],
+      [
+        "Goremaw's Bite",
+        137
+      ],
+      [
+        "Coup de Grace",
+        96
+      ],
+      [
+        "Black Powder",
+        79
+      ]
+    ]
+  }
+}

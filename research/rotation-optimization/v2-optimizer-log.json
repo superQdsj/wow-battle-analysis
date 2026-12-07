@@ -1,0 +1,535 @@
+{
+  "elapsed_seconds": 490.5,
+  "sim_jobs": 416,
+  "sim_effective_iterations": 236000,
+  "cd_winner": {
+    "label": "cd_winner_prune",
+    "score_pct": 3.836,
+    "pcts": {
+      "100m": 5.058,
+      "240s": 3.747,
+      "3t": 3.317,
+      "hac": 0.839
+    },
+    "diffs": {
+      "100m": 11669.0,
+      "240s": 9012.2,
+      "3t": 15100.6,
+      "hac": 4238.3
+    },
+    "dps": {
+      "100m": 242389.7,
+      "240s": 249548.3,
+      "3t": 470406.0,
+      "hac": 509322.0
+    },
+    "exec_lines": 46,
+    "config": {
+      "ood_apex": "st_st5_all",
+      "dance_aa_guard": true,
+      "sb_res": "dur-10",
+      "pool_st": 6.0,
+      "gore_pre_mode": "v1_1.5",
+      "gore_hold": 25,
+      "sb_wait_gore": true,
+      "d2_mode": "smart_aa_eb4",
+      "apex_sec_pre": "gcd.max",
+      "hold_last_sc": true,
+      "trinket_with_gore": false,
+      "energy_pool": 60,
+      "cp_sec_coup": "7_sec_only",
+      "bp_aoe_mode": "t3_6_t4_0",
+      "dansemacabre_micro": "storm+bs",
+      "vanish_meld_mode": "simple",
+      "opener_storm": false
+    }
+  },
+  "pruned_v2": {
+    "label": "pruned_v2",
+    "score_pct": 3.7112,
+    "pcts": {
+      "100m": 4.82,
+      "240s": 3.616,
+      "3t": 3.472,
+      "hac": 0.784
+    },
+    "diffs": {
+      "100m": 11119.9,
+      "240s": 8696.9,
+      "3t": 15808.8,
+      "hac": 3960.0
+    },
+    "dps": {
+      "100m": 241840.6,
+      "240s": 249232.9,
+      "3t": 471114.1,
+      "hac": 509043.7
+    },
+    "exec_lines": 46,
+    "config": {
+      "ood_apex": "st_st5_all",
+      "dance_aa_guard": true,
+      "sb_res": "dur-10",
+      "pool_st": 6.0,
+      "gore_pre_mode": "v1_1.5",
+      "gore_hold": 25,
+      "sb_wait_gore": false,
+      "d2_mode": "smart_aa_eb4",
+      "apex_sec_pre": "gcd.max",
+      "hold_last_sc": false,
+      "trinket_with_gore": false,
+      "energy_pool": 60,
+      "cp_sec_coup": "6",
+      "bp_aoe_mode": "t3_6_t4_0",
+      "dansemacabre_micro": "storm+bs",
+      "vanish_meld_mode": "simple",
+      "opener_storm": false
+    }
+  },
+  "practical_v2": {
+    "label": "practical_v2",
+    "score_pct": 3.7112,
+    "pcts": {
+      "100m": 4.79,
+      "240s": 3.569,
+      "3t": 3.472,
+      "hac": 0.949
+    },
+    "diffs": {
+      "100m": 11052.3,
+      "240s": 8585.6,
+      "3t": 15808.8,
+      "hac": 4793.2
+    },
+    "dps": {
+      "100m": 241773.0,
+      "240s": 249121.6,
+      "3t": 471114.1,
+      "hac": 509876.9
+    },
+    "exec_lines": 45,
+    "config": {
+      "ood_apex": "st_st5_all",
+      "dance_aa_guard": true,
+      "sb_res": "dur-10",
+      "pool_st": 6.0,
+      "gore_pre_mode": "v1_1.5",
+      "gore_hold": 25,
+      "sb_wait_gore": false,
+      "d2_mode": "smart_aa_eb4",
+      "apex_sec_pre": "gcd.max",
+      "hold_last_sc": false,
+      "trinket_with_gore": false,
+      "energy_pool": 60,
+      "cp_sec_coup": "6",
+      "bp_aoe_mode": "t3_6_t4_0",
+      "dansemacabre_micro": "practical_storm_only",
+      "vanish_meld_mode": "simple",
+      "opener_storm": false
+    }
+  },
+  "prune_report": [
+    {
+      "test": "simplify_dm_practical",
+      "field": "dansemacabre_micro",
+      "simple_val": "practical_storm_only",
+      "delta_score_pct": -0.1439,
+      "diffs": {
+        "100m": 11004.8,
+        "240s": 8776.4,
+        "3t": 15100.6,
+        "hac": 4581.3
+      },
+      "pcts": {
+        "100m": 4.77,
+        "240s": 3.649,
+        "3t": 3.317,
+        "hac": 0.907
+      },
+      "decision": "KEEP_COMPLEX"
+    },
+    {
+      "test": "drop_hold_last_sc",
+      "field": "hold_last_sc",
+      "simple_val": false,
+      "delta_score_pct": -0.0051,
+      "diffs": {
+        "100m": 11491.8,
+        "240s": 9043.8,
+        "3t": 15100.6,
+        "hac": 5121.8
+      },
+      "pcts": {
+        "100m": 4.981,
+        "240s": 3.76,
+        "3t": 3.317,
+        "hac": 1.014
+      },
+      "decision": "PRUNE_TO_SIMPLE"
+    },
+    {
+      "test": "drop_sb_wait_gore",
+      "field": "sb_wait_gore",
+      "simple_val": false,
+      "delta_score_pct": 0.0133,
+      "diffs": {
+        "100m": 11468.5,
+        "240s": 9037.2,
+        "3t": 15393.6,
+        "hac": 5591.1
+      },
+      "pcts": {
+        "100m": 4.971,
+        "240s": 3.757,
+        "3t": 3.381,
+        "hac": 1.107
+      },
+      "decision": "PRUNE_TO_SIMPLE"
+    },
+    {
+      "test": "simplify_d2_v1_6",
+      "field": "d2_mode",
+      "simple_val": "v1_6.0",
+      "delta_score_pct": -0.1122,
+      "diffs": {
+        "100m": 11071.7,
+        "240s": 9379.6,
+        "3t": 14550.1,
+        "hac": 3709.1
+      },
+      "pcts": {
+        "100m": 4.799,
+        "240s": 3.899,
+        "3t": 3.196,
+        "hac": 0.734
+      },
+      "decision": "KEEP_COMPLEX"
+    },
+    {
+      "test": "simplify_d2_imm",
+      "field": "d2_mode",
+      "simple_val": "imm",
+      "delta_score_pct": -0.1163,
+      "diffs": {
+        "100m": 11508.3,
+        "240s": 9056.9,
+        "3t": 14356.8,
+        "hac": 2047.8
+      },
+      "pcts": {
+        "100m": 4.988,
+        "240s": 3.765,
+        "3t": 3.153,
+        "hac": 0.405
+      },
+      "decision": "KEEP_COMPLEX"
+    },
+    {
+      "test": "drop_gore_hold",
+      "field": "gore_hold",
+      "simple_val": 0,
+      "delta_score_pct": -0.0844,
+      "diffs": {
+        "100m": 11223.9,
+        "240s": 8887.1,
+        "3t": 14993.0,
+        "hac": 4877.6
+      },
+      "pcts": {
+        "100m": 4.865,
+        "240s": 3.695,
+        "3t": 3.293,
+        "hac": 0.966
+      },
+      "decision": "KEEP_COMPLEX"
+    },
+    {
+      "test": "simplify_cp_6",
+      "field": "cp_sec_coup",
+      "simple_val": "6",
+      "delta_score_pct": 0.036,
+      "diffs": {
+        "100m": 11592.4,
+        "240s": 9459.9,
+        "3t": 14108.5,
+        "hac": 5488.0
+      },
+      "pcts": {
+        "100m": 5.024,
+        "240s": 3.933,
+        "3t": 3.099,
+        "hac": 1.087
+      },
+      "decision": "PRUNE_TO_SIMPLE"
+    },
+    {
+      "test": "drop_dance_aa_guard",
+      "field": "dance_aa_guard",
+      "simple_val": false,
+      "delta_score_pct": -0.0941,
+      "diffs": {
+        "100m": 10848.0,
+        "240s": 9044.9,
+        "3t": 16027.4,
+        "hac": 5321.7
+      },
+      "pcts": {
+        "100m": 4.702,
+        "240s": 3.76,
+        "3t": 3.52,
+        "hac": 1.054
+      },
+      "decision": "KEEP_COMPLEX"
+    },
+    {
+      "test": "drop_ood_apex",
+      "field": "ood_apex",
+      "simple_val": "off",
+      "delta_score_pct": -0.4516,
+      "diffs": {
+        "100m": 9726.6,
+        "240s": 8427.9,
+        "3t": 15100.6,
+        "hac": 3833.4
+      },
+      "pcts": {
+        "100m": 4.216,
+        "240s": 3.504,
+        "3t": 3.317,
+        "hac": 0.759
+      },
+      "decision": "KEEP_COMPLEX"
+    },
+    {
+      "test": "drop_apex_sec_pre",
+      "field": "apex_sec_pre",
+      "simple_val": "0",
+      "delta_score_pct": -0.5507,
+      "diffs": {
+        "100m": 10654.1,
+        "240s": 7568.3,
+        "3t": 10795.3,
+        "hac": 2191.6
+      },
+      "pcts": {
+        "100m": 4.618,
+        "240s": 3.146,
+        "3t": 2.371,
+        "hac": 0.434
+      },
+      "decision": "KEEP_COMPLEX"
+    }
+  ],
+  "trace_history": [
+    {
+      "label": "init",
+      "score_pct": 3.5437,
+      "pcts": {
+        "100m": 4.683,
+        "240s": 3.656,
+        "3t": 2.992,
+        "hac": 0.491
+      },
+      "diffs": {
+        "100m": 10844.2,
+        "240s": 8789.3,
+        "3t": 13658.5,
+        "hac": 2475.3
+      },
+      "dps": {
+        "100m": 242410.8,
+        "240s": 249213.2,
+        "3t": 470114.9,
+        "hac": 507040.2
+      },
+      "exec_lines": 46,
+      "config": {
+        "ood_apex": "st_st5_all",
+        "dance_aa_guard": true,
+        "sb_res": "dur-8",
+        "pool_st": 6.0,
+        "gore_pre_mode": "v1_1.5",
+        "gore_hold": 25,
+        "sb_wait_gore": true,
+        "d2_mode": "smart_aa_eb4",
+        "apex_sec_pre": "gcd.max",
+        "hold_last_sc": true,
+        "trinket_with_gore": true,
+        "energy_pool": 60,
+        "cp_sec_coup": "7_both",
+        "bp_aoe_mode": "t3_6_t4_0_aoedance",
+        "dansemacabre_micro": "storm+bs",
+        "vanish_meld_mode": "simple",
+        "opener_storm": false
+      }
+    },
+    {
+      "label": "p1_sb_res=dur-10",
+      "score_pct": 3.6571,
+      "pcts": {
+        "100m": 4.642,
+        "240s": 3.925,
+        "3t": 2.974,
+        "hac": 0.941
+      },
+      "diffs": {
+        "100m": 10748.5,
+        "240s": 9435.6,
+        "3t": 13573.2,
+        "hac": 4748.1
+      },
+      "dps": {
+        "100m": 242315.1,
+        "240s": 249859.5,
+        "3t": 470029.7,
+        "hac": 509313.0
+      },
+      "exec_lines": 46,
+      "config": {
+        "ood_apex": "st_st5_all",
+        "dance_aa_guard": true,
+        "sb_res": "dur-10",
+        "pool_st": 6.0,
+        "gore_pre_mode": "v1_1.5",
+        "gore_hold": 25,
+        "sb_wait_gore": true,
+        "d2_mode": "smart_aa_eb4",
+        "apex_sec_pre": "gcd.max",
+        "hold_last_sc": true,
+        "trinket_with_gore": true,
+        "energy_pool": 60,
+        "cp_sec_coup": "7_both",
+        "bp_aoe_mode": "t3_6_t4_0_aoedance",
+        "dansemacabre_micro": "storm+bs",
+        "vanish_meld_mode": "simple",
+        "opener_storm": false
+      }
+    },
+    {
+      "label": "p1_trinket_with_gore=False",
+      "score_pct": 3.7334,
+      "pcts": {
+        "100m": 4.815,
+        "240s": 3.967,
+        "3t": 2.959,
+        "hac": 0.875
+      },
+      "diffs": {
+        "100m": 11148.8,
+        "240s": 9538.4,
+        "3t": 13506.9,
+        "hac": 4413.0
+      },
+      "dps": {
+        "100m": 242715.4,
+        "240s": 249962.3,
+        "3t": 469963.3,
+        "hac": 508977.8
+      },
+      "exec_lines": 46,
+      "config": {
+        "ood_apex": "st_st5_all",
+        "dance_aa_guard": true,
+        "sb_res": "dur-10",
+        "pool_st": 6.0,
+        "gore_pre_mode": "v1_1.5",
+        "gore_hold": 25,
+        "sb_wait_gore": true,
+        "d2_mode": "smart_aa_eb4",
+        "apex_sec_pre": "gcd.max",
+        "hold_last_sc": true,
+        "trinket_with_gore": false,
+        "energy_pool": 60,
+        "cp_sec_coup": "7_both",
+        "bp_aoe_mode": "t3_6_t4_0_aoedance",
+        "dansemacabre_micro": "storm+bs",
+        "vanish_meld_mode": "simple",
+        "opener_storm": false
+      }
+    },
+    {
+      "label": "p1_cp_sec_coup=7_sec_only",
+      "score_pct": 3.7821,
+      "pcts": {
+        "100m": 4.851,
+        "240s": 4.131,
+        "3t": 2.999,
+        "hac": 0.777
+      },
+      "diffs": {
+        "100m": 11232.8,
+        "240s": 9932.6,
+        "3t": 13689.9,
+        "hac": 3919.8
+      },
+      "dps": {
+        "100m": 242799.4,
+        "240s": 250356.5,
+        "3t": 470146.3,
+        "hac": 508484.7
+      },
+      "exec_lines": 46,
+      "config": {
+        "ood_apex": "st_st5_all",
+        "dance_aa_guard": true,
+        "sb_res": "dur-10",
+        "pool_st": 6.0,
+        "gore_pre_mode": "v1_1.5",
+        "gore_hold": 25,
+        "sb_wait_gore": true,
+        "d2_mode": "smart_aa_eb4",
+        "apex_sec_pre": "gcd.max",
+        "hold_last_sc": true,
+        "trinket_with_gore": false,
+        "energy_pool": 60,
+        "cp_sec_coup": "7_sec_only",
+        "bp_aoe_mode": "t3_6_t4_0_aoedance",
+        "dansemacabre_micro": "storm+bs",
+        "vanish_meld_mode": "simple",
+        "opener_storm": false
+      }
+    },
+    {
+      "label": "p2_bp_aoe_mode=t3_6_t4_0",
+      "score_pct": 3.8471,
+      "pcts": {
+        "100m": 4.851,
+        "240s": 4.131,
+        "3t": 3.068,
+        "hac": 1.141
+      },
+      "diffs": {
+        "100m": 11232.8,
+        "240s": 9932.6,
+        "3t": 14004.7,
+        "hac": 5757.9
+      },
+      "dps": {
+        "100m": 242799.4,
+        "240s": 250356.5,
+        "3t": 470461.1,
+        "hac": 510322.8
+      },
+      "exec_lines": 46,
+      "config": {
+        "ood_apex": "st_st5_all",
+        "dance_aa_guard": true,
+        "sb_res": "dur-10",
+        "pool_st": 6.0,
+        "gore_pre_mode": "v1_1.5",
+        "gore_hold": 25,
+        "sb_wait_gore": true,
+        "d2_mode": "smart_aa_eb4",
+        "apex_sec_pre": "gcd.max",
+        "hold_last_sc": true,
+        "trinket_with_gore": false,
+        "energy_pool": 60,
+        "cp_sec_coup": "7_sec_only",
+        "bp_aoe_mode": "t3_6_t4_0",
+        "dansemacabre_micro": "storm+bs",
+        "vanish_meld_mode": "simple",
+        "opener_storm": false
+      }
+    }
+  ]
+}

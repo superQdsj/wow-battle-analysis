@@ -1,0 +1,5 @@
+# V2 Holdout Profile 4: Midnight S2 2pc ONLY (4pc disabled)
+# Isolates 2pc Backstab/Shuriken Storm bonus from 4pc Lingering Shadow Eviscerate/BP bonus.
+
+input=research/simc-feasibility/profiles/didada_base.simc
+set_bonus=midnight_season_2_4pc=0
