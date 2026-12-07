@@ -1,0 +1,457 @@
+{
+  "encounter": 2139,
+  "fights": 12,
+  "point_cost": {
+    "secret_technique": {
+      "7": 130
+    },
+    "coup_de_grace": {
+      "7": 160
+    },
+    "eviscerate": {
+      "7": 701,
+      "6": 10,
+      "5": 4
+    },
+    "black_powder": {
+      "7": 89,
+      "5": 2,
+      "4": 1,
+      "6": 4
+    }
+  },
+  "sources": [
+    {
+      "fight": 17,
+      "key": 24,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mFD8vgdPW2GJhBrC-17-2-3/page-01.json",
+      "sha256": "010a12288a362f5f3598f1bf558659d7c195254b702a0d049136c8721e2ceb80",
+      "counts": {
+        "secret_technique": {
+          "7": 11
+        },
+        "coup_de_grace": {
+          "7": 13
+        },
+        "eviscerate": {
+          "7": 63,
+          "6": 1
+        },
+        "black_powder": {}
+      },
+      "first_example": {
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mFD8vgdPW2GJhBrC-17-2-3/page-01.json#/data/reportData/report/casts/data/70"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mFD8vgdPW2GJhBrC-17-2-3/page-01.json#/data/reportData/report/casts/data/75"
+        },
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mFD8vgdPW2GJhBrC-17-2-3/page-01.json#/data/reportData/report/casts/data/77",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mFD8vgdPW2GJhBrC-17-2-3/page-01.json#/data/reportData/report/casts/data/211"
+        }
+      }
+    },
+    {
+      "fight": 7,
+      "key": 24,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Lb2JMGxwz1WDTPht-7-2-6/page-01.json",
+      "sha256": "fa51d5ec20cca5673e55884e348a09ac71c11ea2009a18db0636aa6d9d66dc0f",
+      "counts": {
+        "secret_technique": {
+          "7": 10
+        },
+        "coup_de_grace": {
+          "7": 15
+        },
+        "eviscerate": {
+          "7": 65
+        },
+        "black_powder": {
+          "7": 3,
+          "5": 1,
+          "4": 1
+        }
+      },
+      "first_example": {
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Lb2JMGxwz1WDTPht-7-2-6/page-01.json#/data/reportData/report/casts/data/70"
+        },
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Lb2JMGxwz1WDTPht-7-2-6/page-01.json#/data/reportData/report/casts/data/79"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Lb2JMGxwz1WDTPht-7-2-6/page-01.json#/data/reportData/report/casts/data/83"
+        },
+        "black_powder": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Lb2JMGxwz1WDTPht-7-2-6/page-01.json#/data/reportData/report/casts/data/114",
+          "5": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Lb2JMGxwz1WDTPht-7-2-6/page-01.json#/data/reportData/report/casts/data/121",
+          "4": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Lb2JMGxwz1WDTPht-7-2-6/page-01.json#/data/reportData/report/casts/data/124"
+        }
+      }
+    },
+    {
+      "fight": 3,
+      "key": 23,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Ghj2TCzv6RfZ9gBJ-3-2-75/page-01.json",
+      "sha256": "65775921a176af1a03787601fa435c99f3dba114e467444508391b1bf7826782",
+      "counts": {
+        "secret_technique": {
+          "7": 10
+        },
+        "coup_de_grace": {
+          "7": 13
+        },
+        "eviscerate": {
+          "7": 67,
+          "6": 1
+        },
+        "black_powder": {
+          "7": 2
+        }
+      },
+      "first_example": {
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Ghj2TCzv6RfZ9gBJ-3-2-75/page-01.json#/data/reportData/report/casts/data/72"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Ghj2TCzv6RfZ9gBJ-3-2-75/page-01.json#/data/reportData/report/casts/data/76"
+        },
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Ghj2TCzv6RfZ9gBJ-3-2-75/page-01.json#/data/reportData/report/casts/data/77",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Ghj2TCzv6RfZ9gBJ-3-2-75/page-01.json#/data/reportData/report/casts/data/277"
+        },
+        "black_powder": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/Ghj2TCzv6RfZ9gBJ-3-2-75/page-01.json#/data/reportData/report/casts/data/81"
+        }
+      }
+    },
+    {
+      "fight": 28,
+      "key": 23,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/4tB8NaKqLDbhfQV9-28-2-393/page-01.json",
+      "sha256": "11dfa36098677ff7ea2364855319ceb1990a46458df4c0d539bb11236ce92a4a",
+      "counts": {
+        "secret_technique": {
+          "7": 11
+        },
+        "coup_de_grace": {
+          "7": 13
+        },
+        "eviscerate": {
+          "7": 60,
+          "5": 2,
+          "6": 1
+        },
+        "black_powder": {
+          "7": 1
+        }
+      },
+      "first_example": {
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/4tB8NaKqLDbhfQV9-28-2-393/page-01.json#/data/reportData/report/casts/data/70"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/4tB8NaKqLDbhfQV9-28-2-393/page-01.json#/data/reportData/report/casts/data/74"
+        },
+        "black_powder": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/4tB8NaKqLDbhfQV9-28-2-393/page-01.json#/data/reportData/report/casts/data/75"
+        },
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/4tB8NaKqLDbhfQV9-28-2-393/page-01.json#/data/reportData/report/casts/data/78",
+          "5": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/4tB8NaKqLDbhfQV9-28-2-393/page-01.json#/data/reportData/report/casts/data/165",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/4tB8NaKqLDbhfQV9-28-2-393/page-01.json#/data/reportData/report/casts/data/218"
+        }
+      }
+    },
+    {
+      "fight": 15,
+      "key": 23,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/3MzT1CYb9BtxFVnH-15-2-170/page-01.json",
+      "sha256": "13c54c321642f6716e7a999a4c6f43511fd8d053baa1b59585afa949c675adb7",
+      "counts": {
+        "secret_technique": {
+          "7": 11
+        },
+        "coup_de_grace": {
+          "7": 14
+        },
+        "eviscerate": {
+          "7": 64,
+          "6": 2
+        },
+        "black_powder": {
+          "7": 6
+        }
+      },
+      "first_example": {
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/3MzT1CYb9BtxFVnH-15-2-170/page-01.json#/data/reportData/report/casts/data/71"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/3MzT1CYb9BtxFVnH-15-2-170/page-01.json#/data/reportData/report/casts/data/76"
+        },
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/3MzT1CYb9BtxFVnH-15-2-170/page-01.json#/data/reportData/report/casts/data/77",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/3MzT1CYb9BtxFVnH-15-2-170/page-01.json#/data/reportData/report/casts/data/192"
+        },
+        "black_powder": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/3MzT1CYb9BtxFVnH-15-2-170/page-01.json#/data/reportData/report/casts/data/79"
+        }
+      }
+    },
+    {
+      "fight": 5,
+      "key": 23,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6KMnTr8Vg2CFRv3H-5-2-4/page-01.json",
+      "sha256": "fe6f39c0f8a8ae986a172ff8a1293f79ca02c6ac2edd033c0e79a1cdd78d1345",
+      "counts": {
+        "secret_technique": {
+          "7": 10
+        },
+        "coup_de_grace": {
+          "7": 13
+        },
+        "eviscerate": {
+          "7": 65,
+          "6": 1,
+          "5": 2
+        },
+        "black_powder": {}
+      },
+      "first_example": {
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6KMnTr8Vg2CFRv3H-5-2-4/page-01.json#/data/reportData/report/casts/data/74"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6KMnTr8Vg2CFRv3H-5-2-4/page-01.json#/data/reportData/report/casts/data/78"
+        },
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6KMnTr8Vg2CFRv3H-5-2-4/page-01.json#/data/reportData/report/casts/data/79",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6KMnTr8Vg2CFRv3H-5-2-4/page-01.json#/data/reportData/report/casts/data/244",
+          "5": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6KMnTr8Vg2CFRv3H-5-2-4/page-01.json#/data/reportData/report/casts/data/246"
+        }
+      }
+    },
+    {
+      "fight": 12,
+      "key": 23,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6pMFmzyaV4dTYqGC-12-2-38/page-01.json",
+      "sha256": "256fba260501878637f592c8fc34ac8de6b1a05cd83916ee6af7cfedb4f23d1f",
+      "counts": {
+        "secret_technique": {
+          "7": 12
+        },
+        "coup_de_grace": {
+          "7": 14
+        },
+        "eviscerate": {
+          "7": 52
+        },
+        "black_powder": {
+          "7": 16,
+          "6": 1
+        }
+      },
+      "first_example": {
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6pMFmzyaV4dTYqGC-12-2-38/page-01.json#/data/reportData/report/casts/data/75"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6pMFmzyaV4dTYqGC-12-2-38/page-01.json#/data/reportData/report/casts/data/80"
+        },
+        "black_powder": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6pMFmzyaV4dTYqGC-12-2-38/page-01.json#/data/reportData/report/casts/data/82",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6pMFmzyaV4dTYqGC-12-2-38/page-01.json#/data/reportData/report/casts/data/91"
+        },
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/6pMFmzyaV4dTYqGC-12-2-38/page-01.json#/data/reportData/report/casts/data/86"
+        }
+      }
+    },
+    {
+      "fight": 38,
+      "key": 23,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mgVQD1JLjprT9FCA-38-2-919/page-01.json",
+      "sha256": "79ce49457d83d531b83bd2d4514d43b226796e788e0caa3b6fb3386596f66453",
+      "counts": {
+        "secret_technique": {
+          "7": 11
+        },
+        "coup_de_grace": {
+          "7": 14
+        },
+        "eviscerate": {
+          "7": 65,
+          "6": 2
+        },
+        "black_powder": {
+          "7": 3
+        }
+      },
+      "first_example": {
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mgVQD1JLjprT9FCA-38-2-919/page-01.json#/data/reportData/report/casts/data/64"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mgVQD1JLjprT9FCA-38-2-919/page-01.json#/data/reportData/report/casts/data/68"
+        },
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mgVQD1JLjprT9FCA-38-2-919/page-01.json#/data/reportData/report/casts/data/69",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mgVQD1JLjprT9FCA-38-2-919/page-01.json#/data/reportData/report/casts/data/165"
+        },
+        "black_powder": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/mgVQD1JLjprT9FCA-38-2-919/page-01.json#/data/reportData/report/casts/data/210"
+        }
+      }
+    },
+    {
+      "fight": 9,
+      "key": 23,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/XdFVB4kA3H6LYMTw-9-2-154/page-01.json",
+      "sha256": "b282de41b6a3a3c8f5480978847b14c074f11db056b2e934d88a5d28c4a8d4f3",
+      "counts": {
+        "secret_technique": {
+          "7": 12
+        },
+        "coup_de_grace": {
+          "7": 14
+        },
+        "eviscerate": {
+          "7": 46
+        },
+        "black_powder": {
+          "7": 15,
+          "6": 1,
+          "5": 1
+        }
+      },
+      "first_example": {
+        "black_powder": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/XdFVB4kA3H6LYMTw-9-2-154/page-01.json#/data/reportData/report/casts/data/73",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/XdFVB4kA3H6LYMTw-9-2-154/page-01.json#/data/reportData/report/casts/data/221",
+          "5": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/XdFVB4kA3H6LYMTw-9-2-154/page-01.json#/data/reportData/report/casts/data/231"
+        },
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/XdFVB4kA3H6LYMTw-9-2-154/page-01.json#/data/reportData/report/casts/data/77"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/XdFVB4kA3H6LYMTw-9-2-154/page-01.json#/data/reportData/report/casts/data/82"
+        },
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/XdFVB4kA3H6LYMTw-9-2-154/page-01.json#/data/reportData/report/casts/data/95"
+        }
+      }
+    },
+    {
+      "fight": 1,
+      "key": 23,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/np13Wy89XkztVTha-1-2-34/page-01.json",
+      "sha256": "69ab70488dc455f478ac0ee1f7857d5af6aa39f877fd21f812e46dd526aa3a43",
+      "counts": {
+        "secret_technique": {
+          "7": 12
+        },
+        "coup_de_grace": {
+          "7": 13
+        },
+        "eviscerate": {
+          "7": 44,
+          "6": 1
+        },
+        "black_powder": {
+          "7": 16,
+          "6": 1
+        }
+      },
+      "first_example": {
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/np13Wy89XkztVTha-1-2-34/page-01.json#/data/reportData/report/casts/data/80"
+        },
+        "black_powder": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/np13Wy89XkztVTha-1-2-34/page-01.json#/data/reportData/report/casts/data/85",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/np13Wy89XkztVTha-1-2-34/page-01.json#/data/reportData/report/casts/data/240"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/np13Wy89XkztVTha-1-2-34/page-01.json#/data/reportData/report/casts/data/88"
+        },
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/np13Wy89XkztVTha-1-2-34/page-01.json#/data/reportData/report/casts/data/117",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/np13Wy89XkztVTha-1-2-34/page-01.json#/data/reportData/report/casts/data/279"
+        }
+      }
+    },
+    {
+      "fight": 87,
+      "key": 23,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/w3LkgtKxRnAd28XM-87-2-1/page-01.json",
+      "sha256": "56d6668981eb5317f32f161c339016bb271ed2085b1770a79de564f526d8e833",
+      "counts": {
+        "secret_technique": {
+          "7": 10
+        },
+        "coup_de_grace": {
+          "7": 13
+        },
+        "eviscerate": {
+          "7": 54
+        },
+        "black_powder": {
+          "7": 9
+        }
+      },
+      "first_example": {
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/w3LkgtKxRnAd28XM-87-2-1/page-01.json#/data/reportData/report/casts/data/79"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/w3LkgtKxRnAd28XM-87-2-1/page-01.json#/data/reportData/report/casts/data/84"
+        },
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/w3LkgtKxRnAd28XM-87-2-1/page-01.json#/data/reportData/report/casts/data/87"
+        },
+        "black_powder": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/w3LkgtKxRnAd28XM-87-2-1/page-01.json#/data/reportData/report/casts/data/137"
+        }
+      }
+    },
+    {
+      "fight": 2,
+      "key": 23,
+      "file": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/nQ7qF8123GKLcpNx-2-2-1/page-01.json",
+      "sha256": "235efab07c2747132856409c8064b4c9b728bd7b88dae481c12cb3b761ce7b65",
+      "counts": {
+        "secret_technique": {
+          "7": 10
+        },
+        "coup_de_grace": {
+          "7": 11
+        },
+        "eviscerate": {
+          "7": 56,
+          "6": 1
+        },
+        "black_powder": {
+          "6": 1,
+          "7": 18
+        }
+      },
+      "first_example": {
+        "eviscerate": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/nQ7qF8123GKLcpNx-2-2-1/page-01.json#/data/reportData/report/casts/data/71",
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/nQ7qF8123GKLcpNx-2-2-1/page-01.json#/data/reportData/report/casts/data/214"
+        },
+        "black_powder": {
+          "6": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/nQ7qF8123GKLcpNx-2-2-1/page-01.json#/data/reportData/report/casts/data/74",
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/nQ7qF8123GKLcpNx-2-2-1/page-01.json#/data/reportData/report/casts/data/89"
+        },
+        "secret_technique": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/nQ7qF8123GKLcpNx-2-2-1/page-01.json#/data/reportData/report/casts/data/82"
+        },
+        "coup_de_grace": {
+          "7": "/Users/xialiqun/Desktop/wow-battle-analysis-rotation-discovery/results/rotation-discovery/raw/nQ7qF8123GKLcpNx-2-2-1/page-01.json#/data/reportData/report/casts/data/88"
+        }
+      }
+    }
+  ]
+}

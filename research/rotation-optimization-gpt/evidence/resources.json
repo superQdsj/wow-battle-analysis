@@ -1,0 +1,150 @@
+{
+  "wall_snapshot_utc": "2026-12-07T07:54:15+00:00",
+  "runtime_machine": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "logical_cpus": 15,
+  "counted_persisted_simc": {
+    "simc_jobs": 2647,
+    "effective_iterations": 642648,
+    "iterations_requested": 645167,
+    "summed_cpu_seconds": 1305.05,
+    "summed_job_wall_seconds": 1392.81
+  },
+  "raw_and_intermediate_bytes": 1377778747,
+  "per_batch": {
+    "ablation_2x2x2": {
+      "simc_jobs": 96,
+      "effective_iterations": 91200,
+      "iterations_requested": 91296,
+      "summed_cpu_seconds": 149.56,
+      "summed_job_wall_seconds": 152.82
+    },
+    "ablation_one_factor": {
+      "simc_jobs": 54,
+      "effective_iterations": 51300,
+      "iterations_requested": 51354,
+      "summed_cpu_seconds": 97.64,
+      "summed_job_wall_seconds": 99.53
+    },
+    "calibrate": {
+      "simc_jobs": 6,
+      "effective_iterations": 6000,
+      "iterations_requested": 6006,
+      "summed_cpu_seconds": 12.19,
+      "summed_job_wall_seconds": 12.44
+    },
+    "dev": {
+      "simc_jobs": 6,
+      "effective_iterations": 1800,
+      "iterations_requested": 1806,
+      "summed_cpu_seconds": 3.28,
+      "summed_job_wall_seconds": 3.48
+    },
+    "diagnostic": {
+      "simc_jobs": 12,
+      "effective_iterations": 5400,
+      "iterations_requested": 5412,
+      "summed_cpu_seconds": 5.93,
+      "summed_job_wall_seconds": 6.21
+    },
+    "priority_trace": {
+      "simc_jobs": 128,
+      "effective_iterations": 128,
+      "iterations_requested": 128,
+      "summed_cpu_seconds": 7.11,
+      "summed_job_wall_seconds": 10.8
+    },
+    "qualification": {
+      "simc_jobs": 48,
+      "effective_iterations": 45600,
+      "iterations_requested": 45648,
+      "summed_cpu_seconds": 71.35,
+      "summed_job_wall_seconds": 72.76
+    },
+    "refine-1": {
+      "simc_jobs": 135,
+      "effective_iterations": 21600,
+      "iterations_requested": 21735,
+      "summed_cpu_seconds": 47.69,
+      "summed_job_wall_seconds": 52.48
+    },
+    "refine-2": {
+      "simc_jobs": 627,
+      "effective_iterations": 100320,
+      "iterations_requested": 100947,
+      "summed_cpu_seconds": 234.16,
+      "summed_job_wall_seconds": 253.43
+    },
+    "refine-confirm": {
+      "simc_jobs": 102,
+      "effective_iterations": 56100,
+      "iterations_requested": 56202,
+      "summed_cpu_seconds": 121.47,
+      "summed_job_wall_seconds": 125.39
+    },
+    "search-1": {
+      "simc_jobs": 171,
+      "effective_iterations": 17100,
+      "iterations_requested": 17271,
+      "summed_cpu_seconds": 33.57,
+      "summed_job_wall_seconds": 38.23
+    },
+    "search-2": {
+      "simc_jobs": 648,
+      "effective_iterations": 64800,
+      "iterations_requested": 65448,
+      "summed_cpu_seconds": 149.52,
+      "summed_job_wall_seconds": 176.08
+    },
+    "search-confirm": {
+      "simc_jobs": 90,
+      "effective_iterations": 45000,
+      "iterations_requested": 45090,
+      "summed_cpu_seconds": 93.07,
+      "summed_job_wall_seconds": 96.83
+    },
+    "smoke": {
+      "simc_jobs": 2,
+      "effective_iterations": 40,
+      "iterations_requested": 42,
+      "summed_cpu_seconds": 0.12,
+      "summed_job_wall_seconds": 0.18
+    },
+    "targeted-1": {
+      "simc_jobs": 96,
+      "effective_iterations": 17280,
+      "iterations_requested": 17376,
+      "summed_cpu_seconds": 34.25,
+      "summed_job_wall_seconds": 36.58
+    },
+    "targeted-2": {
+      "simc_jobs": 336,
+      "effective_iterations": 60480,
+      "iterations_requested": 60816,
+      "summed_cpu_seconds": 125.15,
+      "summed_job_wall_seconds": 133.45
+    },
+    "targeted-confirm": {
+      "simc_jobs": 90,
+      "effective_iterations": 58500,
+      "iterations_requested": 58590,
+      "summed_cpu_seconds": 118.99,
+      "summed_job_wall_seconds": 122.12
+    }
+  },
+  "cpu": "Apple M5 Pro",
+  "memory_bytes": 51539607552,
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "runtime": "T3 Code / Codex",
+  "subagents": 0,
+  "wall_start_utc": "2026-12-07T07:34:22+00:00",
+  "elapsed_seconds": 1194,
+  "known_successful_jobs_not_in_persisted_counts": {
+    "superseded_invalid_wave_jobs": 30,
+    "superseded_invalid_wave_effective_iterations": 28500,
+    "standalone_single_iteration_probes": 2
+  },
+  "attempts_failed_before_simulation": 3,
+  "scope": "Persisted metrics include exploration and diagnostic runs. Earlier wave diagnostics with plain Patchwerk are included in resource counts and excluded from evidence. Superseded wave runs and two manual trace probes have no complete resource totals.",
+  "wcl_api_requests": 0
+}

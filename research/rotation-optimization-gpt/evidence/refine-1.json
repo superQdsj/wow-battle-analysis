@@ -1,0 +1,1102 @@
+[
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "secr_ready",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.25915802612782035,
+    "seeds": {
+      "single": [
+        -0.67498680847623
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        2.345440054347314
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "max",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.28662453419663614,
+    "seeds": {
+      "single": [
+        -0.7159618349686703
+      ],
+      "cleave": [
+        -1.9000106599749267
+      ],
+      "mid": [
+        2.1854361931257227
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "small_danse"
+    },
+    "score": -0.39231197688423536,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.8196322093366746
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "full_next",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.4105038299128838,
+    "seeds": {
+      "single": [
+        -0.9484369624922606
+      ],
+      "cleave": [
+        -1.6373875991045228
+      ],
+      "mid": [
+        1.8922462044375088
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "cast",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.41855611238226786,
+    "seeds": {
+      "single": [
+        -0.7561106532242623
+      ],
+      "cleave": [
+        -1.8214022895239435
+      ],
+      "mid": [
+        1.6593991464433966
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "double_gap",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.4311694964082763,
+    "seeds": {
+      "single": [
+        -0.945230334394398
+      ],
+      "cleave": [
+        -1.4997274064265764
+      ],
+      "mid": [
+        1.6655100895822672
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "after_secr",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.45191770757017635,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.45191770757017635,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "mid_shadowstrike"
+    },
+    "score": -0.45191770757017635,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "max_art",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.45191770757017635,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "pre_buff",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.45191770757017635,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "one_buffed_storm",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.45191770757017635,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "consume_rotten",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.45191770757017635,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "free",
+      "targeting": "base"
+    },
+    "score": -0.4586085289566971,
+    "seeds": {
+      "single": [
+        -0.719075735502539
+      ],
+      "cleave": [
+        -1.898556246291705
+      ],
+      "mid": [
+        1.5022736014699944
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "front_aoe",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.5076105409991899,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.2548698756221897
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "just_bite",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.5201153984900703,
+    "seeds": {
+      "single": [
+        -0.9945251984757375
+      ],
+      "cleave": [
+        -1.957035452593947
+      ],
+      "mid": [
+        1.865624255585141
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "double_prepared",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.5376327231476019,
+    "seeds": {
+      "single": [
+        -0.9351244857617069
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.7518166208391417
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "all_effective",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.5517297754812939,
+    "seeds": {
+      "single": [
+        -0.8301411600297626
+      ],
+      "cleave": [
+        -2.20859786685651
+      ],
+      "mid": [
+        1.6619610849908595
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "hasted",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.5517297754812939,
+    "seeds": {
+      "single": [
+        -0.8301411600297626
+      ],
+      "cleave": [
+        -2.20859786685651
+      ],
+      "mid": [
+        1.6619610849908595
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "before_secr",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.5685122484888006,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.4984767055806323
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "secr",
+      "targeting": "base"
+    },
+    "score": -0.5872127605550725,
+    "seeds": {
+      "single": [
+        -1.0852740730452948
+      ],
+      "cleave": [
+        -1.818267117502037
+      ],
+      "mid": [
+        1.6399642213723364
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "no_storm_solo"
+    },
+    "score": -0.6242168525384395,
+    "seeds": {
+      "single": [
+        -1.0229890774202666
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "front_dance",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.6247700367223996,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.1474811073470823
+      ],
+      "mid": [
+        1.0051825354249644
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "reservoir",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.6378698421569323,
+    "seeds": {
+      "single": [
+        -0.8472589275714593
+      ],
+      "cleave": [
+        -2.1241924334531093
+      ],
+      "mid": [
+        1.2672309199682985
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "skip_aoe",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.6661660290339988,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -2.8890918277614253
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "full",
+      "targeting": "base"
+    },
+    "score": -0.7204868989109492,
+    "seeds": {
+      "single": [
+        -1.0143584273588746
+      ],
+      "cleave": [
+        -2.115122196636654
+      ],
+      "mid": [
+        1.2618914557106065
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "cap",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.7223357849258538,
+    "seeds": {
+      "single": [
+        -1.2568295294327458
+      ],
+      "cleave": [
+        -2.0320985419061355
+      ],
+      "mid": [
+        1.6564144610682119
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "energy",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.7223927531878671,
+    "seeds": {
+      "single": [
+        -1.1068335718647626
+      ],
+      "cleave": [
+        -2.3519125691622067
+      ],
+      "mid": [
+        1.6760087001402635
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "max_wait_dance",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.7264641539100974,
+    "seeds": {
+      "single": [
+        -1.169397146661355
+      ],
+      "cleave": [
+        -2.1309233446464515
+      ],
+      "mid": [
+        1.5638610223287719
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "effective",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.7589970802521689,
+    "seeds": {
+      "single": [
+        -1.1495833699530222
+      ],
+      "cleave": [
+        -2.0851121121345018
+      ],
+      "mid": [
+        1.3482905310318705
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "cycle",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.8055426287271128,
+    "seeds": {
+      "single": [
+        -1.1247639096992001
+      ],
+      "cleave": [
+        -2.3340668813846
+      ],
+      "mid": [
+        1.361424185874549
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "no_meld",
+      "targeting": "base"
+    },
+    "score": -0.875841565331284,
+    "seeds": {
+      "single": [
+        -1.4413176413489492
+      ],
+      "cleave": [
+        -2.3967371787913305
+      ],
+      "mid": [
+        1.776006200164093
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "more",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.9510368665510721,
+    "seeds": {
+      "single": [
+        -1.412178703322775
+      ],
+      "cleave": [
+        -2.04350408125199
+      ],
+      "mid": [
+        1.0637140216932517
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "spread",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -0.9617463663782883,
+    "seeds": {
+      "single": [
+        -1.6860263898079375
+      ],
+      "cleave": [
+        -1.903005259060786
+      ],
+      "mid": [
+        1.428072573163508
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "hold_for_dance",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -1.0538422962419665,
+    "seeds": {
+      "single": [
+        -1.4778085227342364
+      ],
+      "cleave": [
+        -2.0763769795591025
+      ],
+      "mid": [
+        0.8166248400597098
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "near",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -1.292983435888864,
+    "seeds": {
+      "single": [
+        -1.5347564545027836
+      ],
+      "cleave": [
+        -2.407073594133402
+      ],
+      "mid": [
+        0.30465275958351246
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "no_delay_aoe",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -1.379022428007229,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -5.740517423654346
+      ],
+      "mid": [
+        1.5812092865929106
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "art_priority",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -1.5109394978251367,
+    "seeds": {
+      "single": [
+        -1.9914424454359314
+      ],
+      "cleave": [
+        -3.0910600979100256
+      ],
+      "mid": [
+        1.0301869974813416
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "four_variety"
+    },
+    "score": -1.5302169997048087,
+    "seeds": {
+      "single": [
+        -0.6783907874837403
+      ],
+      "cleave": [
+        -6.583718633188429
+      ],
+      "mid": [
+        1.8196322093366746
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "defer_one",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -1.9261186513875788,
+    "seeds": {
+      "single": [
+        -2.116410062473939
+      ],
+      "cleave": [
+        -3.6536188448337836
+      ],
+      "mid": [
+        0.1819643642313462
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "actual_refund",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -1.977991144406338,
+    "seeds": {
+      "single": [
+        -2.5023625299192997
+      ],
+      "cleave": [
+        -2.861374037056974
+      ],
+      "mid": [
+        -0.045865480729778696
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "enough",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -2.2699949933765087,
+    "seeds": {
+      "single": [
+        -2.4993107342793364
+      ],
+      "cleave": [
+        -3.4802618918758244
+      ],
+      "mid": [
+        -0.6010966130715389
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "good_effective",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "base",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -4.0289620348325,
+    "seeds": {
+      "single": [
+        -3.461068248589416
+      ],
+      "cleave": [
+        -5.894339325319842
+      ],
+      "mid": [
+        -3.2993723168313283
+      ]
+    }
+  },
+  {
+    "genome": {
+      "finisher": "base",
+      "secret_order": "base",
+      "coup_order": "base",
+      "preparation": "base",
+      "bite_timing": "base",
+      "blade_open": "base",
+      "dance_launch": "energy",
+      "outside_stealth": "base",
+      "targeting": "base"
+    },
+    "score": -21.780689728882592,
+    "seeds": {
+      "single": [
+        -19.741069378117494
+      ],
+      "cleave": [
+        -27.832362307252712
+      ],
+      "mid": [
+        -19.808257852042676
+      ]
+    }
+  }
+]

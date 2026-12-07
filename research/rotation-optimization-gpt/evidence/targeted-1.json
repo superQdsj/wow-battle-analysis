@@ -1,0 +1,746 @@
+[
+  {
+    "sha_prefix": "2401ac8073cd",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "on_time",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.4467410519765014,
+    "seed_effects_pct": {
+      "single": [
+        -0.03340031084687611
+      ],
+      "cleave": [
+        -1.768785255248817
+      ],
+      "mid": [
+        3.6225500848485748
+      ]
+    }
+  },
+  {
+    "sha_prefix": "ccbb47508b67",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "no_cap"
+    },
+    "score": 0.4065123761474554,
+    "seed_effects_pct": {
+      "single": [
+        -0.336841595128734
+      ],
+      "cleave": [
+        -1.4831596133199065
+      ],
+      "mid": [
+        3.782892308167196
+      ]
+    }
+  },
+  {
+    "sha_prefix": "719337796f9b",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "wide"
+    },
+    "score": 0.3848785480396272,
+    "seed_effects_pct": {
+      "single": [
+        -0.2795137550451243
+      ],
+      "cleave": [
+        -1.3083302189811463
+      ],
+      "mid": [
+        3.4068719212299037
+      ]
+    }
+  },
+  {
+    "sha_prefix": "3526a15e294f",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "aoe_point",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.34753065554032625,
+    "seed_effects_pct": {
+      "single": [
+        -0.4784665851613523
+      ],
+      "cleave": [
+        -1.212896261151697
+      ],
+      "mid": [
+        3.5599520536357065
+      ]
+    }
+  },
+  {
+    "sha_prefix": "6a1eb0a4ad3d",
+    "knobs": {
+      "ending": "two",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.33060956328017643,
+    "seed_effects_pct": {
+      "single": [
+        -0.5127142856970468
+      ],
+      "cleave": [
+        -1.2120852291209072
+      ],
+      "mid": [
+        3.5599520536357065
+      ]
+    }
+  },
+  {
+    "sha_prefix": "06de370eede9",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "fully"
+    },
+    "score": 0.2876294576235283,
+    "seed_effects_pct": {
+      "single": [
+        -0.37700859430284117
+      ],
+      "cleave": [
+        -1.1741659243430513
+      ],
+      "mid": [
+        3.078700943442847
+      ]
+    }
+  },
+  {
+    "sha_prefix": "0c5145407253",
+    "knobs": {
+      "ending": "five_cp",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.2821334100833184,
+    "seed_effects_pct": {
+      "single": [
+        -0.49307540762778546
+      ],
+      "cleave": [
+        -1.4452675980468621
+      ],
+      "mid": [
+        3.5599520536357065
+      ]
+    }
+  },
+  {
+    "sha_prefix": "6e715e0936d1",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.27996481749827384,
+    "seed_effects_pct": {
+      "single": [
+        -0.4784665851613523
+      ],
+      "cleave": [
+        -1.4831596133199065
+      ],
+      "mid": [
+        3.5599520536357065
+      ]
+    }
+  },
+  {
+    "sha_prefix": "721e3c96f5a1",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "storm_right",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.27996481749827384,
+    "seed_effects_pct": {
+      "single": [
+        -0.4784665851613523
+      ],
+      "cleave": [
+        -1.4831596133199065
+      ],
+      "mid": [
+        3.5599520536357065
+      ]
+    }
+  },
+  {
+    "sha_prefix": "6b7ee94e12ae",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "peak",
+      "minor": "base"
+    },
+    "score": 0.2557769346035993,
+    "seed_effects_pct": {
+      "single": [
+        -0.4721150046285927
+      ],
+      "cleave": [
+        -1.2575515376884838
+      ],
+      "mid": [
+        3.2248892853600664
+      ]
+    }
+  },
+  {
+    "sha_prefix": "81c9ae09467e",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "open_ss",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.21858105666448524,
+    "seed_effects_pct": {
+      "single": [
+        -0.4784665851613523
+      ],
+      "cleave": [
+        -1.4831596133199065
+      ],
+      "mid": [
+        3.314417010300552
+      ]
+    }
+  },
+  {
+    "sha_prefix": "a0f1a81e4575",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "complete",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.20812719741396257,
+    "seed_effects_pct": {
+      "single": [
+        -0.28902672350032965
+      ],
+      "cleave": [
+        -1.5248374795921449
+      ],
+      "mid": [
+        2.9353997162486545
+      ]
+    }
+  },
+  {
+    "sha_prefix": "49f0ba205848",
+    "knobs": {
+      "ending": "one",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.1935865807826287,
+    "seed_effects_pct": {
+      "single": [
+        -0.3749633600782287
+      ],
+      "cleave": [
+        -1.4831596133199065
+      ],
+      "mid": [
+        3.0074326566068788
+      ]
+    }
+  },
+  {
+    "sha_prefix": "62b6fbe12247",
+    "knobs": {
+      "ending": "base",
+      "delay": "bridge_early",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.18649182446023038,
+    "seed_effects_pct": {
+      "single": [
+        -0.36994193118649044
+      ],
+      "cleave": [
+        -1.996354872842343
+      ],
+      "mid": [
+        3.4822060330562454
+      ]
+    }
+  },
+  {
+    "sha_prefix": "62c6488e4751",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "expired",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.14219922813792085,
+    "seed_effects_pct": {
+      "single": [
+        -0.4203971817468122
+      ],
+      "cleave": [
+        -1.6535656461920012
+      ],
+      "mid": [
+        3.063156922237309
+      ]
+    }
+  },
+  {
+    "sha_prefix": "c96a68b3495b",
+    "knobs": {
+      "ending": "never",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.12752818786879172,
+    "seed_effects_pct": {
+      "single": [
+        -0.3749633600782287
+      ],
+      "cleave": [
+        -1.7415446649717392
+      ],
+      "mid": [
+        3.0015841366033635
+      ]
+    }
+  },
+  {
+    "sha_prefix": "de41d5fb4f7e",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "full_only",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.12080180343034541,
+    "seed_effects_pct": {
+      "single": [
+        -0.5024101881229703
+      ],
+      "cleave": [
+        -1.6248657910397868
+      ],
+      "mid": [
+        3.112893381007109
+      ]
+    }
+  },
+  {
+    "sha_prefix": "7b1e6213ac75",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "spend_next",
+      "minor": "base"
+    },
+    "score": 0.08753800884226393,
+    "seed_effects_pct": {
+      "single": [
+        -0.7050033808777889
+      ],
+      "cleave": [
+        -1.5605435256546007
+      ],
+      "mid": [
+        3.3207023227792343
+      ]
+    }
+  },
+  {
+    "sha_prefix": "fa56f41a1c4e",
+    "knobs": {
+      "ending": "base",
+      "delay": "both",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": 0.03537059797565356,
+    "seed_effects_pct": {
+      "single": [
+        -0.8608352909165506
+      ],
+      "cleave": [
+        -1.421715736276874
+      ],
+      "mid": [
+        3.2848687100125895
+      ]
+    }
+  },
+  {
+    "sha_prefix": "34e259ad5d87",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "dance_only",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": -0.012896994402972206,
+    "seed_effects_pct": {
+      "single": [
+        -0.6562435795243515
+      ],
+      "cleave": [
+        -1.5348504848806677
+      ],
+      "mid": [
+        2.795749666317482
+      ]
+    }
+  },
+  {
+    "sha_prefix": "7640a688d4bc",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "ss_aoe",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": -0.05516843993080833,
+    "seed_effects_pct": {
+      "single": [
+        -0.4784665851613523
+      ],
+      "cleave": [
+        -2.8236926430362352
+      ],
+      "mid": [
+        3.5599520536357065
+      ]
+    }
+  },
+  {
+    "sha_prefix": "7f9930cc1750",
+    "knobs": {
+      "ending": "base",
+      "delay": "recover",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": -0.10289468268604718,
+    "seed_effects_pct": {
+      "single": [
+        -0.651000552560077
+      ],
+      "cleave": [
+        -1.889097409400653
+      ],
+      "mid": [
+        2.7795197837766183
+      ]
+    }
+  },
+  {
+    "sha_prefix": "1b0b76cee09d",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "late_blades",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": -0.12798836097603072,
+    "seed_effects_pct": {
+      "single": [
+        -0.7978014709811299
+      ],
+      "cleave": [
+        -2.0524807404377454
+      ],
+      "mid": [
+        3.1361302384958822
+      ]
+    }
+  },
+  {
+    "sha_prefix": "a3685c336d53",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "no_full",
+      "minor": "base"
+    },
+    "score": -0.14517589084458715,
+    "seed_effects_pct": {
+      "single": [
+        -0.5183481994466277
+      ],
+      "cleave": [
+        -1.9910976778017342
+      ],
+      "mid": [
+        2.447090513316641
+      ]
+    }
+  },
+  {
+    "sha_prefix": "b2199803765c",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "unseen",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": -0.20388225443030983,
+    "seed_effects_pct": {
+      "single": [
+        -1.0743130026006797
+      ],
+      "cleave": [
+        -2.547419234085213
+      ],
+      "mid": [
+        3.8805162215653333
+      ]
+    }
+  },
+  {
+    "sha_prefix": "76f9bb0bec43",
+    "knobs": {
+      "ending": "base",
+      "delay": "bridge_late",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": -0.22040206721418154,
+    "seed_effects_pct": {
+      "single": [
+        -0.8499302934066644
+      ],
+      "cleave": [
+        -1.715832690574537
+      ],
+      "mid": [
+        2.5340850085311395
+      ]
+    }
+  },
+  {
+    "sha_prefix": "2b50462bcb5f",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "low_cp",
+      "minor": "base"
+    },
+    "score": -0.34148995788180203,
+    "seed_effects_pct": {
+      "single": [
+        -1.046264475999148
+      ],
+      "cleave": [
+        -1.8950756730419016
+      ],
+      "mid": [
+        2.6216447935129894
+      ]
+    }
+  },
+  {
+    "sha_prefix": "0019c88a4790",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "due"
+    },
+    "score": -1.1701193933151584,
+    "seed_effects_pct": {
+      "single": [
+        -1.4374357840896912
+      ],
+      "cleave": [
+        -3.010230806909664
+      ],
+      "mid": [
+        1.2046248018284134
+      ]
+    }
+  },
+  {
+    "sha_prefix": "7e146ed0f77d",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "no_extra",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": -1.2326271419026036,
+    "seed_effects_pct": {
+      "single": [
+        -1.142745762891395
+      ],
+      "cleave": [
+        -1.6254985554110424
+      ],
+      "mid": [
+        -1.0195184864165818
+      ]
+    }
+  },
+  {
+    "sha_prefix": "048b0a293443",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "stacks",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "base"
+    },
+    "score": -1.3782882645312107,
+    "seed_effects_pct": {
+      "single": [
+        -2.077174151805239
+      ],
+      "cleave": [
+        -2.574861661082084
+      ],
+      "mid": [
+        1.2160569065677196
+      ]
+    }
+  },
+  {
+    "sha_prefix": "54e63082fcd6",
+    "knobs": {
+      "ending": "base",
+      "delay": "base",
+      "prepare": "base",
+      "generator": "base",
+      "major": "base",
+      "bite": "base",
+      "minor": "fast"
+    },
+    "score": -1.647084892807424,
+    "seed_effects_pct": {
+      "single": [
+        -1.9002583970760156
+      ],
+      "cleave": [
+        -3.8852646286868464
+      ],
+      "mid": [
+        1.0974418516091822
+      ]
+    }
+  }
+]

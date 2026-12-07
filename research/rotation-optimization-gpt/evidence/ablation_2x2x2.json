@@ -1,0 +1,5770 @@
+{
+  "comparisons": {
+    "mechanic_duo": {
+      "p0e0b0": {
+        "dps": {
+          "candidate": 304002.4993984408,
+          "reference": 321304.0630906925,
+          "delta": -17301.563692251686,
+          "relative_pct": -5.384794554362072,
+          "interval": [
+            -17876.809740628683,
+            -16726.31764387469
+          ],
+          "seed_deltas": [
+            -17429.597013335733,
+            -17482.73771972512,
+            -16992.35634369409
+          ]
+        }
+      },
+      "p0e0b1": {
+        "dps": {
+          "candidate": 306469.3963197272,
+          "reference": 321304.0630906925,
+          "delta": -14834.666770965327,
+          "relative_pct": -4.617018106857254,
+          "interval": [
+            -15412.57170378581,
+            -14256.761838144843
+          ],
+          "seed_deltas": [
+            -14324.374242610764,
+            -14982.960324349988,
+            -15196.665745935112
+          ]
+        }
+      },
+      "p0e1b0": {
+        "dps": {
+          "candidate": 304002.4993984408,
+          "reference": 321304.0630906925,
+          "delta": -17301.563692251686,
+          "relative_pct": -5.384794554362072,
+          "interval": [
+            -17876.809740628683,
+            -16726.31764387469
+          ],
+          "seed_deltas": [
+            -17429.597013335733,
+            -17482.73771972512,
+            -16992.35634369409
+          ]
+        }
+      },
+      "p0e1b1": {
+        "dps": {
+          "candidate": 306469.3963197272,
+          "reference": 321304.0630906925,
+          "delta": -14834.666770965327,
+          "relative_pct": -4.617018106857254,
+          "interval": [
+            -15412.57170378581,
+            -14256.761838144843
+          ],
+          "seed_deltas": [
+            -14324.374242610764,
+            -14982.960324349988,
+            -15196.665745935112
+          ]
+        }
+      },
+      "p1e0b0": {
+        "dps": {
+          "candidate": 316570.40040563286,
+          "reference": 321304.0630906925,
+          "delta": -4733.662685059651,
+          "relative_pct": -1.4732657407209662,
+          "interval": [
+            -5313.193364970603,
+            -4154.132005148699
+          ],
+          "seed_deltas": [
+            -4286.494306641922,
+            -5049.45942247397,
+            -4865.034326063062
+          ]
+        }
+      },
+      "p1e0b1": {
+        "dps": {
+          "candidate": 319275.6185593756,
+          "reference": 321304.0630906925,
+          "delta": -2028.4445313169272,
+          "relative_pct": -0.6313161781413174,
+          "interval": [
+            -2619.975130455296,
+            -1436.9139321785583
+          ],
+          "seed_deltas": [
+            -1800.1821411597775,
+            -2378.9981917132973,
+            -1906.1532610775903
+          ]
+        }
+      },
+      "p1e1b0": {
+        "dps": {
+          "candidate": 318613.57189380436,
+          "reference": 321304.0630906925,
+          "delta": -2690.4911968881497,
+          "relative_pct": -0.8373660672099006,
+          "interval": [
+            -3258.749210048131,
+            -2122.2331837281686
+          ],
+          "seed_deltas": [
+            -2488.0172352364752,
+            -2892.037826494663,
+            -2691.4185289331945
+          ]
+        }
+      }
+    },
+    "mechanic_duo_default": {
+      "p0e0b0": {
+        "dps": {
+          "candidate": 304111.9706087317,
+          "reference": 322469.7995378306,
+          "delta": -18357.828929098905,
+          "relative_pct": -5.692883164690048,
+          "interval": [
+            -18928.95934751941,
+            -17786.6985106784
+          ],
+          "seed_deltas": [
+            -18535.51744202024,
+            -17984.838245262043,
+            -18553.131100014434
+          ]
+        }
+      },
+      "p0e0b1": {
+        "dps": {
+          "candidate": 307091.4113905805,
+          "reference": 322469.7995378306,
+          "delta": -15378.38814725005,
+          "relative_pct": -4.7689390353114085,
+          "interval": [
+            -15954.555345219178,
+            -14802.220949280923
+          ],
+          "seed_deltas": [
+            -15024.612131386064,
+            -15401.58466740523,
+            -15708.967642958858
+          ]
+        }
+      },
+      "p0e1b0": {
+        "dps": {
+          "candidate": 304111.9706087317,
+          "reference": 322469.7995378306,
+          "delta": -18357.828929098905,
+          "relative_pct": -5.692883164690048,
+          "interval": [
+            -18928.95934751941,
+            -17786.6985106784
+          ],
+          "seed_deltas": [
+            -18535.51744202024,
+            -17984.838245262043,
+            -18553.131100014434
+          ]
+        }
+      },
+      "p0e1b1": {
+        "dps": {
+          "candidate": 307091.4113905805,
+          "reference": 322469.7995378306,
+          "delta": -15378.38814725005,
+          "relative_pct": -4.7689390353114085,
+          "interval": [
+            -15954.555345219178,
+            -14802.220949280923
+          ],
+          "seed_deltas": [
+            -15024.612131386064,
+            -15401.58466740523,
+            -15708.967642958858
+          ]
+        }
+      },
+      "p1e0b0": {
+        "dps": {
+          "candidate": 316787.5628266573,
+          "reference": 322469.7995378306,
+          "delta": -5682.23671117326,
+          "relative_pct": -1.7620988754038804,
+          "interval": [
+            -6284.507620745168,
+            -5079.965801601352
+          ],
+          "seed_deltas": [
+            -5893.108241664711,
+            -5227.00142457505,
+            -5926.600467280019
+          ]
+        }
+      },
+      "p1e0b1": {
+        "dps": {
+          "candidate": 320551.11530518375,
+          "reference": 322469.7995378306,
+          "delta": -1918.6842326468322,
+          "relative_pct": -0.594996565692888,
+          "interval": [
+            -2512.8036221188872,
+            -1324.5648431747773
+          ],
+          "seed_deltas": [
+            -1701.1364923713263,
+            -1926.4559841817245,
+            -2128.460221387446
+          ]
+        }
+      },
+      "p1e1b0": {
+        "dps": {
+          "candidate": 319452.4595702903,
+          "reference": 322469.7995378306,
+          "delta": -3017.3399675402907,
+          "relative_pct": -0.9356969154521744,
+          "interval": [
+            -3588.2203222620037,
+            -2446.4596128185776
+          ],
+          "seed_deltas": [
+            -2471.0055339474347,
+            -2902.8820618104073,
+            -3678.1323068629717
+          ]
+        }
+      }
+    },
+    "mid": {
+      "p0e0b0": {
+        "dps": {
+          "candidate": 318048.52308445686,
+          "reference": 336752.4922314629,
+          "delta": -18703.96914700605,
+          "relative_pct": -5.554218477513181,
+          "interval": [
+            -19281.904581180916,
+            -18126.033712831184
+          ],
+          "seed_deltas": [
+            -18684.312722566945,
+            -19042.8443314131,
+            -18384.750387038104
+          ]
+        }
+      },
+      "p0e0b1": {
+        "dps": {
+          "candidate": 321285.4434662441,
+          "reference": 336752.4922314629,
+          "delta": -15467.048765218817,
+          "relative_pct": -4.5930020184045794,
+          "interval": [
+            -16046.479675092922,
+            -14887.617855344712
+          ],
+          "seed_deltas": [
+            -15385.106278614141,
+            -15484.47046134487,
+            -15531.569555697439
+          ]
+        }
+      },
+      "p0e1b0": {
+        "dps": {
+          "candidate": 318048.52308445686,
+          "reference": 336752.4922314629,
+          "delta": -18703.96914700605,
+          "relative_pct": -5.554218477513181,
+          "interval": [
+            -19281.904581180916,
+            -18126.033712831184
+          ],
+          "seed_deltas": [
+            -18684.312722566945,
+            -19042.8443314131,
+            -18384.750387038104
+          ]
+        }
+      },
+      "p0e1b1": {
+        "dps": {
+          "candidate": 321285.4434662441,
+          "reference": 336752.4922314629,
+          "delta": -15467.048765218817,
+          "relative_pct": -4.5930020184045794,
+          "interval": [
+            -16046.479675092922,
+            -14887.617855344712
+          ],
+          "seed_deltas": [
+            -15385.106278614141,
+            -15484.47046134487,
+            -15531.569555697439
+          ]
+        }
+      },
+      "p1e0b0": {
+        "dps": {
+          "candidate": 331914.9344678402,
+          "reference": 336752.4922314629,
+          "delta": -4837.557763622724,
+          "relative_pct": -1.4365321341995252,
+          "interval": [
+            -5432.083570658853,
+            -4243.031956586596
+          ],
+          "seed_deltas": [
+            -4789.691606128879,
+            -4558.579266578483,
+            -5164.402418160695
+          ]
+        }
+      },
+      "p1e0b1": {
+        "dps": {
+          "candidate": 334936.99688672804,
+          "reference": 336752.4922314629,
+          "delta": -1815.495344734867,
+          "relative_pct": -0.5391186068749292,
+          "interval": [
+            -2416.817329996556,
+            -1214.1733594731782
+          ],
+          "seed_deltas": [
+            -1224.0924648827058,
+            -1883.4492385687772,
+            -2338.944330753002
+          ]
+        }
+      },
+      "p1e1b0": {
+        "dps": {
+          "candidate": 333560.9029581324,
+          "reference": 336752.4922314629,
+          "delta": -3191.5892733305227,
+          "relative_pct": -0.9477552050711539,
+          "interval": [
+            -3775.3011291120406,
+            -2607.877417549005
+          ],
+          "seed_deltas": [
+            -3189.1082194971386,
+            -2690.3573432365083,
+            -3695.302257257921
+          ]
+        }
+      }
+    },
+    "waves_smoke": {
+      "p0e0b0": {
+        "dps": {
+          "candidate": 422108.80858046684,
+          "reference": 422108.8085804669,
+          "delta": -5.820766091346741e-11,
+          "relative_pct": -1.3789729029635078e-14,
+          "interval": [
+            -968.712518824985,
+            968.7125188248685
+          ],
+          "seed_deltas": [
+            -1.7462298274040222e-10,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "p0e0b1": {
+        "dps": {
+          "candidate": 422108.80858046684,
+          "reference": 422108.8085804669,
+          "delta": -5.820766091346741e-11,
+          "relative_pct": -1.3789729029635078e-14,
+          "interval": [
+            -968.712518824985,
+            968.7125188248685
+          ],
+          "seed_deltas": [
+            -1.7462298274040222e-10,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "p0e1b0": {
+        "dps": {
+          "candidate": 422108.8085804669,
+          "reference": 422108.8085804669,
+          "delta": 0.0,
+          "relative_pct": 0.0,
+          "interval": [
+            -968.7125188249267,
+            968.7125188249267
+          ],
+          "seed_deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "p0e1b1": {
+        "dps": {
+          "candidate": 422108.8085804669,
+          "reference": 422108.8085804669,
+          "delta": 0.0,
+          "relative_pct": 0.0,
+          "interval": [
+            -968.7125188249267,
+            968.7125188249267
+          ],
+          "seed_deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "p1e0b0": {
+        "dps": {
+          "candidate": 422108.80858046684,
+          "reference": 422108.8085804669,
+          "delta": -5.820766091346741e-11,
+          "relative_pct": -1.3789729029635078e-14,
+          "interval": [
+            -968.712518824985,
+            968.7125188248685
+          ],
+          "seed_deltas": [
+            -1.7462298274040222e-10,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "p1e0b1": {
+        "dps": {
+          "candidate": 422108.80858046684,
+          "reference": 422108.8085804669,
+          "delta": -5.820766091346741e-11,
+          "relative_pct": -1.3789729029635078e-14,
+          "interval": [
+            -968.712518824985,
+            968.7125188248685
+          ],
+          "seed_deltas": [
+            -1.7462298274040222e-10,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "p1e1b0": {
+        "dps": {
+          "candidate": 422108.8085804669,
+          "reference": 422108.8085804669,
+          "delta": 0.0,
+          "relative_pct": 0.0,
+          "interval": [
+            -968.7125188249267,
+            968.7125188249267
+          ],
+          "seed_deltas": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "strategy": "p0e0b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "e5f2d02a99d66ae73a41cd79bebde7dade74dd70ba9c99602153db1e08c6a807",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.716,
+      "cpu_seconds": 1.69,
+      "dps": {
+        "mean": 318000.56933090196,
+        "min": 283852.6295541105,
+        "max": 351844.5608575069,
+        "std_dev": 10944.929282305542,
+        "percentiles": [
+          298793.589,
+          318057.555,
+          336477.056
+        ],
+        "se": 355.28743909396
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 63918114.43551119,
+        "min": 57054378.540376216,
+        "max": 70720756.73235889
+      },
+      "overflow": {
+        "energy": 725.9163987024708,
+        "combo_points": 106.64
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.607384210526316,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "fe82990b47cc24774848bfa93c2918a4e2b058fce3fb1f7043469ba0535a783d",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.727,
+      "cpu_seconds": 1.68,
+      "dps": {
+        "mean": 317601.3466810123,
+        "min": 277250.653186359,
+        "max": 362062.13563400373,
+        "std_dev": 11431.67871310762,
+        "percentiles": [
+          297958.956,
+          317640.608,
+          336800.18
+        ],
+        "se": 371.0879942450743
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 63837870.682883434,
+        "min": 55727381.29045816,
+        "max": 72774489.26243475
+      },
+      "overflow": {
+        "energy": 726.1096762427401,
+        "combo_points": 106.26210526315789
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.56920947368421,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "d3fbc433ce0044b6ccc07c63c0bb1e9a78180f10076400fcb4a9074a9d577fff",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.721,
+      "cpu_seconds": 1.68,
+      "dps": {
+        "mean": 318543.65324145625,
+        "min": 284095.5818490799,
+        "max": 353165.1960345731,
+        "std_dev": 10907.01226561521,
+        "percentiles": [
+          300737.964,
+          318516.513,
+          336464.568
+        ],
+        "se": 354.0566006471766
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 64027274.30153279,
+        "min": 57103211.951665066,
+        "max": 70986204.40294918
+      },
+      "overflow": {
+        "energy": 727.8183175113002,
+        "combo_points": 106.90526315789474
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.645423157894736,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "1d9924a4eec65a21b50dca2e960dc62a9dc234d8addaa083b4f7873b7d7f5e45",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.552,
+      "cpu_seconds": 1.52,
+      "dps": {
+        "mean": 303530.7881141123,
+        "min": 269711.4121354139,
+        "max": 346218.2567787211,
+        "std_dev": 11323.64398847137,
+        "percentiles": [
+          285605.406,
+          303217.544,
+          323562.285
+        ],
+        "se": 367.5810386806116
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 55849665.012996614,
+        "min": 49626899.832916155,
+        "max": 63704159.24728469
+      },
+      "overflow": {
+        "energy": 676.797164986849,
+        "combo_points": 97.53684210526316
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.349198947368421,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "efc65d8ecc673f5cebeab183d1feb80f6c87bc24ba4461cdf231f6844046971e",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.545,
+      "cpu_seconds": 1.51,
+      "dps": {
+        "mean": 304045.60153303435,
+        "min": 271285.29924933304,
+        "max": 337421.1036197606,
+        "std_dev": 10945.14429552557,
+        "percentiles": [
+          286500.542,
+          304052.952,
+          322415.349
+        ],
+        "se": 355.2944187184371
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 55944390.68207838,
+        "min": 49916495.06187728,
+        "max": 62085483.06603595
+      },
+      "overflow": {
+        "energy": 676.2008049597122,
+        "combo_points": 98.04631578947368
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.337333684210525,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "a9d41e42468c51586f4a5aa9bb1f13a201191e1043decb0d24ad4a56463bb6aa",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.556,
+      "cpu_seconds": 1.52,
+      "dps": {
+        "mean": 304431.1085481759,
+        "min": 270376.87097659876,
+        "max": 338027.56475069735,
+        "std_dev": 10958.866669447867,
+        "percentiles": [
+          287034.165,
+          304200.758,
+          323422.554
+        ],
+        "se": 355.7398658258042
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56015323.97286441,
+        "min": 49749344.259694174,
+        "max": 62197071.91412831
+      },
+      "overflow": {
+        "energy": 683.3681854948252,
+        "combo_points": 97.29473684210527
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.373033684210531,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "7609e05bfa822616614b1070e9c0b8388bc30f5a0387ea7f129576034c383760",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.566,
+      "cpu_seconds": 1.53,
+      "dps": {
+        "mean": 303839.12409827526,
+        "min": 270506.70507105475,
+        "max": 341116.0408125105,
+        "std_dev": 11209.553311406262,
+        "percentiles": [
+          286869.125,
+          303209.843,
+          324053.562
+        ],
+        "se": 363.8774985814998
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 55906398.83408266,
+        "min": 49773233.73307407,
+        "max": 62765351.50950193
+      },
+      "overflow": {
+        "energy": 699.9701434840015,
+        "combo_points": 97.05368421052631
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.335103157894734,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "77f780057a6215fcf991cbff2ce0d4a3d5c312f27a2b0ba451c0b876359e7f10",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.562,
+      "cpu_seconds": 1.54,
+      "dps": {
+        "mean": 304339.60766639246,
+        "min": 267443.33174287726,
+        "max": 342154.34852782136,
+        "std_dev": 10640.714211135592,
+        "percentiles": [
+          286949.816,
+          304047.647,
+          321878.205
+        ],
+        "se": 345.41219999629914
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 55998487.810616195,
+        "min": 49209573.040689416,
+        "max": 62956400.12911913
+      },
+      "overflow": {
+        "energy": 703.4104900899896,
+        "combo_points": 96.95894736842105
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.292732631578948,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "d2f1a94c9d76af2135b61b21a28acf9c4a1df7c1d3bd5940f4c5c9c48129609b",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.572,
+      "cpu_seconds": 1.55,
+      "dps": {
+        "mean": 304157.18006152724,
+        "min": 272870.86315097613,
+        "max": 337962.7506961551,
+        "std_dev": 10909.132272122835,
+        "percentiles": [
+          286682.611,
+          303936.221,
+          322899.021
+        ],
+        "se": 354.1254189705778
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 55964921.13132098,
+        "min": 50208238.81977961,
+        "max": 62185146.12809254
+      },
+      "overflow": {
+        "energy": 703.0099343041725,
+        "combo_points": 96.77684210526316
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.321752631578947,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "2af1183c5ff155c4945aaef431bb68fe31a43b5f5f8618be65e1c1672923536f",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.096,
+      "cpu_seconds": 1.08,
+      "dps": {
+        "mean": 422742.9128443207,
+        "min": 362143.09580383654,
+        "max": 479748.8955489185,
+        "std_dev": 18503.46874125264,
+        "percentiles": [
+          392976.512,
+          422340.105,
+          453228.538
+        ],
+        "se": 600.6480127800312
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42274291.28443214,
+        "min": 36214309.58038365,
+        "max": 47974889.554891855
+      },
+      "overflow": {
+        "energy": 615.9329136016215,
+        "combo_points": 48.09263157894737
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0664
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "a413f307ea241b9302debc8dcb52d4a29eefc20f523db6f63963df7e325fc015",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.101,
+      "cpu_seconds": 1.06,
+      "dps": {
+        "mean": 421745.5536499861,
+        "min": 366596.9871709777,
+        "max": 487188.9360705576,
+        "std_dev": 19195.765418457304,
+        "percentiles": [
+          392095.342,
+          421383.651,
+          453573.184
+        ],
+        "se": 623.1209139010045
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42174555.36499866,
+        "min": 36659698.71709777,
+        "max": 48718893.60705576
+      },
+      "overflow": {
+        "energy": 613.2461791756415,
+        "combo_points": 47.84947368421053
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.057851578947367
+    },
+    {
+      "strategy": "p0e0b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "30c8eee63816332d28787715bf3fcf2ad6ce06daf43fcc326951e0250281d6cb",
+      "apl_sha256": "3557448b335cc00dbd063a250e38c79be915f8fd20e6d2c7cbefc7168f375f84",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.098,
+      "cpu_seconds": 1.08,
+      "dps": {
+        "mean": 421837.95924709365,
+        "min": 359017.3972505304,
+        "max": 484592.5376596772,
+        "std_dev": 18229.574949957598,
+        "percentiles": [
+          393171.843,
+          421405.883,
+          452476.822
+        ],
+        "se": 591.7570440781795
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42183795.92470938,
+        "min": 35901739.72505304,
+        "max": 48459253.76596772
+      },
+      "overflow": {
+        "energy": 618.9361557604973,
+        "combo_points": 48.21473684210526
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0739821052631582
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "008a268aba534a40b6944913165c69cff6d153edf5af74d28b76a426067097fb",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.735,
+      "cpu_seconds": 1.7,
+      "dps": {
+        "mean": 321299.77577485476,
+        "min": 280076.7306881465,
+        "max": 356659.27447640843,
+        "std_dev": 11460.350926610014,
+        "percentiles": [
+          301932.876,
+          321711.377,
+          338831.897
+        ],
+        "se": 372.01873368117947
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 64581254.930745736,
+        "min": 56295422.86831745,
+        "max": 71688514.1697581
+      },
+      "overflow": {
+        "energy": 657.520881596992,
+        "combo_points": 108.93578947368421
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.8038347368421075,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "156e282aeb8a718aa170e23ade5212d65f72e29bb7f41cf0612c7e62da46df21",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.769,
+      "cpu_seconds": 1.73,
+      "dps": {
+        "mean": 321159.72055108054,
+        "min": 283456.2358820695,
+        "max": 354092.45230134844,
+        "std_dev": 11091.277026899452,
+        "percentiles": [
+          302680.211,
+          320801.461,
+          339714.617
+        ],
+        "se": 360.0380879152373
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 64553103.83076717,
+        "min": 56974703.41229597,
+        "max": 71172582.91257104
+      },
+      "overflow": {
+        "energy": 657.9116614091763,
+        "combo_points": 109.41894736842106
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.808763157894734,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "0c918aa1bef10418ecb53c3a852243f3215b619b11e4ba3dea0df77cfae891c6",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.758,
+      "cpu_seconds": 1.72,
+      "dps": {
+        "mean": 321396.8340727969,
+        "min": 289214.2614451939,
+        "max": 361487.0576280432,
+        "std_dev": 10905.489727591552,
+        "percentiles": [
+          303341.658,
+          321597.787,
+          338781.615
+        ],
+        "se": 354.0071769714822
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 64600763.64863219,
+        "min": 58132066.55048397,
+        "max": 72658898.5832367
+      },
+      "overflow": {
+        "energy": 661.8928254208341,
+        "combo_points": 108.80736842105263
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.782198947368414,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "ad04f520b9dfb59672ffa8069d734aa476b437f6519644ba2a617f51e1d67984",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.548,
+      "cpu_seconds": 1.52,
+      "dps": {
+        "mean": 306636.01088483725,
+        "min": 270577.10382753285,
+        "max": 339279.2264733591,
+        "std_dev": 11108.42713521386,
+        "percentiles": [
+          289070.515,
+          306849.325,
+          324467.68
+        ],
+        "se": 360.5948039895077
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56421026.00281012,
+        "min": 49786187.10426604,
+        "max": 62427377.671098076
+      },
+      "overflow": {
+        "energy": 609.0781794486161,
+        "combo_points": 100.37578947368421
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.511457894736846,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "20686269162f802ebf172013b85d052816b44b0dad00b19c929394b09c419a4b",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.64,
+      "cpu_seconds": 1.59,
+      "dps": {
+        "mean": 306545.3789284095,
+        "min": 278249.1315800423,
+        "max": 348593.35569573025,
+        "std_dev": 11198.9394584547,
+        "percentiles": [
+          288973.177,
+          306176.857,
+          325341.229
+        ],
+        "se": 363.5329583348878
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56404349.722827196,
+        "min": 51197840.21072778,
+        "max": 64141177.44801437
+      },
+      "overflow": {
+        "energy": 609.9222676074658,
+        "combo_points": 101.13157894736842
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.564214736842109,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "f269454a9fd1c728de78760e522072ce53d2e01f9ff8f6bbabaf986acbec8f95",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.667,
+      "cpu_seconds": 1.6,
+      "dps": {
+        "mean": 306226.79914593487,
+        "min": 274458.24724584905,
+        "max": 344494.6962515584,
+        "std_dev": 11230.373243733713,
+        "percentiles": [
+          287425.614,
+          305941.106,
+          324922.019
+        ],
+        "se": 364.553342184317
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56345731.04285204,
+        "min": 50500317.49323623,
+        "max": 63387024.11028674
+      },
+      "overflow": {
+        "energy": 609.6620743796569,
+        "combo_points": 100.0578947368421
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.5288747368421065,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "99ddbfaf55caa5818e404688af3b5039d4a73204bd6435da2e969d58b870ce62",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.663,
+      "cpu_seconds": 1.6,
+      "dps": {
+        "mean": 307350.02940890944,
+        "min": 271960.6376996651,
+        "max": 344118.7164265458,
+        "std_dev": 11408.747025307264,
+        "percentiles": [
+          289103.883,
+          306732.768,
+          326284.002
+        ],
+        "se": 370.343600158777
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56552405.411239326,
+        "min": 50040757.33673838,
+        "max": 63317843.82248443
+      },
+      "overflow": {
+        "energy": 637.6846530389463,
+        "combo_points": 99.16736842105263
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.549045263157891,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "08bc8e3ea0b27fb01efa7b7a15a00b7e3b8cf9454fe14c0244640aee15e833ec",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.727,
+      "cpu_seconds": 1.66,
+      "dps": {
+        "mean": 306922.8612442493,
+        "min": 270718.6803610552,
+        "max": 342077.63188381685,
+        "std_dev": 10904.565694817647,
+        "percentiles": [
+          290529.454,
+          306261.437,
+          325829.902
+        ],
+        "se": 353.9771815983359
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56473806.468941905,
+        "min": 49812237.18643415,
+        "max": 62942284.266622305
+      },
+      "overflow": {
+        "energy": 637.2859395025166,
+        "combo_points": 99.24526315789474
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.554213684210526,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "c8ef6d16ae42b0704f1d307257b20ae507610a2805758e1ec9c133da3bc2d516",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.728,
+      "cpu_seconds": 1.67,
+      "dps": {
+        "mean": 307001.3435185828,
+        "min": 275096.2888452567,
+        "max": 345990.9390792703,
+        "std_dev": 11030.262748919598,
+        "percentiles": [
+          289175.574,
+          306178.26,
+          326542.89
+        ],
+        "se": 358.057480639257
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56488247.20741935,
+        "min": 50617717.14752724,
+        "max": 63662332.790585734
+      },
+      "overflow": {
+        "energy": 635.7764395731763,
+        "combo_points": 99.24315789473684
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.577672631578954,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "a43b4974950456771c7e88e984f936982e3ce5dbab366d6a7c20c3e15ed98eb0",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.104,
+      "cpu_seconds": 1.08,
+      "dps": {
+        "mean": 422742.9128443207,
+        "min": 362143.09580383654,
+        "max": 479748.8955489185,
+        "std_dev": 18503.46874125264,
+        "percentiles": [
+          392976.512,
+          422340.105,
+          453228.538
+        ],
+        "se": 600.6480127800312
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42274291.28443214,
+        "min": 36214309.58038365,
+        "max": 47974889.554891855
+      },
+      "overflow": {
+        "energy": 615.9329136016215,
+        "combo_points": 48.09263157894737
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0664
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "18cfa16a5617444a1581f65baaab01027c7dedfe2f71e3304fdc7af3d4e4f776",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.096,
+      "cpu_seconds": 1.07,
+      "dps": {
+        "mean": 421745.5536499861,
+        "min": 366596.9871709777,
+        "max": 487188.9360705576,
+        "std_dev": 19195.765418457304,
+        "percentiles": [
+          392095.342,
+          421383.651,
+          453573.184
+        ],
+        "se": 623.1209139010045
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42174555.36499866,
+        "min": 36659698.71709777,
+        "max": 48718893.60705576
+      },
+      "overflow": {
+        "energy": 613.2461791756415,
+        "combo_points": 47.84947368421053
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.057851578947367
+    },
+    {
+      "strategy": "p0e0b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "d64ca626b5266d4458b0da94f9f591ce433234f057da6240adaed0bc134577fd",
+      "apl_sha256": "cf19e465a2537b998f45af97ad29c81a26f311ebc348d6952e034a58140b4578",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.113,
+      "cpu_seconds": 1.07,
+      "dps": {
+        "mean": 421837.95924709365,
+        "min": 359017.3972505304,
+        "max": 484592.5376596772,
+        "std_dev": 18229.574949957598,
+        "percentiles": [
+          393171.843,
+          421405.883,
+          452476.822
+        ],
+        "se": 591.7570440781795
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42183795.92470938,
+        "min": 35901739.72505304,
+        "max": 48459253.76596772
+      },
+      "overflow": {
+        "energy": 618.9361557604973,
+        "combo_points": 48.21473684210526
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0739821052631582
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "a99af3869b8fe8cc57131efa63550eeff4d070c6027ee4fa092151822e9b62be",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.845,
+      "cpu_seconds": 1.81,
+      "dps": {
+        "mean": 318000.56933090196,
+        "min": 283852.6295541105,
+        "max": 351844.5608575069,
+        "std_dev": 10944.929282305542,
+        "percentiles": [
+          298793.589,
+          318057.555,
+          336477.056
+        ],
+        "se": 355.28743909396
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 63918114.43551119,
+        "min": 57054378.540376216,
+        "max": 70720756.73235889
+      },
+      "overflow": {
+        "energy": 725.9163987024708,
+        "combo_points": 106.64
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.607384210526316,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "bb58e0f7348599531837f3b6d89ec162af6dc1fd6c056482d7a6e532816746d9",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.872,
+      "cpu_seconds": 1.83,
+      "dps": {
+        "mean": 317601.3466810123,
+        "min": 277250.653186359,
+        "max": 362062.13563400373,
+        "std_dev": 11431.67871310762,
+        "percentiles": [
+          297958.956,
+          317640.608,
+          336800.18
+        ],
+        "se": 371.0879942450743
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 63837870.682883434,
+        "min": 55727381.29045816,
+        "max": 72774489.26243475
+      },
+      "overflow": {
+        "energy": 726.1096762427401,
+        "combo_points": 106.26210526315789
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.56920947368421,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "40f61be56adfe1d0bf0bc0ba1a3e703c5b6179ac1ffd3619f5eea03604763ae6",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.843,
+      "cpu_seconds": 1.8,
+      "dps": {
+        "mean": 318543.65324145625,
+        "min": 284095.5818490799,
+        "max": 353165.1960345731,
+        "std_dev": 10907.01226561521,
+        "percentiles": [
+          300737.964,
+          318516.513,
+          336464.568
+        ],
+        "se": 354.0566006471766
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 64027274.30153279,
+        "min": 57103211.951665066,
+        "max": 70986204.40294918
+      },
+      "overflow": {
+        "energy": 727.8183175113002,
+        "combo_points": 106.90526315789474
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.645423157894736,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "f46f796ae33dbb6b4c0a22c1e7ad4989d07bd18892f6f5f83db56e42eb6cdccf",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.662,
+      "cpu_seconds": 1.62,
+      "dps": {
+        "mean": 303530.7881141123,
+        "min": 269711.4121354139,
+        "max": 346218.2567787211,
+        "std_dev": 11323.64398847137,
+        "percentiles": [
+          285605.406,
+          303217.544,
+          323562.285
+        ],
+        "se": 367.5810386806116
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 55849665.012996614,
+        "min": 49626899.832916155,
+        "max": 63704159.24728469
+      },
+      "overflow": {
+        "energy": 676.797164986849,
+        "combo_points": 97.53684210526316
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.349198947368421,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "a390004f0633500b54816bfcc49b829c1d6a01c5dea11bec8a8f54b144830208",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.668,
+      "cpu_seconds": 1.6400000000000001,
+      "dps": {
+        "mean": 304045.60153303435,
+        "min": 271285.29924933304,
+        "max": 337421.1036197606,
+        "std_dev": 10945.14429552557,
+        "percentiles": [
+          286500.542,
+          304052.952,
+          322415.349
+        ],
+        "se": 355.2944187184371
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 55944390.68207838,
+        "min": 49916495.06187728,
+        "max": 62085483.06603595
+      },
+      "overflow": {
+        "energy": 676.2008049597122,
+        "combo_points": 98.04631578947368
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.337333684210525,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "bf196fa2bcf57317041f047b4dc54312374cd60fd7c587361ab398229e701632",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.681,
+      "cpu_seconds": 1.6400000000000001,
+      "dps": {
+        "mean": 304431.1085481759,
+        "min": 270376.87097659876,
+        "max": 338027.56475069735,
+        "std_dev": 10958.866669447867,
+        "percentiles": [
+          287034.165,
+          304200.758,
+          323422.554
+        ],
+        "se": 355.7398658258042
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56015323.97286441,
+        "min": 49749344.259694174,
+        "max": 62197071.91412831
+      },
+      "overflow": {
+        "energy": 683.3681854948252,
+        "combo_points": 97.29473684210527
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.373033684210531,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "6fb16e5d0a31b1e99393d0c4a087ee75eaa2b5b6850206f4d89d17430d9599cc",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.643,
+      "cpu_seconds": 1.61,
+      "dps": {
+        "mean": 303839.12409827526,
+        "min": 270506.70507105475,
+        "max": 341116.0408125105,
+        "std_dev": 11209.553311406262,
+        "percentiles": [
+          286869.125,
+          303209.843,
+          324053.562
+        ],
+        "se": 363.8774985814998
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 55906398.83408266,
+        "min": 49773233.73307407,
+        "max": 62765351.50950193
+      },
+      "overflow": {
+        "energy": 699.9701434840015,
+        "combo_points": 97.05368421052631
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.335103157894734,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "6c1e8816e30af7cec1f845d78b0888e3f64202f8d7c9a0cd6160339b5703c275",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.665,
+      "cpu_seconds": 1.6300000000000001,
+      "dps": {
+        "mean": 304339.60766639246,
+        "min": 267443.33174287726,
+        "max": 342154.34852782136,
+        "std_dev": 10640.714211135592,
+        "percentiles": [
+          286949.816,
+          304047.647,
+          321878.205
+        ],
+        "se": 345.41219999629914
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 55998487.810616195,
+        "min": 49209573.040689416,
+        "max": 62956400.12911913
+      },
+      "overflow": {
+        "energy": 703.4104900899896,
+        "combo_points": 96.95894736842105
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.292732631578948,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "f23a6bca798bac6b9401682bc9af7d5ccfaa7007f8ae0942c4bc1143261acf9c",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.708,
+      "cpu_seconds": 1.67,
+      "dps": {
+        "mean": 304157.18006152724,
+        "min": 272870.86315097613,
+        "max": 337962.7506961551,
+        "std_dev": 10909.132272122835,
+        "percentiles": [
+          286682.611,
+          303936.221,
+          322899.021
+        ],
+        "se": 354.1254189705778
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 55964921.13132098,
+        "min": 50208238.81977961,
+        "max": 62185146.12809254
+      },
+      "overflow": {
+        "energy": 703.0099343041725,
+        "combo_points": 96.77684210526316
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.321752631578947,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "930b0663b453955f9d47d976f7f4104b5bc5e29ee95f2a3e11f64398d54af5c0",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.113,
+      "cpu_seconds": 1.09,
+      "dps": {
+        "mean": 422742.9128443209,
+        "min": 362143.0958038366,
+        "max": 479748.8955489185,
+        "std_dev": 18503.46874125264,
+        "percentiles": [
+          392976.512,
+          422340.105,
+          453228.538
+        ],
+        "se": 600.6480127800311
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42274291.28443214,
+        "min": 36214309.58038366,
+        "max": 47974889.554891855
+      },
+      "overflow": {
+        "energy": 615.9329136016215,
+        "combo_points": 48.09263157894737
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0664
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "c834a88fb0c7519898aa7e9e5e205385197b217eacf23dc65e581d09ab195eea",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.093,
+      "cpu_seconds": 1.07,
+      "dps": {
+        "mean": 421745.5536499861,
+        "min": 366596.98717097775,
+        "max": 487188.9360705576,
+        "std_dev": 19195.765418457308,
+        "percentiles": [
+          392095.342,
+          421383.651,
+          453573.184
+        ],
+        "se": 623.1209139010045
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42174555.36499865,
+        "min": 36659698.717097774,
+        "max": 48718893.60705576
+      },
+      "overflow": {
+        "energy": 613.2461791756415,
+        "combo_points": 47.84947368421053
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.057851578947367
+    },
+    {
+      "strategy": "p0e1b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "c33dd28b4ae12a3347b20c8a9da928093924e670018f6139183c3b3c42652c9b",
+      "apl_sha256": "9dc59b1b2123731b6ca818913b1d80494d4d56976c429864aa6831a63d224b8d",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.075,
+      "cpu_seconds": 1.05,
+      "dps": {
+        "mean": 421837.95924709365,
+        "min": 359017.3972505304,
+        "max": 484592.5376596772,
+        "std_dev": 18229.5749499576,
+        "percentiles": [
+          393171.843,
+          421405.883,
+          452476.822
+        ],
+        "se": 591.7570440781797
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42183795.924709365,
+        "min": 35901739.72505304,
+        "max": 48459253.76596772
+      },
+      "overflow": {
+        "energy": 618.9361557604973,
+        "combo_points": 48.21473684210526
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0739821052631582
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "4af73edd7e7e5819cc5b6ad1bbc7717873ec66a9e99d855884731c9e7f45067d",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.871,
+      "cpu_seconds": 1.83,
+      "dps": {
+        "mean": 321299.77577485476,
+        "min": 280076.7306881465,
+        "max": 356659.27447640843,
+        "std_dev": 11460.350926610014,
+        "percentiles": [
+          301932.876,
+          321711.377,
+          338831.897
+        ],
+        "se": 372.01873368117947
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 64581254.930745736,
+        "min": 56295422.86831745,
+        "max": 71688514.1697581
+      },
+      "overflow": {
+        "energy": 657.520881596992,
+        "combo_points": 108.93578947368421
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.8038347368421075,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "1266e1e503393a8e22f7ad61148db7b50713eb8b0887766f9192b3b38d106050",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.86,
+      "cpu_seconds": 1.82,
+      "dps": {
+        "mean": 321159.72055108054,
+        "min": 283456.2358820695,
+        "max": 354092.45230134844,
+        "std_dev": 11091.277026899452,
+        "percentiles": [
+          302680.211,
+          320801.461,
+          339714.617
+        ],
+        "se": 360.0380879152373
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 64553103.83076717,
+        "min": 56974703.41229597,
+        "max": 71172582.91257104
+      },
+      "overflow": {
+        "energy": 657.9116614091763,
+        "combo_points": 109.41894736842106
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.808763157894734,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "5fe138ba315915d963e7357fc846ee4fb14a280327a9a68afd1c3d245566acf5",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.882,
+      "cpu_seconds": 1.84,
+      "dps": {
+        "mean": 321396.8340727969,
+        "min": 289214.2614451939,
+        "max": 361487.0576280432,
+        "std_dev": 10905.489727591552,
+        "percentiles": [
+          303341.658,
+          321597.787,
+          338781.615
+        ],
+        "se": 354.0071769714822
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 64600763.64863219,
+        "min": 58132066.55048397,
+        "max": 72658898.5832367
+      },
+      "overflow": {
+        "energy": 661.8928254208341,
+        "combo_points": 108.80736842105263
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.782198947368414,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "fe95b814bf2de6090ad5fa456315e87797654e9ca79eb9d6f2b852bafcfefd76",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.669,
+      "cpu_seconds": 1.6300000000000001,
+      "dps": {
+        "mean": 306636.01088483725,
+        "min": 270577.10382753285,
+        "max": 339279.2264733591,
+        "std_dev": 11108.42713521386,
+        "percentiles": [
+          289070.515,
+          306849.325,
+          324467.68
+        ],
+        "se": 360.5948039895077
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56421026.00281012,
+        "min": 49786187.10426604,
+        "max": 62427377.671098076
+      },
+      "overflow": {
+        "energy": 609.0781794486161,
+        "combo_points": 100.37578947368421
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.511457894736846,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "1c06a339b822555990c5b35f1ceecaa11a3eaa27892b54f8edd458eb3fc7d03c",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.661,
+      "cpu_seconds": 1.6300000000000001,
+      "dps": {
+        "mean": 306545.3789284095,
+        "min": 278249.1315800423,
+        "max": 348593.35569573025,
+        "std_dev": 11198.9394584547,
+        "percentiles": [
+          288973.177,
+          306176.857,
+          325341.229
+        ],
+        "se": 363.5329583348878
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56404349.722827196,
+        "min": 51197840.21072778,
+        "max": 64141177.44801437
+      },
+      "overflow": {
+        "energy": 609.9222676074658,
+        "combo_points": 101.13157894736842
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.564214736842109,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "0fd66972dddbdf09c987b6a12f0785610f5e55ded3784b6128beab686c80ec91",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.662,
+      "cpu_seconds": 1.62,
+      "dps": {
+        "mean": 306226.79914593487,
+        "min": 274458.24724584905,
+        "max": 344494.6962515584,
+        "std_dev": 11230.373243733713,
+        "percentiles": [
+          287425.614,
+          305941.106,
+          324922.019
+        ],
+        "se": 364.553342184317
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56345731.04285204,
+        "min": 50500317.49323623,
+        "max": 63387024.11028674
+      },
+      "overflow": {
+        "energy": 609.6620743796569,
+        "combo_points": 100.0578947368421
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.5288747368421065,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "552ca553ce6c2481e4d3942a91c7c5980fef172604a4c8404505f759d4fefc04",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.687,
+      "cpu_seconds": 1.66,
+      "dps": {
+        "mean": 307350.02940890944,
+        "min": 271960.6376996651,
+        "max": 344118.7164265458,
+        "std_dev": 11408.747025307264,
+        "percentiles": [
+          289103.883,
+          306732.768,
+          326284.002
+        ],
+        "se": 370.343600158777
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56552405.411239326,
+        "min": 50040757.33673838,
+        "max": 63317843.82248443
+      },
+      "overflow": {
+        "energy": 637.6846530389463,
+        "combo_points": 99.16736842105263
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.549045263157891,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "f3c788d42e624dbb961867d81d2aeb15bd429ce7a37593faac7834685ad6ad88",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.643,
+      "cpu_seconds": 1.61,
+      "dps": {
+        "mean": 306922.8612442493,
+        "min": 270718.6803610552,
+        "max": 342077.63188381685,
+        "std_dev": 10904.565694817647,
+        "percentiles": [
+          290529.454,
+          306261.437,
+          325829.902
+        ],
+        "se": 353.9771815983359
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56473806.468941905,
+        "min": 49812237.18643415,
+        "max": 62942284.266622305
+      },
+      "overflow": {
+        "energy": 637.2859395025166,
+        "combo_points": 99.24526315789474
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.554213684210526,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "045372850a9884bc0e8118242cc4d9df4376141e265b557e03f9da48371afcf5",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.661,
+      "cpu_seconds": 1.62,
+      "dps": {
+        "mean": 307001.3435185828,
+        "min": 275096.2888452567,
+        "max": 345990.9390792703,
+        "std_dev": 11030.262748919598,
+        "percentiles": [
+          289175.574,
+          306178.26,
+          326542.89
+        ],
+        "se": 358.057480639257
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 56488247.20741935,
+        "min": 50617717.14752724,
+        "max": 63662332.790585734
+      },
+      "overflow": {
+        "energy": 635.7764395731763,
+        "combo_points": 99.24315789473684
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.577672631578954,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "849ae85ff4380ec1a06cd97b3ef3ceaf00812ede779d4d7812ecc1aaf046c252",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.1,
+      "cpu_seconds": 1.08,
+      "dps": {
+        "mean": 422742.9128443209,
+        "min": 362143.0958038366,
+        "max": 479748.8955489185,
+        "std_dev": 18503.46874125264,
+        "percentiles": [
+          392976.512,
+          422340.105,
+          453228.538
+        ],
+        "se": 600.6480127800311
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42274291.28443214,
+        "min": 36214309.58038366,
+        "max": 47974889.554891855
+      },
+      "overflow": {
+        "energy": 615.9329136016215,
+        "combo_points": 48.09263157894737
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0664
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "21342dd626c5af697742d63bc8a09d091385b7c873cbe942b4d863f9cc526c85",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.114,
+      "cpu_seconds": 1.09,
+      "dps": {
+        "mean": 421745.5536499861,
+        "min": 366596.98717097775,
+        "max": 487188.9360705576,
+        "std_dev": 19195.765418457308,
+        "percentiles": [
+          392095.342,
+          421383.651,
+          453573.184
+        ],
+        "se": 623.1209139010045
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42174555.36499865,
+        "min": 36659698.717097774,
+        "max": 48718893.60705576
+      },
+      "overflow": {
+        "energy": 613.2461791756415,
+        "combo_points": 47.84947368421053
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.057851578947367
+    },
+    {
+      "strategy": "p0e1b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "a091b2c3c0433dabc83365166f794a5a30341e4226e51c2cde7683069a1cd3b3",
+      "apl_sha256": "4d108081fec2c765abf383bbe2170fa631f6fbb1dce1c4e2f7a08f6003087cd8",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.1,
+      "cpu_seconds": 1.07,
+      "dps": {
+        "mean": 421837.95924709365,
+        "min": 359017.3972505304,
+        "max": 484592.5376596772,
+        "std_dev": 18229.5749499576,
+        "percentiles": [
+          393171.843,
+          421405.883,
+          452476.822
+        ],
+        "se": 591.7570440781797
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42183795.924709365,
+        "min": 35901739.72505304,
+        "max": 48459253.76596772
+      },
+      "overflow": {
+        "energy": 618.9361557604973,
+        "combo_points": 48.21473684210526
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0739821052631582
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "ac362bddf6e0ae2e27c679ab1bebe6a8088210536f56ff0f96b288afe28fd61b",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.938,
+      "cpu_seconds": 1.91,
+      "dps": {
+        "mean": 331895.19044734,
+        "min": 289298.14549323416,
+        "max": 374357.2084997108,
+        "std_dev": 11729.37811500764,
+        "percentiles": [
+          310757.809,
+          332418.273,
+          350745.608
+        ],
+        "se": 380.75172576793193
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 66710933.2799154,
+        "min": 58148927.244140066,
+        "max": 75245798.90844187
+      },
+      "overflow": {
+        "energy": 669.9922388305217,
+        "combo_points": 105.61578947368422
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.5849757894736785,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "dbfc46c8f7ff81b03ee5e90cbfd69853719e80a18d59db2148a97ede941e1245",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.934,
+      "cpu_seconds": 1.9000000000000001,
+      "dps": {
+        "mean": 332085.6117458469,
+        "min": 287894.9705814501,
+        "max": 368854.1105150084,
+        "std_dev": 11760.77569670341,
+        "percentiles": [
+          312247.205,
+          332754.522,
+          350366.763
+        ],
+        "se": 381.7709343993174
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 66749207.960915275,
+        "min": 57866889.08687147,
+        "max": 74139676.21351668
+      },
+      "overflow": {
+        "energy": 672.5211543490592,
+        "combo_points": 105.25157894736842
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.634789473684213,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "d7b3fc9260d922151f8e48a6643ced3bfda52993f977d4b374361b6d354a050a",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.924,
+      "cpu_seconds": 1.8900000000000001,
+      "dps": {
+        "mean": 331764.00121033366,
+        "min": 284850.782333663,
+        "max": 374196.60358130175,
+        "std_dev": 11695.727478620272,
+        "percentiles": [
+          312976.129,
+          332127.664,
+          350744.025
+        ],
+        "se": 379.65937988632993
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 66684564.243276894,
+        "min": 57255007.24906626,
+        "max": 75213517.31984165
+      },
+      "overflow": {
+        "energy": 675.6280690759128,
+        "combo_points": 105.12947368421052
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.649499999999997,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "47bd841a031d9c794f15874583b99a42e4c7a62e69008f08e4e4a0b19ba634bc",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.742,
+      "cpu_seconds": 1.71,
+      "dps": {
+        "mean": 316673.8908208061,
+        "min": 282580.8788944926,
+        "max": 352787.24454975594,
+        "std_dev": 11086.858877087048,
+        "percentiles": [
+          299019.86,
+          316514.254,
+          335205.827
+        ],
+        "se": 359.89466870329966
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58267995.91102825,
+        "min": 51994881.716586635,
+        "max": 64912852.99715509
+      },
+      "overflow": {
+        "energy": 639.819528044856,
+        "combo_points": 97.42736842105263
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.331350526315791,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "1e0ca8c8cc76ab8aae172d4b642aaaf41ecf20e360d3a5f3795d0bebd96d3ec3",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.752,
+      "cpu_seconds": 1.72,
+      "dps": {
+        "mean": 316478.8798302855,
+        "min": 285590.62256192573,
+        "max": 347809.73813005054,
+        "std_dev": 11118.136619894647,
+        "percentiles": [
+          299057.933,
+          316721.425,
+          335077.103
+        ],
+        "se": 360.9099871997578
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58232113.88877261,
+        "min": 52548674.551394336,
+        "max": 63996991.81592929
+      },
+      "overflow": {
+        "energy": 637.5985074501884,
+        "combo_points": 97.73789473684211
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.3250989473684225,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "6a38a214518038b4721f9095c15ff7036698d06579acff178db7203ba83fc7fe",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.774,
+      "cpu_seconds": 1.74,
+      "dps": {
+        "mean": 316558.4305658069,
+        "min": 281121.8748610228,
+        "max": 355150.40368141426,
+        "std_dev": 11514.636070418388,
+        "percentiles": [
+          298270.425,
+          316086.822,
+          335944.951
+        ],
+        "se": 373.78090401842445
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58246751.2241085,
+        "min": 51726424.97442819,
+        "max": 65347674.27738022
+      },
+      "overflow": {
+        "energy": 639.2228593837096,
+        "combo_points": 97.55052631578947
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.3597021052631595,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "081b868ad7c60601655b64db87aa456312305d3af34b28fc22d4f667c7db450d",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.721,
+      "cpu_seconds": 1.69,
+      "dps": {
+        "mean": 316481.5332986308,
+        "min": 279071.1033330707,
+        "max": 359212.30478772626,
+        "std_dev": 11984.004618561783,
+        "percentiles": [
+          296667.598,
+          316432.709,
+          336547.554
+        ],
+        "se": 389.0172518430482
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58232602.12694804,
+        "min": 51349083.01328501,
+        "max": 66095064.08094163
+      },
+      "overflow": {
+        "energy": 640.1275948926555,
+        "combo_points": 95.96105263157895
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.381108421052632,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "86edb4340881b43289a9e513eb8c4909248775464f9bd410884244b03945214e",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.747,
+      "cpu_seconds": 1.71,
+      "dps": {
+        "mean": 317097.44448707945,
+        "min": 284758.2242686598,
+        "max": 359131.0252764145,
+        "std_dev": 12372.968620827265,
+        "percentiles": [
+          297534.653,
+          316628.22,
+          338376.489
+        ],
+        "se": 401.64355766012227
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58345929.78562263,
+        "min": 52395513.26543339,
+        "max": 66080108.65086027
+      },
+      "overflow": {
+        "energy": 646.8203779660171,
+        "combo_points": 95.76736842105264
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.3616368421052645,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "5e850e8d33fcb626c29100466ea1f33a3685bd1f52ba738e5d1633f974edfd99",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.737,
+      "cpu_seconds": 1.7,
+      "dps": {
+        "mean": 316783.71069426165,
+        "min": 277977.51237638784,
+        "max": 353255.99368626304,
+        "std_dev": 11934.03069047597,
+        "percentiles": [
+          297152.17,
+          316499.358,
+          336801.357
+        ],
+        "se": 387.3950294902935
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58288202.767744154,
+        "min": 51147862.277255364,
+        "max": 64999102.8382724
+      },
+      "overflow": {
+        "energy": 644.8537693614365,
+        "combo_points": 95.76105263157895
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.340658947368423,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "3e63f880b3abab87de9ea71f57ac52035d247a1783d5f601ed21c056449dd312",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.095,
+      "cpu_seconds": 1.07,
+      "dps": {
+        "mean": 422742.9128443207,
+        "min": 362143.09580383654,
+        "max": 479748.8955489185,
+        "std_dev": 18503.46874125264,
+        "percentiles": [
+          392976.512,
+          422340.105,
+          453228.538
+        ],
+        "se": 600.6480127800312
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42274291.28443214,
+        "min": 36214309.58038365,
+        "max": 47974889.554891855
+      },
+      "overflow": {
+        "energy": 615.9329136016215,
+        "combo_points": 48.09263157894737
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0664
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "31e4fc78f400591fd7d25ece54987e266c32beaed1e24cf0267b468a19fced41",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.113,
+      "cpu_seconds": 1.09,
+      "dps": {
+        "mean": 421745.5536499861,
+        "min": 366596.9871709777,
+        "max": 487188.9360705576,
+        "std_dev": 19195.765418457304,
+        "percentiles": [
+          392095.342,
+          421383.651,
+          453573.184
+        ],
+        "se": 623.1209139010045
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42174555.36499866,
+        "min": 36659698.71709777,
+        "max": 48718893.60705576
+      },
+      "overflow": {
+        "energy": 613.2461791756415,
+        "combo_points": 47.84947368421053
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.057851578947367
+    },
+    {
+      "strategy": "p1e0b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "a75c4fa76c6717bb547cdbbc254819687b7f04304f175d226ef1ba3f35712684",
+      "apl_sha256": "b05972868d500cf4ad3cdb75853104f9add8c36afe2c7844a20c15eff2a7bfb1",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.107,
+      "cpu_seconds": 1.08,
+      "dps": {
+        "mean": 421837.95924709365,
+        "min": 359017.3972505304,
+        "max": 484592.5376596772,
+        "std_dev": 18229.574949957598,
+        "percentiles": [
+          393171.843,
+          421405.883,
+          452476.822
+        ],
+        "se": 591.7570440781795
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42183795.92470938,
+        "min": 35901739.72505304,
+        "max": 48459253.76596772
+      },
+      "overflow": {
+        "energy": 618.9361557604973,
+        "combo_points": 48.21473684210526
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0739821052631582
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "5a4ee96d19fbc3e057ff8cc7a9447eace62424d65edaa6f0de7bd2d656997f81",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.928,
+      "cpu_seconds": 1.8900000000000001,
+      "dps": {
+        "mean": 335460.7895885862,
+        "min": 289187.0375780469,
+        "max": 371765.69382566534,
+        "std_dev": 11828.384594545467,
+        "percentiles": [
+          315938.904,
+          335590.767,
+          354595.713
+        ],
+        "se": 383.965612094778
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 67427618.70730586,
+        "min": 58126594.55318742,
+        "max": 74724904.45895873
+      },
+      "overflow": {
+        "energy": 606.1097140569552,
+        "combo_points": 107.70842105263158
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.797534736842111,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "f8d7acebe96bd5d1967f945e31a9a080f63e78cc4dc7030b6a2876338cb331e7",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.932,
+      "cpu_seconds": 1.8900000000000001,
+      "dps": {
+        "mean": 334760.74177385663,
+        "min": 276069.61070816475,
+        "max": 368316.0221373769,
+        "std_dev": 11788.537875037537,
+        "percentiles": [
+          314455.036,
+          335467.147,
+          354217.901
+        ],
+        "se": 382.6721328437835
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 67286909.09654503,
+        "min": 55489991.752341114,
+        "max": 74031520.44961275
+      },
+      "overflow": {
+        "energy": 599.0674601087235,
+        "combo_points": 108.5378947368421
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.78140631578947,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "abd84cadeaf2c6ceed15709a203cd47ceba1c5aa675de58b3c3d9478e1173a78",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.915,
+      "cpu_seconds": 1.8800000000000001,
+      "dps": {
+        "mean": 334589.45929774136,
+        "min": 293200.0864147432,
+        "max": 366577.63042125106,
+        "std_dev": 12323.67720902238,
+        "percentiles": [
+          312662.845,
+          334556.828,
+          354057.007
+        ],
+        "se": 400.0434907233905
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 67252481.31884602,
+        "min": 58933217.36936338,
+        "max": 73682103.71467146
+      },
+      "overflow": {
+        "energy": 600.1327149717737,
+        "combo_points": 107.73473684210526
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.840489473684207,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "93d0f93e3f80f0279a5c257ff12807947c221a6a70650ee203d3cf621bb4585b",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.731,
+      "cpu_seconds": 1.69,
+      "dps": {
+        "mean": 319160.20298628823,
+        "min": 287160.28803157626,
+        "max": 360387.3582043564,
+        "std_dev": 12233.455613313628,
+        "percentiles": [
+          298995.297,
+          319266.028,
+          338979.131
+        ],
+        "se": 397.11477379306234
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58725477.34947705,
+        "min": 52837492.997810036,
+        "max": 66311273.90960158
+      },
+      "overflow": {
+        "energy": 570.1107598677378,
+        "combo_points": 99.87789473684211
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.52694105263158,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "a27265a2526be0d7921a48b7e429a9d1c94354415b8b6d6d11d5816879facb6d",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.735,
+      "cpu_seconds": 1.7,
+      "dps": {
+        "mean": 319149.3410610462,
+        "min": 285814.2297096684,
+        "max": 362971.83657872595,
+        "std_dev": 11534.312802438106,
+        "percentiles": [
+          301234.693,
+          318965.144,
+          339028.569
+        ],
+        "se": 374.4196377688861
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58723478.75523246,
+        "min": 52589818.26657898,
+        "max": 66786817.93048558
+      },
+      "overflow": {
+        "energy": 570.9567709609979,
+        "combo_points": 100.28210526315789
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.573495789473685,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "a63fc16da67bd38748ebb06cedb59c2d74b32162d96dae8cba61ba36f2eb0f73",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.732,
+      "cpu_seconds": 1.7,
+      "dps": {
+        "mean": 319517.3116307924,
+        "min": 281363.7403880679,
+        "max": 356244.38869696524,
+        "std_dev": 11298.830316385587,
+        "percentiles": [
+          301304.683,
+          319430.065,
+          338019.928
+        ],
+        "se": 366.77555279920597
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58791185.34006583,
+        "min": 51770928.23140449,
+        "max": 65548967.5202416
+      },
+      "overflow": {
+        "energy": 571.5292534174937,
+        "combo_points": 100.28842105263158
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.517428421052631,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "ba1c856b5596f7a2d294abfe3e9906f11c2d7d8f2d7e75fdc3287783dcabc10c",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.736,
+      "cpu_seconds": 1.7,
+      "dps": {
+        "mean": 320673.5050479242,
+        "min": 287598.2742859404,
+        "max": 363613.89000616665,
+        "std_dev": 11409.059541934123,
+        "percentiles": [
+          301603.566,
+          320097.65,
+          339336.16
+        ],
+        "se": 370.35374487777597
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 59003924.92881796,
+        "min": 52918082.468613036,
+        "max": 66904955.76113466
+      },
+      "overflow": {
+        "energy": 581.8754138363176,
+        "combo_points": 98.01578947368421
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.524131578947371,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "d051f3a52670ad42ef106314ebc5c28e6093a75508c35572afd4914385abf34b",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.731,
+      "cpu_seconds": 1.7,
+      "dps": {
+        "mean": 320397.9899274728,
+        "min": 283536.1249173179,
+        "max": 361877.73471210746,
+        "std_dev": 12036.378401493745,
+        "percentiles": [
+          300043.368,
+          320419.398,
+          340387.22
+        ],
+        "se": 390.7173767806889
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58953230.14665492,
+        "min": 52170646.98478649,
+        "max": 66585503.187027775
+      },
+      "overflow": {
+        "energy": 579.0263852326221,
+        "combo_points": 98.18631578947368
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.5634347368421055,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "729bba182ee099778d1b9a097597d0bc99d3ca138e7205ce2ca6da776c1ecc05",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.736,
+      "cpu_seconds": 1.7,
+      "dps": {
+        "mean": 320581.8509401542,
+        "min": 283357.4386295065,
+        "max": 357820.2539471812,
+        "std_dev": 11933.328430191757,
+        "percentiles": [
+          302546.551,
+          320410.049,
+          340943.624
+        ],
+        "se": 387.3722331568025
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58987060.57298818,
+        "min": 52137768.7078292,
+        "max": 65838926.726281345
+      },
+      "overflow": {
+        "energy": 584.3472945583519,
+        "combo_points": 98.22631578947369
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.537788421052637,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "7cdfc5de97c6f7f0338f2e7ce13a0d04c6d19bc5b234e2440c52e9f31357992b",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.096,
+      "cpu_seconds": 1.07,
+      "dps": {
+        "mean": 422742.9128443207,
+        "min": 362143.09580383654,
+        "max": 479748.8955489185,
+        "std_dev": 18503.46874125264,
+        "percentiles": [
+          392976.512,
+          422340.105,
+          453228.538
+        ],
+        "se": 600.6480127800312
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42274291.28443214,
+        "min": 36214309.58038365,
+        "max": 47974889.554891855
+      },
+      "overflow": {
+        "energy": 615.9329136016215,
+        "combo_points": 48.09263157894737
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0664
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "ffda70e850d927696b27cad3140d996d10b5139048d7be9084add627772211ee",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.103,
+      "cpu_seconds": 1.07,
+      "dps": {
+        "mean": 421745.5536499861,
+        "min": 366596.9871709777,
+        "max": 487188.9360705576,
+        "std_dev": 19195.765418457304,
+        "percentiles": [
+          392095.342,
+          421383.651,
+          453573.184
+        ],
+        "se": 623.1209139010045
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42174555.36499866,
+        "min": 36659698.71709777,
+        "max": 48718893.60705576
+      },
+      "overflow": {
+        "energy": 613.2461791756415,
+        "combo_points": 47.84947368421053
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.057851578947367
+    },
+    {
+      "strategy": "p1e0b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "2b839f962000350c1595ac2381ae3def6d9c3c73b28095879c2eb399de892941",
+      "apl_sha256": "952793fbdf504b22995dc1a68c6062ba0a468eea7ec2ff890a1b9123d7d2cc38",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.092,
+      "cpu_seconds": 1.06,
+      "dps": {
+        "mean": 421837.95924709365,
+        "min": 359017.3972505304,
+        "max": 484592.5376596772,
+        "std_dev": 18229.574949957598,
+        "percentiles": [
+          393171.843,
+          421405.883,
+          452476.822
+        ],
+        "se": 591.7570440781795
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42183795.92470938,
+        "min": 35901739.72505304,
+        "max": 48459253.76596772
+      },
+      "overflow": {
+        "energy": 618.9361557604973,
+        "combo_points": 48.21473684210526
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0739821052631582
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "5c726c2530bf57a1a2174919f9ac4282e7780dada9bce5d763a96b77658375c8",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.986,
+      "cpu_seconds": 1.95,
+      "dps": {
+        "mean": 333495.77383397176,
+        "min": 291426.9152742813,
+        "max": 368485.7170223731,
+        "std_dev": 11137.839241990254,
+        "percentiles": [
+          314470.256,
+          334352.852,
+          351675.038
+        ],
+        "se": 361.54956137764697
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 67032650.54062828,
+        "min": 58576809.97013053,
+        "max": 74065629.12149699
+      },
+      "overflow": {
+        "energy": 726.0272865385767,
+        "combo_points": 107.32631578947368
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.5938294736842105,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "610b4869b49e0077bbc7d53a58ccce5555df4e7b1eb553c183493a1add14ac99",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.966,
+      "cpu_seconds": 1.93,
+      "dps": {
+        "mean": 333953.8336691889,
+        "min": 293286.39642797876,
+        "max": 368958.0948370661,
+        "std_dev": 11260.754915917265,
+        "percentiles": [
+          314736.944,
+          334021.143,
+          352085.015
+        ],
+        "se": 365.5395729974238
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 67124720.56750686,
+        "min": 58950565.682023734,
+        "max": 74160577.06225029
+      },
+      "overflow": {
+        "energy": 722.4834451523096,
+        "combo_points": 107.72736842105263
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.602782105263157,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "1d94a9831f79de75a5fdc4299ec1526842e91ec39fb81d5bbe0f09299332b7e5",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.957,
+      "cpu_seconds": 1.92,
+      "dps": {
+        "mean": 333233.10137123644,
+        "min": 287458.2552970566,
+        "max": 376146.1948787495,
+        "std_dev": 11554.23148029326,
+        "percentiles": [
+          313866.493,
+          333339.428,
+          350965.313
+        ],
+        "se": 375.06622541351646
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 66979853.37561861,
+        "min": 57779109.314708374,
+        "max": 75605385.17062865
+      },
+      "overflow": {
+        "energy": 726.6949137420047,
+        "combo_points": 106.74842105263158
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.593853684210527,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "c683f8091e9c8ce349572b93203146cc506ae8a5acbcb88fc16c4036af2e6e5d",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.774,
+      "cpu_seconds": 1.74,
+      "dps": {
+        "mean": 318472.36789221154,
+        "min": 288365.625030475,
+        "max": 358770.1262158347,
+        "std_dev": 10487.14659803749,
+        "percentiles": [
+          301288.943,
+          318517.684,
+          336480.834
+        ],
+        "se": 340.4271843257453
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58598915.69216702,
+        "min": 53059275.005607404,
+        "max": 66013703.223713584
+      },
+      "overflow": {
+        "energy": 677.983337353075,
+        "combo_points": 97.21263157894737
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.357671578947371,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "8b29dc37ed1cddd4242f17447525ad5e416dadf779b4d1c55086d85a055ec825",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.798,
+      "cpu_seconds": 1.77,
+      "dps": {
+        "mean": 318636.3014262648,
+        "min": 280376.3834359037,
+        "max": 351508.17726488446,
+        "std_dev": 10989.29641677103,
+        "percentiles": [
+          301673.848,
+          318213.773,
+          337933.849
+        ],
+        "se": 356.72765722398185
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58629079.46243282,
+        "min": 51589254.55220628,
+        "max": 64677504.616738744
+      },
+      "overflow": {
+        "energy": 681.2949717266605,
+        "combo_points": 97.68105263157895
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.382690526315787,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "53bafccbdce0252ce79b13d3f88a96ac15192a685c4d80e0b980db5e0500774b",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.776,
+      "cpu_seconds": 1.74,
+      "dps": {
+        "mean": 318732.0463629368,
+        "min": 283704.7258913786,
+        "max": 365656.1573891159,
+        "std_dev": 10936.497956086103,
+        "percentiles": [
+          301348.043,
+          318593.765,
+          337905.477
+        ],
+        "se": 355.01374666311796
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58646696.530780375,
+        "min": 52201669.56401366,
+        "max": 67280732.95959732
+      },
+      "overflow": {
+        "energy": 679.20561441087,
+        "combo_points": 97.82
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.347381052631578,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "b625b385c0fd911a2aa722b3b98e8b1ae64cc2ada6d5614001e6e3f001d76551",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.769,
+      "cpu_seconds": 1.74,
+      "dps": {
+        "mean": 319903.63600634807,
+        "min": 289895.71234674583,
+        "max": 369219.09930896905,
+        "std_dev": 10980.881100403001,
+        "percentiles": [
+          302783.145,
+          319722.563,
+          339302.294
+        ],
+        "se": 356.45448449490823
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58862269.025168076,
+        "min": 53340811.07180123,
+        "max": 67936314.2728503
+      },
+      "overflow": {
+        "energy": 703.4117479072245,
+        "combo_points": 97.58315789473684
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.284956842105266,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "93d66214101658ade01423f671b80d459e6690efba2076906f04435e3b347108",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.782,
+      "cpu_seconds": 1.75,
+      "dps": {
+        "mean": 319421.5638498441,
+        "min": 285455.70375513454,
+        "max": 360559.7474995278,
+        "std_dev": 10608.301111625387,
+        "percentiles": [
+          303163.235,
+          319029.849,
+          337551.916
+        ],
+        "se": 344.3600262616824
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58773567.74837134,
+        "min": 52523849.49094475,
+        "max": 66342993.53991312
+      },
+      "overflow": {
+        "energy": 697.9766168933179,
+        "combo_points": 97.28631578947369
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.3164484210526295,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "efe790491d9f00508021f6cb89bd03ebe893f6ebe09814cd9cdec993dd072b34",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.767,
+      "cpu_seconds": 1.74,
+      "dps": {
+        "mean": 319032.1788546787,
+        "min": 289469.1358123714,
+        "max": 363832.29147425725,
+        "std_dev": 11141.693380461267,
+        "percentiles": [
+          301190.296,
+          318845.303,
+          336838.025
+        ],
+        "se": 361.67467200668443
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 58701920.90926085,
+        "min": 53262320.98947633,
+        "max": 66945141.63126334
+      },
+      "overflow": {
+        "energy": 704.5384634073793,
+        "combo_points": 97.13473684210527
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.425126315789472,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "86c93c81fc3b8343240420b3c4558da10987a0b375ed9d2ce647c678a12424e9",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.108,
+      "cpu_seconds": 1.09,
+      "dps": {
+        "mean": 422742.9128443209,
+        "min": 362143.0958038366,
+        "max": 479748.8955489185,
+        "std_dev": 18503.46874125264,
+        "percentiles": [
+          392976.512,
+          422340.105,
+          453228.538
+        ],
+        "se": 600.6480127800311
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42274291.28443214,
+        "min": 36214309.58038366,
+        "max": 47974889.554891855
+      },
+      "overflow": {
+        "energy": 615.9329136016215,
+        "combo_points": 48.09263157894737
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0664
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "f681196e148dd95ecf4130ce378b4b41527e48e65d7b020f794232a091682e5c",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.11,
+      "cpu_seconds": 1.09,
+      "dps": {
+        "mean": 421745.5536499861,
+        "min": 366596.98717097775,
+        "max": 487188.9360705576,
+        "std_dev": 19195.765418457308,
+        "percentiles": [
+          392095.342,
+          421383.651,
+          453573.184
+        ],
+        "se": 623.1209139010045
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42174555.36499865,
+        "min": 36659698.717097774,
+        "max": 48718893.60705576
+      },
+      "overflow": {
+        "energy": 613.2461791756415,
+        "combo_points": 47.84947368421053
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.057851578947367
+    },
+    {
+      "strategy": "p1e1b0",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "5b7fc26fddec2fb5fb5c2ed7ae85c76130cf58025d56c14f025d8c5f60ed8181",
+      "apl_sha256": "6ab71f399e950c312ae37592b3eda8186764e5a895ad00394bea31a6987f5ce3",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.099,
+      "cpu_seconds": 1.08,
+      "dps": {
+        "mean": 421837.95924709365,
+        "min": 359017.3972505304,
+        "max": 484592.5376596772,
+        "std_dev": 18229.5749499576,
+        "percentiles": [
+          393171.843,
+          421405.883,
+          452476.822
+        ],
+        "se": 591.7570440781797
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42183795.924709365,
+        "min": 35901739.72505304,
+        "max": 48459253.76596772
+      },
+      "overflow": {
+        "energy": 618.9361557604973,
+        "combo_points": 48.21473684210526
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0739821052631582
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "d5aa33ebc62207cfee123eff8db08f6519f6823e5b7d63c1c0382ba8bfc45980",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.977,
+      "cpu_seconds": 1.94,
+      "dps": {
+        "mean": 336684.8820534689,
+        "min": 296938.56003109494,
+        "max": 371379.9090030105,
+        "std_dev": 11294.127675773221,
+        "percentiles": [
+          318532.324,
+          336667.809,
+          354650.404
+        ],
+        "se": 366.6228986251085
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 67673661.29274713,
+        "min": 59684650.566250086,
+        "max": 74647361.70960511
+      },
+      "overflow": {
+        "energy": 655.5045032443733,
+        "combo_points": 109.04631578947368
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.81692947368421,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "5042d055b8726ac05332fa101bdced807216f0315bade0502a1b4c42ea4ff2ce",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.961,
+      "cpu_seconds": 1.93,
+      "dps": {
+        "mean": 336644.1910124254,
+        "min": 301407.5610302502,
+        "max": 366727.9309136405,
+        "std_dev": 11352.372414083477,
+        "percentiles": [
+          316845.969,
+          336849.008,
+          354402.421
+        ],
+        "se": 368.51360283901386
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 67665482.39349756,
+        "min": 60582919.76708029,
+        "max": 73712314.11364174
+      },
+      "overflow": {
+        "energy": 652.5052416071109,
+        "combo_points": 109.12842105263158
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.754062105263164,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "mid",
+      "settings": {
+        "duration": 201,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "5a2513b83a6f4dda47867b6d70fd3d7ec8d5c7e80a29f6aaa8419e82118b2b17",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.975,
+      "cpu_seconds": 1.94,
+      "dps": {
+        "mean": 336928.40362849436,
+        "min": 296959.4794559701,
+        "max": 369559.8302284973,
+        "std_dev": 10804.125447820366,
+        "percentiles": [
+          318650.002,
+          337075.597,
+          352760.179
+        ],
+        "se": 350.71675321024935
+      },
+      "duration": {
+        "mean": 201.0,
+        "min": 201.0,
+        "max": 201.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 67722609.12932734,
+        "min": 59688855.37064999,
+        "max": 74281525.87592795
+      },
+      "overflow": {
+        "energy": 652.5337691875447,
+        "combo_points": 109.64526315789473
+      },
+      "environment_sha256": "f48f878c23ff93c1e16e27f244003097fbb6e8a4a23414f316f7b49be038394f",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.765822105263162,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "a7f38430bbdaf576a445f769da529b434e74a178a47b52bb89b336bf9a898053",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.76,
+      "cpu_seconds": 1.73,
+      "dps": {
+        "mean": 320960.385127448,
+        "min": 273428.97359363537,
+        "max": 366153.02594267204,
+        "std_dev": 11274.734777368669,
+        "percentiles": [
+          302123.893,
+          321104.816,
+          339605.506
+        ],
+        "se": 365.9933785036858
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 59056710.86345043,
+        "min": 50310931.14122891,
+        "max": 67372156.77345166
+      },
+      "overflow": {
+        "energy": 609.8707751444338,
+        "combo_points": 100.54947368421053
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.552034736842107,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "0ef6584b9756d9ef6b1e1450c85ba8c5cafe5e8aae1f7ccc9637794242a84359",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.777,
+      "cpu_seconds": 1.74,
+      "dps": {
+        "mean": 321528.33925275947,
+        "min": 289569.15368072863,
+        "max": 366032.67462835537,
+        "std_dev": 10707.320563148085,
+        "percentiles": [
+          304561.246,
+          321545.933,
+          339409.905
+        ],
+        "se": 347.57433367697706
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 59161214.42250771,
+        "min": 53280724.27725407,
+        "max": 67350012.13161738
+      },
+      "overflow": {
+        "energy": 609.3149033014217,
+        "combo_points": 100.81894736842105
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.585245263157894,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "mechanic_duo",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": 0
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "c51535324b16a975941d8d968ff9f514830da9cbf482a22c360a0006875501a3",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.801,
+      "cpu_seconds": 1.76,
+      "dps": {
+        "mean": 321423.46489187,
+        "min": 286658.4429316534,
+        "max": 356901.9317734547,
+        "std_dev": 11216.998564108006,
+        "percentiles": [
+          303927.331,
+          321082.681,
+          340604.157
+        ],
+        "se": 364.11918171142975
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 59141917.54010408,
+        "min": 52745153.49942423,
+        "max": 65669955.44631566
+      },
+      "overflow": {
+        "energy": 607.886103669343,
+        "combo_points": 100.22315789473684
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "ea600ba04695c03d0d72858aeba3548a92853abf899842855d77f11038d98e16",
+      "waiting": 4.509965263157894,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "eedad29c9a0a12cbd7e1cff1f73b1d3a9b07dba924ecc4b4dd99a96f260ecd53",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.806,
+      "cpu_seconds": 1.77,
+      "dps": {
+        "mean": 322374.6415402955,
+        "min": 291687.97622408293,
+        "max": 354476.04527675436,
+        "std_dev": 11003.172132812633,
+        "percentiles": [
+          304217.432,
+          322385.275,
+          341190.046
+        ],
+        "se": 357.17808202718146
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 59316934.043414354,
+        "min": 53670587.62523126,
+        "max": 65223592.330922805
+      },
+      "overflow": {
+        "energy": 635.1040938694861,
+        "combo_points": 98.74421052631578
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.520569473684212,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "71d475961f682aee51bf9eed101f6c7448f6a6c4b6730455056377165bcaa544",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.804,
+      "cpu_seconds": 1.76,
+      "dps": {
+        "mean": 322324.4459116545,
+        "min": 283967.12603751005,
+        "max": 371177.477714819,
+        "std_dev": 11175.611354809433,
+        "percentiles": [
+          304858.598,
+          321923.561,
+          340572.644
+        ],
+        "se": 362.77569604572477
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 59307698.04774444,
+        "min": 52249951.190901846,
+        "max": 68296655.8995267
+      },
+      "overflow": {
+        "energy": 637.5783610422981,
+        "combo_points": 99.56526315789473
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.562469473684205,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "mechanic_duo_default",
+      "settings": {
+        "duration": 184,
+        "targets": 2,
+        "hp": 0,
+        "profile": "didada",
+        "events": "",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "2a1dee0b77e619218d7cfc6afab19b55d7ec57d7c868239e709364c1ffb17f27",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.588,
+      "cpu_seconds": 1.55,
+      "dps": {
+        "mean": 322710.3111615417,
+        "min": 287085.8142436427,
+        "max": 356900.01019206824,
+        "std_dev": 11016.510473454793,
+        "percentiles": [
+          303685.394,
+          323032.999,
+          340958.389
+        ],
+        "se": 357.6110628867452
+      },
+      "duration": {
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 59378697.25372374,
+        "min": 52823789.820830256,
+        "max": 65669601.87534055
+      },
+      "overflow": {
+        "energy": 634.9763631718355,
+        "combo_points": 99.36105263157894
+      },
+      "environment_sha256": "0cd137d0a51d85b9eee5b83b69bafc1cbf6e99dd43257eb3498cde2dc7b40e63",
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 4.497431578947374,
+      "environment_audit_version": 2
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 6231511,
+      "iterations": 950,
+      "profile_sha256": "cb7d2f1b8a2e056e363dd57b11180df1973243b7d510863792619e784611f96f",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.087,
+      "cpu_seconds": 1.07,
+      "dps": {
+        "mean": 422742.9128443209,
+        "min": 362143.0958038366,
+        "max": 479748.8955489185,
+        "std_dev": 18503.46874125264,
+        "percentiles": [
+          392976.512,
+          422340.105,
+          453228.538
+        ],
+        "se": 600.6480127800311
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42274291.28443214,
+        "min": 36214309.58038366,
+        "max": 47974889.554891855
+      },
+      "overflow": {
+        "energy": 615.9329136016215,
+        "combo_points": 48.09263157894737
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0664
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 7616947,
+      "iterations": 950,
+      "profile_sha256": "d080f2c5a9533da04fae097056b5e4f06c4d660ebb9c0303c8829a80512d6323",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.097,
+      "cpu_seconds": 1.07,
+      "dps": {
+        "mean": 421745.5536499861,
+        "min": 366596.98717097775,
+        "max": 487188.9360705576,
+        "std_dev": 19195.765418457308,
+        "percentiles": [
+          392095.342,
+          421383.651,
+          453573.184
+        ],
+        "se": 623.1209139010045
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42174555.36499865,
+        "min": 36659698.717097774,
+        "max": 48718893.60705576
+      },
+      "overflow": {
+        "energy": 613.2461791756415,
+        "combo_points": 47.84947368421053
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.057851578947367
+    },
+    {
+      "strategy": "p1e1b1",
+      "scenario": "waves_smoke",
+      "settings": {
+        "duration": 100,
+        "targets": 1,
+        "hp": 0,
+        "profile": "didada",
+        "events": "adds,count=3,first=8,duration=13,cooldown=33/invulnerable,first=28,duration=2,cooldown=33",
+        "bugs": null
+      },
+      "seed": 9127649,
+      "iterations": 950,
+      "profile_sha256": "2547843ed3ee4eb3fbf1ab662a5e93170eab47a9e0e43750a8a5d5b29f33dc1e",
+      "apl_sha256": "6e715e0936d17b26f65be51890253cd7d307bc6706ee546bc625d453e8963315",
+      "binary_sha256": "415d38f47587387287da85e90833c6f0f1fdb9267e38342ac657545e1ed7c5c8",
+      "reported_git_revision": "98b7c5e",
+      "warnings": [
+        "Implementation Not Yet Verified: Chosen Bloodslayer's Banded Poncho: Damage is assumed to not be split amongst targets hit.",
+        "Implementation Not Yet Verified: Band of the Swarmcaller: Damage is assumed to not be split amongst targets hit."
+      ],
+      "wall_seconds": 1.109,
+      "cpu_seconds": 1.09,
+      "dps": {
+        "mean": 421837.95924709365,
+        "min": 359017.3972505304,
+        "max": 484592.5376596772,
+        "std_dev": 18229.5749499576,
+        "percentiles": [
+          393171.843,
+          421405.883,
+          452476.822
+        ],
+        "se": 591.7570440781797
+      },
+      "duration": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "se": 0.0
+      },
+      "damage": {
+        "mean": 42183795.924709365,
+        "min": 35901739.72505304,
+        "max": 48459253.76596772
+      },
+      "overflow": {
+        "energy": 618.9361557604973,
+        "combo_points": 48.21473684210526
+      },
+      "environment_sha256": "36e907dabef9299280644c1332891604d063df97fd28ce3039cd6e456cfbb1df",
+      "environment_audit_version": 2,
+      "combatant_sha256": "c918c9357e23841230a5df5047faa29405651ba19a1b563f6f6740fde33b58e7",
+      "waiting": 1.0739821052631582
+    }
+  ]
+}

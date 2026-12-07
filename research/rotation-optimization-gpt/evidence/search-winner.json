@@ -1,0 +1,145 @@
+{
+  "genome": {
+    "storm": "during",
+    "targets": "two_outside",
+    "powder": "two",
+    "prime": "phase",
+    "secret": "arts",
+    "dance": "room",
+    "blades": "arts",
+    "bite": "prep",
+    "coup": "fazed",
+    "reserve": "phase",
+    "variety": "off",
+    "hold": "long"
+  },
+  "sha256": "00a9301f7b66572f23f93179fc30156fc4290e056cfde38e27d075845091ca36",
+  "ranked": [
+    {
+      "name": "during_two_outside_two_phase_arts_room_arts_prep_fazed_phase_off_long",
+      "score": -0.6332981405409319,
+      "scenarios": {
+        "single": -1.0753897886440267,
+        "cleave": -2.1154462693948775,
+        "mid": 1.7330332845192031
+      }
+    },
+    {
+      "name": "variety_two_outside_two_phase_arts_room_arts_prep_fazed_phase_off_long",
+      "score": -0.6332981405409319,
+      "scenarios": {
+        "single": -1.0753897886440267,
+        "cleave": -2.1154462693948775,
+        "mid": 1.7330332845192031
+      }
+    },
+    {
+      "name": "conditional_two_outside_two_phase_arts_room_arts_prep_fazed_phase_off_long",
+      "score": -0.6695211079210631,
+      "scenarios": {
+        "single": -1.147835723404289,
+        "cleave": -2.1154462693948775,
+        "mid": 1.7330332845192031
+      }
+    },
+    {
+      "name": "conditional_two_outside_two_phase_arts_room_arts_prep_fazed_phase_off_off",
+      "score": -0.6862623793802258,
+      "scenarios": {
+        "single": -1.1141653196457046,
+        "cleave": -2.062664917187196,
+        "mid": 1.5459460389577018
+      }
+    },
+    {
+      "name": "conditional_two_outside_two_phase_arts_paired_arts_prep_fazed_phase_off_long",
+      "score": -0.7271702744639341,
+      "scenarios": {
+        "single": -1.2881739129185055,
+        "cleave": -2.1738374222768475,
+        "mid": 1.841504150258122
+      }
+    },
+    {
+      "name": "conditional_two_outside_two_phase_arts_room_in_dance_prep_fazed_phase_off_long",
+      "score": -0.7482442349635604,
+      "scenarios": {
+        "single": -1.2136828646988673,
+        "cleave": -2.130411728168624,
+        "mid": 1.5648005177121171
+      }
+    },
+    {
+      "name": "conditional_two_outside_two_phase_arts_bridge_arts_prep_fazed_phase_off_long",
+      "score": -0.7548139903529163,
+      "scenarios": {
+        "single": -1.2617527123610084,
+        "cleave": -2.1895422196489154,
+        "mid": 1.693791682959267
+      }
+    },
+    {
+      "name": "conditional_two_outside_two_phase_arts_room_arts_prep_six_phase_off_long",
+      "score": -0.797253871386186,
+      "scenarios": {
+        "single": -1.3258137153250193,
+        "cleave": -2.1198938922747157,
+        "mid": 1.5825058373800105
+      }
+    },
+    {
+      "name": "conditional_two_outside_two_phase_arts_room_open_prep_fazed_phase_off_long",
+      "score": -0.8931558740025755,
+      "scenarios": {
+        "single": -1.3884836489053087,
+        "cleave": -2.235360035500716,
+        "mid": 1.4397038373010318
+      }
+    },
+    {
+      "name": "conditional_two_outside_two_three_arts_room_arts_prep_fazed_phase_off_long",
+      "score": -0.9481200519195376,
+      "scenarios": {
+        "single": -1.3827708599095045,
+        "cleave": -2.311205517489301,
+        "mid": 1.2842670296301595
+      }
+    },
+    {
+      "name": "silent_three_two_phase_early_paired_dance_two_six_phase_off_off",
+      "score": -2.475524357495071,
+      "scenarios": {
+        "single": -2.1162204793357233,
+        "cleave": -4.258484711991795,
+        "mid": -1.4111717593170425
+      }
+    },
+    {
+      "name": "silent_three_variety_phase_early_paired_dance_two_six_phase_off_off",
+      "score": -2.9931662372965935,
+      "scenarios": {
+        "single": -2.1162204793357233,
+        "cleave": -4.258484711991795,
+        "mid": -3.4817392785231327
+      }
+    },
+    {
+      "name": "silent_three_three_phase_early_paired_dance_prep_six_phase_off_off",
+      "score": -3.062391550574503,
+      "scenarios": {
+        "single": -1.5464934199813651,
+        "cleave": -3.9353813574310337,
+        "mid": -5.221198004904249
+      }
+    },
+    {
+      "name": "silent_three_three_phase_early_paired_dance_two_six_phase_off_off",
+      "score": -3.6471251588794718,
+      "scenarios": {
+        "single": -2.1162204793357233,
+        "cleave": -4.258484711991795,
+        "mid": -6.097574964854646
+      }
+    }
+  ]
+}
