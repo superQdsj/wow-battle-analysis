@@ -1,5 +1,8 @@
 # Phase 8.5 · 欺诈者敏锐盗贼独立策略
 
+
+**续研已完成。** 原冻结候选的六场留出已验证，v2 另行冻结并完成七场独立留出。v2 赢得五场，并新增真实路线补证、真实装备转写及单机制诊断。下文保留第一阶段报告及其当时的状态。 [续研总览](continuation/README.md) · [最新结论](continuation/findings.md) · [冻结 v2 APL](apls/independent-v2.simc)
+
 双目标连续接战时，冻结候选的总 DPS 比 SimC 默认 APL 高 **3.11%**（201 秒）和 **0.35%**（184 秒）。240 秒单目标和 162 秒四目标分别低 **0.55%** 和 **1.24%**。当前证据支持一个有实战验证价值的双目标打法，整套 APL 未达到稳定超越社区的目标。
 
 共同冻结起点为 `697b9fa00341e53513ff79ee6a3a362e4d50a266`，对应 Phase 8 主体提交。策略在 `research/rotation-optimization-gpt` 的独立 worktree 开发，并在 2026-12-07 07:45:50 UTC 冻结。正式留出等待 #36 验收修正后的公共基准。共享 Issue 保持研究发现隔离。 [总 Issue #31](https://github.com/superQdsj/wow-battle-analysis/issues/31) · [Phase 8 #36](https://github.com/superQdsj/wow-battle-analysis/issues/36) · [Phase 8.5 #38](https://github.com/superQdsj/wow-battle-analysis/issues/38)

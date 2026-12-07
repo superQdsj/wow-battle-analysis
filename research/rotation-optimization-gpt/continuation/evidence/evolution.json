@@ -1,0 +1,748 @@
+{
+  "screened": 308,
+  "confirmed": [
+    {
+      "name": "62207640fb470b74",
+      "score": -0.03533544469047159,
+      "families": {
+        "single": 0.2708781852770972,
+        "duo": 2.1525774859317504,
+        "pack": -0.4119679495082268,
+        "waves": 1.0694638388612232
+      },
+      "scenes": {
+        "s118": -0.3699401908274502,
+        "s192": 1.7704676312288892,
+        "s280": -0.3236403252519948,
+        "d156": 0.5967661587294448,
+        "d239h": 3.708388813134056,
+        "p183": -1.0536334897863597,
+        "w159": 0.723363815803546,
+        "h56": 0.006625625958944781,
+        "p218m": 0.22969759076990615,
+        "w226h": 1.4155638619189004
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "charge_budget",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "archive",
+        "builder": "one_storm",
+        "spenders": "charged",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "f0df99231929c00d",
+      "score": -0.03533544469047159,
+      "families": {
+        "single": 0.2708781852770972,
+        "duo": 2.1525774859317504,
+        "pack": -0.4119679495082268,
+        "waves": 1.0694638388612232
+      },
+      "scenes": {
+        "s118": -0.3699401908274502,
+        "s192": 1.7704676312288892,
+        "s280": -0.3236403252519948,
+        "d156": 0.5967661587294448,
+        "d239h": 3.708388813134056,
+        "p183": -1.0536334897863597,
+        "w159": 0.723363815803546,
+        "h56": 0.006625625958944781,
+        "p218m": 0.22969759076990615,
+        "w226h": 1.4155638619189004
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "charge_budget",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "archive",
+        "builder": "archive",
+        "spenders": "charged",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "944962aa718ef303",
+      "score": -0.03959024866639141,
+      "families": {
+        "single": -0.0540026392386872,
+        "duo": 1.9991462259726145,
+        "pack": -0.3573092774020209,
+        "waves": 1.0263710417978134
+      },
+      "scenes": {
+        "s118": -0.7000633452272587,
+        "s192": 1.2837876098008794,
+        "s280": -0.6124889840726622,
+        "d156": 0.2572126961770893,
+        "d239h": 3.7410797557681397,
+        "p183": -0.9348107263230265,
+        "w159": 0.8529855704795142,
+        "h56": -0.18724583745570733,
+        "p218m": 0.22019217151898474,
+        "w226h": 1.1997565131161125
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "tight_budget",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "hold",
+        "art": "archive",
+        "bite": "archive",
+        "builder": "archive",
+        "spenders": "archive",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "33a47696b4816da5",
+      "score": -0.13393069569129307,
+      "families": {
+        "single": 0.1711311683600461,
+        "duo": 2.239346434678086,
+        "pack": -0.5655336985479903,
+        "waves": 1.2087959138828708
+      },
+      "scenes": {
+        "s118": -0.4548799548003746,
+        "s192": 1.6034038869024103,
+        "s280": -0.2771168607008767,
+        "d156": 0.7667651799499464,
+        "d239h": 3.7119276894062248,
+        "p183": -1.2320967545466577,
+        "w159": 1.1644768790289084,
+        "h56": -0.1868823979609746,
+        "p218m": 0.10102935745067709,
+        "w226h": 1.2531149487368332
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "tight_budget",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "fast_charge",
+        "art": "archive",
+        "bite": "archive",
+        "builder": "archive",
+        "spenders": "charged",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "2e215e0bf5782f79",
+      "score": -0.16812343066013172,
+      "families": {
+        "single": -0.4482733926050378,
+        "duo": 1.9387662373381631,
+        "pack": -0.5421036059331447,
+        "waves": 1.207196518713971
+      },
+      "scenes": {
+        "s118": -0.9315692249440788,
+        "s192": 0.7259877241979629,
+        "s280": -0.7503592511845736,
+        "d156": 0.3079746478110934,
+        "d239h": 3.569557826865233,
+        "p183": -0.8895981598419034,
+        "w159": 0.8276279972197154,
+        "h56": -0.8371528184894617,
+        "p218m": -0.19460905202438594,
+        "w226h": 1.5867650402082267
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "later_in_dance",
+        "builder": "archive",
+        "spenders": "tight",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "81d40d823a4680b4",
+      "score": -0.16812343066013172,
+      "families": {
+        "single": -0.4482733926050378,
+        "duo": 1.9387662373381631,
+        "pack": -0.5421036059331447,
+        "waves": 1.207196518713971
+      },
+      "scenes": {
+        "s118": -0.9315692249440788,
+        "s192": 0.7259877241979629,
+        "s280": -0.7503592511845736,
+        "d156": 0.3079746478110934,
+        "d239h": 3.569557826865233,
+        "p183": -0.8895981598419034,
+        "w159": 0.8276279972197154,
+        "h56": -0.8371528184894617,
+        "p218m": -0.19460905202438594,
+        "w226h": 1.5867650402082267
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "later_in_dance",
+        "builder": "one_storm",
+        "spenders": "tight",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "0977dca66c5dc8d9",
+      "score": -0.23868425459997986,
+      "families": {
+        "single": -0.126874401915604,
+        "duo": 1.8235844905373333,
+        "pack": -0.6000683473720153,
+        "waves": 1.0119104057591144
+      },
+      "scenes": {
+        "s118": -0.781100795057027,
+        "s192": 0.9973282847579146,
+        "s280": -0.3812548927991044,
+        "d156": 0.4093587659245501,
+        "d239h": 3.2378102151501165,
+        "p183": -1.1967247532230385,
+        "w159": 0.7418123862300785,
+        "h56": -0.3424702045641992,
+        "p218m": -0.0034119415209921122,
+        "w226h": 1.2820084252881503
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "archive",
+        "builder": "archive",
+        "spenders": "archive",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "archive",
+      "score": -0.23868425459997986,
+      "families": {
+        "single": -0.126874401915604,
+        "duo": 1.8235844905373333,
+        "pack": -0.6000683473720153,
+        "waves": 1.0119104057591144
+      },
+      "scenes": {
+        "s118": -0.781100795057027,
+        "s192": 0.9973282847579146,
+        "s280": -0.3812548927991044,
+        "d156": 0.4093587659245501,
+        "d239h": 3.2378102151501165,
+        "p183": -1.1967247532230385,
+        "w159": 0.7418123862300785,
+        "h56": -0.3424702045641992,
+        "p218m": -0.0034119415209921122,
+        "w226h": 1.2820084252881503
+      },
+      "genome": null
+    },
+    {
+      "name": "c6dcac3848424264",
+      "score": -0.26017794211358525,
+      "families": {
+        "single": -0.38533568152809006,
+        "duo": 1.593387453962436,
+        "pack": -0.8230353741210117,
+        "waves": 2.4526082760645
+      },
+      "scenes": {
+        "s118": -1.016294394091477,
+        "s192": 1.385555606664135,
+        "s280": -0.9497603592375892,
+        "d156": 0.29391901360557027,
+        "d239h": 2.8928558943193017,
+        "p183": -1.1571632746460891,
+        "w159": 1.7531684203035858,
+        "h56": -0.960843579447429,
+        "p218m": -0.4889074735959342,
+        "w226h": 3.1520481318254134
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "any_dance",
+        "bite": "archive",
+        "builder": "archive",
+        "spenders": "archive",
+        "stealth": "quick",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "7997f33e71bf408d",
+      "score": -0.3110125421096782,
+      "families": {
+        "single": -0.2992966203060318,
+        "duo": 1.9679004639215736,
+        "pack": -0.7204246076646298,
+        "waves": 0.8386327641737745
+      },
+      "scenes": {
+        "s118": -0.8642818480865511,
+        "s192": 0.7114547814441763,
+        "s280": -0.46566961151432995,
+        "d156": 0.3600473322174058,
+        "d239h": 3.5757535956257414,
+        "p183": -1.1033511244870897,
+        "w159": 0.5225636493744079,
+        "h56": -0.5786898030674226,
+        "p218m": -0.33749809084216986,
+        "w226h": 1.1547018789731411
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "later_in_dance",
+        "builder": "archive",
+        "spenders": "archive",
+        "stealth": "hold_cd",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "3bdbb5768986df15",
+      "score": -0.3148998730192601,
+      "families": {
+        "single": -0.49875253455138324,
+        "duo": 1.3001826564899288,
+        "pack": -0.8122276927373218,
+        "waves": 2.566940943783197
+      },
+      "scenes": {
+        "s118": -1.0644274263176212,
+        "s192": 1.3668287355974362,
+        "s280": -0.9306664569126322,
+        "d156": 0.049618029132181274,
+        "d239h": 2.5507472838476763,
+        "p183": -1.069467980102251,
+        "w159": 2.070596526700963,
+        "h56": -1.3667449905727158,
+        "p218m": -0.5549874053723924,
+        "w226h": 3.063285360865431
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "any_dance",
+        "bite": "archive",
+        "builder": "archive",
+        "spenders": "archive",
+        "stealth": "art",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "9ea32c3824a5923b",
+      "score": -0.3607540007371577,
+      "families": {
+        "single": -0.6681784631042451,
+        "duo": 1.9429755477102795,
+        "pack": -0.6428448163555645,
+        "waves": 0.9931973554219542
+      },
+      "scenes": {
+        "s118": -1.483924364716599,
+        "s192": 0.3136520838495638,
+        "s280": -0.7241561011268216,
+        "d156": 0.42753993784285793,
+        "d239h": 3.458411157577701,
+        "p183": -0.9125453294029418,
+        "w159": 0.6421177148680735,
+        "h56": -0.7782854704231235,
+        "p218m": -0.37314430330818715,
+        "w226h": 1.344276995975835
+      },
+      "genome": {
+        "blade_start": "no_art",
+        "dance_reserve": "short",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "archive",
+        "builder": "archive",
+        "spenders": "tight",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "957379faaefae4ed",
+      "score": -0.3727976610716621,
+      "families": {
+        "single": -0.6924580181400797,
+        "duo": 2.021361937578309,
+        "pack": -0.35582613800023144,
+        "waves": 0.8251942322939576
+      },
+      "scenes": {
+        "s118": -1.6067916952121453,
+        "s192": 0.5337706478168114,
+        "s280": -0.8769418222343728,
+        "d156": 0.48016533900668845,
+        "d239h": 3.562558536149929,
+        "p183": -0.6460429726342032,
+        "w159": 0.3838812850935458,
+        "h56": -0.819869202930612,
+        "p218m": -0.0656093033662597,
+        "w226h": 1.2665071794943694
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "short",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "archive",
+        "builder": "archive",
+        "spenders": "tight",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "894422aecc7bb7ff",
+      "score": -0.3966606330262147,
+      "families": {
+        "single": -0.7455388314218298,
+        "duo": 2.021361937578309,
+        "pack": -0.4078416995150158,
+        "waves": 0.7777125454394462
+      },
+      "scenes": {
+        "s118": -1.5049170272965484,
+        "s192": 0.3350450892068757,
+        "s280": -0.8839966004119126,
+        "d156": 0.48016533900668845,
+        "d239h": 3.562558536149929,
+        "p183": -0.6137019030698854,
+        "w159": 0.28891791138452305,
+        "h56": -0.9282867871857337,
+        "p218m": -0.20198149596014625,
+        "w226h": 1.2665071794943694
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "short",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "archive",
+        "builder": "archive",
+        "spenders": "archive",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "26be5baf3c545446",
+      "score": -0.39906724273441685,
+      "families": {
+        "single": -0.7077850507310204,
+        "duo": 1.0039935621646845,
+        "pack": -0.8801788510838321,
+        "waves": 2.5682861953095717
+      },
+      "scenes": {
+        "s118": -1.3427889687508854,
+        "s192": 0.79262975473815,
+        "s280": -0.9663685824262191,
+        "d156": -0.13266428070938252,
+        "d239h": 2.1406514050387515,
+        "p183": -0.8412129481800701,
+        "w159": 1.420517311224745,
+        "h56": -1.3146124064851272,
+        "p218m": -0.9191447539875941,
+        "w226h": 3.716055079394398
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "any_dance",
+        "bite": "later_in_dance",
+        "builder": "archive",
+        "spenders": "archive",
+        "stealth": "hold_cd",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "75fa43009c56a7ea",
+      "score": -0.40206166933685406,
+      "families": {
+        "single": -0.6796371942042967,
+        "duo": 0.9285436223608279,
+        "pack": -0.8801788510838321,
+        "waves": 2.689911115177707
+      },
+      "scenes": {
+        "s118": -1.3427889687508854,
+        "s192": 0.9570475773653664,
+        "s280": -0.9205070149371997,
+        "d156": -0.13266428070938252,
+        "d239h": 1.9897515254310383,
+        "p183": -0.8412129481800701,
+        "w159": 1.420517311224745,
+        "h56": -1.412300370494468,
+        "p218m": -0.9191447539875941,
+        "w226h": 3.9593049191306684
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "any_dance",
+        "bite": "later_in_dance",
+        "builder": "archive",
+        "spenders": "archive",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "467a76303046d26d",
+      "score": -0.4381156319818612,
+      "families": {
+        "single": -0.8700062431338043,
+        "duo": 1.953824531018289,
+        "pack": -0.7787338882057654,
+        "waves": 1.1002129312962405
+      },
+      "scenes": {
+        "s118": -1.2476170377943019,
+        "s192": -0.06984130179772396,
+        "s280": -0.973645185072064,
+        "d156": 0.4649321130342887,
+        "d239h": 3.442716949002289,
+        "p183": -1.1464767009137566,
+        "w159": 0.9639122701843639,
+        "h56": -1.1889214478711274,
+        "p218m": -0.41099107549777414,
+        "w226h": 1.2365135924081172
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "any",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "later_in_dance",
+        "builder": "archive",
+        "spenders": "archive",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "2fe553f71ca53907",
+      "score": -0.4593137693162953,
+      "families": {
+        "single": -0.6681784631042451,
+        "duo": 0.9542960057482203,
+        "pack": -0.6428448163555645,
+        "waves": 1.0303151957938295
+      },
+      "scenes": {
+        "s118": -1.483924364716599,
+        "s192": 0.3136520838495638,
+        "s280": -0.7241561011268216,
+        "d156": -1.5066150208507267,
+        "d239h": 3.4152070323471673,
+        "p183": -0.9125453294029418,
+        "w159": 0.7339051947706676,
+        "h56": -0.7782854704231235,
+        "p218m": -0.37314430330818715,
+        "w226h": 1.3267251968169913
+      },
+      "genome": {
+        "blade_start": "no_art",
+        "dance_reserve": "short",
+        "minor_dance": "archive",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "archive",
+        "builder": "priority",
+        "spenders": "tight",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "4f02ec9915c46e21",
+      "score": -0.8742665674481866,
+      "families": {
+        "single": -1.3315451233670963,
+        "duo": 1.4921161818939237,
+        "pack": -0.14794359586827177,
+        "waves": 0.25219052725231617
+      },
+      "scenes": {
+        "s118": -1.3155466473253385,
+        "s192": -2.01035373949387,
+        "s280": -0.8458717775211344,
+        "d156": -0.8188506201168455,
+        "d239h": 3.803082983904693,
+        "p183": -0.7205090267293102,
+        "w159": 0.660880699072941,
+        "h56": -1.1544083291280427,
+        "p218m": 0.4246218349927666,
+        "w226h": -0.15649964456830867
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "short",
+        "minor_dance": "strict_art",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "fast_charge",
+        "art": "archive",
+        "bite": "before_burst",
+        "builder": "archive",
+        "spenders": "late_two",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "d724cafd3e0ef88a",
+      "score": -0.9164216769437867,
+      "families": {
+        "single": -1.6261425272578025,
+        "duo": 1.5880998243732847,
+        "pack": -0.32341213979684424,
+        "waves": 1.4798470749580128
+      },
+      "scenes": {
+        "s118": -1.9766450860362716,
+        "s192": -1.2250472433554926,
+        "s280": -1.5474743960568527,
+        "d156": -0.4384821412571904,
+        "d239h": 3.6146817900037598,
+        "p183": -0.4645284932705107,
+        "w159": 1.5960985372409975,
+        "h56": -1.7554033835825933,
+        "p218m": -0.18229578632317778,
+        "w226h": 1.3635956126750282
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "archive",
+        "second_dance": "late",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "later_in_dance",
+        "builder": "archive",
+        "spenders": "archive",
+        "stealth": "archive",
+        "items": "archive"
+      }
+    },
+    {
+      "name": "6ae73338e7429293",
+      "score": -1.587854879314165,
+      "families": {
+        "single": -0.818600636038598,
+        "duo": 2.027743176818886,
+        "pack": -2.4842014508247443,
+        "waves": 0.537484642195224
+      },
+      "scenes": {
+        "s118": -1.2476170377943019,
+        "s192": -0.06984130179772396,
+        "s280": -0.768022756691239,
+        "d156": 0.4649321130342887,
+        "d239h": 3.590554240603483,
+        "p183": -2.6413786643873784,
+        "w159": 0.09928660931178834,
+        "h56": -1.1889214478711274,
+        "p218m": -2.3270242372621097,
+        "w226h": 0.9756826750786596
+      },
+      "genome": {
+        "blade_start": "archive",
+        "dance_reserve": "archive",
+        "minor_dance": "any",
+        "second_dance": "archive",
+        "secret": "archive",
+        "coup": "archive",
+        "art": "archive",
+        "bite": "later_in_dance",
+        "builder": "one_shadowstrike",
+        "spenders": "archive",
+        "stealth": "hold_cd",
+        "items": "archive"
+      }
+    }
+  ]
+}

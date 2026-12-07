@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460">
+<rect width="980" height="460" fill="#fcfdff"/>
+<g fill="#19283d" font-family="Helvetica, Arial, sans-serif">
+<text x="24" y="33" font-size="22" font-weight="700">Frozen v2 on independent holdout</text>
+<text x="24" y="57" font-size="13">DPS change versus built-in default · 6,000 fights per arm and scenario · adjusted 95% intervals</text>
+<circle cx="30" cy="84" r="4" fill="#748399"/>
+<text x="40" y="88" font-size="13">Archived v1</text>
+<circle cx="181" cy="84" r="4" fill="#007768"/>
+<text x="191" y="88" font-size="13">Frozen v2</text>
+<path d="M310.0 108V418" stroke="#e3e9f1"/>
+<text x="310.0" y="440" text-anchor="middle" font-size="11">-2%</text>
+<path d="M410.0 108V418" stroke="#e3e9f1"/>
+<text x="410.0" y="440" text-anchor="middle" font-size="11">-1%</text>
+<path d="M510.0 108V418" stroke="#9caabd"/>
+<text x="510.0" y="440" text-anchor="middle" font-size="11">+0%</text>
+<path d="M610.0 108V418" stroke="#e3e9f1"/>
+<text x="610.0" y="440" text-anchor="middle" font-size="11">+1%</text>
+<path d="M710.0 108V418" stroke="#e3e9f1"/>
+<text x="710.0" y="440" text-anchor="middle" font-size="11">+2%</text>
+<path d="M810.0 108V418" stroke="#e3e9f1"/>
+<text x="810.0" y="440" text-anchor="middle" font-size="11">+3%</text>
+<path d="M910.0 108V418" stroke="#e3e9f1"/>
+<text x="910.0" y="440" text-anchor="middle" font-size="11">+4%</text>
+<text x="24" y="133" font-size="14">1 target · 144 s</text>
+<path d="M385.9 122H422.7" stroke="#748399" stroke-width="2"/>
+<circle cx="404.3" cy="122" r="4" fill="#748399"/>
+<path d="M437.6 136H474.5" stroke="#007768" stroke-width="2"/>
+<circle cx="456.0" cy="136" r="4" fill="#007768"/>
+<text x="483.5" y="140" fill="#007768" font-size="12">-0.54%</text>
+<text x="24" y="177" font-size="14">1 target · 318 s · haste</text>
+<path d="M854.9 166H880.6" stroke="#748399" stroke-width="2"/>
+<circle cx="867.8" cy="166" r="4" fill="#748399"/>
+<path d="M820.4 180H844.5" stroke="#007768" stroke-width="2"/>
+<circle cx="832.5" cy="180" r="4" fill="#007768"/>
+<text x="853.5" y="184" fill="#007768" font-size="12">+3.22%</text>
+<text x="24" y="221" font-size="14">116M health · DPS</text>
+<path d="M502.0 210H526.5" stroke="#748399" stroke-width="2"/>
+<circle cx="514.3" cy="210" r="4" fill="#748399"/>
+<path d="M548.2 224H572.4" stroke="#007768" stroke-width="2"/>
+<circle cx="560.3" cy="224" r="4" fill="#007768"/>
+<text x="581.4" y="228" fill="#007768" font-size="12">+0.50%</text>
+<text x="24" y="265" font-size="14">2 targets · 211 s · mastery</text>
+<path d="M591.9 254H626.0" stroke="#748399" stroke-width="2"/>
+<circle cx="609.0" cy="254" r="4" fill="#748399"/>
+<path d="M670.0 268H704.4" stroke="#007768" stroke-width="2"/>
+<circle cx="687.2" cy="268" r="4" fill="#007768"/>
+<text x="713.4" y="272" fill="#007768" font-size="12">+1.77%</text>
+<text x="24" y="309" font-size="14">2 targets · 273 s</text>
+<path d="M374.5 298H403.8" stroke="#748399" stroke-width="2"/>
+<circle cx="389.2" cy="298" r="4" fill="#748399"/>
+<path d="M325.2 312H352.4" stroke="#007768" stroke-width="2"/>
+<circle cx="338.8" cy="312" r="4" fill="#007768"/>
+<text x="361.4" y="316" fill="#007768" font-size="12">-1.71%</text>
+<text x="24" y="353" font-size="14">6 targets · 263 s</text>
+<path d="M450.8 342H474.2" stroke="#748399" stroke-width="2"/>
+<circle cx="462.5" cy="342" r="4" fill="#748399"/>
+<path d="M552.3 356H575.5" stroke="#007768" stroke-width="2"/>
+<circle cx="563.9" cy="356" r="4" fill="#007768"/>
+<text x="584.5" y="360" fill="#007768" font-size="12">+0.54%</text>
+<text x="24" y="397" font-size="14">Add waves · 289 s · haste</text>
+<path d="M515.7 386H551.8" stroke="#748399" stroke-width="2"/>
+<circle cx="533.7" cy="386" r="4" fill="#748399"/>
+<path d="M651.8 400H685.8" stroke="#007768" stroke-width="2"/>
+<circle cx="668.8" cy="400" r="4" fill="#007768"/>
+<text x="694.8" y="404" fill="#007768" font-size="12">+1.59%</text>
+</g>
+</svg>

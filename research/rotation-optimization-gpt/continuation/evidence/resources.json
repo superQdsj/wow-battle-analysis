@@ -1,0 +1,193 @@
+{
+  "snapshot_utc": "2026-12-07T08:40:22+00:00",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "probe_build_cpu_seconds": 4.26,
+  "logical_cpus": 15,
+  "continuation": {
+    "jobs": 8107,
+    "measured_iterations": 1800268,
+    "cpu_seconds": 4972.06,
+    "summed_wall_seconds": 5055.28,
+    "discarded_odd_report": 60515
+  },
+  "per_batch": {
+    "continuation-curve": {
+      "jobs": 344,
+      "measured_iterations": 103200,
+      "cpu_seconds": 266.67,
+      "summed_wall_seconds": 277.87
+    },
+    "continuation-default-parity": {
+      "jobs": 8,
+      "measured_iterations": 960,
+      "cpu_seconds": 3.25,
+      "summed_wall_seconds": 3.47
+    },
+    "continuation-priming-confirm": {
+      "jobs": 260,
+      "measured_iterations": 135200,
+      "cpu_seconds": 349.32,
+      "summed_wall_seconds": 356.98
+    },
+    "continuation-priming-fit": {
+      "jobs": 684,
+      "measured_iterations": 73872,
+      "cpu_seconds": 215.33,
+      "summed_wall_seconds": 232.36
+    },
+    "continuation-probe-bite-energize": {
+      "jobs": 12,
+      "measured_iterations": 9600,
+      "cpu_seconds": 27.05,
+      "summed_wall_seconds": 27.33
+    },
+    "continuation-probe-clone-arts": {
+      "jobs": 12,
+      "measured_iterations": 9600,
+      "cpu_seconds": 27.66,
+      "summed_wall_seconds": 27.93
+    },
+    "continuation-probe-clone-scale": {
+      "jobs": 12,
+      "measured_iterations": 9600,
+      "cpu_seconds": 27.29,
+      "summed_wall_seconds": 27.56
+    },
+    "continuation-probe-dance-dr": {
+      "jobs": 12,
+      "measured_iterations": 9600,
+      "cpu_seconds": 26.42,
+      "summed_wall_seconds": 26.69
+    },
+    "continuation-probe-fazed-duration": {
+      "jobs": 12,
+      "measured_iterations": 9600,
+      "cpu_seconds": 27.68,
+      "summed_wall_seconds": 28.06
+    },
+    "continuation-probe-parity": {
+      "jobs": 12,
+      "measured_iterations": 9600,
+      "cpu_seconds": 26.32,
+      "summed_wall_seconds": 33.67
+    },
+    "continuation-probe-stock": {
+      "jobs": 12,
+      "measured_iterations": 9600,
+      "cpu_seconds": 24.64,
+      "summed_wall_seconds": 24.9
+    },
+    "continuation-real-build-exxiw": {
+      "jobs": 30,
+      "measured_iterations": 31500,
+      "cpu_seconds": 71.91,
+      "summed_wall_seconds": 72.71
+    },
+    "continuation-real-build-liaoluo": {
+      "jobs": 30,
+      "measured_iterations": 31500,
+      "cpu_seconds": 70.13,
+      "summed_wall_seconds": 70.79
+    },
+    "continuation-robust-confirm": {
+      "jobs": 352,
+      "measured_iterations": 158400,
+      "cpu_seconds": 429.06,
+      "summed_wall_seconds": 441.08
+    },
+    "continuation-robust-fit": {
+      "jobs": 660,
+      "measured_iterations": 76560,
+      "cpu_seconds": 189.93,
+      "summed_wall_seconds": 205.97
+    },
+    "continuation-search-high": {
+      "jobs": 440,
+      "measured_iterations": 158400,
+      "cpu_seconds": 463.38,
+      "summed_wall_seconds": 481.81
+    },
+    "continuation-search-low": {
+      "jobs": 2800,
+      "measured_iterations": 242256,
+      "cpu_seconds": 735.39,
+      "summed_wall_seconds": 649.53,
+      "discarded_odd_report": 60515
+    },
+    "continuation-tail": {
+      "jobs": 112,
+      "measured_iterations": 84000,
+      "cpu_seconds": 167.93,
+      "summed_wall_seconds": 170.76
+    },
+    "continuation-v1-holdout": {
+      "jobs": 36,
+      "measured_iterations": 36000,
+      "cpu_seconds": 97.01,
+      "summed_wall_seconds": 98.9
+    },
+    "continuation-v2-ablation": {
+      "jobs": 147,
+      "measured_iterations": 114660,
+      "cpu_seconds": 330.66,
+      "summed_wall_seconds": 337.13
+    },
+    "continuation-v2-holdout": {
+      "jobs": 84,
+      "measured_iterations": 126000,
+      "cpu_seconds": 415.75,
+      "summed_wall_seconds": 422.13
+    },
+    "continuation-v2-priority": {
+      "jobs": 192,
+      "measured_iterations": 192,
+      "cpu_seconds": 16.44,
+      "summed_wall_seconds": 25.81
+    },
+    "continuation-v2-sensitivity": {
+      "jobs": 32,
+      "measured_iterations": 35200,
+      "cpu_seconds": 112.56,
+      "summed_wall_seconds": 114.71
+    },
+    "continuation-waves-confirm": {
+      "jobs": 108,
+      "measured_iterations": 49680,
+      "cpu_seconds": 138.04,
+      "summed_wall_seconds": 141.5
+    },
+    "continuation-waves-fit": {
+      "jobs": 222,
+      "measured_iterations": 26640,
+      "cpu_seconds": 79.22,
+      "summed_wall_seconds": 84.76
+    },
+    "continuation-windows-confirm": {
+      "jobs": 320,
+      "measured_iterations": 128000,
+      "cpu_seconds": 340.98,
+      "summed_wall_seconds": 350.87
+    },
+    "continuation-windows-fit": {
+      "jobs": 1162,
+      "measured_iterations": 120848,
+      "cpu_seconds": 292.04,
+      "summed_wall_seconds": 319.99
+    }
+  },
+  "cumulative_since_v1": {
+    "known_effective_iterations": 2531933,
+    "known_simc_jobs": 10786,
+    "measured_cpu_seconds": 6277.11
+  },
+  "raw_and_intermediate_bytes": 6001099969,
+  "boundary": "Lower bound. Replaced raw logs from retries after telemetry parsing errors may omit CPU and iterations.",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "subagents": 0,
+  "started_utc": "2026-12-07T08:14:17+00:00",
+  "continuation_wall_seconds": 1565,
+  "cumulative_research_wall_seconds": 2759,
+  "wcl_graphql_downloads": 8,
+  "wcl_oauth_requests": 1
+}

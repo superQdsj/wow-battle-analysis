@@ -1,0 +1,2497 @@
+{
+  "audit": [
+    {
+      "report": "kbFvg7yYjaTh3zAr",
+      "fight": 8,
+      "actor": 34,
+      "key": 24,
+      "log_version": 17,
+      "counts": {
+        "3:secret_technique:7": 8,
+        "3:coup_de_grace:7": 8,
+        "3:black_powder:7": 27,
+        "2:secret_technique:7": 1,
+        "2:coup_de_grace:7": 4,
+        "2:black_powder:7": 6,
+        "2:eviscerate:7": 5,
+        "1:eviscerate:7": 28,
+        "1:secret_technique:7": 7,
+        "1:coup_de_grace:7": 5
+      },
+      "blade_openers": [
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/27",
+          "time_from_start_ms": 53145,
+          "before_cast": {
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/208",
+              "stacks": null,
+              "time": 4389772
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/29",
+              "stacks": null,
+              "time": 4361773
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/83",
+              "stacks": 14,
+              "time": 4369061
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/203",
+              "stacks": null,
+              "time": 4388831
+            },
+            "385960": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/204",
+              "stacks": 10,
+              "time": 4389038
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 64,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/29"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 2076,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/33"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 3303,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/35"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 4347,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/37"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/162",
+          "time_from_start_ms": 151199,
+          "before_cast": {
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/1391",
+              "stacks": null,
+              "time": 4487827
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/29",
+              "stacks": null,
+              "time": 4361773
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/1387",
+              "stacks": 8,
+              "time": 4487767
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/1382",
+              "stacks": null,
+              "time": 4486778
+            },
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/1379",
+              "stacks": null,
+              "time": 4486088
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 2,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/163"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 1013,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/167"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 2120,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/168"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 3226,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/169"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 4265,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/171"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/277",
+          "time_from_start_ms": 255873,
+          "before_cast": {
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/2287",
+              "stacks": null,
+              "time": 4592501
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/29",
+              "stacks": null,
+              "time": 4361773
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/2263",
+              "stacks": 14,
+              "time": 4586175
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/2281",
+              "stacks": null,
+              "time": 4590757
+            },
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/2265",
+              "stacks": null,
+              "time": 4586574
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 2,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/278"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 1077,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/282"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 2117,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/283"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 3416,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/284"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 4553,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/286"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/385",
+          "time_from_start_ms": 353729,
+          "before_cast": {
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/3211",
+              "stacks": null,
+              "time": 4690356
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/29",
+              "stacks": null,
+              "time": 4361773
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/3203",
+              "stacks": 14,
+              "time": 4689143
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/3204",
+              "stacks": null,
+              "time": 4689311
+            },
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/3188",
+              "stacks": null,
+              "time": 4686731
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 4,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/387"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 995,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/391"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 2085,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/392"
+            },
+            {
+              "skill": "eviscerate",
+              "ms": 3340,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/393"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 4416,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/394"
+            }
+          ]
+        }
+      ],
+      "casts": {
+        "shadow_dance": 22,
+        "shuriken_storm": 71,
+        "goremaws_bite": 8,
+        "shadow_blades": 4,
+        "secret_technique": 18,
+        "coup_de_grace": 21,
+        "black_powder": 56,
+        "backstab": 63,
+        "shadowstrike": 21,
+        "eviscerate": 55
+      },
+      "two_recent_targets_examples": [
+        {
+          "skill": "secret_technique",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/101",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3504",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3505",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3506",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3507",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3508",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3509",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3510",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3511",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3512",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3513",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3514",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3515"
+          ]
+        },
+        {
+          "skill": "coup_de_grace",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/106",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3553",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3554",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3555",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3556",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3557",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3559",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3560",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3561",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3562",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3563",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3564",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3565"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/109",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3624",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3625",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3626",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3627",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3628",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3629",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3630",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3631",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3632",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3633",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3634",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3635"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/110",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3651",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3652",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3653",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3654",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3655",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3656",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3657",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3658",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3659",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3660",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3661",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3662"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/112",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3691",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3692",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3693",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3694",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3695",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3696",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3697",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3698",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3699",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3700",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3701",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/3702"
+          ]
+        },
+        {
+          "skill": "coup_de_grace",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/206",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5794",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5795",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5796",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5797",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5798",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5799",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5800",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5801",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5802",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5803",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5804",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5805"
+          ]
+        },
+        {
+          "skill": "eviscerate",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/209",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5834",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5835",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5836",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5837",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5838",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5839",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5840",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5841",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5842",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5843",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5844",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5845"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/227",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5980",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5981",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5982",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5983",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5984",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5985",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5986",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5988",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5989",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5990",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5991",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/5992"
+          ]
+        },
+        {
+          "skill": "coup_de_grace",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/230",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6018",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6019",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6021",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6022",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6023",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6024",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6025",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6026",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6027",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6028",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6029",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6030"
+          ]
+        },
+        {
+          "skill": "eviscerate",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/231",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6052",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6053",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6054",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6055",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6056",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6057",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6058",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6059",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6060",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6061",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6062",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6063"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/233",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6078",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6079",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6080",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6081",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6082",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6083",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6084",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6085",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6086",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6087",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6088",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6089"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/235",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6105",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6106",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6107",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6108",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6109",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6110",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6111",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6112",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6113",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6114",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6115",
+            "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/damage/data/6116"
+          ]
+        }
+      ],
+      "post_dance_first_core_casts": {
+        "shuriken_storm": 1,
+        "black_powder": 5,
+        "eviscerate": 3,
+        "backstab": 3,
+        "coup_de_grace": 1
+      },
+      "post_dance_examples": [
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/380",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/45",
+          "spell": "shuriken_storm",
+          "ms": 331,
+          "recent_targets": 8
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/820",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/89",
+          "spell": "black_powder",
+          "ms": 1264,
+          "recent_targets": 5
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/1022",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/113",
+          "spell": "black_powder",
+          "ms": 430,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/1219",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/138",
+          "spell": "black_powder",
+          "ms": 329,
+          "recent_targets": 5
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/1488",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/175",
+          "spell": "black_powder",
+          "ms": 860,
+          "recent_targets": 4
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/1816",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/215",
+          "spell": "eviscerate",
+          "ms": 451,
+          "recent_targets": 1
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/1965",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/236",
+          "spell": "backstab",
+          "ms": 450,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/buffs/data/2157",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json#/data/reportData/report/casts/data/258",
+          "spell": "backstab",
+          "ms": 128,
+          "recent_targets": 1
+        }
+      ],
+      "raw": [
+        {
+          "file": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/metadata.json",
+          "sha256": "a177bb01168ed64e47d49186bb4bc8eebbc7afc7357fa01fc082dfb492ae6fa3"
+        },
+        {
+          "file": "results/rotation-optimization-gpt/continuation-wcl/kbFvg7yYjaTh3zAr-8/events-01.json",
+          "sha256": "b11a171c6278bdcd962e35aedca8c631f6c6a90e36a62e4f4d7bc0a5a2eec5bc"
+        }
+      ]
+    },
+    {
+      "report": "p4wfvDc728qnW1yY",
+      "fight": 1,
+      "actor": 5,
+      "key": 24,
+      "log_version": 17,
+      "counts": {
+        "2:secret_technique:7": 4,
+        "3:secret_technique:7": 8,
+        "3:coup_de_grace:7": 8,
+        "3:black_powder:7": 22,
+        "2:coup_de_grace:7": 4,
+        "2:black_powder:7": 7,
+        "2:eviscerate:7": 8,
+        "1:secret_technique:7": 6,
+        "1:coup_de_grace:7": 7,
+        "1:eviscerate:7": 25,
+        "3:eviscerate:7": 7
+      },
+      "blade_openers": [
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/21",
+          "time_from_start_ms": 50476,
+          "before_cast": {
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/191",
+              "stacks": null,
+              "time": 4494006
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/80",
+              "stacks": 14,
+              "time": 4470768
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/25",
+              "stacks": null,
+              "time": 4465783
+            },
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/195",
+              "stacks": null,
+              "time": 4494369
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/189",
+              "stacks": null,
+              "time": 4493234
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 2,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/23"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 1993,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/27"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 3189,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/29"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 4203,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/30"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/161",
+          "time_from_start_ms": 150196,
+          "before_cast": {
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/1359",
+              "stacks": null,
+              "time": 4590481
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/1372",
+              "stacks": 8,
+              "time": 4593984
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/25",
+              "stacks": null,
+              "time": 4465783
+            },
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/1375",
+              "stacks": null,
+              "time": 4594089
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/1365",
+              "stacks": null,
+              "time": 4592788
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 2,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/163"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 1986,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/167"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 3188,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/168"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 4195,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/170"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/270",
+          "time_from_start_ms": 243466,
+          "before_cast": {
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/2224",
+              "stacks": null,
+              "time": 4687021
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/2225",
+              "stacks": 11,
+              "time": 4687105
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/25",
+              "stacks": null,
+              "time": 4465783
+            },
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/2228",
+              "stacks": null,
+              "time": 4687358
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/2220",
+              "stacks": null,
+              "time": 4686546
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 164,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/272"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 1164,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/275"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 2165,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/276"
+            },
+            {
+              "skill": "eviscerate",
+              "ms": 3367,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/277"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 4365,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/278"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/395",
+          "time_from_start_ms": 355082,
+          "before_cast": {
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/3247",
+              "stacks": null,
+              "time": 4793517
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/3271",
+              "stacks": 6,
+              "time": 4798309
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/25",
+              "stacks": null,
+              "time": 4465783
+            },
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/3278",
+              "stacks": null,
+              "time": 4798974
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/3270",
+              "stacks": null,
+              "time": 4798255
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 272,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/397"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 1259,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/400"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 2259,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/401"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 3260,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/402"
+            },
+            {
+              "skill": "eviscerate",
+              "ms": 4466,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/403"
+            }
+          ]
+        }
+      ],
+      "casts": {
+        "shuriken_storm": 67,
+        "shadow_dance": 21,
+        "secret_technique": 20,
+        "shadowstrike": 36,
+        "goremaws_bite": 8,
+        "shadow_blades": 4,
+        "coup_de_grace": 22,
+        "black_powder": 62,
+        "eviscerate": 57,
+        "backstab": 42
+      },
+      "two_recent_targets_examples": [
+        {
+          "skill": "secret_technique",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/8",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/32",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/33",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/34",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/35",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/36",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/37",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/38",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/39",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/41",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/42",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/44",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/45"
+          ]
+        },
+        {
+          "skill": "secret_technique",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/101",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3504",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3505",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3506",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3507",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3508",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3509",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3510",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3511",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3513",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3514",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3515"
+          ]
+        },
+        {
+          "skill": "coup_de_grace",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/105",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3535",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3536",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3537",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3539",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3540",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3541",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3542",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3543",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3544",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3545",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3546",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3547"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/106",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3576",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3577",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3578",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3579",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3580",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3581",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3582",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3583",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3584",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3585",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3586",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3587"
+          ]
+        },
+        {
+          "skill": "eviscerate",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/110",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3612",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3613",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3614",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3615",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3616",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3617",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3618",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3619",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3620",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3621",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3622",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3623"
+          ]
+        },
+        {
+          "skill": "eviscerate",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/111",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3635",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3636",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3637",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3638",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3639",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3640",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3641",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3642",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3643",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3644",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3645",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3647"
+          ]
+        },
+        {
+          "skill": "coup_de_grace",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/113",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3665",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3666",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3668",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3670",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3671",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3672",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3673",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3674",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3675",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3676",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3677",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/3678"
+          ]
+        },
+        {
+          "skill": "secret_technique",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/220",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5901",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5902",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5903",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5904",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5905",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5907",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5908",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5909",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5910"
+          ]
+        },
+        {
+          "skill": "coup_de_grace",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/224",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5935",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5936",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5937",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5938",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5939",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5940",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5941",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5942",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5943",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5944",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5945",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5946"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/225",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5964",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5965",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5966",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5967",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5968",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5969",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5970",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5971",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5972",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5973",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5974",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5975"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/228",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5994",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5995",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5996",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5997",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5998",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/5999",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6000",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6001",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6002",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6003",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6004",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6005"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/229",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6012",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6013",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6014",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6015",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6016",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6017",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6018",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6019",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6020",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6022",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6023",
+            "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/damage/data/6024"
+          ]
+        }
+      ],
+      "post_dance_first_core_casts": {
+        "shuriken_storm": 2,
+        "black_powder": 6,
+        "eviscerate": 4,
+        "backstab": 1
+      },
+      "post_dance_examples": [
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/341",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/39",
+          "spell": "shuriken_storm",
+          "ms": 679,
+          "recent_targets": 8
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/816",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/90",
+          "spell": "black_powder",
+          "ms": 928,
+          "recent_targets": 6
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/1003",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/115",
+          "spell": "black_powder",
+          "ms": 1128,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/1225",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/140",
+          "spell": "black_powder",
+          "ms": 857,
+          "recent_targets": 5
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/1489",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/176",
+          "spell": "black_powder",
+          "ms": 980,
+          "recent_targets": 4
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/1922",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/231",
+          "spell": "black_powder",
+          "ms": 819,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/2109",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/252",
+          "spell": "black_powder",
+          "ms": 184,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/buffs/data/2351",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json#/data/reportData/report/casts/data/283",
+          "spell": "eviscerate",
+          "ms": 1157,
+          "recent_targets": 2
+        }
+      ],
+      "raw": [
+        {
+          "file": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/metadata.json",
+          "sha256": "93719cbb5e881182fda2726b4374e2e93512da310388201dedcd318e4f6b2a1b"
+        },
+        {
+          "file": "results/rotation-optimization-gpt/continuation-wcl/p4wfvDc728qnW1yY-1/events-01.json",
+          "sha256": "f6d4ef393d23f5698c5127aa799901ba60472bf0279a1fefd410445cf1e48462"
+        }
+      ]
+    },
+    {
+      "report": "Lb2JMGxwz1WDTPht",
+      "fight": 7,
+      "actor": 6,
+      "key": 24,
+      "log_version": 17,
+      "counts": {
+        "3:secret_technique:7": 8,
+        "3:coup_de_grace:7": 9,
+        "3:black_powder:7": 20,
+        "2:black_powder:7": 4,
+        "1:secret_technique:7": 7,
+        "1:coup_de_grace:7": 9,
+        "1:eviscerate:7": 25,
+        "2:secret_technique:7": 2,
+        "2:coup_de_grace:7": 3,
+        "2:eviscerate:7": 7,
+        "3:eviscerate:7": 4
+      },
+      "blade_openers": [
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/15",
+          "time_from_start_ms": 46206,
+          "before_cast": {
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/127",
+              "stacks": 12,
+              "time": 9827971
+            },
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/131",
+              "stacks": null,
+              "time": 9828351
+            },
+            "385960": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/126",
+              "stacks": 11,
+              "time": 9827916
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/122",
+              "stacks": null,
+              "time": 9827372
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 1,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/16"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 1992,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/20"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 3203,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/22"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 4196,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/23"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/148",
+          "time_from_start_ms": 149661,
+          "before_cast": {
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/1306",
+              "stacks": 3,
+              "time": 9929966
+            },
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/1316",
+              "stacks": null,
+              "time": 9931806
+            },
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/1264",
+              "stacks": null,
+              "time": 9915886
+            },
+            "1269163": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/1257",
+              "stacks": null,
+              "time": 9915885
+            },
+            "315496": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/1254",
+              "stacks": null,
+              "time": 9915885
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 102,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/149"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 1098,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/152"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 2103,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/154"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 3101,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/156"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 4104,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/157"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/257",
+          "time_from_start_ms": 242597,
+          "before_cast": {
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/2203",
+              "stacks": 9,
+              "time": 10024092
+            },
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/2209",
+              "stacks": null,
+              "time": 10024741
+            },
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/2173",
+              "stacks": null,
+              "time": 10018635
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/2200",
+              "stacks": null,
+              "time": 10023786
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/1375",
+              "stacks": null,
+              "time": 9935911
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 59,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/258"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 2188,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/262"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 3378,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/263"
+            },
+            {
+              "skill": "eviscerate",
+              "ms": 4383,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/264"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/358",
+          "time_from_start_ms": 348011,
+          "before_cast": {
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/3115",
+              "stacks": 14,
+              "time": 10119367
+            },
+            "185422": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/3158",
+              "stacks": null,
+              "time": 10130157
+            },
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/3119",
+              "stacks": null,
+              "time": 10120904
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/3151",
+              "stacks": null,
+              "time": 10129118
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/1375",
+              "stacks": null,
+              "time": 9935911
+            }
+          },
+          "offsets": [
+            {
+              "skill": "secret_technique",
+              "ms": 1,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/359"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 2002,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/363"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 3196,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/364"
+            },
+            {
+              "skill": "eviscerate",
+              "ms": 4206,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/365"
+            }
+          ]
+        }
+      ],
+      "casts": {
+        "shuriken_storm": 61,
+        "shadow_dance": 21,
+        "goremaws_bite": 8,
+        "shadow_blades": 4,
+        "secret_technique": 17,
+        "coup_de_grace": 23,
+        "black_powder": 48,
+        "shadowstrike": 30,
+        "eviscerate": 68,
+        "backstab": 33
+      },
+      "two_recent_targets_examples": [
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/93",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3480",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3481",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3482",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3483",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3484",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3486",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3487",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3488",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3489",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3490",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3491",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3492"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/96",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3509",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3510",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3511",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3512",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3513",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3514",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3515",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3516",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3517",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3518",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3519",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3520"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/97",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3529",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3530",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3531",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3532",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3533",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3534",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3535",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3536",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3537",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3538",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3539",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/3540"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/177",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5494",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5495",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5496",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5497",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5498",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5499",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5500",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5501",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5502",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5503",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5504",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5505"
+          ]
+        },
+        {
+          "skill": "secret_technique",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/204",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5756",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5757",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5758",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5759",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5760",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5761",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5762",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5763",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5764",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5765",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5766",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5767"
+          ]
+        },
+        {
+          "skill": "coup_de_grace",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/208",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5785",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5786",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5787",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5788",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5789",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5790",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5791",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5792",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5793",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5794",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5795",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5796"
+          ]
+        },
+        {
+          "skill": "eviscerate",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/209",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5825",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5826",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5827",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5828",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5829",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5830",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5831",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5832",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5833",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5834",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5835",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5836"
+          ]
+        },
+        {
+          "skill": "eviscerate",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/211",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5842",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5843",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5844",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5845",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5846",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5847",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5848",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5849",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5850",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5851",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5852",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5854"
+          ]
+        },
+        {
+          "skill": "eviscerate",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/213",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5860",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5861",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5862",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5863",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5864",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5865",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5866",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5867",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5868",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5869",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5870",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/5871"
+          ]
+        },
+        {
+          "skill": "secret_technique",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/224",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6026",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6027",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6028",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6029",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6030",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6031",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6032",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6033",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6034",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6035",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6036",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6037"
+          ]
+        },
+        {
+          "skill": "coup_de_grace",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/229",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6057",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6058",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6059",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6060",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6061",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6062",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6063",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6064",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6065",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6066",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6067",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6068"
+          ]
+        },
+        {
+          "skill": "eviscerate",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/230",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6086",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6087",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6088",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6089",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6090",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6092",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6093",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6094",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6095",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6096",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6097",
+            "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/damage/data/6098"
+          ]
+        }
+      ],
+      "post_dance_first_core_casts": {
+        "shuriken_storm": 2,
+        "black_powder": 2,
+        "backstab": 6,
+        "eviscerate": 3
+      },
+      "post_dance_examples": [
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/295",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/32",
+          "spell": "shuriken_storm",
+          "ms": 758,
+          "recent_targets": 8
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/739",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/75",
+          "spell": "black_powder",
+          "ms": 116,
+          "recent_targets": 8
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/1120",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/121",
+          "spell": "black_powder",
+          "ms": 967,
+          "recent_targets": 5
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/1424",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/164",
+          "spell": "shuriken_storm",
+          "ms": 503,
+          "recent_targets": 4
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/1881",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/214",
+          "spell": "backstab",
+          "ms": 990,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/2062",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/234",
+          "spell": "backstab",
+          "ms": 154,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/2312",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/268",
+          "spell": "backstab",
+          "ms": 199,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/buffs/data/2592",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json#/data/reportData/report/casts/data/298",
+          "spell": "eviscerate",
+          "ms": 747,
+          "recent_targets": 1
+        }
+      ],
+      "raw": [
+        {
+          "file": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/metadata.json",
+          "sha256": "4bc657a88ccf5e6cba50087917e2ce947ab0a58829a8e35aed4bf0fbee4b04cb"
+        },
+        {
+          "file": "results/rotation-optimization-gpt/continuation-wcl/Lb2JMGxwz1WDTPht-7/events-01.json",
+          "sha256": "c9c48fdf507e55f19b9a8bd13273d56aad36cc24c4afd7ddde9c08c6ef5743a3"
+        }
+      ]
+    },
+    {
+      "report": "Ghj2TCzv6RfZ9gBJ",
+      "fight": 3,
+      "actor": 75,
+      "key": 23,
+      "log_version": 17,
+      "counts": {
+        "3:secret_technique:7": 7,
+        "3:black_powder:7": 31,
+        "3:coup_de_grace:7": 6,
+        "2:black_powder:7": 6,
+        "3:eviscerate:7": 6,
+        "2:secret_technique:7": 2,
+        "2:coup_de_grace:7": 3,
+        "2:eviscerate:7": 14,
+        "1:eviscerate:7": 23,
+        "1:coup_de_grace:7": 6,
+        "1:secret_technique:7": 4
+      },
+      "blade_openers": [
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/20",
+          "time_from_start_ms": 49963,
+          "before_cast": {
+            "385960": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/167",
+              "stacks": 16,
+              "time": 870413
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/23",
+              "stacks": null,
+              "time": 846234
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/84",
+              "stacks": 14,
+              "time": 854414
+            },
+            "185422": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/106",
+              "stacks": null,
+              "time": 858415
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/165",
+              "stacks": null,
+              "time": 870255
+            }
+          },
+          "offsets": [
+            {
+              "skill": "shadow_dance",
+              "ms": 198,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/22"
+            },
+            {
+              "skill": "secret_technique",
+              "ms": 198,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/23"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 1206,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/27"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 2198,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/28"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 3193,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/29"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 4406,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/31"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/151",
+          "time_from_start_ms": 141181,
+          "before_cast": {
+            "385960": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/1285",
+              "stacks": 5,
+              "time": 961419
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/23",
+              "stacks": null,
+              "time": 846234
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/1289",
+              "stacks": 13,
+              "time": 961879
+            },
+            "185422": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/1169",
+              "stacks": null,
+              "time": 945424
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/1286",
+              "stacks": null,
+              "time": 961465
+            }
+          },
+          "offsets": [
+            {
+              "skill": "shadow_dance",
+              "ms": 231,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/153"
+            },
+            {
+              "skill": "secret_technique",
+              "ms": 232,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/154"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 1217,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/158"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 2229,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/159"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 3424,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/160"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 4428,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/162"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/270",
+          "time_from_start_ms": 235883,
+          "before_cast": {
+            "385960": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/2204",
+              "stacks": 2,
+              "time": 1056762
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/23",
+              "stacks": null,
+              "time": 846234
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/2205",
+              "stacks": 12,
+              "time": 1056762
+            },
+            "185422": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/2082",
+              "stacks": null,
+              "time": 1039769
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/2197",
+              "stacks": null,
+              "time": 1055846
+            }
+          },
+          "offsets": [
+            {
+              "skill": "shadow_dance",
+              "ms": 211,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/272"
+            },
+            {
+              "skill": "secret_technique",
+              "ms": 211,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/273"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 1216,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/276"
+            },
+            {
+              "skill": "eviscerate",
+              "ms": 2199,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/277"
+            },
+            {
+              "skill": "eviscerate",
+              "ms": 3199,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/278"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 4212,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/279"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/377",
+          "time_from_start_ms": 326710,
+          "before_cast": {
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/3087",
+              "stacks": null,
+              "time": 1146712
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/23",
+              "stacks": null,
+              "time": 846234
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/3093",
+              "stacks": 8,
+              "time": 1147384
+            },
+            "185422": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/2940",
+              "stacks": null,
+              "time": 1128712
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/3088",
+              "stacks": null,
+              "time": 1146992
+            }
+          },
+          "offsets": [
+            {
+              "skill": "shadow_dance",
+              "ms": 232,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/379"
+            },
+            {
+              "skill": "secret_technique",
+              "ms": 241,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/380"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 1242,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/383"
+            },
+            {
+              "skill": "eviscerate",
+              "ms": 2233,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/384"
+            },
+            {
+              "skill": "eviscerate",
+              "ms": 3234,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/385"
+            },
+            {
+              "skill": "shadowstrike",
+              "ms": 4243,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/386"
+            }
+          ]
+        },
+        {
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/468",
+          "time_from_start_ms": 419403,
+          "before_cast": {
+            "385960": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/3863",
+              "stacks": null,
+              "time": 1228545
+            },
+            "315496": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/23",
+              "stacks": null,
+              "time": 846234
+            },
+            "196911": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/3898",
+              "stacks": 10,
+              "time": 1240390
+            },
+            "185422": {
+              "active": false,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/3773",
+              "stacks": null,
+              "time": 1210538
+            },
+            "1269163": {
+              "active": true,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/3891",
+              "stacks": null,
+              "time": 1239504
+            }
+          },
+          "offsets": [
+            {
+              "skill": "shadow_dance",
+              "ms": 260,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/470"
+            },
+            {
+              "skill": "secret_technique",
+              "ms": 260,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/471"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 1242,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/475"
+            },
+            {
+              "skill": "coup_de_grace",
+              "ms": 2253,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/476"
+            },
+            {
+              "skill": "black_powder",
+              "ms": 3443,
+              "point_cost": 7,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/477"
+            },
+            {
+              "skill": "shuriken_storm",
+              "ms": 4455,
+              "point_cost": null,
+              "ref": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/479"
+            }
+          ]
+        }
+      ],
+      "casts": {
+        "backstab": 55,
+        "shuriken_storm": 72,
+        "shadow_dance": 22,
+        "shadowstrike": 29,
+        "goremaws_bite": 9,
+        "shadow_blades": 5,
+        "secret_technique": 19,
+        "black_powder": 50,
+        "coup_de_grace": 23,
+        "eviscerate": 76
+      },
+      "two_recent_targets_examples": [
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/97",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3631",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3632",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3633",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3634",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3635",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3636",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3637",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3638",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3639",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3640",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3641",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3642"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/100",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3668",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3669",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3670",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3671",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3672",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3673",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3674",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3675",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3676",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3677",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3678",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3679"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/104",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3705",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3706",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3708",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3709",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3710",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3711",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3712",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3713",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3714",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3715",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3716",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3717"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/105",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3734",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3735",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3736",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3737",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3738",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3739",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3740",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3741",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3742",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3743",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3744",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/3745"
+          ]
+        },
+        {
+          "skill": "secret_technique",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/212",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5697",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5698",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5699",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5700",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5701",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5702",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5703",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5704",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5705",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5706",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5707"
+          ]
+        },
+        {
+          "skill": "coup_de_grace",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/216",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5734",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5735",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5736",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5737",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5738",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5739",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5740",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5741",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5742",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5743",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5744",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5745"
+          ]
+        },
+        {
+          "skill": "eviscerate",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/217",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5767",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5768",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5769",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5770",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5771",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5772",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5773",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5774",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5775",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5776",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5777",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5778"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/221",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5798",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5799",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5800",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5801",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5802",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5803",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5804",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5805",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5806",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5807",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5808",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5809"
+          ]
+        },
+        {
+          "skill": "black_powder",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/222",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5816",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5817",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5818",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5820",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5821",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5822",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5823",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5824",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5825",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5826",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5827",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5828"
+          ]
+        },
+        {
+          "skill": "eviscerate",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/225",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5851",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5852",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5853",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5854",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5855",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5856",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5857",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5858",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5859",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5860",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5861",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/5863"
+          ]
+        },
+        {
+          "skill": "secret_technique",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/239",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6003",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6004",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6005",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6006",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6007",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6008",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6009",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6010",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6011",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6012",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6013",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6014"
+          ]
+        },
+        {
+          "skill": "coup_de_grace",
+          "point_cost": 7,
+          "cast": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/243",
+          "recent_hits": [
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6030",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6031",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6032",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6033",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6034",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6035",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6036",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6037",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6038",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6039",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6040",
+            "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/damage/data/6041"
+          ]
+        }
+      ],
+      "post_dance_first_core_casts": {
+        "shuriken_storm": 2,
+        "black_powder": 3,
+        "eviscerate": 3,
+        "backstab": 1,
+        "goremaws_bite": 1
+      },
+      "post_dance_examples": [
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/108",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/15",
+          "spell": "shuriken_storm",
+          "ms": 2013,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/787",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/84",
+          "spell": "black_powder",
+          "ms": 630,
+          "recent_targets": 6
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/1171",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/135",
+          "spell": "black_powder",
+          "ms": 619,
+          "recent_targets": 4
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/1440",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/168",
+          "spell": "black_powder",
+          "ms": 663,
+          "recent_targets": 4
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/1897",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/226",
+          "spell": "eviscerate",
+          "ms": 310,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/2083",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/253",
+          "spell": "shuriken_storm",
+          "ms": 421,
+          "recent_targets": 2
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/2747",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/334",
+          "spell": "eviscerate",
+          "ms": 631,
+          "recent_targets": 1
+        },
+        {
+          "aura_apply": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/buffs/data/2941",
+          "action": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json#/data/reportData/report/casts/data/357",
+          "spell": "backstab",
+          "ms": 621,
+          "recent_targets": 1
+        }
+      ],
+      "raw": [
+        {
+          "file": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/metadata.json",
+          "sha256": "2625024e6390796e0cfc22e1bd2414b7c707483147796cffa798b0cd0206e930"
+        },
+        {
+          "file": "results/rotation-optimization-gpt/continuation-wcl/Ghj2TCzv6RfZ9gBJ-3/events-01.json",
+          "sha256": "fa57a3f15a4157603f9125f005b4ade930ade2b2e3dc1869b989ee09c22984ad"
+        }
+      ]
+    }
+  ],
+  "api_requests_this_run": 0
+}
