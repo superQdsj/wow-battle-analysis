@@ -29,9 +29,9 @@ def extract(log):
     return sums
 
 
-def trace(binary, key, arm, apl, seed):
+def trace(binary, key, arm, apl, seed, batch="priority_trace"):
     scenario = SCENARIOS[key]
-    target = OUTPUT / "priority_trace" / f"{key}--{arm}--{seed}"
+    target = OUTPUT / batch / f"{key}--{arm}--{seed}"
     target.mkdir(parents=True, exist_ok=True)
     profile, raw, log = (target / file for file in ("input.simc", "raw.json", "combat.log"))
     # SimC writes combat traces for one iteration, which it includes in this report.
@@ -46,7 +46,8 @@ def trace(binary, key, arm, apl, seed):
     if not SIMC_COMMIT.startswith(report["git_revision"]):
         raise ValueError("Unexpected SimC revision")
     combat = log.read_text()
-    if scenario.events and ("adds (id=0) starts." not in combat or "invulnerable (id=1) starts." not in combat):
+    if scenario.events and not all(re.search(rf"{event} \(id=\d+\) starts\.", combat)
+                                   for event in ("adds", "invulnerable")):
         raise ValueError("No add spawn or downtime in the combat trace")
     damage = extract(combat)
     actor, = report["sim"]["players"]

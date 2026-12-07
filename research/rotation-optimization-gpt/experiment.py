@@ -168,7 +168,7 @@ def metrics(data, scenario, count):
         "environment_sha256": digest(json.dumps(environment, sort_keys=True).encode()),
         "environment_audit_version": 2,
         "combatant_sha256": digest(json.dumps(actor, sort_keys=True).encode()),
-        "waiting": cd["waiting_time"]["mean"],
+        "waiting": cd.get("waiting_time", {}).get("mean", 0.0),
         "stats": cd.get("buffed_stats", {}),
         "actions": {
             a["name"]: [a.get("num_executes", {}).get("mean", 0),
