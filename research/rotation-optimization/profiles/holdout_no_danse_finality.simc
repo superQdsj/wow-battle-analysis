@@ -1,0 +1,5 @@
+# Holdout Profile 2: Non-Danse-Macabre Trickster (swaps Danse Macabre 112618:1 -> Finality 112608:1)
+# Never used during exploration. Tests whether OPT_independent_v1 generalizes cleanly when Danse Macabre is untalented.
+
+input=research/simc-feasibility/profiles/didada_base.simc
+spec_talents=112578:1/112588:1/112591:1/112594:2/112592:1/112597:1/112598:1/112603:1/112604:1/112606:1/112608:1/112609:1/112610:1/112611:1/112612:1/112614:1/112615:1/112619:1/112620:2/112621:1/112623:1/112625:1/112628:1/112629:1/117168:1/117170:1/125619:1/137062:1/137063:2/137064:1/112586:1

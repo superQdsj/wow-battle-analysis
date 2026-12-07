@@ -1,0 +1,5 @@
+# Holdout Profile 4: No Midnight S2 Tier Set Bonuses (disable_set_bonuses=1)
+# Never used during exploration. Isolates core Trickster class-mechanic gains from Midnight S2 2pc/4pc bonuses.
+
+input=research/simc-feasibility/profiles/didada_base.simc
+disable_set_bonuses=1

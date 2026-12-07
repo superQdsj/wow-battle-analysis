@@ -1,0 +1,40 @@
+# Holdout Profile 1: High-Haste Dwarf Trickster with MID2 SimC Gear, Different Trinket2, Potion, & Omnium Runes
+# Never used during exploration/tuning. Tests generalization across race, stats (Haste 1025 / Crit 548),
+# Zul'jin's Guillotine Technique trinket, Light's Potential potion, and Midnight S2 Omnium Core Runes.
+
+rogue="Holdout_MID2_Haste_Dwarf_Trickster"
+spec=subtlety
+level=90
+race=dwarf
+role=attack
+position=back
+
+# Didada Trickster talent tree
+class_talents=112521:1/112523:1/112525:2/112572:1/112574:1/112575:1/112580:1/112583:1/112526:1/112630:1/112632:1/112633:1/112635:1/112636:1/112638:1/112639:1/112640:2/112642:1/112643:2/112644:1/112646:1/112650:1/112652:1/112654:1/112655:1/112657:1/117145:1/125615:1/136881:1/136882:1/112585:1/136883:1
+spec_talents=112578:1/112588:1/112591:1/112594:2/112592:1/112597:1/112598:1/112603:1/112604:1/112606:1/112609:1/112610:1/112611:1/112612:1/112614:1/112615:1/112618:1/112619:1/112620:2/112621:1/112623:1/112625:1/112628:1/112629:1/117168:1/117170:1/125619:1/137062:1/137063:2/137064:1/112586:1
+hero_talents=117708:1/117712:1/117713:1/117715:1/117718:1/117725:1/117730:1/117731:1/117734:1/117738:1/136021:1/136022:1/136023:1/117737:1
+omnium_talents=136822:1/136816:1/136817:1/136818:1/141201:1
+
+# MID2_Rogue_Subtlety default gear & consumables (High Haste 1025, Low Crit 548, Mastery 1241, Vers 432)
+potion=lights_potential_2
+flask=flask_of_the_shattered_sun_2
+food=harandar_celebration
+augmentation=void_touched
+temporary_enchant=main_hand:thalassian_phoenix_oil_2/off_hand:thalassian_phoenix_oil_2
+
+head=chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=13692/13698/13750/13847/13848,gem_id=240983,enchant_id=8017,redirected_base_stats=271875
+neck=aqirbane_reliquary,id=268265,bonus_id=13534/13668/13708,ilevel=344,gem_id=240900/240900
+shoulders=chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=40/12854/13335/13694/13697,ilevel=334,enchant_id=8001
+back=adherents_silken_shroud,id=239656,bonus_id=8791/8960/12214/12384/13667/13751/13836/12497,ilevel=331
+chest=war_trial_vestments,id=251159,ilevel=334,enchant_id=7987
+wrists=chosen_bloodslayers_wristguards,id=271506,bonus_id=13534,ilevel=334,gem_id=240900
+hands=chosen_bloodslayers_fanged_grips,id=271511,bonus_id=40/12854/13335/13691/13697,ilevel=334
+waist=sash_of_the_forlorn_vessel,id=268256,bonus_id=13534,ilevel=344,gem_id=240900
+legs=chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=13693/13698/13848,enchant_id=8159,redirected_base_stats=268225
+feet=goldfeather_boots,id=159304,ilevel=334,enchant_id=7963
+finger1=lightwardens_bind,id=251194,bonus_id=13534/13668,ilevel=334,gem_id=240900,enchant_id=7967
+finger2=sickening_signet_of_atroxus,id=252258,bonus_id=13534/13668,ilevel=334,gem_id=240900,enchant_id=7967
+trinket1=voracious_heart_of_ulatek,id=270175,bonus_id=40/13335/13848,ilevel=344
+trinket2=zuljins_guillotine_technique,id=270173,bonus_id=40/13335/13848,ilevel=344
+main_hand=zathatek_breath_of_corruption,id=271093,bonus_id=40/13335/13848,ilevel=344,enchant_id=8011
+off_hand=farstriders_mercy,id=237837,bonus_id=8793/8960/12214/13667/13751/13771/13836/12497,ilevel=331,enchant_id=8011

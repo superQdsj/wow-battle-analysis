@@ -1,0 +1,5 @@
+# Holdout Profile 3: Orc Trickster (Blood Fury racial, NO Night Elf Shadowmeld)
+# Never used during exploration. Tests racial neutrality and Blood Fury alignment.
+
+input=research/simc-feasibility/profiles/didada_base.simc
+race=orc
