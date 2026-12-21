@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>减伤拼图 · 波次棋盘</title>
+<meta name="claude:search" content="黄金风蛇减伤排轴的手机版波次棋盘原型：8 波蛇之风一行一行排下来，每行一排技能开关和一条漏风血条，点开关就能看到这波坏情况下会剩多少血，冷却中的技能自动变灰。类似检查清单、冷却棋盘。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="puzzle.css">
+<style>
+body{padding-bottom:96px}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top .wrap{max-width:760px;display:grid;gap:12px}
+.top .sub{color:var(--muted)}
+.list{max-width:760px;margin:0 auto;display:grid;gap:10px;padding:14px max(4vw,16px)}
+.conds{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:4px 14px}
+.conds summary{min-height:44px;display:flex;align-items:center;gap:10px;font-size:15px}
+.conds summary b{flex:none}
+.conds summary span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conds .body{display:grid;gap:14px;padding:6px 0 14px}
+.conds .seg button{min-height:40px;padding:6px 12px;font-size:14px}
+.ev{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gold);padding:2px 4px}
+.ev::before{content:"";height:2px;width:22px;background:var(--gold)}
+.row{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 14px;display:grid;gap:10px;border-left:6px solid var(--muted)}
+.row.red{border-left-color:var(--red)}.row.amber{border-left-color:var(--amber)}.row.green{border-left-color:var(--green)}
+.row.maybe{opacity:.7}
+.rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rh h3{font-size:20px}
+.rh time{color:var(--muted);font-variant-numeric:tabular-nums}
+.rh .more{margin-left:auto;min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.meter b{font-variant-numeric:tabular-nums;font-size:15px}
+.toggles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.tg{min-height:48px;border-radius:10px;border:1px dashed var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;gap:0;font-size:14px;line-height:1.1;padding:4px 2px}
+.tg small{font-size:12px;color:var(--muted)}
+.tg.on{background:var(--ink);color:var(--bg);border:1px solid var(--ink);font-weight:600}
+.tg.on small{color:inherit;opacity:.8}
+.tg.on.auto{background:var(--jade);border-color:var(--jade);color:var(--jade-ink)}
+.tg.party.on{background:var(--jade);border-color:var(--jade);color:var(--jade-ink)}
+.tg.party:not(.on){border-color:var(--red);color:var(--red)}
+.tg.lock{background:repeating-linear-gradient(135deg,var(--sunk) 0 4px,transparent 4px 8px);border-style:solid;border-color:var(--sunk);color:var(--muted)}
+.tg.waste{box-shadow:0 0 0 2px var(--amber)}
+.tg.on.bad{background:var(--red);border-color:var(--red);color:#fff}
+.row .detail{border-top:1px solid var(--line);padding-top:12px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px max(4vw,16px) max(10px,env(safe-area-inset-bottom));z-index:5}
+.dock .wrap{max-width:760px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dock .readout b{font-size:26px}
+.dock .readout{gap:14px;margin-right:auto}
+.sheet{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 20px;display:grid;gap:12px}
+.sheet .copybox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+@media(max-width:460px){.toggles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="proto-nav" aria-label="原型"><a href="index.html">总览</a><a href="timeline.html">A 时间轴拼图</a><a href="grid.html" aria-current="page">B 波次棋盘</a><a href="ten-second.html">C 10 秒卡片</a></nav>
+    <h1>黄金风蛇 · 一波一行</h1>
+    <p class="sub">敏锐盗贼 · 点开关消红灯。条是这波坏情况下剩多少血，虚线是 20%。</p>
+  </div>
+</header>
+
+<main class="list" id="list"></main>
+
+<section class="sheet" aria-label="导出">
+  <div class="copybox"><header><h3>MRT 战术板</h3><button class="btn" id="cpMrt">复制</button></header><pre id="mrt"></pre></div>
+  <div class="copybox"><header><h3>发给队友</h3><button class="btn" id="cpParty">复制</button></header><pre id="party"></pre></div>
+</section>
+
+<div class="dock"><div class="wrap"><div class="readout" id="readout"></div><button class="btn primary" id="bAuto">自动排</button><button class="btn" id="bClear">清空</button></div></div>
+
+<script src="puzzle-data.js"></script>
+<script src="puzzle-core.js"></script>
+<script>
+{
+  const Z = window.Puzzle, $ = id => document.getElementById(id);
+  let S = { ctx: Z.clone(Z.DEFAULT_CTX), plan: Z.emptyPlan(), open: [], auto: false, condsOpen: false };
+  const store = Z.persist('grid', () => S);
+  const KEYS = ['cloak', 'evasion', 'vanish', 'dance', 'vial', 'potion'];
+
+  function condsHTML() {
+    const c = S.ctx;
+    const seg = (id, label, opts, cur) => `<div class="field"><span>${label}</span><div class="seg" id="${id}">${opts.map(([v, t]) => `<button data-v="${v}" aria-pressed="${String(cur(v))}">${t}</button>`).join('')}</div></div>`;
+    const pre = ['evasion', 'cloak', 'vanish'].filter(k => c.prepull[k]).map(k => Z.SKILLS[k].short);
+    const sumLine = [c.talent === 'elusive' ? '飘忽不定' : '装死', `团减 ${c.party.length ? [...c.party].sort().join('/') : '无'}`, pre.length ? `进门交过 ${pre.join('、')}` : '大招都在', { early: '暗刃 2:28', mid: '暗刃 2:33–2:40', late: '暗刃 2:40 后', unsure: '暗刃不确定' }[c.blades]].join(' · ');
+    return `<details class="conds" id="conds" ${S.condsOpen ? 'open' : ''}><summary><b>条件</b><span>${sumLine}</span></summary><div class="body">`
+      + seg('cTalent', '天赋', [['elusive', '飘忽不定'], ['feign', '装死']], v => c.talent === v)
+      + seg('cParty', '团减预设（每行第一个开关可单独改）', Z.PARTY_PRESETS.map(p => [p.key, p.label]), v => JSON.stringify(Z.PARTY_PRESETS.find(p => p.key === v).waves) === JSON.stringify([...c.party].sort()))
+      + seg('cPre', '进门前 1 分钟内交过', [['evasion', '闪避'], ['cloak', '斗篷'], ['vanish', '消失']], v => c.prepull[v] > 0)
+      + seg('cBlades', '第 2 轮暗影之刃', [['early', '2:28–2:32 留影分身'], ['mid', '2:33–2:40'], ['late', '2:40 后'], ['unsure', '不确定']], v => c.blades === v)
+      + seg('cG8', '打到第 8 波', [['1', '会'], ['0', '4:05 前结束']], v => String(+c.g8) === v)
+      + '</div></details>';
+  }
+
+  function rowHTML(a) {
+    const w = a.w, open = S.open.includes(w.i);
+    const tgs = [`<button class="tg party ${a.party ? 'on' : ''} ${a.waste ? 'waste' : ''}" data-party="${w.i}">${a.party ? '团减' : '空窗'}<small>${a.party ? '有' : '无'}</small></button>`]
+      .concat(KEYS.map(k => {
+        const s = Z.SKILLS[k], on = S.plan[k].includes(w.i);
+        const why = on ? null : Z.blockReason(k, w.i, S.plan, S.ctx);
+        const ready = why && /才转好/.test(why) ? why.match(/(\d+:\d+)/)[1] : '';
+        const sub = on ? (S.auto ? '推荐' : '已放') : !why ? '' : ready || (/赶不上/.test(why) ? '挤掉别的' : /装死/.test(why) ? '0%' : '雷区');
+        const useless = on && k === 'evasion' && S.ctx.talent === 'feign';
+        return `<button class="tg ${on ? 'on' : ''} ${on && S.auto ? 'auto' : ''} ${why ? 'lock' : ''} ${useless ? 'bad' : ''}" data-key="${k}" data-w="${w.i}" ${why ? `data-why="${Z.esc(why)}"` : ''} aria-pressed="${String(on)}">${s.short}<small>${sub}</small></button>`;
+      })).join('');
+    return `<article class="row ${a.light} ${w.seen < 0.9 ? 'maybe' : ''}">
+      <div class="rh"><span class="dot ${a.light}"></span><h3>第 ${w.i} 波</h3><time>${Z.fmt(w.t)}</time>${Z.ui.pill(a.light)}${w.guardian ? '<span class="tag obs">守卫在场</span>' : ''}${w.seen < 0.9 ? `<span class="tag est">${Math.round(w.seen * 100)}% 的击杀才打到</span>` : ''}<button class="more" data-open="${w.i}" aria-expanded="${String(open)}">${open ? '收起' : '为什么'}</button></div>
+      <div class="meter">${Z.ui.hp(a)}<b>剩 ${Math.round(a.bad.floor)}%</b></div>
+      <div class="toggles">${tgs}</div>
+      ${open ? `<div class="detail">${Z.ui.fall(a)}<div class="dt-obs">${Z.ui.observed(a)}</div>${a.notes.length ? `<ul class="dt-notes">${a.notes.map(n => `<li>${Z.esc(n)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+    </article>`;
+  }
+
+  function render() {
+    const sum = Z.summary(S.plan, S.ctx);
+    const byT = [...sum.list.map(a => ({ t: a.w.t, html: rowHTML(a) })),
+      ...Z.LUCRE.filter(l => !l.rare).map(l => ({ t: l.t, html: `<div class="ev">${Z.fmt(l.t)} 卢彻的召唤 · 第 ${l.i} 批活性黄金</div>` }))]
+      .sort((a, b) => a.t - b.t);
+    $('list').innerHTML = condsHTML() + `<div class="ev">0:00 开怪 · 活化守卫一起打，约 0:30 死</div>` + byT.map(r => r.html).join('');
+    $('readout').innerHTML = ['red', 'amber', 'green'].map(k => `<div class="${k}"><b>${sum.count[k]}</b><span><i class="dot ${k}"></i>${Z.LIGHT_LABEL[k]}</span></div>`).join('');
+    $('mrt').textContent = Z.mrtNote(S.plan, S.ctx);
+    $('party').textContent = Z.partyText(S.plan, S.ctx);
+  }
+  const commit = (manual = true) => { if (manual) S.auto = false; render(); store.save(); };
+
+  document.addEventListener('toggle', e => { if (e.target.id === 'conds') { S.condsOpen = e.target.open; store.save(); } }, true);
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.closest('#conds')) {
+      const g = t.parentElement.id, v = t.dataset.v;
+      if (g === 'cTalent') S.ctx.talent = v;
+      if (g === 'cParty') S.ctx.party = [...Z.PARTY_PRESETS.find(p => p.key === v).waves];
+      if (g === 'cPre') S.ctx.prepull[v] = S.ctx.prepull[v] ? 0 : 60;
+      if (g === 'cBlades') S.ctx.blades = v;
+      if (g === 'cG8') S.ctx.g8 = v === '1';
+      return commit(false);
+    }
+    if (t.dataset.party) { const i = +t.dataset.party; S.ctx.party = S.ctx.party.includes(i) ? S.ctx.party.filter(v => v !== i) : [...S.ctx.party, i]; return commit(false); }
+    if (t.dataset.open) { const i = +t.dataset.open; S.open = S.open.includes(i) ? S.open.filter(v => v !== i) : [...S.open, i]; return commit(false); }
+    if (t.dataset.key) {
+      const k = t.dataset.key, i = +t.dataset.w;
+      if (S.plan[k].includes(i)) { S.plan[k] = S.plan[k].filter(v => v !== i); return commit(); }
+      if (t.dataset.why) return Z.toast(t.dataset.why);
+      S.plan[k].push(i); return commit();
+    }
+    if (t.id === 'bAuto') { S.plan = Z.solve(S.ctx); S.auto = true; return commit(false); }
+    if (t.id === 'bClear') { S.plan = Z.emptyPlan(); return commit(); }
+    if (t.id === 'cpMrt') return Z.copy($('mrt').textContent, t);
+    if (t.id === 'cpParty') return Z.copy($('party').textContent, t);
+  });
+
+  store.boot(saved => {
+    if (saved && saved.ctx) { const n = Z.normalize(saved.ctx, saved.plan); S = { ...S, ...n, open: saved.open || [], auto: !!saved.auto, condsOpen: !!saved.condsOpen }; }
+    else S.plan = Z.baselinePlan();
+    render();
+  });
+}
+</script>
+</body>
+</html>

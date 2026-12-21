@@ -1,0 +1,87 @@
+/* Shared look for the defensive-puzzle prototypes: Kings' Rest stone, serpent gold, jade for "recommended". */
+:root{color-scheme:light dark;
+  --bg:light-dark(#efeadf,#100f0c);--panel:light-dark(#fffcf5,#1a1814);--sunk:light-dark(#e6dfd1,#23201b);
+  --ink:light-dark(#1b1913,#efe9dc);--muted:light-dark(#655f52,#a59d8c);--line:light-dark(#d6cdbb,#36312a);
+  --gold:light-dark(#9c7000,#e4b443);--jade:light-dark(#0c7566,#41c6b2);--jade-ink:light-dark(#fff,#06231f);
+  --red:light-dark(#cf3426,#ff6151);--amber:light-dark(#c47f00,#ffb625);--green:light-dark(#2b8749,#57cc7c);
+  --red-soft:light-dark(#f7d9d4,#43201b);--amber-soft:light-dark(#f6e6c4,#3d2f12);--green-soft:light-dark(#d6ecd9,#17311f);
+  --font:"Inter Tight","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.01em}
+h2{font-size:clamp(20px,2.4vw,26px)}
+h3{font-size:18px}
+p{margin:0}
+a{color:var(--jade)}
+button{font:inherit;color:inherit}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.scroll{overflow-x:auto}
+pre{overflow-x:auto;margin:0}
+:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+
+/* Segmented controls */
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary{background:var(--jade);color:var(--jade-ink);border-color:var(--jade);font-weight:600}
+.btn:hover,.seg button:hover{border-color:var(--ink)}
+.field{display:grid;gap:6px}
+.field>span{font-size:14px;color:var(--muted)}
+
+/* Risk light */
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--muted);flex:none}
+.dot.red{background:var(--red)}.dot.amber{background:var(--amber)}.dot.green{background:var(--green)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:600}
+.pill.red{background:var(--red-soft);color:var(--red)}.pill.amber{background:var(--amber-soft);color:var(--amber)}.pill.green{background:var(--green-soft);color:var(--green)}
+
+/* Kind of claim: observed / estimated / recommended must never look alike */
+.tag{display:inline-block;font-size:13px;padding:0 7px;border-radius:6px;line-height:20px;white-space:nowrap}
+.tag.obs{border:1px solid var(--ink);color:var(--ink)}
+.tag.est{border:1px dashed var(--muted);color:var(--muted)}
+.tag.rec{background:var(--jade);color:var(--jade-ink)}
+.tag.gap{border:1px dashed var(--red);color:var(--red)}
+.tag.waste{border:1px dashed var(--amber);color:var(--amber)}
+
+/* Readout of the three lights */
+.readout{display:flex;gap:clamp(14px,3vw,32px);align-items:flex-end}
+.readout div{display:grid;gap:2px}
+.readout b{font-size:clamp(30px,4vw,44px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.readout span{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.readout .red b{color:var(--red)}.readout .amber b{color:var(--amber)}.readout .green b{color:var(--green)}
+
+/* Leak view: HP left in the bad case, and what each layer stopped */
+.hp{position:relative;height:18px;border-radius:5px;background:var(--sunk);overflow:hidden}
+.hp i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.hp i.red{background:var(--red)}.hp i.amber{background:var(--amber)}.hp i.green{background:var(--green)}
+.hp u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
+.hp s{position:absolute;top:0;bottom:0;left:20%;border-left:2px dashed var(--red)}
+.fall{display:grid;gap:5px;font-size:14px}
+.fall div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center}
+.fall em{font-style:normal;height:12px;border-radius:3px;background:var(--jade);display:block}
+.fall .raw em{background:repeating-linear-gradient(135deg,var(--muted) 0 3px,transparent 3px 7px)}
+.fall .leak em{background:var(--red)}
+.fall b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:min(92vw,520px);font-size:15px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+details summary{cursor:pointer}
+code{overflow-wrap:anywhere;font-size:13px}
+.refs{display:grid;gap:4px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Wave detail, shared by all three */
+.dt-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
+.dt-hp{display:grid;gap:6px;margin-bottom:14px}
+.dt-obs{display:grid;gap:6px;margin:14px 0 10px;font-size:15px}
+.dt-notes{margin:0 0 10px;padding-left:1.2em;font-size:15px;display:grid;gap:4px}
+.copybox{display:grid;gap:8px}
+.copybox pre{background:var(--sunk);border-radius:10px;padding:12px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto}
+.copybox header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.proto-nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.proto-nav a[aria-current=page]{color:var(--ink);font-weight:600;text-decoration:none}

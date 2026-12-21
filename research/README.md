@@ -8,3 +8,4 @@
 | --- | --- | --- | --- | --- |
 | 黄金风蛇敏锐盗贼实战策略（Issue `#19–#28`） | 诸王之眠 黄金风蛇（Encounter `2139`）× 敏锐盗贼，+22–25 层 | 已完成 | [golden-serpent-subtlety/](golden-serpent-subtlety/README.md) | [攻略](golden-serpent-subtlety/guide/guide.md) |
 | 跨副本跨首领打法探索（Issue `#22`） | 诸王之眠、红玉新生法池、塞塔里斯神庙 11 个首领，74 场 +22/+24 击杀，多职业 | 已归档（探索报告，未经专项验证） | [strategy-discovery/](strategy-discovery/findings.md) | [findings.md](strategy-discovery/findings.md)（复现脚本 `prototype/strategy_probe.py`） |
+| 10 秒减伤拼图：交互式减伤排轴雏形（Issue `#41`） | 诸王之眠 黄金风蛇（Encounter `2139`）× 敏锐盗贼，59 场 +22–24 击杀 | 雏形（三个可点原型，待选方向） | [defensive-puzzle/](defensive-puzzle/README.md) | [原型总览](defensive-puzzle/prototypes/index.html) |

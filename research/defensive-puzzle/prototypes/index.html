@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 秒减伤拼图</title>
+<meta name="claude:search" content="大秘境首领减伤排轴小工具的三个可点原型总览：时间轴拼图、手机波次棋盘、进本前 10 秒卡片，共用一套由战斗日志标定的红黄绿风险模型，以黄金风蛇敏锐盗贼为切片。页面对比三种交互，并展示模型推算与日志观察的对照。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="puzzle.css">
+<style>
+.hero{background:#1c1913;color:#efe9dc}
+.hero .wrap{display:grid;gap:14px}
+.hero p{max-width:62ch;opacity:.85;font-size:17px}
+.hero .proto-nav a{color:inherit;opacity:.75}.hero .proto-nav a[aria-current=page]{opacity:1}
+.protos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.proto{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;align-content:start;text-decoration:none;color:inherit}
+.proto:hover{border-color:var(--ink)}
+.proto h2{font-size:22px}
+.proto .k{font-size:14px;color:var(--muted)}
+.proto ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:15px}
+.proto .go{font-weight:600;color:var(--jade)}
+.mini{height:120px;border-radius:12px;background:var(--sunk);position:relative;overflow:hidden}
+.mini i{position:absolute;display:block;border-radius:4px}
+.mini .r{background:var(--red)}.mini .a{background:var(--amber)}.mini .g{background:var(--green)}.mini .n{background:var(--ink)}.mini .j{background:var(--jade)}.mini .l{background:var(--line)}
+.sec{display:grid;gap:14px}
+.sec>p{max-width:70ch}
+.cal{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px clamp(12px,2vw,22px);display:grid;gap:6px}
+.cal .row{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.cal .trk{position:relative;height:28px;border-bottom:1px solid var(--line)}
+.cal .span{position:absolute;top:12px;height:4px;background:var(--ink);opacity:.35;border-radius:2px}
+.cal .p10,.cal .med,.cal .eb,.cal .em{position:absolute;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%}
+.cal .p10{background:var(--ink)}
+.cal .med{border:2px solid var(--ink);background:var(--panel)}
+.cal .eb,.cal .em{border:2px dashed var(--jade);border-radius:3px;top:4px;width:20px;height:20px;margin-left:-10px}
+.cal .em{opacity:.5}
+.cal .twenty{position:absolute;top:0;bottom:0;left:20%;border-left:2px dashed var(--red)}
+.cal .axis .trk span{position:absolute;font-size:12px;color:var(--muted);transform:translateX(-50%)}
+.cal .n{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.key b{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:50%}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:6px}
+@media(max-width:900px){.protos{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.cal .row{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <nav class="proto-nav" aria-label="原型"><a href="index.html" aria-current="page">总览</a><a href="timeline.html">A 时间轴拼图</a><a href="grid.html">B 波次棋盘</a><a href="ten-second.html">C 10 秒卡片</a></nav>
+    <h1>10 秒减伤拼图：三个能点的雏形</h1>
+    <p>同一个切片（诸王之眠 · 黄金风蛇 × 敏锐盗贼），同一套由 59 场击杀标定的红黄绿模型，三种不同的交互。挑一个方向，或者告诉我哪几块要拼在一起。</p>
+  </div>
+</header>
+
+<main>
+<section class="band"><div class="wrap protos">
+  <a class="proto" href="timeline.html">
+    <div class="mini" aria-hidden="true">
+      <i class="l" style="left:6%;right:6%;top:22px;height:2px"></i>
+      <i class="g" style="left:10%;top:12px;width:20px;height:20px;border-radius:50%"></i><i class="a" style="left:32%;top:12px;width:20px;height:20px;border-radius:50%"></i><i class="r" style="left:54%;top:12px;width:20px;height:20px;border-radius:50%"></i><i class="g" style="left:76%;top:12px;width:20px;height:20px;border-radius:50%"></i>
+      <i class="n" style="left:9%;top:52px;width:28px;height:14px"></i><i class="l" style="left:20%;top:57px;width:44%;height:4px"></i>
+      <i class="j" style="left:31%;top:80px;width:28px;height:14px"></i><i class="l" style="left:42%;top:85px;width:44%;height:4px"></i>
+    </div>
+    <span class="k">A · 桌面 · 自己动手</span>
+    <h2>时间轴拼图</h2>
+    <ul><li>真实时间轴：蛇之风、吐金、召唤、守卫都在上面</li><li>手牌拖到波次上，冷却条自动往后推，告诉你几点转好</li><li>团减一行标出空窗和重叠</li></ul>
+    <span class="go">打开 A →</span>
+  </a>
+  <a class="proto" href="grid.html">
+    <div class="mini" aria-hidden="true">
+      <i class="r" style="left:6%;top:12px;width:4px;height:28px"></i><i class="l" style="left:14%;top:16px;width:46%;height:8px"></i><i class="n" style="left:64%;top:12px;width:12%;height:24px"></i><i class="l" style="left:79%;top:12px;width:12%;height:24px"></i>
+      <i class="a" style="left:6%;top:48px;width:4px;height:28px"></i><i class="l" style="left:14%;top:52px;width:46%;height:8px"></i><i class="j" style="left:64%;top:48px;width:12%;height:24px"></i><i class="l" style="left:79%;top:48px;width:12%;height:24px"></i>
+      <i class="g" style="left:6%;top:84px;width:4px;height:28px"></i><i class="l" style="left:14%;top:88px;width:46%;height:8px"></i><i class="l" style="left:64%;top:84px;width:12%;height:24px"></i><i class="n" style="left:79%;top:84px;width:12%;height:24px"></i>
+    </div>
+    <span class="k">B · 手机 · 点开关</span>
+    <h2>波次棋盘</h2>
+    <ul><li>一波一行，按时间往下排，召唤夹在中间</li><li>每行一排开关，冷却中自动变斜线并写出转好时间</li><li>每行一条漏风血条：坏情况剩多少血</li></ul>
+    <span class="go">打开 B →</span>
+  </a>
+  <a class="proto" href="ten-second.html">
+    <div class="mini" aria-hidden="true">
+      <i class="n" style="left:6%;top:14px;width:26%;height:12px"></i><i class="l" style="left:6%;top:34px;width:26%;height:12px"></i><i class="l" style="left:6%;top:54px;width:26%;height:12px"></i>
+      <i class="g" style="left:40%;top:14px;width:30px;height:30px;border-radius:50%"></i><i class="n" style="left:58%;top:20px;width:30%;height:14px"></i>
+      <i class="a" style="left:40%;top:56px;width:30px;height:30px;border-radius:50%"></i><i class="n" style="left:58%;top:62px;width:24%;height:14px"></i>
+      <i class="l" style="left:40%;top:98px;width:52%;height:10px"></i>
+    </div>
+    <span class="k">C · 进本前 · 零操作</span>
+    <h2>10 秒卡片</h2>
+    <ul><li>只回答 4–5 个问题，工具自己排</li><li>只列这把要记的几件事，其余一句话带过</li><li>改条件时高亮“哪里变了”，一键复制给队友</li></ul>
+    <span class="go">打开 C →</span>
+  </a>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <h2>红黄绿怎么来：模型推算对着日志观察</h2>
+  <p>每波按“这层防线下，坏情况（最差一成）还剩多少血”亮灯：低于 22% 红，22–30% 黄，30% 以上绿。推算是一个乘法小模型（佯攻 −40%、闪避 −20%、隐匿无踪 −10%、团减按 −15%、斗篷只稳盖 5/6 跳），常数用下面这些日志分组标定。</p>
+  <div class="cal" id="cal"></div>
+  <div class="key"><span><b style="background:var(--ink)"></b>观察：最差一成</span><span><b style="border:2px solid var(--ink)"></b>观察：中位</span><span><b style="border:2px dashed var(--jade);border-radius:3px"></b>推算：坏情况 / 一般</span><span><b style="border-left:2px dashed var(--red);border-radius:0;width:2px"></b>20% 濒死线</span></div>
+  <p class="small muted">观察 = 59 场 +22–24 黄金风蛇击杀里，敏锐贼自己身上蛇之风每一跳挂着的光环分组，取该波最低血量（本地缓存，脚本 research/defensive-puzzle/extract_wave_pressure.py）。分组不控制装等、治疗和是否被点吐金，只能说明“这样排的人一般剩多少”，不是因果。斗篷一行推算明显偏乐观：日志里的斗篷多交在第 1 波（守卫在场）和奇数波（刚吃完吐金），模型没算这两样。</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div class="box"><h3>三个雏形共用的设计取舍</h3><ul>
+    <li>佯攻每波都按，不当拼图块，减少一半操作。</li>
+    <li>条件只问会改变排法的 5 件事：天赋、团减波次、进门前交过的大招、第 2 轮暗刃时间、打不打得到第 8 波。</li>
+    <li>观察、推算、推荐三种说法外观不同：实线框、虚线框、青色底。</li>
+    <li>导出两种：MRT 的 {time} 倒数战术板；一句发给队友的话，重点是“哪几波我薄、团减往这放”。</li>
+  </ul></div>
+  <div class="box"><h3>还不知道的</h3><ul>
+    <li>入风血量：奇数波被点吐金的人进风时血不满，模型没单独算。</li>
+    <li>团减强度：所有团减都按 −15% 估，没区分光环掌握和盘魂壁障。</li>
+    <li>影舞对齐是“能不能对上”，没有模拟能量和连击点，对齐的输出代价只按固定小成本算。</li>
+    <li>猩红之瓶 +15%、生命药水 +30% 是拍的数，日志没验证。</li>
+    <li>MRT {time} 语法和是否按首领开怪计时，需要进游戏核对。</li>
+  </ul></div>
+</div></section>
+</main>
+
+<script src="puzzle-data.js"></script>
+<script src="puzzle-core.js"></script>
+<script>
+{
+  const Z = window.Puzzle, M = Z.MODEL, f = M.f;
+  const rows = [
+    ['feint', '只按佯攻', [f.feint]],
+    ['feint+party', '佯攻 + 团减', [f.feint, f.party]],
+    ['feint+partialStealthDr', '佯攻 + 半截隐匿无踪', [f.feint, f.stealthPartial]],
+    ['feint+stealthDr', '佯攻 + 隐匿无踪', [f.feint, f.stealth]],
+    ['feint+evasion', '佯攻 + 闪避', [f.feint, f.evasion]],
+    ['feint+partialStealthDr+party', '半截隐匿 + 团减', [f.feint, f.stealthPartial, f.party]],
+    ['feint+stealthDr+party', '隐匿无踪 + 团减', [f.feint, f.stealth, f.party]],
+    ['feint+evasion+party', '闪避 + 团减', [f.feint, f.evasion, f.party]],
+    ['cloak', '暗影斗篷', [f.feint, f.cloak]],
+  ];
+  const pos = v => `${Math.max(0, Math.min(100, v))}%`;
+  const axis = `<div class="row axis"><span></span><div class="trk" style="border:0;height:16px">${[0, 20, 40, 60, 80, 100].map(v => `<span style="left:${v}%">${v}%</span>`).join('')}</div><span class="n">样本</span></div>`;
+  document.getElementById('cal').innerHTML = axis + rows.map(([k, label, fs]) => {
+    const o = Z.P.rogueCalibration[k]; if (!o) return '';
+    const m = fs.reduce((a, b) => a * b, 1);
+    const eb = 100 - M.base.bad - M.gust.bad * m, em = 100 - M.base.med - M.gust.med * m;
+    return `<div class="row"><span>${label}</span><div class="trk"><i class="twenty"></i><i class="span" style="left:${pos(o.p10)};width:${o.median - o.p10}%"></i><i class="eb" style="left:${pos(eb)}" title="推算坏情况 ${Math.round(eb)}%"></i><i class="em" style="left:${pos(em)}" title="推算一般 ${Math.round(em)}%"></i><i class="p10" style="left:${pos(o.p10)}" title="观察最差一成 ${o.p10}%"></i><i class="med" style="left:${pos(o.median)}" title="观察中位 ${o.median}%"></i></div><span class="n">${o.n}</span></div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>

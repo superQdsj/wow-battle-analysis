@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>减伤拼图 · 时间轴</title>
+<meta name="claude:search" content="黄金风蛇减伤排轴的时间轴拼图原型：把暗影斗篷、闪避、消失、影舞等个人技能拖到 8 波蛇之风上，工具按冷却推演整场并给每波亮红黄绿灯，可导出 MRT 战术板和队友话术。类似团本排轴表、冷却规划器。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="puzzle.css">
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .sub{color:var(--muted);margin-top:8px}
+.conds{display:flex;flex-wrap:wrap;gap:14px 22px;padding-top:16px;padding-bottom:10px}
+.conds .seg button{min-height:40px;padding:6px 12px;font-size:14px}
+.stage{padding-top:6px}
+.hand{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.hand .label{font-size:14px;color:var(--muted);margin-right:4px}
+.card{display:grid;gap:0;min-height:52px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:grab;text-align:left;user-select:none;-webkit-user-select:none}
+.card b{font-size:15px}.card small{font-size:13px;color:var(--muted)}
+.card[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.board{--lab:92px;position:relative;min-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 12px 10px 0}
+.lane{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
+.lane:first-child{border-top:0}
+.lab{font-size:14px;padding-left:12px;color:var(--muted);line-height:1.2}
+.lab b{display:block;color:var(--ink);font-size:15px}
+.trk{position:relative;height:46px}
+.ruler .trk{height:24px}
+.ruler span{position:absolute;top:4px;font-size:13px;color:var(--muted);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.boss .trk{height:96px}
+.guard{position:absolute;top:4px;bottom:4px;left:0;border-radius:8px;background:repeating-linear-gradient(135deg,var(--sunk) 0 6px,transparent 6px 12px);font-size:13px;color:var(--muted);padding:2px 6px}
+.spit{position:absolute;bottom:8px;height:6px;border-radius:3px;background:var(--gold);opacity:.8}
+.lucre{position:absolute;top:4px;bottom:4px;border-left:2px solid var(--gold);font-size:13px;color:var(--gold);padding-left:4px;white-space:nowrap}
+.lucre.rare{opacity:.45}
+.gust{position:absolute;top:22px;width:44px;height:44px;margin-left:-22px;border-radius:50%;border:3px solid var(--panel);font-weight:700;font-size:17px;cursor:pointer;color:#fff;box-shadow:0 0 0 1px var(--line)}
+.gust.red{background:var(--red)}.gust.amber{background:var(--amber)}.gust.green{background:var(--green)}
+.gust.sel{box-shadow:0 0 0 3px var(--ink)}
+.gust.maybe{opacity:.55}
+.gust small{position:absolute;top:46px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap}
+.cell{position:absolute;top:6px;height:34px;min-width:44px;margin-left:-22px;padding:0 6px;border-radius:8px;font-size:13px;cursor:pointer;border:1px dashed var(--line);background:transparent;color:var(--muted);white-space:nowrap;z-index:2}
+.cell.on{background:var(--ink);color:var(--bg);border:1px solid var(--ink);font-weight:600}
+.cell.on.auto{background:var(--jade);border-color:var(--jade);color:var(--jade-ink)}
+.cell.bad{background:var(--red);border-color:var(--red);color:#fff}
+.cell.lock{background:repeating-linear-gradient(135deg,var(--sunk) 0 4px,transparent 4px 8px);border-style:solid;border-color:var(--sunk)}
+.cell.party{background:var(--jade);border:1px solid var(--jade);color:var(--jade-ink);font-weight:600}
+.cell.gap{border:1px dashed var(--red);color:var(--red)}
+.cell.waste{box-shadow:0 0 0 2px var(--amber)}
+.cd{position:absolute;top:18px;height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px);z-index:1}
+.cd span{position:absolute;right:0;top:-17px;font-size:12px;color:var(--muted);white-space:nowrap}
+.cd.pre{background:repeating-linear-gradient(90deg,var(--amber-soft) 0 6px,transparent 6px 10px)}
+.hl{position:absolute;top:0;bottom:0;width:46px;margin-left:-23px;border-radius:10px;background:var(--gold);opacity:0;pointer-events:none;transition:opacity .12s}
+.hl.on{opacity:.18}
+.board.armed{cursor:copy}
+.below{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding-top:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.side{display:grid;gap:16px;align-content:start}
+.warn{color:var(--red);font-size:14px}
+@media(max-width:860px){.below{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div>
+    <nav class="proto-nav" aria-label="原型"><a href="index.html">总览</a><a href="timeline.html" aria-current="page">A 时间轴拼图</a><a href="grid.html">B 波次棋盘</a><a href="ten-second.html">C 10 秒卡片</a></nav>
+    <h1 style="margin-top:10px">黄金风蛇减伤拼图</h1>
+    <p class="sub">敏锐盗贼 · 诸王之眠 +22–25 · 把手牌拖到蛇之风上，消掉红灯</p>
+  </div>
+  <div class="readout" id="readout"></div>
+</header>
+
+<section class="band conds wrap" id="conds" aria-label="前置条件"></section>
+
+<section class="band stage">
+  <div class="wrap">
+    <div class="hand" id="hand"></div>
+    <div class="scroll"><div class="board" id="board"></div></div>
+    <p class="small muted" style="margin-top:8px">每波默认读条结束前 1 秒按佯攻，不用摆。点格子放/拿，拖手牌到任意一行的波次上也行；斜线格是冷却中，点一下看原因。黑色是你摆的，青色是自动推荐。</p>
+  </div>
+</section>
+
+<section class="band below wrap">
+  <div class="panel" id="detail" aria-live="polite"></div>
+  <div class="side">
+    <div class="panel copybox"><header><h3>MRT 战术板</h3><button class="btn" id="cpMrt">复制</button></header><pre id="mrt"></pre><p class="small muted">用 MRT 的 {time:m:ss} 倒数和 {spell:id} 图标，进游戏前先核对语法。</p></div>
+    <div class="panel copybox"><header><h3>发给队友</h3><button class="btn" id="cpParty">复制</button></header><pre id="party"></pre></div>
+  </div>
+</section>
+
+<script src="puzzle-data.js"></script>
+<script src="puzzle-core.js"></script>
+<script>
+{
+  const Z = window.Puzzle, $ = id => document.getElementById(id);
+  let S = { ctx: Z.clone(Z.DEFAULT_CTX), plan: Z.emptyPlan(), sel: null, auto: false };
+  const hist = [];
+  let armed = null;
+  const store = Z.persist('timeline', () => S);
+
+  const LANES = [
+    { key: 'cloak', sub: '2 分钟 · 免魔 5 秒' },
+    { key: 'evasion', sub: '2 分钟 · 10 秒' },
+    { key: 'vanish', sub: '2 分钟 · 补隐匿无踪' },
+    { key: 'dance', sub: '对齐 · 隐匿无踪 8 秒' },
+    { key: 'vial', sub: '30 秒 · 回血' },
+    { key: 'potion', sub: '一场一次' },
+  ];
+  const x = t => `${(Math.min(t, Z.SPAN) / Z.SPAN * 100).toFixed(3)}%`;
+
+  function push() { hist.push(JSON.stringify(S)); if (hist.length > 50) hist.shift(); }
+  function commit(manual = true) { if (manual) S.auto = false; render(); store.save(); }
+
+  function conds() {
+    const c = S.ctx;
+    const seg = (id, label, opts, cur) => `<div class="field"><span>${label}</span><div class="seg" id="${id}">${opts.map(([v, t]) => `<button data-v="${v}" aria-pressed="${String(cur(v))}">${t}</button>`).join('')}</div></div>`;
+    $('conds').innerHTML =
+      seg('cTalent', '天赋', [['elusive', '飘忽不定'], ['feign', '装死']], v => c.talent === v)
+      + seg('cParty', '团减在哪几波（也可点下方团减行）', Z.PARTY_PRESETS.map(p => [p.key, p.label]), v => JSON.stringify(Z.PARTY_PRESETS.find(p => p.key === v).waves) === JSON.stringify([...c.party].sort()))
+      + seg('cPre', '进门前 1 分钟内交过', [['evasion', '闪避'], ['cloak', '斗篷'], ['vanish', '消失']], v => c.prepull[v] > 0)
+      + seg('cBlades', '第 2 轮暗影之刃', [['early', '2:28–2:32 留影分身'], ['mid', '2:33–2:40'], ['late', '2:40 后'], ['unsure', '不确定']], v => c.blades === v)
+      + seg('cG8', '打到第 8 波', [['1', '会'], ['0', '4:05 前结束']], v => String(+c.g8) === v);
+  }
+
+  function hand() {
+    $('hand').innerHTML = '<span class="label">手牌</span>' + LANES.map(l => `<button class="card" draggable="true" data-card="${l.key}" aria-pressed="${String(armed === l.key)}"><b>${Z.SKILLS[l.key].short}</b><small>${l.sub}</small></button>`).join('')
+      + `<div class="tools"><button class="btn primary" id="bAuto">自动排</button><button class="btn" id="bUndo">撤销</button><button class="btn" id="bClear">清空</button></div>`;
+  }
+
+  function board(sum) {
+    const ws = Z.waves(S.ctx), byI = Object.fromEntries(sum.list.map(a => [a.i, a]));
+    const ruler = [0, 30, 60, 90, 120, 150, 180, 210, 240].map(t => `<span style="left:${x(t)}">${Z.fmt(t)}</span>`).join('');
+    const boss = `<div class="guard" style="width:${x(31)}">活化守卫</div>`
+      + Z.SPITS.filter(s => S.ctx.g8 || s.i < 8).map(s => `<i class="spit" title="吐金 ${Z.fmt(s.hit)}" style="left:${x(s.hit)};width:${x(6)}"></i>`).join('')
+      + Z.LUCRE.map(l => `<div class="lucre ${l.rare ? 'rare' : ''}" style="left:${x(l.t)}">召唤${l.rare ? '?' : ''}</div>`).join('')
+      + ws.map(w => { const a = byI[w.i]; return `<button class="gust ${a.light} ${S.sel === w.i ? 'sel' : ''} ${w.seen < 0.9 ? 'maybe' : ''}" data-sel="${w.i}" style="left:${x(w.t)}" aria-label="第 ${w.i} 波 ${Z.fmt(w.t)} ${Z.LIGHT_LABEL[a.light]}">${w.i}<small>${Z.fmt(w.t)}</small></button>`; }).join('');
+    const party = ws.map(w => { const on = S.ctx.party.includes(w.i), a = byI[w.i]; return `<button class="cell ${on ? 'party' : 'gap'} ${a.waste ? 'waste' : ''}" data-party="${w.i}" style="left:${x(w.t)}">${on ? '团减' : '空窗'}</button>`; }).join('');
+    const bad = new Set(sum.conflicts.map(c => c.key + c.wave));
+    const lanes = LANES.map(l => {
+      const s = Z.SKILLS[l.key];
+      const us = Z.uses(l.key, S.plan, S.ctx);
+      let bars = '';
+      const pre = s.cd && S.ctx.prepull[l.key] ? s.cd - S.ctx.prepull[l.key] : 0;
+      if (pre > 0) bars += `<div class="cd pre" style="left:0;width:${x(pre)}"><span>进门前交过 → ${Z.fmt(pre)}</span></div>`;
+      for (const u of us) if (u.ok && s.cd >= 60) bars += `<div class="cd" style="left:${x(u.t)};width:calc(${x(u.readyAt)} - ${x(u.t)})"><span>${u.readyAt < Z.SPAN ? Z.fmt(u.readyAt) + ' 转好' : '本场不再转好'}</span></div>`;
+      const cells = ws.map(w => {
+        const on = S.plan[l.key].includes(w.i);
+        const why = on ? null : Z.blockReason(l.key, w.i, S.plan, S.ctx);
+        const useless = on && l.key === 'evasion' && S.ctx.talent === 'feign';
+        const cls = on ? (bad.has(l.key + w.i) || useless ? 'on bad' : `on ${S.auto ? 'auto' : ''}`) : why ? 'lock' : '';
+        const label = on ? s.short : why ? '' : '+';
+        return `<button class="cell ${cls}" data-key="${l.key}" data-w="${w.i}" ${why ? `data-why="${Z.esc(why)}"` : ''} style="left:${x(w.t)}" aria-label="${s.short} 第 ${w.i} 波">${label}</button>`;
+      }).join('');
+      return `<div class="lane"><div class="lab"><b>${s.short}</b>${l.sub.split(' · ')[0]}</div><div class="trk">${bars}${cells}</div></div>`;
+    }).join('');
+    $('board').innerHTML = `<div class="hl" id="hl"></div>`
+      + `<div class="lane ruler"><div class="lab"></div><div class="trk">${ruler}</div></div>`
+      + `<div class="lane boss"><div class="lab"><b>Boss</b>蛇之风 · 吐金 · 召唤</div><div class="trk">${boss}</div></div>`
+      + `<div class="lane"><div class="lab"><b>团减</b>点格切换</div><div class="trk">${party}</div></div>` + lanes;
+    $('board').classList.toggle('armed', !!armed);
+  }
+
+  function render() {
+    const sum = Z.summary(S.plan, S.ctx);
+    if (!S.sel || !sum.list.find(a => a.i === S.sel)) {
+      const order = { red: 0, amber: 1, green: 2 };
+      S.sel = sum.list.slice().sort((a, b) => order[a.light] - order[b.light] || a.bad.floor - b.bad.floor)[0].i;
+    }
+    $('readout').innerHTML = ['red', 'amber', 'green'].map(k => `<div class="${k}"><b>${sum.count[k]}</b><span><i class="dot ${k}"></i>${Z.LIGHT_LABEL[k]}</span></div>`).join('')
+      + (sum.conflicts.length ? `<div><b class="warn">${sum.conflicts.length}</b><span>冷却冲突</span></div>` : '');
+    conds(); hand(); board(sum);
+    $('detail').innerHTML = Z.ui.detail(sum.list.find(a => a.i === S.sel));
+    $('mrt').textContent = Z.mrtNote(S.plan, S.ctx);
+    $('party').textContent = Z.partyText(S.plan, S.ctx);
+  }
+
+  function place(key, i) {
+    if (S.plan[key].includes(i)) { push(); S.plan[key] = S.plan[key].filter(v => v !== i); S.sel = i; return commit(); }
+    const why = Z.blockReason(key, i, S.plan, S.ctx);
+    if (why) return Z.toast(why);
+    push(); S.plan[key].push(i); S.sel = i; commit();
+  }
+
+  function waveAt(clientX) {
+    const trk = $('board').querySelector('.boss .trk').getBoundingClientRect();
+    const t = (clientX - trk.left) / trk.width * Z.SPAN;
+    let best = null;
+    for (const w of Z.waves(S.ctx)) if (Math.abs(w.t - t) < 14 && (!best || Math.abs(w.t - t) < Math.abs(best.t - t))) best = w;
+    return best;
+  }
+  function highlight(clientX) {
+    const w = clientX == null ? null : waveAt(clientX), hl = $('hl');
+    if (!w) return hl.classList.remove('on');
+    const trk = $('board').querySelector('.boss .trk'), b = $('board');
+    hl.style.left = `${trk.offsetLeft + trk.offsetWidth * w.t / Z.SPAN}px`;
+    hl.classList.add('on');
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (t && t.closest('#conds')) {
+      const g = t.parentElement.id, v = t.dataset.v; push();
+      if (g === 'cTalent') S.ctx.talent = v;
+      if (g === 'cParty') S.ctx.party = [...Z.PARTY_PRESETS.find(p => p.key === v).waves];
+      if (g === 'cPre') S.ctx.prepull[v] = S.ctx.prepull[v] ? 0 : 60;
+      if (g === 'cBlades') S.ctx.blades = v;
+      if (g === 'cG8') S.ctx.g8 = v === '1';
+      return commit(false);
+    }
+    if (t && t.dataset.card) { armed = armed === t.dataset.card ? null : t.dataset.card; return render(); }
+    if (t && t.id === 'bAuto') { push(); S.plan = Z.solve(S.ctx); S.auto = true; return commit(false); }
+    if (t && t.id === 'bUndo') { if (hist.length) { S = JSON.parse(hist.pop()); render(); store.save(); } return; }
+    if (t && t.id === 'bClear') { push(); S.plan = Z.emptyPlan(); return commit(); }
+    if (t && t.id === 'cpMrt') return Z.copy($('mrt').textContent, t);
+    if (t && t.id === 'cpParty') return Z.copy($('party').textContent, t);
+    if (t && t.dataset.sel) { S.sel = +t.dataset.sel; return render(); }
+    if (t && t.dataset.party) { const i = +t.dataset.party; push(); S.ctx.party = S.ctx.party.includes(i) ? S.ctx.party.filter(v => v !== i) : [...S.ctx.party, i]; S.sel = i; return commit(false); }
+    if (armed && e.target.closest('#board')) { const w = waveAt(e.clientX); if (w) { const k = armed; armed = null; return place(k, w.i); } }
+    if (t && t.dataset.key) {
+      if (t.dataset.why) { S.sel = +t.dataset.w; render(); return Z.toast(t.dataset.why); }
+      return place(t.dataset.key, +t.dataset.w);
+    }
+  });
+
+  document.addEventListener('dragstart', e => { const c = e.target.closest('[data-card]'); if (c) { e.dataTransfer.setData('text/plain', c.dataset.card); e.dataTransfer.effectAllowed = 'copy'; } });
+  const boardEl = $('board');
+  boardEl.addEventListener('dragover', e => { e.preventDefault(); highlight(e.clientX); });
+  boardEl.addEventListener('dragleave', () => highlight(null));
+  boardEl.addEventListener('drop', e => { e.preventDefault(); highlight(null); const k = e.dataTransfer.getData('text/plain'); const w = waveAt(e.clientX); if (Z.SKILLS[k] && w) place(k, w.i); });
+  boardEl.addEventListener('pointermove', e => { if (armed) highlight(e.clientX); });
+  boardEl.addEventListener('pointerleave', () => highlight(null));
+
+  store.boot(saved => {
+    if (saved && saved.ctx) { const n = Z.normalize(saved.ctx, saved.plan); S = { ...S, ...n, sel: saved.sel || null, auto: !!saved.auto }; }
+    else S.plan = Z.baselinePlan();
+    render();
+  });
+}
+</script>
+</body>
+</html>
