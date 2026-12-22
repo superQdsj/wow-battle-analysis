@@ -1,0 +1,31 @@
+{
+  "metrics_audit_versions": [
+    null,
+    2
+  ],
+  "simc_batches": [
+    "search-1",
+    "search-2",
+    "search-confirm",
+    "refine-1",
+    "refine-2",
+    "refine-confirm",
+    "targeted-1",
+    "targeted-2",
+    "targeted-confirm",
+    "continuation-search-low",
+    "continuation-search-high",
+    "continuation-windows-fit",
+    "continuation-windows-confirm",
+    "continuation-priming-fit",
+    "continuation-priming-confirm",
+    "continuation-robust-fit",
+    "continuation-robust-confirm",
+    "continuation-waves-fit",
+    "continuation-waves-confirm"
+  ],
+  "build_artifacts": [
+    "continuation-simc-probe-build/sc_rogue.cpp.o",
+    "continuation-simc-probe-build/simc-probe"
+  ]
+}

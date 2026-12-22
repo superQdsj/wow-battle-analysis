@@ -190,11 +190,15 @@ def run(binary, binary_hash, batch, name, apl, key, seed, count):
     if result_path.is_file():
         existing = json.loads(result_path.read_text())
         if existing["profile_sha256"] == profile_hash and existing["binary_sha256"] == binary_hash:
-            if existing.get("environment_audit_version") != 2:
+            if existing.get("environment_audit_version") == 2:
+                return existing
+            log = target / "run.log"
+            if report.is_file() and log.is_file():
                 existing.update(metrics(json.loads(report.read_text()), scenario, count))
-                existing["warnings"] = extract_warnings((target / "run.log").read_text())
+                existing["warnings"] = extract_warnings(log.read_text())
                 write_json(result_path, existing)
-            return existing
+                return existing
+            # A pruned legacy cache must run SimC again before the new audit.
     (target / "input.simc").write_text(profile)
     # /usr/bin/time uses POSIX seconds for process CPU time on both macOS and Linux.
     started = time.monotonic()
